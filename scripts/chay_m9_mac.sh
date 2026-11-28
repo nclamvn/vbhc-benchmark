@@ -64,6 +64,9 @@ print(t, tot[1], f'{lr:.3e}')
 PY
 )"
   CON=$((1500 - DA)); CFG=m8c_6000/qlora_qwen3_v7.yaml
+  # điều kiện dừng: đã 3 lần lỗi liền ở cùng checkpoint mà không lưu thêm được gì → coi checkpoint đó là điểm cuối, sang bước chọn và chấm
+  SO_LAN=$(grep -c "=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong $DA)" "$KQ/nhat_ky.txt")
+  if [ "$DA" -gt 0 ] && [ "$SO_LAN" -ge 4 ]; then echo "=== dừng huấn luyện ở vòng $DA: $((SO_LAN - 1)) lần lỗi GPU liền ở cùng chỗ, không lưu thêm được"; break; fi
   if [ "$DA" -gt 0 ]; then
     CFG="$KQ/qlora_v7_tiep_$DA.yaml"
     printf 'lora_parameters:\n  rank: 16\n  dropout: 0.05\n  scale: 20.0\nlr_schedule:\n  name: cosine_decay\n  arguments: [%s, %s, 1.0e-6]\n' "$LR" "$CON" > "$CFG"
@@ -71,14 +74,14 @@ PY
   fi
   echo "=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong $DA)"
   caffeinate -ims python3 scripts/m9_lora.py --model "$QW" --train --data m8c_6000 -c "$CFG" --resume-adapter-file "$TIEP" \
-    --iters "$CON" $CHUNG --seed "$DA" --steps-per-report 50 --steps-per-eval 300 --val-batches 20 --save-every 150 --adapter-path "$AD.phan_$DA" \
+    --iters "$CON" $CHUNG --seed "$DA" --steps-per-report 50 --steps-per-eval 300 --val-batches 5 --save-every 150 --adapter-path "$AD.phan_$DA" \
   && break
   echo "=== lần $LAN lỗi, nghỉ 60 giây rồi tiếp từ checkpoint gần nhất"; sleep 60
   [ $LAN = 6 ] && { echo "LỖI: tinh chỉnh v7 lỗi 6 lần. Gửi nhật ký."; exit 1; }
  done
-  mkdir -p "$AD"; cp "$AD.phan_$DA/adapter_config.json" "$AD/"
+  mkdir -p "$AD"; cp "$AD.phan_0/adapter_config.json" "$AD/"
   for d in "$AD".phan_*; do k=${d##*_}
-    for f in "$d"/0*_adapters.safetensors; do n=$(basename "$f" | sed 's/_adapters.safetensors//;s/^0*//'); cp "$f" "$AD/$(printf '%07d' $(( n + k )))_adapters.safetensors"; done
+    for f in "$d"/0*_adapters.safetensors; do [ -f "$f" ] || continue; n=$(basename "$f" | sed 's/_adapters.safetensors//;s/^0*//'); cp "$f" "$AD/$(printf '%07d' $(( n + k )))_adapters.safetensors"; done
   done
   echo "=== V7 HUẤN LUYỆN XONG"
 fi
