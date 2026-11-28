@@ -71,7 +71,7 @@ PY
   fi
   echo "=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong $DA)"
   caffeinate -ims python3 scripts/m9_lora.py --model "$QW" --train --data m8c_6000 -c "$CFG" --resume-adapter-file "$TIEP" \
-    --iters "$CON" $CHUNG --steps-per-report 50 --steps-per-eval 300 --val-batches 20 --save-every 150 --adapter-path "$AD.phan_$DA" \
+    --iters "$CON" $CHUNG --seed "$DA" --steps-per-report 50 --steps-per-eval 300 --val-batches 20 --save-every 150 --adapter-path "$AD.phan_$DA" \
   && break
   echo "=== lần $LAN lỗi, nghỉ 60 giây rồi tiếp từ checkpoint gần nhất"; sleep 60
   [ $LAN = 6 ] && { echo "LỖI: tinh chỉnh v7 lỗi 6 lần. Gửi nhật ký."; exit 1; }
