@@ -4,16 +4,19 @@ Bộ dữ liệu mở và bộ đánh giá đo năng lực soạn và rà soát 
 
 **Đây là bản pilot.** Theo QĐ-08, các việc cần người (kiểm thông tin cá nhân, xác nhận luật, kiểm đáp án) trong pilot do AI làm và được ghi nhãn "mô phỏng". Chưa có người kiểm lại.
 
-## Hiện trạng (24/11/2026)
+## Hiện trạng (29/11/2026, bản `v0.2-pilot`)
 
-| Mốc | Trạng thái | Tài liệu |
+| Thành phần | Trạng thái | Tài liệu |
 | --- | --- | --- |
-| M0 Khởi động, pháp lý | Đóng có điều kiện | `DECISIONS.md` |
-| M1 Luật thể thức máy kiểm | Đạt ở mức pilot (mô phỏng) | `docs/m1_luat_the_thuc_bao_cao.md` |
-| M2 Dữ liệu | Đạt ở mức pilot (mô phỏng): 6.294 văn bản toàn văn, chỉ mục 24.874 dòng, bản v4 | `docs/thay_doi_v4.md` |
-| M3 Bộ đánh giá | Đạt ở mức pilot (mô phỏng): 285 mục, ba nhiệm vụ | `docs/m3_bo_danh_gia_bao_cao.md` |
-| M4–M5 Mô hình, bảng điểm | Chờ chạy trên máy Mac | `docs/chay_tren_may_mac.md` |
-| M6 Đóng gói, chạy lại độc lập | Chưa | |
+| Kho văn bản v7: 7.876 văn bản thật 2020–11/2026, 41.096 trang, ba vòng cào lọc | Đạt ở mức pilot (mô phỏng) | `docs/goi_ket_qua_pilot.md`, `docs/m8_ke_hoach.md` |
+| Nguồn sự thật bộ máy (108 bản ghi) và chỉ mục 24.874 văn bản quy phạm | Đạt | `sot/`, `scripts/sot_bo_may.py` |
+| Bộ đánh giá VBHC-Bench: 285 câu, ba nhiệm vụ, bộ kiểm trung thực | Đạt ở mức pilot (mô phỏng) | `docs/m3_bo_danh_gia_bao_cao.md` |
+| Mô hình pilot: Qwen3-8B v6 + giao thức 2.1, tổng hợp 75,9, hạng 1/11 | Đạt, chạy offline trên MacBook | `docs/chay_offline_v6.md`, `docs/m7_bao_cao.md` |
+| v7 học trên kho v7 | Không qua cổng, chưa thay v6 | `docs/m9_bao_cao.md` |
+| Đo suy luận | Giữ chạy đơn, bỏ giới hạn lệnh Metal (nhanh 1,37 lần) | `docs/m10_0_bao_cao.md` |
+| Người thật kiểm thông tin cá nhân và chấm nội dung | Chưa | |
+
+Kho v7 và bộ tinh chỉnh v6 chưa công bố công khai. Chia sẻ theo từng nơi nhận cho tới khi có người thật kiểm thông tin cá nhân.
 
 ## Chấm một mô hình
 
@@ -60,16 +63,12 @@ Bản chụp toàn văn trong gói là bản đã che thông tin cá nhân, gi�
 
 Mã nguồn theo Apache 2.0 (`LICENSE`). Dữ liệu dự án theo CC BY 4.0, có ghi nguồn bắt buộc cho từng cổng (`LICENSE-DATA.md`).
 
-## Kết quả pilot M4–M5 (24/11/2026)
+## Mô hình pilot (29/11/2026)
 
-Xem `docs/m4_m5_bao_cao.md`. Llama-3.1-8B tinh chỉnh QLoRA đạt tổng hợp 67,3, cao nhất điểm máy. Khi chấm nội dung T1 (mô phỏng AI, mù), Qwen3-8B gốc đứng đầu với 4,69/8. Luật viết tay vẫn thắng T2 với 95,7.
-
-## Mô hình cơ sở của pilot (25/11/2026)
-
-Mô hình cơ sở là Qwen3-8B tinh chỉnh QLoRA bản v4, sinh văn bản theo giao thức 1.2 (phạt lặp 1,1 cho phần soạn văn bản). Bản này đạt tổng hợp máy 71,8, và chấm mù nội dung T1 được 4,92/8 so với 3,92 của Qwen3 gốc. Đây là chấm mô phỏng bằng AI, mỗi hệ 13 đề. Phần tìm lỗi thể thức (T2) nên dùng luật viết tay. Xem `docs/m6b_bao_cao.md`.
+Qwen3-8B tinh chỉnh QLoRA bản v6, giao thức 2.1: tổng hợp 75,9 (Qwen3-8B gốc 60,5), soạn văn bản 85,4% bài sạch và 0,05 viện dẫn sai mỗi bài, trích thông tin 99,5, chấm mù nội dung 4,38/8 (mô phỏng AI). Tìm lỗi thể thức nên dùng luật viết tay (95,7). Các bản trước (v4 ở `v0.1-pilot`, M4–M5) xem `docs/m6b_bao_cao.md`, `docs/m4_m5_bao_cao.md`.
 
 ## Bảng xếp hạng và tái lập
 
 - Bảng xếp hạng là [BANG_XEP_HANG.md](BANG_XEP_HANG.md), tính lại bằng `python3 scripts/bang_xep_hang.py`.
-- Kiểm tái lập từ bản clone sạch bằng `bash scripts/kiem_tai_lap.sh`. Thêm `VBHC_TOAN_VAN=<toan_van_v4.jsonl>` để dựng lại cả bộ đo và tập huấn luyện. Kết quả kiểm ngày 25/11/2026: khớp từng byte ở mọi bước.
-- Nhật ký quyết định nằm ở [DECISIONS.md](DECISIONS.md), từ QĐ-01 đến QĐ-13.
+- Kiểm tái lập từ bản clone sạch bằng `bash scripts/kiem_tai_lap.sh`. Thêm `VBHC_TOAN_VAN=<toan_van_v4.jsonl>` để dựng lại cả bộ đo và tập huấn luyện. Kết quả kiểm ngày 27/11/2026: khớp từng byte ở cả 9 bước, gồm kho v7 và tập v7c.
+- Nhật ký quyết định nằm ở [DECISIONS.md](DECISIONS.md), từ QĐ-01 đến QĐ-18 và các ghi chú M8–M10.
