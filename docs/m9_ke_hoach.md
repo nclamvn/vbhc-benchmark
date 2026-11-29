@@ -43,3 +43,7 @@ Thử năm hướng trên tập dò 400 văn bản huấn luyện (bỏ chính n
 - Trên bộ đề, kể cả lấy 50 văn bản cũng chỉ phủ 75,6%. Ngưỡng 75% ở k = 8 không với tới được bằng tra theo trích yếu. Các viện dẫn trượt nằm ở văn bản mà trích yếu không cho biết sẽ dẫn gì (thông báo kết luận hằng tuần). Ngưỡng này đặt ở M8.0 mà chưa thử trên dữ liệu thật, trái với luật làm việc của dự án.
 - Bốn hướng gộp có tăng thật trên tập dò (+3,3 điểm phủ, đúng chỗ không giảm) nhưng không đổi bộ đề. Không đổi giao thức 2.0 giữa lúc M9 đang chấm.
 - Cổng thay thế, đã thử trên dữ liệu thật: đo độ phủ trên tập dò 400 văn bản, cổng là tăng từ 3 điểm trở lên mà không giảm đúng chỗ. Bốn hướng gộp đạt (+3,3). Đưa vào giao thức 2.2 cùng bộ đề mới 30 bài ở M8.6, chấm v6 và v7 lại một lần trên đó.
+
+## Kết quả (29/11)
+
+v7 không qua cổng C2, C3. Pilot giữ v6. Xem `docs/m9_bao_cao.md`.

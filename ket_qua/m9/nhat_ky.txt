@@ -1,0 +1,532 @@
+=== M9 bắt đầu 2026-11-28 09:14:51
+tệp huấn luyện v7c: 3423 ví dụ
+=== THỬ BỘ NHỚ BẮT ĐẦU
+Loading configuration file m8c_6000/qlora_qwen3_v7.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1708.47it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m7b/tot_nhat_v6/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 20[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.016[0m    [38;5;244m0.67s[0m
+  [38;5;244m   5[0m    [1;32m0.720 ▼[0m    [1m  103[0m    [38;5;244m  5.5k[0m
+  [38;5;244m  10[0m    [1;33m0.832 ▲[0m    [1m  108[0m    [38;5;244m 17.0k[0m
+  [38;5;244m  15[0m    [1;33m0.988 ▲[0m    [1m   69[0m    [38;5;244m 25.5k[0m
+  [38;5;244m  20[0m    [1;35mval[0m [1m0.734[0m    [38;5;244m11.24s[0m
+  [38;5;244m  20[0m    [1;32m0.643 ▼[0m    [1m   44[0m    [38;5;244m 29.7k[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m   20[0m[38;5;244m/20[0m
+LỖI: không đọc được bộ nhớ đỉnh. Gửi nhật ký.
+=== M9 bắt đầu 2026-11-28 09:52:56
+tệp huấn luyện v7c: 3423 ví dụ
+=== THỬ BỘ NHỚ BẮT ĐẦU
+swap trước: total = 10240.00M  used = 9131.00M  free = 1109.00M  (encrypted)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file m8c_6000/qlora_qwen3_v7.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1607.90it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m7b/tot_nhat_v6/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 20[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.016[0m    [38;5;244m0.57s[0m
+  [38;5;244m   5[0m    [1;32m0.720 ▼[0m    [1m  102[0m    [38;5;244m  5.5k[0m
+  [38;5;244m  10[0m    [1;33m0.832 ▲[0m    [1m  103[0m    [38;5;244m 17.0k[0m
+  [38;5;244m  15[0m    [1;33m0.988 ▲[0m    [1m   93[0m    [38;5;244m 25.5k[0m
+  [38;5;244m  20[0m    [1;35mval[0m [1m0.734[0m    [38;5;244m10.09s[0m
+  [38;5;244m  20[0m    [1;32m0.643 ▼[0m    [1m   50[0m    [38;5;244m 29.7k[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m   20[0m[38;5;244m/20[0m
+Peak mem 9.82 GB
+swap sau: total = 11264.00M  used = 10300.88M  free = 963.12M  (encrypted)
+trung bình 1485 token mỗi vòng, 87 token/giây
+bộ nhớ đỉnh 9.8 GB, swap tăng 1170 MB, ước tính 1.500 vòng khoảng 7.1 giờ (chưa tính đánh giá)
+=== BỘ NHỚ KHÔNG ĐẠT (dùng swap). Dừng. Gửi nhật ký để dựng lại tập ở khung 4.500 token.
+=== M9 bắt đầu 2026-11-28 11:08:45
+tệp huấn luyện v7c: 3423 ví dụ
+=== THỬ BỘ NHỚ BẮT ĐẦU
+swap trước: total = 11264.00M  used = 9900.88M  free = 1363.12M  (encrypted)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file m8c_6000/qlora_qwen3_v7.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1520.84it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m7b/tot_nhat_v6/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 20[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.016[0m    [38;5;244m0.51s[0m
+  [38;5;244m   5[0m    [1;32m0.720 ▼[0m    [1m  101[0m    [38;5;244m  5.5k[0m
+  [38;5;244m  10[0m    [1;33m0.832 ▲[0m    [1m  117[0m    [38;5;244m 17.0k[0m
+  [38;5;244m  15[0m    [1;33m0.988 ▲[0m    [1m  101[0m    [38;5;244m 25.5k[0m
+  [38;5;244m  20[0m    [1;35mval[0m [1m0.734[0m    [38;5;244m8.47s[0m
+  [38;5;244m  20[0m    [1;32m0.643 ▼[0m    [1m   54[0m    [38;5;244m 29.7k[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m   20[0m[38;5;244m/20[0m
+Peak mem 9.96 GB
+swap sau: total = 11264.00M  used = 9900.88M  free = 1363.12M  (encrypted)
+trung bình 1485 token mỗi vòng, 93 token/giây
+bộ nhớ đỉnh 10.0 GB, swap tăng 0 MB, ước tính 1.500 vòng khoảng 6.6 giờ (chưa tính đánh giá)
+=== BỘ NHỚ ĐẠT
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 0)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file m8c_6000/qlora_qwen3_v7.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1142.86it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m7b/tot_nhat_v6/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 1,500[0m                                                                                         [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.068[0m    [38;5;244m438.82s[0m
+  [38;5;244m  50[0m    [1;32m0.741 ▼[0m    [1m   50[0m    [38;5;244m 66.7k[0m
+  [38;5;244m 100[0m    [1;33m0.813 ▲[0m    [1m   52[0m    [38;5;244m143.7k[0m
+  [38;5;244m 150[0m    [1;33m0.818 ▲[0m    [1m   44[0m    [38;5;244m222.9k[0m
+  [38;5;244m 200[0m    [1;32m0.751 ▼[0m    [1m   35[0m    [38;5;244m292.7k[0m
+  [38;5;244m 250[0m    [1;32m0.742 ▼[0m    [1m   36[0m    [38;5;244m361.0k[0m
+  [38;5;244m 300[0m    [1;35mval[0m [1m1.002[0m    [38;5;244m430.13s[0m
+  [38;5;244m 300[0m    [1;32m0.732 ▼[0m    [1m   45[0m    [38;5;244m427.9k[0m
+  [1;32msave[0m  [38;5;244m0000300_adapters.safetensors[0m
+  [38;5;244m 350[0m    [1;32m0.709 ▼[0m    [1m   74[0m    [38;5;244m506.0k[0m
+  [38;5;244m 400[0m    [1;33m0.861 ▲[0m    [1m   75[0m    [38;5;244m577.3k[0m
+  [38;5;244m 450[0m    [1;32m0.686 ▼[0m    [1m   60[0m    [38;5;244m647.5k[0m
+  [38;5;244m 500[0m    [1;32m0.681 ▼[0m    [1m   36[0m    [38;5;244m711.0k[0m
+  [38;5;244m 550[0m    [1;33m0.823 ▲[0m    [1m   38[0m    [38;5;244m785.2k[0m
+  [38;5;244m 600[0m    [1;35mval[0m [1m0.937[0m    [38;5;244m363.49s[0m
+  [38;5;244m 600[0m    [1;32m0.778 ▼[0m    [1m   66[0m    [38;5;244m863.5k[0m
+  [1;32msave[0m  [38;5;244m0000600_adapters.safetensors[0m
+  [38;5;244m 650[0m    [1;32m0.691 ▼[0m    [1m   69[0m    [38;5;244m937.8k[0m
+  [38;5;244m 700[0m    [1;33m0.796 ▲[0m    [1m   58[0m    [38;5;244m1019.4k[0m
+  [38;5;244m 750[0m    [1;32m0.659 ▼[0m    [1m   59[0m    [38;5;244m1087.0k[0m
+  [38;5;244m 800[0m    [1;33m0.711 ▲[0m    [1m   56[0m    [38;5;244m1150.5k[0m
+  [38;5;244m 850[0m    [1;33m0.713 ▲[0m    [1m   66[0m    [38;5;244m1231.0k[0m
+=== M9 bắt đầu 2026-11-28 18:36:38
+tệp huấn luyện v7c: 3423 ví dụ
+tiếp từ vòng 600 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_0/0000600_adapters.safetensors), còn 900 vòng, LR bắt đầu 7.330e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 600)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_600.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2006.20it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_0/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 900[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.012[0m    [38;5;244m342.81s[0m
+  [38;5;244m  50[0m    [1;32m0.600 ▼[0m    [1m   40[0m    [38;5;244m 66.7k[0m
+[1;34mtrain[0m [34m█[0m[34m▊[0m[38;5;244m░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m [1;34m  6%[0m [38;5;244m·[0m [1;34m   56[0m[38;5;244m/900[0m
+Traceback (most recent call last):
+  File "/Users/os/Documents/vbhc-benchmark/scripts/m9_lora.py", line 10, in <module>
+    runpy.run_module('mlx_lm.lora', run_name='__main__')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 234, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+Peak mem 11.15 GB
+LỖI khi tinh chỉnh v7. Chạy lại cùng lệnh để tiếp.
+=== M9 bắt đầu 2026-11-28 19:30:51
+tệp huấn luyện v7c: 3423 ví dụ
+tiếp từ vòng 600 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_0/0000600_adapters.safetensors), còn 900 vòng, LR bắt đầu 7.330e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 600)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_600.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 774.05it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_0/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 900[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.082[0m    [38;5;244m127.66s[0m
+  [38;5;244m  50[0m    [1;32m0.600 ▼[0m    [1m   65[0m    [38;5;244m 66.7k[0m
+  [38;5;244m 100[0m    [1;33m0.685 ▲[0m    [1m   83[0m    [38;5;244m143.7k[0m
+  [38;5;244m 150[0m    [1;33m0.711 ▲[0m    [1m   87[0m    [38;5;244m222.9k[0m
+  [1;32msave[0m  [38;5;244m0000150_adapters.safetensors[0m
+  [38;5;244m 200[0m    [1;32m0.646 ▼[0m    [1m   89[0m    [38;5;244m292.7k[0m
+  [38;5;244m 250[0m    [1;33m0.649 ▲[0m    [1m   89[0m    [38;5;244m361.0k[0m
+  [38;5;244m 300[0m    [1;35mval[0m [1m1.112[0m    [38;5;244m128.37s[0m
+  [38;5;244m 300[0m    [1;32m0.641 ▼[0m    [1m   83[0m    [38;5;244m427.9k[0m
+  [1;32msave[0m  [38;5;244m0000300_adapters.safetensors[0m
+  [38;5;244m 350[0m    [1;33m0.649 ▲[0m    [1m   65[0m    [38;5;244m506.0k[0m
+  [38;5;244m 400[0m    [1;33m0.762 ▲[0m    [1m   64[0m    [38;5;244m577.3k[0m
+  [38;5;244m 450[0m    [1;32m0.616 ▼[0m    [1m   51[0m    [38;5;244m647.5k[0m
+  [1;32msave[0m  [38;5;244m0000450_adapters.safetensors[0m
+  [38;5;244m 500[0m    [1;33m0.620 ▲[0m    [1m   51[0m    [38;5;244m711.0k[0m
+  [38;5;244m 550[0m    [1;33m0.748 ▲[0m    [1m   63[0m    [38;5;244m785.2k[0m
+  [38;5;244m 600[0m    [1;35mval[0m [1m0.973[0m    [38;5;244m203.11s[0m
+  [38;5;244m 600[0m    [1;32m0.726 ▼[0m    [1m   48[0m    [38;5;244m863.5k[0m
+  [1;32msave[0m  [38;5;244m0000600_adapters.safetensors[0m
+[1;34mtrain[0m [34m████████████████████[0m[34m▋[0m[38;5;244m░░░░░░░░░[0m [1;34m 69%[0m [38;5;244m·[0m [1;34m  619[0m[38;5;244m/900[0m
+Traceback (most recent call last):
+  File "/Users/os/Documents/vbhc-benchmark/scripts/m9_lora.py", line 10, in <module>
+    runpy.run_module('mlx_lm.lora', run_name='__main__')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 234, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+Peak mem 12.88 GB
+=== lần 1 lỗi, nghỉ 60 giây rồi tiếp từ checkpoint gần nhất
+tiếp từ vòng 1200 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors), còn 300 vòng, LR bắt đầu 2.156e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 1200)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_1200.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1037.00it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 300[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.079[0m    [38;5;244m297.67s[0m
+[1;34mtrain[0m [34m▉[0m[38;5;244m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m [1;34m  3%[0m [38;5;244m·[0m [1;34m    9[0m[38;5;244m/300[0m
+Traceback (most recent call last):
+  File "/Users/os/Documents/vbhc-benchmark/scripts/m9_lora.py", line 10, in <module>
+    runpy.run_module('mlx_lm.lora', run_name='__main__')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 234, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Peak mem 10.54 GB
+=== M9 bắt đầu 2026-11-28 23:39:02
+tệp huấn luyện v7c: 3423 ví dụ
+tiếp từ vòng 1200 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors), còn 300 vòng, LR bắt đầu 2.156e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 1200)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_1200.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3805.70it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 300[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.962[0m    [38;5;244m305.55s[0m
+[1;34mtrain[0m [34m▎[0m[38;5;244m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m [1;34m  1%[0m [38;5;244m·[0m [1;34m    3[0m[38;5;244m/300[0m
+Traceback (most recent call last):
+  File "/Users/os/Documents/vbhc-benchmark/scripts/m9_lora.py", line 10, in <module>
+    runpy.run_module('mlx_lm.lora', run_name='__main__')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 234, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+Peak mem 10.84 GB
+=== lần 1 lỗi, nghỉ 60 giây rồi tiếp từ checkpoint gần nhất
+tiếp từ vòng 1200 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors), còn 300 vòng, LR bắt đầu 2.156e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 1200)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_1200.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 716.16it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 300[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.962[0m    [38;5;244m320.67s[0m
+[1;34mtrain[0m [34m▎[0m[38;5;244m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m [1;34m  1%[0m [38;5;244m·[0m [1;34m    3[0m[38;5;244m/300[0m
+Traceback (most recent call last):
+  File "/Users/os/Documents/vbhc-benchmark/scripts/m9_lora.py", line 10, in <module>
+    runpy.run_module('mlx_lm.lora', run_name='__main__')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 234, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+Peak mem 10.84 GB
+=== lần 2 lỗi, nghỉ 60 giây rồi tiếp từ checkpoint gần nhất
+tiếp từ vòng 1200 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors), còn 300 vòng, LR bắt đầu 2.156e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 1200)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_1200.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 975.92it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 300[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.962[0m    [38;5;244m246.73s[0m
+[1;34mtrain[0m [34m▏[0m[38;5;244m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m [1;34m  1%[0m [38;5;244m·[0m [1;34m    2[0m[38;5;244m/300[0m
+Traceback (most recent call last):
+  File "/Users/os/Documents/vbhc-benchmark/scripts/m9_lora.py", line 10, in <module>
+    runpy.run_module('mlx_lm.lora', run_name='__main__')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 234, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 392, in main
+    run(types.SimpleNamespace(**args))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 364, in run
+    train_model(args, model, train_set, valid_set, training_callback)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/lora.py", line 306, in train_model
+    train(
+    ~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        training_callback=training_callback,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/os/Documents/vbhc-benchmark/.venv/lib/python3.14/site-packages/mlx_lm/tuner/trainer.py", line 331, in train
+    mx.eval(state, losses, n_tokens, grad_accum)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [METAL] Command buffer execution failed: Caused GPU Hang Error (00000003:kIOGPUCommandBufferCallbackErrorHang).
+Peak mem 7.64 GB
+=== lần 3 lỗi, nghỉ 60 giây rồi tiếp từ checkpoint gần nhất
+tiếp từ vòng 1200 (/Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors), còn 300 vòng, LR bắt đầu 2.156e-06
+=== V7 HUẤN LUYỆN BẮT ĐẦU (đã xong 1200)
+Calling `python -m mlx_lm.lora...` directly is deprecated. Use `mlx_lm.lora...` or `python -m mlx_lm lora ...` instead.
+Loading configuration file /Users/os/Documents/vbhc-ketqua/m9/qlora_v7_tiep_1200.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1274.61it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from /Users/os/Documents/vbhc-ketqua/m9/adapter_v7.phan_600/0000600_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 16 layers · rank 16[0m                                                                        [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mm8c_6000[0m                                                                                          [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 300[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m6,144[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.237% (19.399M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m0.962[0m    [38;5;244m378.38s[0m
+=== M9 bắt đầu 2026-11-29 00:23:33
+tệp huấn luyện v7c: 3423 ví dụ
+=== dừng huấn luyện ở vòng 1200: 4 lần lỗi GPU liền ở cùng chỗ, không lưu thêm được
+=== V7 HUẤN LUYỆN XONG
+đo vòng 0
+vòng 0: 1.304
+đo vòng 300
+vòng 300: 1.273
+đo vòng 600
+vòng 600: 1.271
+đo vòng 900
+vòng 900: 1.299
+đo vòng 1200
+vòng 1200: 1.284
+loss theo vòng {0: 1.304, 300: 1.273, 600: 1.271, 900: 1.299, 1200: 1.284} → chọn vòng 600
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1084.73it/s]
+10/41 mục, 39.2 giây mỗi mục
+20/41 mục, 36.5 giây mỗi mục
+30/41 mục, 37.5 giây mỗi mục
+40/41 mục, 37.5 giây mỗi mục
+xong /Users/os/Documents/vbhc-ketqua/m9/p20_v7_sot0.jsonl
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1082.12it/s]
+10/41 mục, 36.7 giây mỗi mục
+20/41 mục, 32.3 giây mỗi mục
+30/41 mục, 37.9 giây mỗi mục
+40/41 mục, 38.2 giây mỗi mục
+xong /Users/os/Documents/vbhc-ketqua/m9/p20_v7.jsonl
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1314.65it/s]
+10/41 mục, 40.2 giây mỗi mục
+20/41 mục, 37.1 giây mỗi mục
+30/41 mục, 38.5 giây mỗi mục
+40/41 mục, 38.2 giây mỗi mục
+xong /Users/os/Documents/vbhc-ketqua/m9/p20_v6_sot11.jsonl
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1382.69it/s]
+10/20 mục, 55.2 giây mỗi mục
+20/20 mục, 48.7 giây mỗi mục
+xong /Users/os/Documents/vbhc-ketqua/m9/moi_v7.jsonl
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1696.80it/s]
+10/20 mục, 53.3 giây mỗi mục
+20/20 mục, 48.5 giây mỗi mục
+xong /Users/os/Documents/vbhc-ketqua/m9/moi_v6.jsonl
+=== M9 XONG 2026-11-29 03:01:01. Kết quả ở /Users/os/Documents/vbhc-ketqua/m9 và đã chép vào ket_qua/m9 trong thư mục repo.
+Gửi lại cho Claude: thư mục ket_qua/m9 (nén:  cd /Users/os/Documents/vbhc-benchmark && cp /Users/os/Documents/vbhc-ketqua/m9/nhat_ky.txt ket_qua/m9/ && tar czf ~/Desktop/m9.tgz ket_qua/m9)
