@@ -111,7 +111,7 @@ PY
 fi
 # C. chấm (mỗi tệp chạy xong thì bỏ qua khi chạy lại)
 P="--nhiem-vu T1 --phat-lap 1.1 --cua-so-lap 64 --chan-lap-khoi --tra-cuu"
-chay() { [ -s "$KQ/$1" ] && [ "$(wc -l < "$KQ/$1")" -ge "$2" ] && { echo "đã có $1"; return; }; shift 2; caffeinate -ims env "$@"; }
+chay() { [ -s "$KQ/$1" ] && [ "$(wc -l < "$KQ/$1")" -ge "$2" ] && { echo "đã có $1"; return; }; shift 2; caffeinate -ims env -u MLX_MAX_OPS_PER_BUFFER -u MLX_MAX_MB_PER_BUFFER "$@"; }
 chay p20_v7_sot0.jsonl 41 python3 scripts/chay_mlx.py --model "$QW" --adapter "$KQ/tot_nhat_v7" --ra "$KQ/p20_v7_sot0.jsonl" $P
 chay p20_v7.jsonl 41 VBHC_SOT_BAN=v1.1 VBHC_DVD=m8/dong_vien_dan_c.json python3 scripts/chay_mlx.py --model "$QW" --adapter "$KQ/tot_nhat_v7" --ra "$KQ/p20_v7.jsonl" $P
 chay p20_v6_sot11.jsonl 41 VBHC_SOT_BAN=v1.1 VBHC_DVD=m8/dong_vien_dan_c.json python3 scripts/chay_mlx.py --model "$QW" --adapter "$V6" --ra "$KQ/p20_v6_sot11.jsonl" $P

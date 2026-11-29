@@ -31,3 +31,16 @@ Nút thắt là pha sinh, không phải nạp prompt. Bài học "tách hai pha"
 ## Một giả thuyết chưa kiểm
 
 24,5 tok/s thấp so với mức thường gặp của mô hình 8B 4-bit trên M1 Max. Nghi phạm là `MLX_MAX_OPS_PER_BUFFER=2`, đặt ở M9 để tránh lỗi GPU khi huấn luyện, nay vẫn bật khi suy luận. Nó chia việc GPU thành lệnh rất nhỏ. Phép thử: 5 đề, có và không có biến này, so tok/s sinh và đối chiếu từng token.
+
+## M10.0b · kiểm giả thuyết (29/11): đạt
+
+5 đề T1, chạy đơn, cùng điều kiện. `ket_qua/m10/bang_m10b.json`.
+
+| | Có `MLX_MAX_OPS_PER_BUFFER=2` | Mặc định MLX |
+|---|---|---|
+| Sinh | 24,9 tok/s | **34,1 tok/s** |
+| Thời gian 5 đề | 219 giây | 166 giây |
+| Trùng từng token | | 5/5 |
+| Bộ nhớ đỉnh | | 6,0 GB |
+
+Bỏ biến khi suy luận nhanh hơn 1,37 lần, đầu ra không đổi. Áp dụng: các bước chấm bỏ biến, bước huấn luyện vẫn giữ để tránh lỗi GPU của macOS. Các lần chấm M7 trước đây chạy không có biến và không gặp lỗi GPU.
