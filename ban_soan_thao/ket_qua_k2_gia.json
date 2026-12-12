@@ -1,0 +1,24 @@
+{
+ "cong": {
+  "trang tải được, không gọi tài nguyên ngoài": true,
+  "trạng thái: chế độ thử, đúng bốn loại": true,
+  "từ chối ngay loại chưa học, có lý do": true,
+  "từ chối thiếu trường, sai ngày, văn bản rỗng": true,
+  "hàng đợi: vào trước xong trước, báo số việc đứng trước": true,
+  "bản nháp qua HTTP trùng tệp 2.1 đã công bố": true,
+  "phần đầu: tách được khối cơ quan và khối quốc hiệu ở mọi bản nháp đã công bố, không đổi chữ nào": true,
+  "kết quả có đủ cờ, thể thức, căn cứ đã đưa": true,
+  "mức sửa: 0 khi giữ nguyên, lớn hơn 0 khi có sửa": true,
+  "trích trả bốn trường, chốt được": true,
+  "nhật ký: đủ sáu mục ở mọi phiên đã chốt, thống kê đúng": true,
+  "từ chối Host lạ và yêu cầu không phải JSON": true,
+  "tệp nhật ký ghi đủ sự kiện": true,
+  "lần bị từ chối chỉ ghi loại và lý do, không ghi nội dung": true,
+  "mặc định: tra cứu bằng chỉ mục mở rộng, bản nháp trùng điền căn cứ M11 trên tệp 2.0": true,
+  "chữ hiện dần: thấy bản đang viết trước khi xong, mỗi lần dài thêm, là đầu của bản thô": true,
+  "từ văn bản cũ: thay số, ngày, trích yếu; chốt được; từ chối khi chưa dán": true,
+  "xuất .docx: tệp Word hợp lệ, đủ chữ của bản nháp": true,
+  "mặc định: nhật ký tắt, không ghi tệp nào xuống máy": true
+ },
+ "dat": true
+}

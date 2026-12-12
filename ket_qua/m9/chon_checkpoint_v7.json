@@ -1,0 +1,11 @@
+{
+ "loss_60_vi_du_tham_dinh_co_dinh": {
+  "0": 1.304,
+  "300": 1.273,
+  "600": 1.271,
+  "900": 1.299,
+  "1200": 1.284
+ },
+ "chon_vong": 600,
+ "ghi_chu": "v\u00f2ng 0 = v6; \u0111o b\u1eb1ng mlx_lm.lora --test, seed 0, 60 v\u00ed d\u1ee5"
+}

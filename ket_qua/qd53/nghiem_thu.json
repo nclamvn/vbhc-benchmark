@@ -1,0 +1,41 @@
+{
+ "url": "https://nclamvn.github.io/vbhc-benchmark/",
+ "ket_qua": {
+  "W1": {
+   "dat": true,
+   "chi_tiet": "Bộ kiểm đã sẵn sàng · chạy trong trình duyệt, văn bản không gửi đi đâu"
+  },
+  "W2": {
+   "dat": true,
+   "chi_tiet": "8 chỗ · đã xử lý 0"
+  },
+  "W3": {
+   "dat": true,
+   "chi_tiet": "Còn 5 chỗ phải sửa. Vẫn tảiQua → 5120_UBND-NNMT.docx"
+  },
+  "W4": {
+   "dat": true,
+   "chi_tiet": "16 thẻ"
+  },
+  "W5": {
+   "dat": true,
+   "chi_tiet": "7 chỗ · đã xử lý 0"
+  },
+  "W6": {
+   "dat": true,
+   "chi_tiet": "Chưa soạn đượcBản thử trên web chưa chạy được mô hình 8B, nên chỉ phát lại đầu ra thật của"
+  },
+  "W7": {
+   "dat": true,
+   "chi_tiet": "4869/UBND-NNTNMT 12/12/2024"
+  },
+  "W8": {
+   "dat": true,
+   "chi_tiet": []
+  },
+  "W9": {
+   "dat": true,
+   "chi_tiet": "không nút nào bị che"
+  }
+ }
+}

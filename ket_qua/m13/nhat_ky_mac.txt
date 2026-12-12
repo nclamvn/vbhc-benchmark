@@ -1,0 +1,101 @@
+=== M13 bắt đầu 2026-12-08 14:29:53
+--- 1. K2 không mô hình
+  máy chủ: nhật ký BẬT: /var/folders/81/y445_2554tb49zsn_qtb_9v80000gn/T/tmpxnogvq9_/nhat_ky.jsonl
+  máy chủ: nhật ký tắt (bật bằng --nhat-ky)
+ĐẠT  trang tải được, không gọi tài nguyên ngoài
+ĐẠT  trạng thái: chế độ thử, đúng bốn loại
+ĐẠT  từ chối ngay loại chưa học, có lý do
+ĐẠT  từ chối thiếu trường, sai ngày, văn bản rỗng
+ĐẠT  hàng đợi: vào trước xong trước, báo số việc đứng trước
+ĐẠT  bản nháp qua HTTP trùng tệp 2.1 đã công bố
+ĐẠT  phần đầu: tách được khối cơ quan và khối quốc hiệu ở mọi bản nháp đã công bố, không đổi chữ nào
+ĐẠT  kết quả có đủ cờ, thể thức, căn cứ đã đưa
+ĐẠT  mức sửa: 0 khi giữ nguyên, lớn hơn 0 khi có sửa
+ĐẠT  trích trả bốn trường, chốt được
+ĐẠT  nhật ký: đủ sáu mục ở mọi phiên đã chốt, thống kê đúng
+ĐẠT  từ chối Host lạ và yêu cầu không phải JSON
+ĐẠT  tệp nhật ký ghi đủ sự kiện
+ĐẠT  lần bị từ chối chỉ ghi loại và lý do, không ghi nội dung
+ĐẠT  mặc định: tra cứu bằng chỉ mục mở rộng, bản nháp trùng điền căn cứ M11 trên tệp 2.0
+ĐẠT  chữ hiện dần: thấy bản đang viết trước khi xong, mỗi lần dài thêm, là đầu của bản thô
+ĐẠT  từ văn bản cũ: thay số, ngày, trích yếu; chốt được; từ chối khi chưa dán
+ĐẠT  xuất .docx: tệp Word hợp lệ, đủ chữ của bản nháp
+ĐẠT  mặc định: nhật ký tắt, không ghi tệp nào xuống máy
+=== K2 với mô hình giả: ĐẠT
+QĐ-27: ĐẠT
+QĐ-28: ĐẠT
+Ý chỉ đạo: ĐẠT
+--- 2. Soạn 30 việc, không và có ý chỉ đạo
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 550.15it/s]
+M12-0030 khong 15s
+M12-0030 co 14s
+M12-0048 khong 15s
+M12-0048 co 15s
+M12-0016 khong 14s
+M12-0016 co 19s
+M12-0040 khong 14s
+M12-0040 co 21s
+M12-0014 khong 15s
+M12-0014 co 17s
+M12-0046 khong 21s
+M12-0046 co 18s
+M12-0143 khong 43s
+M12-0143 co 23s
+M12-0115 khong 18s
+M12-0115 co 31s
+M12-0137 khong 24s
+M12-0137 co 29s
+M12-0112 khong 27s
+M12-0112 co 28s
+M12-0141 khong 53s
+M12-0141 co 39s
+M12-0120 khong 27s
+M12-0120 co 36s
+M12-0078 khong 24s
+M12-0078 co 19s
+M12-0073 khong 22s
+M12-0073 co 27s
+M12-0083 khong 24s
+M12-0083 co 21s
+M12-0079 khong 35s
+M12-0079 co 33s
+M12-0077 khong 31s
+M12-0077 co 37s
+M12-0088 khong 24s
+M12-0088 co 26s
+M12-0103 khong 37s
+M12-0103 co 46s
+M12-0106 khong 60s
+M12-0106 co 39s
+M12-0100 khong 26s
+M12-0100 co 56s
+M12-0097 khong 58s
+M12-0097 co 72s
+M12-0098 khong 39s
+M12-0098 co 37s
+M12-0104 khong 40s
+M12-0104 co 49s
+M12-0026 khong 18s
+M12-0026 co 21s
+M12-0061 khong 34s
+M12-0061 co 31s
+M12-0111 khong 22s
+M12-0111 co 25s
+M12-0127 khong 47s
+M12-0127 co 32s
+M12-0081 khong 22s
+M12-0081 co 27s
+M12-0087 khong 36s
+M12-0087 co 31s
+--- 3. Chấm và đẩy kết quả
+# M13 · Ô ý chỉ đạo (30 việc K3 mô phỏng)
+
+Ý chỉ đạo lấy từ hồ sơ việc do tác tử AI viết từ văn bản thật (K3 mô phỏng): số đo lạc quan hơn ghi chép của người thật.
+
+| | Không ý chỉ đạo | Có ý chỉ đạo |
+|---|---|---|
+| Thiếu so với văn bản thật (trung vị) | 0.786 | 0.733 |
+| Cờ Máy tự thêm (trung vị) | 1.0 | 0.0 |
+| Bản bị cờ Chưa xong | 8 | 6 |
+
+Hiệu trung vị -0.031; có ý chỉ đạo tốt hơn ở 21/30 việc. Cổng: KHÔNG ĐẠT (1: False, 2: True, 3: True).

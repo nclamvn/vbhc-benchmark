@@ -1,0 +1,43 @@
+{
+ "nguong": {
+  "G1": 0.95,
+  "G2": 0.7,
+  "G3": 0.8,
+  "G4": 2,
+  "G7_tru": 0.05
+ },
+ "vong": 2,
+ "co_viec_cu": {
+  "so_cap": 150,
+  "G1_ty_le": 0.84,
+  "G2_huu_ich": 0.5833,
+  "G2_so_co_moi": 120,
+  "G3_phu": 0.5294,
+  "G3_so_van_ban_can": 85,
+  "G4_trung_vi_co_moi": 0.0,
+  "G4_phan_bo": {
+   "0": 98,
+   "1": 18,
+   "2": 1,
+   "3": 32,
+   "4": 1
+  },
+  "G5_ban_nhap_trung": "150/150",
+  "G5_co_cu_trung": "150/150",
+  "bao_kem_viec_cu_huu_ich": 0.7785,
+  "bao_kem_viec_cu_so_co": 149,
+  "mau": {
+   "tw": 75,
+   "vp": 25,
+   "tinh": 75,
+   "bo_qua_dai": 1
+  }
+ },
+ "cong": {
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "G4": true,
+  "G5": true
+ }
+}

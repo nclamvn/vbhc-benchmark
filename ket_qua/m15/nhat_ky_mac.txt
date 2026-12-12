@@ -1,0 +1,222 @@
+=== M15 bắt đầu 2026-12-09 10:28:58
+--- 1. K2 không mô hình và phép thử
+  máy chủ: nhật ký BẬT: /var/folders/81/y445_2554tb49zsn_qtb_9v80000gn/T/tmply3_hww4/nhat_ky.jsonl
+  máy chủ: nhật ký tắt (bật bằng --nhat-ky)
+ĐẠT  trang tải được, không gọi tài nguyên ngoài
+ĐẠT  trạng thái: chế độ thử, đúng bốn loại
+ĐẠT  từ chối ngay loại chưa học, có lý do
+ĐẠT  từ chối thiếu trường, sai ngày, văn bản rỗng
+ĐẠT  hàng đợi: vào trước xong trước, báo số việc đứng trước
+ĐẠT  bản nháp qua HTTP trùng tệp 2.1 đã công bố
+ĐẠT  phần đầu: tách được khối cơ quan và khối quốc hiệu ở mọi bản nháp đã công bố, không đổi chữ nào
+ĐẠT  kết quả có đủ cờ, thể thức, căn cứ đã đưa
+ĐẠT  mức sửa: 0 khi giữ nguyên, lớn hơn 0 khi có sửa
+ĐẠT  trích trả bốn trường, chốt được
+ĐẠT  nhật ký: đủ sáu mục ở mọi phiên đã chốt, thống kê đúng
+ĐẠT  từ chối Host lạ và yêu cầu không phải JSON
+ĐẠT  tệp nhật ký ghi đủ sự kiện
+ĐẠT  lần bị từ chối chỉ ghi loại và lý do, không ghi nội dung
+ĐẠT  mặc định: tra cứu bằng chỉ mục mở rộng, bản nháp trùng điền căn cứ M11 trên tệp 2.0
+ĐẠT  chữ hiện dần: thấy bản đang viết trước khi xong, mỗi lần dài thêm, là đầu của bản thô
+ĐẠT  từ văn bản cũ: thay số, ngày, trích yếu; chốt được; từ chối khi chưa dán
+ĐẠT  xuất .docx: tệp Word hợp lệ, đủ chữ của bản nháp
+ĐẠT  mặc định: nhật ký tắt, không ghi tệp nào xuống máy
+=== K2 với mô hình giả: ĐẠT
+QĐ-27: ĐẠT
+QĐ-28: ĐẠT
+Ý chỉ đạo: ĐẠT
+QĐ-32: ĐẠT
+--- 2. K2 mô hình thật
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1537.88it/s]
+mô hình gốc: 9 tệp, 4.62 GB
+  máy chủ: đang nạp mô hình…
+  máy chủ: nhật ký BẬT: /Users/os/Documents/vbhc-ketqua/m15/k2/du_lieu_thu/nhat_ky.jsonl
+  máy chủ: CẢNH BÁO: Thư mục này nằm trong Documents hoặc Desktop. Nếu máy bật iCloud cho Desktop và Documents, nhật ký sẽ được đồng bộ lên mạng.
+máy chủ thật đã sẵn sàng
+soạn T1-0001 xong 37.4 (hiện dần 166 lần, chữ đầu sau 3.2 giây)
+soạn T1-0002 xong 16.1 (hiện dần 65 lần, chữ đầu sau 2.7 giây)
+soạn T1-0003 xong 32.8 (hiện dần 144 lần, chữ đầu sau 3.1 giây)
+soạn T1-0004 xong 46.6 (hiện dần 210 lần, chữ đầu sau 3.3 giây)
+soạn T1-0005 xong 21.8 (hiện dần 92 lần, chữ đầu sau 2.9 giây)
+trích T3-0001 xong 8.0
+trích T3-0002 xong 4.5
+trích T3-0003 xong 4.3
+trích T3-0004 xong 5.2
+trích T3-0005 xong 6.6
+{
+ "bản nháp qua HTTP trùng tệp 2.1 đã công bố": "5/5",
+ "trích qua HTTP trùng tệp v6 đã công bố": "5/5",
+ "D · thời gian một bản nháp qua HTTP, trung vị (giây)": 32.8,
+ "thời gian một lần trích qua HTTP, trung vị (giây)": 5.2,
+ "chữ hiện dần: số bản nháp thấy chữ trước khi xong": "5/5",
+ "thời gian tới chữ đầu, trung vị (giây)": 3.1,
+ "đối chiếu với": "m11",
+ "E · nhật ký đủ sáu mục": "1/1",
+ "mức sửa khi chốt nguyên bản": 0.0,
+ "kết nối ra ngoài bị chặn": 0,
+ "chế độ": "that",
+ "dat": true
+}
+=== K2 trên Mac: ĐẠT
+--- 3. M15
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 613.15it/s]
+M12-0030 kd 19s
+M12-0030 kdv 15s
+M12-0048 kd 14s
+M12-0048 kdv 18s
+M12-0016 kd 18s
+M12-0016 kdv 18s
+M12-0040 kd 22s
+M12-0040 kdv 21s
+M12-0014 kd 18s
+M12-0014 kdv 19s
+M12-0046 kd 23s
+M12-0046 kdv 17s
+M12-0143 kd 29s
+M12-0143 kdv 36s
+M12-0115 kd 38s
+M12-0115 kdv 45s
+M12-0137 kd 21s
+M12-0137 kdv 34s
+M12-0112 kd 47s
+M12-0112 kdv 24s
+M12-0078 kd 18s
+M12-0078 kdv 20s
+M12-0073 kd 22s
+M12-0073 kdv 23s
+M12-0083 kd 15s
+M12-0083 kdv 21s
+M12-0077 kd 28s
+M12-0077 kdv 29s
+M12-0088 kd 19s
+M12-0088 kdv 22s
+M12-0103 kd 51s
+M12-0103 kdv 35s
+M12-0106 kd 29s
+M12-0106 kdv 33s
+M12-0100 kd 31s
+M12-0100 kdv 30s
+M12-0097 kd 22s
+M12-0097 kdv 86s
+M12-0098 kd 39s
+M12-0098 kdv 35s
+M12-0104 kd 26s
+M12-0104 kdv 40s
+M12-0026 kd 13s
+M12-0026 kdv 13s
+M12-0061 kd 24s
+M12-0061 kdv 36s
+M12-0127 kd 41s
+M12-0127 kdv 24s
+M12-0081 kd 103s
+M12-0081 kdv 43s
+--- 4. Chấm và đẩy kết quả
+# M15 · Thân bài theo ý chỉ đạo trên khung văn bản cũ
+
+M15 · 30 việc K3 mô phỏng; ý chỉ đạo từ hồ sơ AI (lạc quan, QĐ-34)
+
+| Cách | Công ròng (trung vị) | Thừa | Máy tự thêm | Số việc |
+|---|---|---|---|---|
+| cu | 0.742 | 0.631 | 1.0 | 30 |
+| co | 0.758 | 0.306 | 0.0 | 30 |
+đã đẩy kết quả lên kho
+=== M15 XONG 2026-12-09 10:57:00. Báo Claude: "M15 xong".
+=== M15 bắt đầu 2026-12-09 11:13:47
+--- 1. K2 không mô hình và phép thử
+  máy chủ: nhật ký BẬT: /var/folders/81/y445_2554tb49zsn_qtb_9v80000gn/T/tmpoka824w6/nhat_ky.jsonl
+  máy chủ: nhật ký tắt (bật bằng --nhat-ky)
+ĐẠT  trang tải được, không gọi tài nguyên ngoài
+ĐẠT  trạng thái: chế độ thử, đúng bốn loại
+ĐẠT  từ chối ngay loại chưa học, có lý do
+ĐẠT  từ chối thiếu trường, sai ngày, văn bản rỗng
+ĐẠT  hàng đợi: vào trước xong trước, báo số việc đứng trước
+ĐẠT  bản nháp qua HTTP trùng tệp 2.1 đã công bố
+ĐẠT  phần đầu: tách được khối cơ quan và khối quốc hiệu ở mọi bản nháp đã công bố, không đổi chữ nào
+ĐẠT  kết quả có đủ cờ, thể thức, căn cứ đã đưa
+ĐẠT  mức sửa: 0 khi giữ nguyên, lớn hơn 0 khi có sửa
+ĐẠT  trích trả bốn trường, chốt được
+ĐẠT  nhật ký: đủ sáu mục ở mọi phiên đã chốt, thống kê đúng
+ĐẠT  từ chối Host lạ và yêu cầu không phải JSON
+ĐẠT  tệp nhật ký ghi đủ sự kiện
+ĐẠT  lần bị từ chối chỉ ghi loại và lý do, không ghi nội dung
+ĐẠT  mặc định: tra cứu bằng chỉ mục mở rộng, bản nháp trùng điền căn cứ M11 trên tệp 2.0
+ĐẠT  chữ hiện dần: thấy bản đang viết trước khi xong, mỗi lần dài thêm, là đầu của bản thô
+ĐẠT  từ văn bản cũ: thay số, ngày, trích yếu; chốt được; từ chối khi chưa dán
+ĐẠT  xuất .docx: tệp Word hợp lệ, đủ chữ của bản nháp
+ĐẠT  mặc định: nhật ký tắt, không ghi tệp nào xuống máy
+=== K2 với mô hình giả: ĐẠT
+QĐ-27: ĐẠT
+QĐ-28: ĐẠT
+Ý chỉ đạo: ĐẠT
+QĐ-32: ĐẠT
+--- 2. K2 mô hình thật
+--- 3. M15 (ghi tạm ngoài Documents: /Users/os/.vbhc_tam/m15/khung_v6.jsonl)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 461.45it/s]
+ghi kết quả vào /Users/os/.vbhc_tam/m15/khung_v6.jsonl
+M12-0030 kd 19s
+M12-0030 kdv 14s
+M12-0048 kd 12s
+M12-0048 kdv 15s
+M12-0016 kd 16s
+M12-0016 kdv 16s
+M12-0040 kd 19s
+M12-0040 kdv 17s
+M12-0014 kd 16s
+M12-0014 kdv 17s
+M12-0046 kd 20s
+M12-0046 kdv 15s
+M12-0143 kd 26s
+M12-0143 kdv 32s
+M12-0115 kd 35s
+M12-0115 kdv 41s
+M12-0137 kd 20s
+M12-0137 kdv 34s
+M12-0112 kd 55s
+M12-0112 kdv 27s
+M12-0078 kd 21s
+M12-0078 kdv 23s
+M12-0073 kd 29s
+M12-0073 kdv 26s
+M12-0083 kd 18s
+M12-0083 kdv 24s
+M12-0077 kd 32s
+M12-0077 kdv 34s
+M12-0088 kd 22s
+M12-0088 kdv 25s
+M12-0103 kd 55s
+M12-0103 kdv 38s
+M12-0106 kd 32s
+M12-0106 kdv 36s
+M12-0100 kd 34s
+M12-0100 kdv 33s
+M12-0097 kd 25s
+M12-0097 kdv 95s
+M12-0098 kd 43s
+M12-0098 kdv 40s
+M12-0104 kd 30s
+M12-0104 kdv 45s
+M12-0026 kd 16s
+M12-0026 kdv 16s
+M12-0061 kd 27s
+M12-0061 kdv 39s
+M12-0127 kd 41s
+M12-0127 kdv 23s
+M12-0081 kd 116s
+M12-0081 kdv 90s
+số dòng kết quả: 60
+đã chép       60 dòng vào ket_qua/m15
+--- 4. Chấm và đẩy kết quả
+# M15 · Thân bài theo ý chỉ đạo trên khung văn bản cũ
+
+M15 · 30 việc K3 mô phỏng; ý chỉ đạo từ hồ sơ AI (lạc quan, QĐ-34)
+
+| Cách | Công ròng (trung vị) | Thừa | Máy tự thêm | Số việc |
+|---|---|---|---|---|
+| cu | 0.742 | 0.631 | 1.0 | 30 |
+| co | 0.758 | 0.306 | 0.0 | 30 |
+| kd | 0.786 | 0.312 | 1.0 | 30 |
+| kdv | 0.761 | 0.286 | 1.0 | 30 |
+
+**kd**: hiệu với cu +0.028, tốt hơn cu ở 12/30 việc. Cổng 1 False, 2 False, 3 True, 4 False → KHÔNG ĐẠT
+
+**kdv**: hiệu với cu +0.029, tốt hơn cu ở 13/30 việc. Cổng 1 False, 2 False, 3 True, 4 False → KHÔNG ĐẠT

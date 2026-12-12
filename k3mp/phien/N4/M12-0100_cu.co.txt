@@ -1,0 +1,58 @@
+6 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy đã thay số, ký hiệu, ngày tháng của văn bản cũ.
+6
+cờ
+1
+viện dẫn đúng
+5
+người tự soát
+TRUNG THỰC
+6 cờ
+PHẦN ĐẦU
+Phần đầu
+
+Không nhận ra phần đầu theo mẫu Nghị định 30, kiểm tay dòng số và ngày tháng.
+
+PHẦN ĐẦU
+Trích yếu
+
+Không tìm thấy chỗ trích yếu để thay, sửa tay.
+
+HẾT HIỆU LỰC
+61/2018/NĐ-CP
+
+Theo vbpl.vn, văn bản này hết hiệu lực từ 01/07/2025.
+
+Tìm văn bản thay thế trước khi giữ căn cứ này
+
+Tới chỗ đó
+HẾT HIỆU LỰC
+107/2021/NĐ-CP
+
+Theo vbpl.vn, văn bản này hết hiệu lực từ 01/07/2025.
+
+Tìm văn bản thay thế trước khi giữ căn cứ này
+
+Tới chỗ đó
+THỜI ĐIỂM
+Bộ Nông nghiệp và Phát triển nông thôn
+
+Tên cơ quan hoặc địa danh không còn đúng ở ngày ban hành mới.
+
+Từ 01/03/2025 là Bộ Nông nghiệp và Môi trường (theo 176/2025/QH15)
+
+Tới chỗ đó
+Thay bằng Bộ Nông nghiệp và Môi trường
+THỜI ĐIỂM
+cap_huyen
+
+Tên cơ quan hoặc địa danh không còn đúng ở ngày ban hành mới.
+
+VIỆN DẪN ĐÃ ĐỐI CHIẾU ĐÚNG
+số, ngày, trích yếu
+107/2021/NĐ-CP
+VIỆN DẪN MÁY KHÔNG KIỂM ĐƯỢC
+người tự soát
+63/2010/NĐ-CP61/2018/NĐ-CP
+×3
+2/2017/TT-VPCP2018/TT-VPCP156/2018/NĐ-CP

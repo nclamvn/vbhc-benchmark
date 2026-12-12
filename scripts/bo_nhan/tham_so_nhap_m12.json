@@ -1,0 +1,82 @@
+{
+ "nguon": "../../ket_qua/m12/p20_v6_m11.jsonl",
+ "sha256_nguon": "e4747ec36112be3e48910a261f41747cbd47e3dfe60c2bc2195db506a345e16c",
+ "so_ban_nhap": 153,
+ "cach_cot_dau": {
+  "phan_bo": {
+   "1": 137,
+   "3": 3,
+   "4": 1,
+   "15": 12
+  },
+  "n": 153
+ },
+ "ke_dau_tien_to": {
+  "p": 0.8954,
+  "dem": 137,
+  "n": 153
+ },
+ "ke_dau_rieng": {
+  "p": 0.0,
+  "dem": 0,
+  "n": 153
+ },
+ "ke_sau_trich_yeu": {
+  "p": 0.0,
+  "dem": 0,
+  "n": 82
+ },
+ "trong_sau_dau": {
+  "p": 0.9934,
+  "dem": 151,
+  "n": 152
+ },
+ "thut_than": {
+  "p": 0.0915,
+  "dem": 14,
+  "n": 153
+ },
+ "trong_giua_doan": {
+  "p": 0.6321,
+  "dem": 725,
+  "n": 1147
+ },
+ "trong_trong_cau": {
+  "p": 0.0651,
+  "dem": 138,
+  "n": 2121
+ },
+ "trong_giua_cau_that": {
+  "p": 0.0033,
+  "dem": 4,
+  "n": 1206
+ },
+ "ngat_cung": {
+  "p": 0.7087,
+  "dem": 720,
+  "n": 1016
+ },
+ "nn_cung_dong_ky": {
+  "p": 1.0,
+  "dem": 121,
+  "n": 121
+ },
+ "cach_cot_cuoi": {
+  "phan_bo": {
+   "1": 111,
+   "40": 9,
+   "52": 1
+  },
+  "n": 121
+ },
+ "trong_giua_nn": {
+  "p": 0.7195,
+  "dem": 413,
+  "n": 574
+ },
+ "trong_truoc_ho_ten": {
+  "p": 0.9256,
+  "dem": 112,
+  "n": 121
+ }
+}

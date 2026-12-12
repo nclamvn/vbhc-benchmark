@@ -1,0 +1,16 @@
+{
+ "ghi_chu": "Đóng băng trước khi chạy cổng QĐ-40. suy_nhan.py chỉ mở tập kiểm khi VBHC_CHAY_CONG=1 và mọi sha256 dưới đây khớp.",
+ "pdfplumber": "0.11.10",
+ "sha256": {
+  "ban_soan_thao/vb.js": "8d9d15a38d500f71cceea364c9b4940480fbe44963f6b3016d9f1227a64e5dd3",
+  "scripts/bo_nhan/suy_nhan.py": "e0e635f316fbfec8d4aac5e5f574f425b9c6209212a42d849a2ebcf7e997dc97",
+  "scripts/bo_nhan/suy_doc_lap.py": "382747bea5311f03b23be328542d27e5807242184144296e367d7128637d4131",
+  "scripts/bo_nhan/doi_chieu.js": "7bf6fa21b1a9aa6de2deda0157a1a3a9e23c4cb2bdc4c0207cc5d2e9f4698b5a",
+  "scripts/bo_nhan/anh_xa.json": "79ea1843dcd0eaaf5c6388377e2d93987f9602f56e988de40c5e61dcd67bdd09",
+  "scripts/bo_nhan/dung_dau_vao.py": "80d2ce79977b34b394115712b76401ef53c796eece5bb84833913634f580d3b5",
+  "scripts/bo_nhan/tham_so_nhap_m12.json": "a13ef5038b0c21abbd5c18bdd9b2f54f11c4471702532d2bc2dc2d9b02293b67",
+  "scripts/bo_nhan/chay_cong.sh": "3ecad303941f42bc9cf6aa51f4e70930deb07e8ae2e869b8011665f942e6818e",
+  "docs/bo_nhan/mau_kiem.json": "f4c03c66db4d0959d75bbc53b596049eabc2e23a35b76aa772149a998dc3bc4d",
+  "docs/bo_nhan/luoc_do.md": "9a5c0fb442126cb6ebc136b06d176220fb0a7e7ac3a7af7385e1d6c70bd5169a"
+ }
+}

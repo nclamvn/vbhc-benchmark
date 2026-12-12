@@ -1,0 +1,21 @@
+{
+ "hat_giong": 20261212,
+ "ly_do": "tập phát triển chưa có công điện (H_E); thêm 3 công điện ngoài mẫu kiểm",
+ "them": [
+  {
+   "docid": "hy-08_CĐ_UBND-10092024",
+   "so_ky_hieu": "08/CĐ-UBND",
+   "cap": "Tỉnh"
+  },
+  {
+   "docid": "hy-03_CĐ_UBND-13062023",
+   "so_ky_hieu": "03/CĐ-UBND",
+   "cap": "Tỉnh"
+  },
+  {
+   "docid": "hy-03_CĐ_UBND-21062024",
+   "so_ky_hieu": "03/CĐ-UBND",
+   "cap": "Tỉnh"
+  }
+ ]
+}

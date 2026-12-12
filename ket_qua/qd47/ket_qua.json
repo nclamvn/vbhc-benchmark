@@ -1,0 +1,95 @@
+{
+ "nguong": {
+  "G1": 0.95,
+  "G2": 0.7,
+  "G3": 0.8,
+  "G4": 2,
+  "G7_tru": 0.05
+ },
+ "co_viec_cu": {
+  "so_cap": 150,
+  "G1_ty_le": 0.8933,
+  "G2_huu_ich": 0.5988,
+  "G2_so_co_moi": 167,
+  "G3_phu": 0.8056,
+  "G3_so_van_ban_can": 72,
+  "G4_trung_vi_co_moi": 1.0,
+  "G4_phan_bo": {
+   "0": 42,
+   "1": 76,
+   "2": 13,
+   "3": 12,
+   "4": 6,
+   "5": 1
+  },
+  "G5_ban_nhap_trung": "150/150",
+  "G5_co_cu_trung": "150/150",
+  "bao_kem_viec_cu_huu_ich": 0.879,
+  "bao_kem_viec_cu_so_co": 124
+ },
+ "loai_moi": {
+  "Công văn": {
+   "so_dich": 60,
+   "thay_du_ba": 42,
+   "ty_le": 0.7,
+   "tu_choi": 0,
+   "loi_chay": 0
+  },
+  "Thông báo": {
+   "so_dich": 60,
+   "thay_du_ba": 40,
+   "ty_le": 0.6667,
+   "tu_choi": 0,
+   "loi_chay": 0
+  },
+  "Quyết định (cá biệt)": {
+   "so_dich": 60,
+   "thay_du_ba": 40,
+   "ty_le": 0.6667,
+   "tu_choi": 1,
+   "loi_chay": 0
+  },
+  "Công điện": {
+   "so_dich": 60,
+   "thay_du_ba": 43,
+   "ty_le": 0.7167,
+   "tu_choi": 0,
+   "loi_chay": 0
+  },
+  "Kế hoạch": {
+   "so_dich": 60,
+   "thay_du_ba": 45,
+   "ty_le": 0.75,
+   "tu_choi": 0,
+   "loi_chay": 0
+  },
+  "Báo cáo": {
+   "so_dich": 60,
+   "thay_du_ba": 54,
+   "ty_le": 0.9,
+   "tu_choi": 0,
+   "loi_chay": 0
+  },
+  "Chỉ thị": {
+   "so_dich": 60,
+   "thay_du_ba": 33,
+   "ty_le": 0.55,
+   "tu_choi": 0,
+   "loi_chay": 0
+  }
+ },
+ "san_bon_loai_cu": 0.6667,
+ "cong": {
+  "G1": false,
+  "G2": false,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "G7": {
+   "Kế hoạch": true,
+   "Báo cáo": true,
+   "Chỉ thị": false
+  }
+ }
+}

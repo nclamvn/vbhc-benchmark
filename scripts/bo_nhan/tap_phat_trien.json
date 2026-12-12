@@ -1,0 +1,335 @@
+{
+ "ghi_chu": "42 văn bản phát triển (QĐ-40, QĐ-41): 6 pilot H_B, 9 văn bản H_C, 3 công điện bổ sung, 24 văn bản \"cong\" của vòng 1. Dự phòng vòng 1 và mau_kiem_v2.json KHÔNG được mở. Không phát lại PDF.",
+ "van_ban": [
+  {
+   "docid": "12449_vpcp-kgvx",
+   "loai": "cong_van",
+   "nguon": "pilot H_B",
+   "duong_dan": "/home/claude/hoi_dong/H_B/tai_ve/12449_vpcp-kgvx.pdf",
+   "sha256": "3e2fa1e81396e93b10ce07528ee5e8e5caf32f676017969047fd7940b5b58917"
+  },
+  {
+   "docid": "12394_vpcp-pl",
+   "loai": "cong_van",
+   "nguon": "pilot H_B",
+   "duong_dan": "/home/claude/hoi_dong/H_B/tai_ve/12394_vpcp-pl.pdf",
+   "sha256": "a0c0006f6115bcfeb1ed660463cb92e02cede47b07424b28b23324c70504e93e"
+  },
+  {
+   "docid": "615_tb-vpcp",
+   "loai": "thong_bao",
+   "nguon": "pilot H_B",
+   "duong_dan": "/home/claude/hoi_dong/H_B/tai_ve/615_tb-vpcp.pdf",
+   "sha256": "097a983ef4f1344f1691eab8391954bfb939ffd315cc7dbfd9a0c99b716a0b04"
+  },
+  {
+   "docid": "599_tb-vpcp",
+   "loai": "thong_bao",
+   "nguon": "pilot H_B",
+   "duong_dan": "/home/claude/hoi_dong/H_B/tai_ve/599_tb-vpcp.pdf",
+   "sha256": "b68c38d60921812db76f404aae181b223f6248eb51468ef8ac7c6e02146f5465"
+  },
+  {
+   "docid": "2367_qdttg",
+   "loai": "quyet_dinh",
+   "nguon": "pilot H_B",
+   "duong_dan": "/home/claude/hoi_dong/H_B/tai_ve/2367_qdttg.pdf",
+   "sha256": "b08216129713b159c61e6c2d4bf725f4f1be782ad912a42433fb3febd508c7ce"
+  },
+  {
+   "docid": "2353_qdttg",
+   "loai": "quyet_dinh",
+   "nguon": "pilot H_B",
+   "duong_dan": "/home/claude/hoi_dong/H_B/tai_ve/2353_qdttg.pdf",
+   "sha256": "3bd79cddaa5b0fdfc2209f9b070eea44a0fdec7adb8767fb1a850e2ef312aaad"
+  },
+  {
+   "docid": "hy-121_TB_UBND-24062025",
+   "loai": "thong_bao",
+   "so_ky_hieu": "121/TB-UBND",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-121_TB_UBND-24062025.pdf",
+   "sha256": "fabec1021f0a4116bef19e8a962d71655546c5b168eab709a02ecb4b223d1834"
+  },
+  {
+   "docid": "hy-14_TB_UBND-28022024",
+   "loai": "thong_bao",
+   "so_ky_hieu": "14/TB-UBND",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-14_TB_UBND-28022024.pdf",
+   "sha256": "7be553e9399521cb802a229c30b1ef5f1f15672616b34dca9ae9e249c168186d"
+  },
+  {
+   "docid": "hy-145_TB_UBND-29102024",
+   "loai": "thong_bao",
+   "so_ky_hieu": "145/TB-UBND",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-145_TB_UBND-29102024.pdf",
+   "sha256": "03ec555ee1bd322c0af378499951acc8e3b57488816c7217c006ff7bf93d887a"
+  },
+  {
+   "docid": "hy-5147_UBND_NNTNMT-27122024",
+   "loai": "cong_van",
+   "so_ky_hieu": "5147/UBND-NNTNMT",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-5147_UBND_NNTNMT-27122024.pdf",
+   "sha256": "45ff1e120e01326c9c92e4fa27fa529c30af8036de8c3143a8e4f5854dab9d96"
+  },
+  {
+   "docid": "hy-4869_UBND_NNTNM-12122024",
+   "loai": "cong_van",
+   "so_ky_hieu": "4869/UBND-NNTNM",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-4869_UBND_NNTNM-12122024.pdf",
+   "sha256": "daff4cbdbbbcf3125ec9192a6c47737299d8e77d0d93a7e89593db410706753a"
+  },
+  {
+   "docid": "hy-3207_UBND_KGVX-21082024",
+   "loai": "cong_van",
+   "so_ky_hieu": "3207/UBND-KGVX",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-3207_UBND_KGVX-21082024.pdf",
+   "sha256": "df0151c2cf11bb3b84d9c3e32615f8564c738a884595dea61a366bda5a2c5818"
+  },
+  {
+   "docid": "tn-77711",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "310/QĐ-UBND",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-77711.pdf",
+   "sha256": "8d5da38616141b56208190d3c9dd836b82cd276ab821bb8ee582454325558295"
+  },
+  {
+   "docid": "tn-80768",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "1210/QĐ-UBND",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-80768.pdf",
+   "sha256": "640a6519b011247d5da7abbd14b6a8f251bf0ad45c846b8439227eef43c39897"
+  },
+  {
+   "docid": "tn-81382",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "1114/QĐ-UBND",
+   "nguon": "H_C ngoài mẫu (hạt giống 20261210)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-81382.pdf",
+   "sha256": "d7ffbcaf9cc5ad6256fb897094fcdc3428fd9bb2ab4452e1a392b36081811fad"
+  },
+  {
+   "docid": "hy-08_CĐ_UBND-10092024",
+   "loai": "cong_dien",
+   "so_ky_hieu": "08/CĐ-UBND",
+   "nguon": "điều phối bổ sung (docs/bo_nhan/phat_trien_them.json, hạt giống 20261212)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-08_CĐ_UBND-10092024.pdf",
+   "sha256": "7687fca94c509c571cb0dc073e171b86bcfcb624aa0752933f96202e3576a51f"
+  },
+  {
+   "docid": "hy-03_CĐ_UBND-13062023",
+   "loai": "cong_dien",
+   "so_ky_hieu": "03/CĐ-UBND",
+   "nguon": "điều phối bổ sung (docs/bo_nhan/phat_trien_them.json, hạt giống 20261212)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-03_CĐ_UBND-13062023.pdf",
+   "sha256": "dbd84c6161e1792eb723d4d0cacbcbddaf3d36332809faf69851711999904974"
+  },
+  {
+   "docid": "hy-03_CĐ_UBND-21062024",
+   "loai": "cong_dien",
+   "so_ky_hieu": "03/CĐ-UBND",
+   "nguon": "điều phối bổ sung (docs/bo_nhan/phat_trien_them.json, hạt giống 20261212)",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-03_CĐ_UBND-21062024.pdf",
+   "sha256": "8b26a48b5381d2354cf1f9d1a0bbf5f899d869a08360a0b4468c9802aa548837"
+  },
+  {
+   "docid": "220260",
+   "loai": "cong_van",
+   "so_ky_hieu": "11568/VPCP-CN",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220260.pdf",
+   "sha256": "4f00b3618bc19084f2bd5f0e5f4f0b2657481c3ceebb95b330712469ae0e6048"
+  },
+  {
+   "docid": "220205",
+   "loai": "cong_van",
+   "so_ky_hieu": "11281/VPCP-CN",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220205.pdf",
+   "sha256": "c9675d23a25c89afaeb8c4790b92b99d7be0821a638d02e1da9111f2a394a8f6"
+  },
+  {
+   "docid": "220270",
+   "loai": "cong_van",
+   "so_ky_hieu": "11627/VPCP-CN",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220270.pdf",
+   "sha256": "b45c1408613a8228d6e56992c5b585408c792f941ac85ad2bba43f237480281c"
+  },
+  {
+   "docid": "tn-83272",
+   "loai": "cong_van",
+   "so_ky_hieu": "85/QPPL-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-83272.pdf",
+   "sha256": "27beaa814c94eae46e837f90c2c2d45d3423fc14bf21934c01ef9db99c0f57cb"
+  },
+  {
+   "docid": "hy-1194_PC_VP-17082023",
+   "loai": "cong_van",
+   "so_ky_hieu": "1194/PC-VP",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-1194_PC_VP-17082023.pdf",
+   "sha256": "bccdc94e4dc2f86aac997ebe0d7b2ae12066a5d036550b5811cabf001ac5c9ff"
+  },
+  {
+   "docid": "hy-5101_CTTBI_TTHT-08092022",
+   "loai": "cong_van",
+   "so_ky_hieu": "5101/CTTBI-TTHT",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-5101_CTTBI_TTHT-08092022.pdf",
+   "sha256": "43e18308f68d49720c475d321655d522b8a6a158a7d9dd11df25c4acd1bfb33e"
+  },
+  {
+   "docid": "220078",
+   "loai": "thong_bao",
+   "so_ky_hieu": "545/TB-VPCP",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220078.pdf",
+   "sha256": "f37efe49b108798c500389c7ea2dad7715f38f416c68add853ed94fe41b940ea"
+  },
+  {
+   "docid": "218955",
+   "loai": "thong_bao",
+   "so_ky_hieu": "394/TB-VPCP",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/218955.pdf",
+   "sha256": "2c4fca6c086488044f8a9eb4b0a3afdd47e75642f0dfef0d2c5ae11b4a95a327"
+  },
+  {
+   "docid": "220030",
+   "loai": "thong_bao",
+   "so_ky_hieu": "535/TB-VPCP",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220030.pdf",
+   "sha256": "7a80dad3fe84ab6c201c4e7681d7596091e4623df608a6e9f9b04401d60e4785"
+  },
+  {
+   "docid": "hy-60_TB_UBND-12072023",
+   "loai": "thong_bao",
+   "so_ky_hieu": "60/TB-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-60_TB_UBND-12072023.pdf",
+   "sha256": "b259536c3da7a5289d21801a630885669caae42b42f8f1b8182a0dcf6068253a"
+  },
+  {
+   "docid": "hy-59_TB_UBND-07052024",
+   "loai": "thong_bao",
+   "so_ky_hieu": "59/TB-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-59_TB_UBND-07052024.pdf",
+   "sha256": "e65c53f379b1641dd07877b061be96a50723a85007583190e312d6be66092159"
+  },
+  {
+   "docid": "hy-114_TB_UBND-15112023",
+   "loai": "thong_bao",
+   "so_ky_hieu": "114/TB-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-114_TB_UBND-15112023.pdf",
+   "sha256": "90f732c86d95a5966de621d7814c2029c8817c5fbbd11ba39d7ddaab397a2e03"
+  },
+  {
+   "docid": "219856",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "1936/QĐ-TTg",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219856.pdf",
+   "sha256": "0252aad5867a07064a87943d359ea2b8eaf458d2bcc5c6113987d4d1c4c438fd"
+  },
+  {
+   "docid": "219026",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "88/QĐ-BCĐCP",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219026.pdf",
+   "sha256": "c39a4117009bbc906606ef6bbba2d87e82d672a09e2ef66430f32c0b331c3c8a"
+  },
+  {
+   "docid": "219667",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "1868/QĐ-TTg",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219667.pdf",
+   "sha256": "30a49833d98b0958eab4d3e490340cd8e554948393ce905d2abe0633d97d9a64"
+  },
+  {
+   "docid": "tn-75274",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "2439/QĐ-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-75274.pdf",
+   "sha256": "7284621fa09732a70e79ca5da7ae5ff96d523a7a266a855cbc2d0bcc8ca22b59"
+  },
+  {
+   "docid": "tn-77699",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "345/QĐ-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-77699.pdf",
+   "sha256": "7c649a336e61d776a5dbc97e86c2e0c29d2b99d88e35f32b642427d34fd1faa8"
+  },
+  {
+   "docid": "tn-87218",
+   "loai": "quyet_dinh",
+   "so_ky_hieu": "3043/QĐ-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-87218.pdf",
+   "sha256": "8a8e69efb3f6efa97f2dbf2dbaaff9db51cc0576da74b9c210f2999491293317"
+  },
+  {
+   "docid": "219206",
+   "loai": "cong_dien",
+   "so_ky_hieu": "54/CĐ-TTg",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219206.pdf",
+   "sha256": "65730a14f9f78c5d76005a6542edcb7a63936ad2f992c2e590fca375d9fd937e"
+  },
+  {
+   "docid": "219340",
+   "loai": "cong_dien",
+   "so_ky_hieu": "61/CĐ-TTg",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219340.pdf",
+   "sha256": "06e5dd2c6530e1373a2aea15230f968e16c2d6324ff90b3e86a9ea2970518a44"
+  },
+  {
+   "docid": "220271",
+   "loai": "cong_dien",
+   "so_ky_hieu": "74/CĐ-TTg",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220271.pdf",
+   "sha256": "be26598dc6f0c6fea18bedf2eb79d94453fcde78097670112e9a4fe8d16084ca"
+  },
+  {
+   "docid": "hy-01_CĐ_UBND-17012024",
+   "loai": "cong_dien",
+   "so_ky_hieu": "01/CĐ-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-01_CĐ_UBND-17012024.pdf",
+   "sha256": "eef95ee9a56e456684da7104825fb1c5418125c71d3c37d7afc32e8d82ffcaf4"
+  },
+  {
+   "docid": "hy-07_CĐ_UBND-07092024",
+   "loai": "cong_dien",
+   "so_ky_hieu": "07/CĐ-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-07_CĐ_UBND-07092024.pdf",
+   "sha256": "e40c8a9349f3549642f5ad61744cf203382ab1dd9556370440787c1f87d27663"
+  },
+  {
+   "docid": "hy-03_CĐ_UBND-21042025",
+   "loai": "cong_dien",
+   "so_ky_hieu": "03/CĐ-UBND",
+   "nguon": "vòng 1 cổng QĐ-40 (vai_tro=cong), mở lại theo QĐ-41",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-03_CĐ_UBND-21042025.pdf",
+   "sha256": "6a5063dc3562135a3f3c2088a7773954af51ace3424dd09bfae56de339fcf24f"
+  }
+ ]
+}

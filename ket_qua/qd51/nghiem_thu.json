@@ -1,0 +1,352 @@
+{
+ "N1": [
+  {
+   "rong": 1280,
+   "o": "van_ban_cu",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.021875,
+    "trong_phai": 0.021875,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1280,
+   "o": "van_ban_den",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.021875,
+    "trong_phai": 0.021875,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1440,
+   "o": "van_ban_cu",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.09914772727272728,
+    "trong_phai": 0.09914772727272728,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1440,
+   "o": "van_ban_den",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.09914772727272728,
+    "trong_phai": 0.09914772727272728,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1728,
+   "o": "van_ban_cu",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.1894806338028169,
+    "trong_phai": 0.1894806338028169,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1728,
+   "o": "van_ban_den",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.1894806338028169,
+    "trong_phai": 0.1894806338028169,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1920,
+   "o": "van_ban_cu",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.23003826530612245,
+    "trong_phai": 0.23003826530612245,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  },
+  {
+   "rong": 1920,
+   "o": "van_ban_den",
+   "xem": {
+    "lech": 0,
+    "trong_trai": 0.23003826530612245,
+    "trong_phai": 0.23003826530612245,
+    "w": 793.6875,
+    "zoom": "1"
+   },
+   "sua": {
+    "lech": 0,
+    "w": 757
+   }
+  }
+ ],
+ "N2": [
+  {
+   "rong": 1280,
+   "xem": [
+    793.6875,
+    "1"
+   ],
+   "ket_qua": [
+    793.6875,
+    "1"
+   ]
+  },
+  {
+   "rong": 1440,
+   "xem": [
+    793.6875,
+    "1"
+   ],
+   "ket_qua": [
+    793.6875,
+    "1"
+   ]
+  },
+  {
+   "rong": 1728,
+   "xem": [
+    793.6875,
+    "1"
+   ],
+   "ket_qua": [
+    793.6875,
+    "1"
+   ]
+  },
+  {
+   "rong": 1920,
+   "xem": [
+    793.6875,
+    "1"
+   ],
+   "ket_qua": [
+    793.6875,
+    "1"
+   ]
+  }
+ ],
+ "N3": [
+  {
+   "docid": "219145",
+   "loai": "Công văn",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "hy-19_TB_UBND-11032024",
+   "loai": "Thông báo",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "hy-39_TB_UBND-17042024",
+   "loai": "Thông báo",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "hy-20_TB_UBND-11022025",
+   "loai": "Thông báo",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "hy-64_TB_UBND-30052024",
+   "loai": "Thông báo",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "220260",
+   "loai": "Công văn",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "hy-117_TB_UBND-28082024",
+   "loai": "Thông báo",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "hy-01_CĐ_UBND-17012024",
+   "loai": "Công điện",
+   "boc_chu": "text_layer",
+   "hai_khoi": false,
+   "tho": true,
+   "lech": 0
+  },
+  {
+   "docid": "hy-70_TB_UBND-09042025",
+   "loai": "Thông báo",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "tn-81636",
+   "loai": "Quyết định (cá biệt)",
+   "boc_chu": "text_layer",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "218959",
+   "loai": "Công văn",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": false,
+   "tho": true,
+   "lech": 0
+  },
+  {
+   "docid": "206118",
+   "loai": "Thông báo",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": false,
+   "tho": true,
+   "lech": 0
+  },
+  {
+   "docid": "213579",
+   "loai": "Công điện",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": false,
+   "tho": true,
+   "lech": 0
+  },
+  {
+   "docid": "206878",
+   "loai": "Công văn",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "202987",
+   "loai": "Công văn",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "201724",
+   "loai": "Công văn",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": false,
+   "tho": true,
+   "lech": 0
+  },
+  {
+   "docid": "209813",
+   "loai": "Thông báo",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "tn-74416",
+   "loai": "Quyết định (cá biệt)",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": false,
+   "tho": true,
+   "lech": 0
+  },
+  {
+   "docid": "203551",
+   "loai": "Quyết định (cá biệt)",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  },
+  {
+   "docid": "199643",
+   "loai": "Công văn",
+   "boc_chu": "ocr_vie",
+   "hai_khoi": true,
+   "tho": false,
+   "lech": 0
+  }
+ ],
+ "N4": "Tờ ghi \"Số: 5120/UBND-NNMT\".",
+ "N5": {
+  "co_chu_moi": true,
+  "giu_phan_dau": true,
+  "van_la_to": true,
+  "dai_them": 17
+ },
+ "loi_trang": [],
+ "cong": {
+  "N1": true,
+  "N2": true,
+  "N3": true,
+  "N4": true,
+  "N5": true,
+  "khong_loi_trang": true
+ },
+ "N3_tom": {
+  "hai_khoi": 14,
+  "tho": 6
+ }
+}

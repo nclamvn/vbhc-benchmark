@@ -1,0 +1,66 @@
+{
+ "bo_de": "m12/de.jsonl",
+ "so_de": 153,
+ "v6_chi_muc_mo_rong": {
+  "tep": "ket_qua/m12/p21_v6_m11.jsonl",
+  "n": 153,
+  "sach": 92.2,
+  "sai_moi_bai": 0.0,
+  "lap": 0.0,
+  "can_cu_dung_cho": 44.6,
+  "phu": 22.8,
+  "ngoai_chi_muc_mo_rong_moi_bai": 0.01,
+  "so_vien_dan": 65
+ },
+ "cong_rong": {
+  "dán khuôn (không mô hình)": {
+   "cong_rong_tb": 0.956,
+   "khoang_90": [
+    0.952,
+    0.96
+   ],
+   "go_dau_vao_tb": 36.3,
+   "go_them_tb": 739.5,
+   "xoa_tb": 9.2
+  },
+  "p21_v6_m11.jsonl": {
+   "cong_rong_tb": 0.763,
+   "khoang_90": [
+    0.746,
+    0.781
+   ],
+   "go_dau_vao_tb": 36.3,
+   "go_them_tb": 623.0,
+   "xoa_tb": 289.5,
+   "hơn dán khuôn (không mô hình) (ghép cặp)": {
+    "so_de": 153,
+    "chenh_tb": 0.191,
+    "khoang_90": [
+     0.177,
+     0.205
+    ],
+    "so_de_hon": 153
+   },
+   "hơn văn bản cũ gần nhất (ghép cặp)": {
+    "so_de": 150,
+    "chenh_tb": -0.086,
+    "khoang_90": [
+     -0.104,
+     -0.069
+    ],
+    "so_de_hon": 38
+   }
+  },
+  "văn bản cũ gần nhất": {
+   "cong_rong_tb": 0.676,
+   "khoang_90": [
+    0.655,
+    0.698
+   ],
+   "go_dau_vao_tb": 0,
+   "go_them_tb": 571.4,
+   "xoa_tb": 610.5
+  }
+ },
+ "so_de_cong_rong": 150
+}

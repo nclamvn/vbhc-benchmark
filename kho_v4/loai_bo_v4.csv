@@ -1,0 +1,151 @@
+﻿docid,so_ky_hieu,buoc,ly_do,chi_tiet
+199468,2078/VPCP-CN,doi_chieu,"nội dung tệp không khớp trích yếu (có thể đính kèm nhầm, hoặc OCR quá kém)","{""overlap"": 0.08, ""so_ky_hieu_toan_van"": ""khac""}"
+199470,2094/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+199480,2206/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+199604,2453/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+199679,2625/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+199747,489/QĐ-TTg,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 59.3}"
+199874,3096/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+199965,3484/VPCP-KGVX,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+200115,4266/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+200470,5619/VPCP-QHĐP,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.7}"
+200480,5620/VPCP-QHĐP,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.5}"
+200481,5621/VPCP-QHĐP,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.4}"
+200482,5610/VPCP-QHĐP,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.4}"
+200692,6474/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+200813,7004/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+200863,7176/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+201176,1016/NQ-UBTVQH14,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+201462,8999/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+201481,9086/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+201877,10300/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+201907,10420/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+202780,1511/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+203529,4503/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+204118,26/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.9}"
+205133,448/VPCP-QHĐP,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.8}"
+205545,1970/VPCP-KGVX,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+207868,3255/VPCP-V.I,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+207923,5110/BTC-ĐT,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 54.0}"
+210911,5660/VPCP-KSTT,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+211745,1276/NQ-UBTVQH15,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+211805,1268/NQ-UBTVQH15,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+215517,06/TT-VKSTC,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 63.3}"
+215538,1331/QĐ-UBND,thu_thap,tệp không phải PDF,{}
+217828,229/NQ-UBTVQH16,rieng_tu,"trích yếu nêu một người dân cụ thể (ông/bà + họ tên, không phải chức vụ công)",{}
+218337,409/BC-BTC,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 63.2}"
+218343,6822/BTC-PTHT,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 60.8}"
+219114,1494/QĐ-TTg,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.8}"
+219504,14464/BTC-PTHT,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.7}"
+219717,15509/BTC-PTHT,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.8}"
+220016,16437/BTC-ĐTPT,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.5}"
+220184,909/BC-BTC,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 63.1}"
+hy-05_GP_UBND-21012025,05/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-05_GPMT_UBND-21012025""}"
+hy-06_GP_UBND-26012024,06/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-06_GPMT_UBND-26012024""}"
+hy-11_CT_TTg-19072022,11/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206172""}"
+hy-11_NQ_HĐND-10042024,11/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.5}"
+hy-125_GP_UBND-27122024,125/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-125_GPMT_UBND-27122024""}"
+hy-12_CT_TTg-22072022,12/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206206""}"
+hy-131_NQ_CP-06102022,131/NQ-CP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206664""}"
+hy-14_CT_TTg-31082022,14/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206479""}"
+hy-15_CT_TTg-16092022,15/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206559""}"
+hy-15_NQ_HĐND-09062023,15/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.4}"
+hy-179_TB_VPCP-22062022,179/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""205995""}"
+hy-17_CT_TTg-05102022,17/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206652""}"
+hy-180_TB_VPCP-23062022,180/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206000""}"
+hy-186_TB_VPCP-27062022,186/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206008""}"
+hy-18_CT_TTg-13102022,18/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206688""}"
+hy-192_TB_VPCP-29062022,192/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206053""}"
+hy-195_TB_VPCP-04072022,195/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206063""}"
+hy-19_CT_TTg-17102022,19/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206712""}"
+hy-205_TB_VPCP-15072022,205/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206163""}"
+hy-207_TB_VPCP-17072022,207/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206165""}"
+hy-209_TB_VPCP-18072022,209/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206166""}"
+hy-20_CT_TTg-01112022,20/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206795""}"
+hy-212_TB_VPCP-21072022,212/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206182""}"
+hy-236_TB_VPCP-08082022,236/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206338""}"
+hy-23_NQ_HĐND-26042025,23/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.2}"
+hy-245_TB_VPCP-11082022,245/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206364""}"
+hy-246_TB_VPCP-12082022,246/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206370""}"
+hy-248_TB_VPCP-17082022,248/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206388""}"
+hy-24_GP_UBND-02042025,24/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-24_GPMT_UBND-02042025""}"
+hy-24_NQ_HĐND-13072022,24/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.3}"
+hy-24_NQ_HĐND-15052024,24/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.1}"
+hy-25_NQ_HĐND-12072023,25/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.9}"
+hy-25_NQ_HĐND-13072022,25/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.0}"
+hy-25_NQ_HĐND-15052024,25/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.2}"
+hy-26_NQ_HĐND-12072023,26/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.4}"
+hy-276_TB_VPCP-05092022,276/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206491""}"
+hy-27_CT_TTg-27102023,27/CT-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""208843""}"
+hy-280_TB_VPCP-07092022,280/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206500""}"
+hy-288_TB_VPCP-19092022,288/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206564""}"
+hy-302_TB_VPCP-26092022,302/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206604""}"
+hy-319_TB_VPCP-05102022,319/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206656""}"
+hy-326_TB_VPCP-12102022,326/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206682""}"
+hy-333_TB_VPCP-25102022,333/TB-VPCP,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206757""}"
+hy-34_NQ_HĐND-20092023,34/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.9}"
+hy-35_NQ_HĐND-20092023,35/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.3}"
+hy-3986_VPCP_V_I-28062022,3986/VPCP-V.I,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206030""}"
+hy-40_NQ_HĐND-24112023,40/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.1}"
+hy-40_NQ_HĐND-29082024,40/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.5}"
+hy-41_GP_UBND-19082022,41/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-41_GPMT_UBND-19082022""}"
+hy-44_NQ_HĐND-08122023,44/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.3}"
+hy-44_NQ_HĐND-24082022,44/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.4}"
+hy-45_GP_UBND-10062025,45/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-45_GPMT_UBND-11062025""}"
+hy-46_NQ_HĐND-08122023,46/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.4}"
+hy-48_GP_UBND-19062025,48/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-48_GPMT_UBND-19062025""}"
+hy-49_GP_UBND-19062025,49/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-49_GPMT_UBND-19062025""}"
+hy-52_NQ_HĐND-08122023,52/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.9}"
+hy-54_NQ_HĐND-08122023,54/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.2}"
+hy-55_NQ_HĐND-08122023,55/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.2}"
+hy-564_CĐ_TTg-01072022,564/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206058""}"
+hy-56_NQ_HĐND-15112024,56/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.7}"
+hy-58_NQ_HĐND-15112024,58/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.5}"
+hy-594_NQ_UBTVQH15-12092022,594/NQ-UBTVQH15,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206524""}"
+hy-59_NQ_HĐND-15112024,59/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 67.7}"
+hy-61_NQ_HĐND-12122024,61/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.7}"
+hy-634_CĐ_TTg-21072022,634/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206181""}"
+hy-65_NQ_HĐND-12122024,65/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.6}"
+hy-664_CĐ_TTg-25072022,664/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206218""}"
+hy-665_CĐ_TTg-25072022,665/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206222""}"
+hy-66_NQ_HĐND-12122024,66/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.0}"
+hy-679_CĐ_TTg-31072022,679/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206275""}"
+hy-67_NQ_HĐND-12122024,67/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.4}"
+hy-680_CĐ_TTg-01082022,680/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206276""}"
+hy-698_CĐ_TTg-04082022,698/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206319""}"
+hy-69_GP_UBND-20082024,69/GP-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""hy-69_GPMT_UBND-20082024""}"
+hy-724_CĐ_TTg-16082022,724/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206377""}"
+hy-755_CĐ_TTg-25082022,755/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206453""}"
+hy-778_CĐ_TTg-05092022,778/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206488""}"
+hy-803_CĐ_TTg-09092022,803/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206514""}"
+hy-889_CĐ_TTg-01102022,889/CĐ-TTg,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206629""}"
+hy-92_KH_BCĐ389-13092022,92/KH-BCĐ389,khu_trung,trùng tệp y hệt,"{""with_docid"": ""206530""}"
+tn-73683,62/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.2}"
+tn-74118,109/NQ - HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.4}"
+tn-74146,45/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.8}"
+tn-74158,46/NQ-HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 61.6}"
+tn-74382,74/NQ-HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-74366""}"
+tn-74415,130/QĐ-UBND.,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-74195""}"
+tn-74478,22/NQ-HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-74452""}"
+tn-75131,98/NQ -HĐND,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 62.9}"
+tn-75245,37/NQ- HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-73612""}"
+tn-75602,2794/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-75591""}"
+tn-76598,63/NQ-HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-74209""}"
+tn-77331,61/TTPTQĐ-HCTH,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 63.8}"
+tn-77340,01/BC-TTPTQĐ,boc_chu,độ tin OCR trung bình dưới 70,"{""conf"": 30.7}"
+tn-77702,04/NQ-HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-77538""}"
+tn-77704,05/NQ-HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-77539""}"
+tn-77705,06/NQ-HĐND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-77540""}"
+tn-78104,443/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-78101""}"
+tn-80330,959/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-80253""}"
+tn-82139,1591/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-82138""}"
+tn-82857,1943/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-82856""}"
+tn-82858,1943/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-82856""}"
+tn-83145,2053/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-83035""}"
+tn-83159,2090/QĐ-UBND,khu_trung,trùng tệp y hệt,"{""with_docid"": ""tn-83144""}"
+tn-83191,292/NQ-HĐND,thu_thap,tệp không phải PDF,{}
+tn-83271,2172/QĐ-UBND,thu_thap,tệp không phải PDF,{}
+tn-84199,2105/QĐ-UBND,thu_thap,tệp không phải PDF,{}
+tn-84901,315/NQ-HĐND,thu_thap,tệp không phải PDF,{}
+tn-84903,316/NQ-HĐND,thu_thap,tệp không phải PDF,{}
+tn-84904,317/NQ-HĐND,thu_thap,tệp không phải PDF,{}

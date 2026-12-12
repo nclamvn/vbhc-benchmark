@@ -1,0 +1,28 @@
+{
+ "ngay_dung": "2026-12-08",
+ "bo_du_lieu": "https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents",
+ "giay_phep": "CC BY 4.0",
+ "nguon_goc": "vbpl.vn (Cơ sở dữ liệu quốc gia về văn bản pháp luật, Bộ Tư pháp)",
+ "tep": "metadata.parquet",
+ "sha256": "d7278e8b911a3a37bde871e24f4061f5beed651bb5f4ee177e2504f0633903fa",
+ "anh_chup_bo_du_lieu": "23/07/2026 (theo thẻ bộ dữ liệu)",
+ "chi_muc_cu": 18220,
+ "chi_muc_cu_bo_sung_hieu_luc_tu_vbpl": 4756,
+ "them_tu_vbpl": 19255,
+ "trung_khoa_bo_qua": 5197,
+ "theo_loai": {
+  "Thông tư": 10972,
+  "Quyết định": 2885,
+  "Thông tư liên tịch": 1342,
+  "Nghị quyết": 492,
+  "Nghị định": 3149,
+  "Luật": 289,
+  "Pháp lệnh": 110,
+  "Công văn": 2,
+  "Chưa xác định": 1,
+  "Bộ luật": 11,
+  "Chỉ thị": 2
+ },
+ "tong_khoa": 37475,
+ "dong_vien_dan_van_ban": 2898
+}

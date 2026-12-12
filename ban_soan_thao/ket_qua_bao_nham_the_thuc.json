@@ -1,0 +1,38 @@
+{
+ "bản quét qua OCR": {
+  "van_ban": 5840,
+  "co_bao_loi": 3454,
+  "ty_le_pct": 59.1,
+  "theo_ma": {
+   "thieu_ket_thuc": 1643,
+   "cong_van_thieu_trich_yeu": 1395,
+   "thieu_noi_nhan": 851,
+   "luu_sai": 462,
+   "so_thieu_hai_cham": 391,
+   "ngay_dang_so": 246,
+   "ten_loai_viet_thuong": 105,
+   "ngay_thieu_so_0": 80,
+   "ky_hieu_dao": 58,
+   "quoc_hieu_viet_tat": 46,
+   "tieu_ngu_hoa_sai": 9
+  }
+ },
+ "lớp chữ sẵn": {
+  "van_ban": 727,
+  "co_bao_loi": 184,
+  "ty_le_pct": 25.3,
+  "theo_ma": {
+   "cong_van_thieu_trich_yeu": 85,
+   "thieu_ket_thuc": 80,
+   "luu_sai": 69,
+   "ngay_dang_so": 52,
+   "thieu_noi_nhan": 50,
+   "so_thieu_hai_cham": 30,
+   "quoc_hieu_viet_tat": 24,
+   "ky_hieu_dao": 4,
+   "tieu_ngu_hoa_sai": 1,
+   "ten_loai_viet_thuong": 1,
+   "ngay_thieu_so_0": 1
+  }
+ }
+}

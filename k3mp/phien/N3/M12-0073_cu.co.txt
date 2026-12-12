@@ -1,0 +1,72 @@
+9 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy đã thay trích yếu của văn bản cũ.
+9
+cờ
+0
+viện dẫn đúng
+1
+người tự soát
+TRUNG THỰC
+5 cờ
+PHẦN ĐẦU
+Phần đầu
+
+Không nhận ra phần đầu theo mẫu Nghị định 30, kiểm tay dòng số và ngày tháng.
+
+NGÀY CŨ
+ngày 23 tháng 02 năm 2023
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+ngày 05 tháng 03 năm 2023
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+01/3/2023
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+năm 2022
+
+Năm của văn bản cũ, xem có phải đổi sang năm mới không.
+
+Tới chỗ đó
+THỂ THỨC
+4 cờ
+THỂ THỨC
+Dòng số, ký hiệu thiếu dấu hai chấm sau chữ Số
+
+Thiếu dòng "Số:"
+
+PL I Phần I mục II.3.c
+
+THỂ THỨC
+Thiếu mục Nơi nhận
+
+Thiếu "Nơi nhận"
+
+PL I Phần I mục II.9
+
+THỂ THỨC
+Mục lưu không ghi "Lưu: VT"
+
+Nơi nhận thiếu "Lưu: VT"
+
+PL I Phần I mục II.9.d
+
+THỂ THỨC
+Nội dung không kết thúc bằng "./."
+
+Thiếu dấu kết thúc nội dung "./."
+
+CHƯA XÁC MINH: không tìm thấy trong Phụ lục I; có thể chỉ là mẫu trình bày
+
+VIỆN DẪN MÁY KHÔNG KIỂM ĐƯỢC
+người tự soát
+71/CĐ-TTG

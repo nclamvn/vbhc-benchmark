@@ -1,0 +1,40 @@
+3 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy viết trong 1,2 giây.
+3
+cờ
+1
+viện dẫn đúng
+0
+người tự soát
+LƯU Ý
+
+Văn bản từ năm 2026: trên 20 văn bản năm 2026 mà mô hình chưa từng học, chỉ 65% bản nháp sạch lỗi, phần lớn sai tên cơ quan hoặc địa danh theo thời điểm. Soát kỹ tên người, tên cơ quan.
+
+THỂ THỨC
+3 cờ
+THỂ THỨC
+Thiếu mục Nơi nhận
+
+Thiếu "Nơi nhận"
+
+PL I Phần I mục II.9
+
+THỂ THỨC
+Mục lưu không ghi "Lưu: VT"
+
+Nơi nhận thiếu "Lưu: VT"
+
+PL I Phần I mục II.9.d
+
+THỂ THỨC
+Nội dung không kết thúc bằng "./."
+
+Thiếu dấu kết thúc nội dung "./."
+
+CHƯA XÁC MINH: không tìm thấy trong Phụ lục I; có thể chỉ là mẫu trình bày
+
+VIỆN DẪN ĐÃ ĐỐI CHIẾU ĐÚNG
+số, ngày, trích yếu
+17/2026/NQ-CP
+CĂN CỨ MÁY ĐÃ ĐƯA
+1/8 có trong bản nháp

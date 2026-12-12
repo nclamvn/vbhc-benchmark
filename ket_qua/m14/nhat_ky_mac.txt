@@ -1,0 +1,393 @@
+=== M14 bắt đầu 2026-12-08 15:31:26
+--- 1. K2 không mô hình và phép thử
+  máy chủ: nhật ký BẬT: /var/folders/81/y445_2554tb49zsn_qtb_9v80000gn/T/tmp83em1clj/nhat_ky.jsonl
+  máy chủ: nhật ký tắt (bật bằng --nhat-ky)
+ĐẠT  trang tải được, không gọi tài nguyên ngoài
+ĐẠT  trạng thái: chế độ thử, đúng bốn loại
+ĐẠT  từ chối ngay loại chưa học, có lý do
+ĐẠT  từ chối thiếu trường, sai ngày, văn bản rỗng
+ĐẠT  hàng đợi: vào trước xong trước, báo số việc đứng trước
+ĐẠT  bản nháp qua HTTP trùng tệp 2.1 đã công bố
+ĐẠT  phần đầu: tách được khối cơ quan và khối quốc hiệu ở mọi bản nháp đã công bố, không đổi chữ nào
+ĐẠT  kết quả có đủ cờ, thể thức, căn cứ đã đưa
+ĐẠT  mức sửa: 0 khi giữ nguyên, lớn hơn 0 khi có sửa
+ĐẠT  trích trả bốn trường, chốt được
+ĐẠT  nhật ký: đủ sáu mục ở mọi phiên đã chốt, thống kê đúng
+ĐẠT  từ chối Host lạ và yêu cầu không phải JSON
+ĐẠT  tệp nhật ký ghi đủ sự kiện
+ĐẠT  lần bị từ chối chỉ ghi loại và lý do, không ghi nội dung
+ĐẠT  mặc định: tra cứu bằng chỉ mục mở rộng, bản nháp trùng điền căn cứ M11 trên tệp 2.0
+ĐẠT  chữ hiện dần: thấy bản đang viết trước khi xong, mỗi lần dài thêm, là đầu của bản thô
+ĐẠT  từ văn bản cũ: thay số, ngày, trích yếu; chốt được; từ chối khi chưa dán
+ĐẠT  xuất .docx: tệp Word hợp lệ, đủ chữ của bản nháp
+ĐẠT  mặc định: nhật ký tắt, không ghi tệp nào xuống máy
+=== K2 với mô hình giả: ĐẠT
+QĐ-27: ĐẠT
+QĐ-28: ĐẠT
+Ý chỉ đạo: ĐẠT
+--- 2. K2 mô hình thật
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2790.83it/s]
+mô hình gốc: 9 tệp, 4.62 GB
+  máy chủ: đang nạp mô hình…
+  máy chủ: nhật ký BẬT: /Users/os/Documents/vbhc-ketqua/m14/k2/du_lieu_thu/nhat_ky.jsonl
+  máy chủ: CẢNH BÁO: Thư mục này nằm trong Documents hoặc Desktop. Nếu máy bật iCloud cho Desktop và Documents, nhật ký sẽ được đồng bộ lên mạng.
+máy chủ thật đã sẵn sàng
+soạn T1-0001 xong 27.1 (hiện dần 116 lần, chữ đầu sau 3.2 giây)
+soạn T1-0002 xong 14.6 (hiện dần 59 lần, chữ đầu sau 2.5 giây)
+soạn T1-0003 xong 30.9 (hiện dần 137 lần, chữ đầu sau 2.7 giây)
+soạn T1-0004 xong 44.1 (hiện dần 199 lần, chữ đầu sau 2.9 giây)
+soạn T1-0005 xong 20.3 (hiện dần 86 lần, chữ đầu sau 2.5 giây)
+trích T3-0001 xong 6.4
+trích T3-0002 xong 4.1
+trích T3-0003 xong 3.7
+trích T3-0004 xong 4.3
+trích T3-0005 xong 5.4
+{
+ "bản nháp qua HTTP trùng tệp 2.1 đã công bố": "5/5",
+ "trích qua HTTP trùng tệp v6 đã công bố": "5/5",
+ "D · thời gian một bản nháp qua HTTP, trung vị (giây)": 27.1,
+ "thời gian một lần trích qua HTTP, trung vị (giây)": 4.3,
+ "chữ hiện dần: số bản nháp thấy chữ trước khi xong": "5/5",
+ "thời gian tới chữ đầu, trung vị (giây)": 2.7,
+ "đối chiếu với": "m11",
+ "E · nhật ký đủ sáu mục": "1/1",
+ "mức sửa khi chốt nguyên bản": 0.0,
+ "kết nối ra ngoài bị chặn": 0,
+ "chế độ": "that",
+ "dat": true
+}
+=== K2 trên Mac: ĐẠT
+--- tập chon
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1505.49it/s]
+chon kt M12-0001 0s
+chon kt M12-0003 0s
+chon kt M12-0005 0s
+chon kt M12-0007 0s
+chon kt M12-0009 0s
+chon kt M12-0011 0s
+chon kt M12-0013 0s
+chon kt M12-0015 0s
+chon kt M12-0017 0s
+chon kt M12-0019 0s
+chon kt M12-0021 0s
+chon kt M12-0023 0s
+chon kt M12-0025 0s
+chon kt M12-0027 0s
+chon kt M12-0029 0s
+chon kt M12-0031 0s
+chon kt M12-0033 0s
+chon kt M12-0035 0s
+chon kt M12-0037 0s
+chon kt M12-0039 0s
+chon kt M12-0041 0s
+chon kt M12-0043 0s
+chon kt M12-0045 0s
+chon kt M12-0047 0s
+chon kt M12-0049 0s
+chon kt M12-0051 0s
+chon kt M12-0053 0s
+chon kt M12-0055 0s
+chon kt M12-0057 0s
+chon kt M12-0059 0s
+chon kt M12-0061 9s
+chon kt M12-0063 0s
+chon kt M12-0065 0s
+chon kt M12-0067 0s
+chon kt M12-0069 0s
+chon kt M12-0071 0s
+chon kt M12-0073 7s
+chon kt M12-0075 0s
+chon kt M12-0077 8s
+chon kt M12-0079 0s
+chon kt M12-0081 9s
+chon kt M12-0083 0s
+chon kt M12-0085 0s
+chon kt M12-0087 10s
+chon kt M12-0089 8s
+chon kt M12-0091 9s
+chon kt M12-0093 9s
+chon kt M12-0095 0s
+chon kt M12-0097 17s
+chon kt M12-0099 17s
+chon kt M12-0101 0s
+chon kt M12-0103 0s
+chon kt M12-0105 12s
+chon kt M12-0107 0s
+chon kt M12-0109 9s
+chon kt M12-0111 0s
+chon kt M12-0113 8s
+chon kt M12-0115 8s
+chon kt M12-0117 0s
+chon kt M12-0119 0s
+chon kt M12-0121 9s
+chon kt M12-0123 9s
+chon kt M12-0125 0s
+chon kt M12-0127 0s
+chon kt M12-0129 0s
+chon kt M12-0131 0s
+chon kt M12-0133 13s
+chon kt M12-0135 0s
+chon kt M12-0137 0s
+chon kt M12-0139 0s
+chon kt M12-0141 0s
+chon kt M12-0143 0s
+chon kt M12-0145 9s
+chon kt M12-0147 0s
+chon kt M12-0149 0s
+chon kt M12-0151 9s
+chon kt M12-0153 0s
+chon vd M12-0001 19s
+chon vd M12-0003 18s
+chon vd M12-0005 17s
+chon vd M12-0007 16s
+chon vd M12-0009 20s
+chon vd M12-0011 17s
+chon vd M12-0013 20s
+chon vd M12-0015 17s
+chon vd M12-0017 20s
+chon vd M12-0019 20s
+chon vd M12-0021 19s
+chon vd M12-0023 20s
+chon vd M12-0025 33s
+chon vd M12-0027 22s
+chon vd M12-0029 23s
+chon vd M12-0031 22s
+chon vd M12-0033 25s
+chon vd M12-0035 26s
+chon vd M12-0037 30s
+chon vd M12-0039 21s
+chon vd M12-0041 28s
+chon vd M12-0043 26s
+chon vd M12-0045 22s
+chon vd M12-0047 27s
+chon vd M12-0049 26s
+chon vd M12-0051 22s
+chon vd M12-0053 27s
+chon vd M12-0055 29s
+chon vd M12-0057 29s
+chon vd M12-0059 32s
+chon vd M12-0061 96s
+chon vd M12-0063 24s
+chon vd M12-0065 41s
+chon vd M12-0067 25s
+chon vd M12-0069 34s
+chon vd M12-0071 63s
+chon vd M12-0073 112s
+chon vd M12-0075 32s
+chon vd M12-0077 39s
+chon vd M12-0079 51s
+chon vd M12-0081 57s
+chon vd M12-0083 41s
+chon vd M12-0085 41s
+chon vd M12-0087 31s
+chon vd M12-0089 27s
+chon vd M12-0091 81s
+chon vd M12-0093 35s
+chon vd M12-0095 38s
+chon vd M12-0097 123s
+chon vd M12-0099 66s
+chon vd M12-0101 65s
+chon vd M12-0103 125s
+chon vd M12-0105 49s
+chon vd M12-0107 33s
+chon vd M12-0109 33s
+chon vd M12-0111 38s
+chon vd M12-0113 58s
+chon vd M12-0115 38s
+chon vd M12-0117 57s
+chon vd M12-0119 48s
+chon vd M12-0121 48s
+chon vd M12-0123 30s
+chon vd M12-0125 33s
+chon vd M12-0127 31s
+chon vd M12-0129 28s
+chon vd M12-0131 28s
+chon vd M12-0133 41s
+chon vd M12-0135 20s
+chon vd M12-0137 50s
+chon vd M12-0139 26s
+chon vd M12-0141 26s
+chon vd M12-0143 91s
+chon vd M12-0145 61s
+chon vd M12-0147 76s
+chon vd M12-0149 35s
+chon vd M12-0151 43s
+chon vd M12-0153 32s
+chon n3 M12-0001 64s
+chon n3 M12-0003 71s
+chon n3 M12-0005 66s
+chon n3 M12-0007 66s
+chon n3 M12-0009 51s
+chon n3 M12-0011 49s
+chon n3 M12-0013 53s
+chon n3 M12-0015 47s
+chon n3 M12-0017 51s
+chon n3 M12-0019 48s
+chon n3 M12-0021 51s
+chon n3 M12-0023 51s
+chon n3 M12-0025 59s
+chon n3 M12-0027 53s
+chon n3 M12-0029 48s
+chon n3 M12-0031 49s
+chon n3 M12-0033 52s
+chon n3 M12-0035 94s
+chon n3 M12-0037 64s
+chon n3 M12-0039 54s
+chon n3 M12-0041 74s
+chon n3 M12-0043 52s
+chon n3 M12-0045 53s
+chon n3 M12-0047 56s
+chon n3 M12-0049 52s
+chon n3 M12-0051 52s
+chon n3 M12-0053 50s
+chon n3 M12-0055 51s
+chon n3 M12-0057 47s
+chon n3 M12-0059 53s
+chon n3 M12-0061 115s
+chon n3 M12-0063 49s
+chon n3 M12-0065 51s
+chon n3 M12-0067 48s
+chon n3 M12-0069 71s
+chon n3 M12-0071 94s
+chon n3 M12-0073 72s
+chon n3 M12-0075 55s
+chon n3 M12-0077 69s
+chon n3 M12-0079 76s
+chon n3 M12-0081 74s
+chon n3 M12-0083 57s
+chon n3 M12-0085 157s
+chon n3 M12-0087 84s
+chon n3 M12-0089 94s
+chon n3 M12-0091 82s
+chon n3 M12-0093 93s
+chon n3 M12-0095 102s
+chon n3 M12-0097 144s
+chon n3 M12-0099 158s
+chon n3 M12-0101 136s
+chon n3 M12-0103 132s
+chon n3 M12-0105 156s
+chon n3 M12-0107 142s
+chon n3 M12-0109 110s
+chon n3 M12-0111 68s
+chon n3 M12-0113 71s
+chon n3 M12-0115 69s
+chon n3 M12-0117 96s
+chon n3 M12-0119 90s
+chon n3 M12-0121 103s
+chon n3 M12-0123 83s
+chon n3 M12-0125 67s
+chon n3 M12-0127 124s
+chon n3 M12-0129 59s
+chon n3 M12-0131 74s
+chon n3 M12-0133 110s
+chon n3 M12-0135 66s
+chon n3 M12-0137 67s
+chon n3 M12-0139 86s
+chon n3 M12-0141 119s
+chon n3 M12-0143 86s
+chon n3 M12-0145 73s
+chon n3 M12-0147 73s
+chon n3 M12-0149 84s
+chon n3 M12-0151 95s
+chon n3 M12-0153 98s
+--- tập ycd
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2827.62it/s]
+ycd kt M12-0030 0s
+ycd kt M12-0048 0s
+ycd kt M12-0016 0s
+ycd kt M12-0040 0s
+ycd kt M12-0014 0s
+ycd kt M12-0046 0s
+ycd kt M12-0143 11s
+ycd kt M12-0115 0s
+ycd kt M12-0137 0s
+ycd kt M12-0112 0s
+ycd kt M12-0141 0s
+ycd kt M12-0120 10s
+ycd kt M12-0078 10s
+ycd kt M12-0073 0s
+ycd kt M12-0083 0s
+ycd kt M12-0079 12s
+ycd kt M12-0077 0s
+ycd kt M12-0088 0s
+ycd kt M12-0103 0s
+ycd kt M12-0106 0s
+ycd kt M12-0100 0s
+ycd kt M12-0097 16s
+ycd kt M12-0098 0s
+ycd kt M12-0104 0s
+ycd kt M12-0026 0s
+ycd kt M12-0061 13s
+ycd kt M12-0111 0s
+ycd kt M12-0127 0s
+ycd kt M12-0081 0s
+ycd kt M12-0087 0s
+ycd vd M12-0030 18s
+ycd vd M12-0048 20s
+ycd vd M12-0016 21s
+ycd vd M12-0040 20s
+ycd vd M12-0014 19s
+ycd vd M12-0046 25s
+ycd vd M12-0143 29s
+ycd vd M12-0115 40s
+ycd vd M12-0137 44s
+ycd vd M12-0112 42s
+ycd vd M12-0141 31s
+ycd vd M12-0120 61s
+ycd vd M12-0078 26s
+ycd vd M12-0073 23s
+ycd vd M12-0083 82s
+ycd vd M12-0079 60s
+ycd vd M12-0077 33s
+ycd vd M12-0088 30s
+ycd vd M12-0103 53s
+ycd vd M12-0106 41s
+ycd vd M12-0100 39s
+ycd vd M12-0097 67s
+ycd vd M12-0098 73s
+ycd vd M12-0104 76s
+ycd vd M12-0026 22s
+ycd vd M12-0061 104s
+ycd vd M12-0111 31s
+ycd vd M12-0127 35s
+ycd vd M12-0081 70s
+ycd vd M12-0087 31s
+ycd n3 M12-0030 53s
+ycd n3 M12-0048 53s
+ycd n3 M12-0016 63s
+ycd n3 M12-0040 62s
+ycd n3 M12-0014 79s
+ycd n3 M12-0046 80s
+ycd n3 M12-0143 153s
+ycd n3 M12-0115 132s
+ycd n3 M12-0137 127s
+ycd n3 M12-0112 119s
+ycd n3 M12-0141 121s
+ycd n3 M12-0120 133s
+ycd n3 M12-0078 89s
+ycd n3 M12-0073 118s
+ycd n3 M12-0083 87s
+ycd n3 M12-0079 186s
+ycd n3 M12-0077 208s
+ycd n3 M12-0088 168s
+ycd n3 M12-0103 217s
+ycd n3 M12-0106 177s
+ycd n3 M12-0100 158s
+ycd n3 M12-0097 193s
+ycd n3 M12-0098 157s
+ycd n3 M12-0104 151s
+ycd n3 M12-0026 63s
+ycd n3 M12-0061 162s
+ycd n3 M12-0111 88s
+ycd n3 M12-0127 144s
+ycd n3 M12-0081 167s
+ycd n3 M12-0087 119s
+--- 5. Chấm và đẩy kết quả
+# M14 · Nâng v6 không học thêm
+
+- **chon/kt** (77 đề): hiệu thiếu +0.000, tốt hơn 17/77, hiệu thừa +0.000, Máy tự thêm 1→1, Chưa xong 19→0, 0 giây/bản. Cổng: ĐẠT
+- **chon/n3** (77 đề): hiệu thiếu +0.000, tốt hơn 24/77, hiệu thừa +0.000, Máy tự thêm 1→1, Chưa xong 19→0, 69 giây/bản. Cổng: KHÔNG ĐẠT
+- **chon/vd** (77 đề): hiệu thiếu -0.013, tốt hơn 46/77, hiệu thừa +0.015, Máy tự thêm 1→1, Chưa xong 19→0, 31 giây/bản. Cổng: KHÔNG ĐẠT
+- **ycd/kt** (30 đề): hiệu thiếu +0.000, tốt hơn 6/30, hiệu thừa +0.000, Máy tự thêm 0.0→0.0, Chưa xong 6→0, 0 giây/bản. Cổng: chỉ báo cáo
+- **ycd/n3** (30 đề): hiệu thiếu +0.000, tốt hơn 7/30, hiệu thừa +0.002, Máy tự thêm 0.0→0.0, Chưa xong 6→0, 130 giây/bản. Cổng: chỉ báo cáo
+- **ycd/vd** (30 đề): hiệu thiếu -0.008, tốt hơn 19/30, hiệu thừa +0.084, Máy tự thêm 0.0→0.5, Chưa xong 6→0, 34 giây/bản. Cổng: chỉ báo cáo

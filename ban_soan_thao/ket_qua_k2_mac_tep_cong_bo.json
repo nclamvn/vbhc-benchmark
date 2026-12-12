@@ -1,0 +1,53 @@
+{
+ "ghi_chu": "Kiểm tệp công bố: mô hình nạp từ mo_hinh/vbhc_v1_8b trong kho. Hai lượt, đầu ra đều trùng từng ký tự. Lượt tối 06/12 chậm 4 đến 8 lần trong lúc máy đang sao lưu và đồng bộ, số thời gian của lượt đó không dùng. Lượt sáng 07/12 trở lại tốc độ thường và đạt mọi cổng. Trung vị trên 5 bài dao động mạnh giữa các lượt (27,0 rồi 47,8 giây trên cùng máy) vì bài đầu sau khi nạp có lúc chậm; số đo tốc độ đáng tin hơn là trung vị 25,9 giây trên 41 bài của K1.",
+ "luot_2026-12-07_08:21": {
+  "commit": "dbf96a7",
+  "bản nháp qua HTTP trùng tệp 2.1 đã công bố": "5/5",
+  "trích qua HTTP trùng tệp v6 đã công bố": "5/5",
+  "E · nhật ký đủ sáu mục": "1/1",
+  "mức sửa khi chốt nguyên bản": 0.0,
+  "kết nối ra ngoài bị chặn": 0,
+  "thời gian từng bản nháp (giây)": [
+   47.8,
+   17.9,
+   52.5,
+   59.3,
+   15.4
+  ],
+  "thời gian từng lần trích (giây)": [
+   7.6,
+   4.3,
+   6.2,
+   12.3,
+   14.2
+  ],
+  "D · thời gian một bản nháp qua HTTP, trung vị (giây)": 47.8,
+  "thời gian một lần trích qua HTTP, trung vị (giây)": 7.6,
+  "dat": true
+ },
+ "luot_2026-12-06_23:04": {
+  "bản nháp qua HTTP trùng tệp 2.1 đã công bố": "5/5",
+  "trích qua HTTP trùng tệp v6 đã công bố": "5/5",
+  "E · nhật ký đủ sáu mục": "1/1",
+  "mức sửa khi chốt nguyên bản": 0.0,
+  "kết nối ra ngoài bị chặn": 0,
+  "thời gian từng bản nháp (giây)": [
+   205.5,
+   126.9,
+   354.1,
+   351.5,
+   91.5
+  ],
+  "thời gian từng lần trích (giây)": [
+   37.7,
+   25.7,
+   23.1,
+   25.8,
+   31.6
+  ],
+  "D · thời gian một bản nháp qua HTTP, trung vị (giây)": 205.5,
+  "dat": false,
+  "ngày": "2026-12-06 23:04–23:26",
+  "commit": "02c0d02"
+ }
+}

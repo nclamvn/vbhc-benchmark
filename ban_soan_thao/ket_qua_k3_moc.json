@@ -1,0 +1,33 @@
+{
+ "soan": {
+  "so_de": 40,
+  "ban_nhap_den_van_ban_that": 0.7147,
+  "tu_phan": [
+   0.62,
+   0.715,
+   0.856
+  ],
+  "ban_nhap_den_van_ban_khac_cung_loai": 0.8609,
+  "theo_loai": {
+   "Công văn": 0.655,
+   "Thông báo": 0.86,
+   "Quyết định (cá biệt)": 0.5907,
+   "Công điện": 0.8172
+  },
+  "van_ban_khac_theo_loai": {
+   "Công văn": 0.8362,
+   "Thông báo": 0.9065,
+   "Quyết định (cá biệt)": 0.7781,
+   "Công điện": 0.8781
+  },
+  "so_tu_ban_nhap": 485.5,
+  "so_tu_van_ban_that": 898.5
+ },
+ "trich": {
+  "so_de": 150,
+  "giu_nguyen": 0.6933,
+  "nguong_xem_lai": 0.525,
+  "cach_tinh_nguong": "tỷ lệ mốc trừ 2 sai số chuẩn ở 30 phiên"
+ },
+ "ghi_chu": "Mức sửa = 1 − tỷ lệ giống nhau theo từ. Văn bản thật trong bộ đề là chữ qua OCR, dài gấp đôi bản nháp, nên mốc soạn là mức phải viết lại để ra đúng văn bản thật, không phải mức người dùng sẽ sửa."
+}

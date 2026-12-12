@@ -1,0 +1,275 @@
+{
+ "hat_giong": 20261213,
+ "mau": [
+  {
+   "docid": "219116",
+   "so_ky_hieu": "7795/VPCP-CĐS",
+   "loai": "Công văn",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219116.pdf",
+   "sha256": "370ec814ef44c247b7fa59c81a0adc1be62b7b543485fdb2d235f54afab034cd"
+  },
+  {
+   "docid": "219917",
+   "so_ky_hieu": "10314/VPCP-KGVX",
+   "loai": "Công văn",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219917.pdf",
+   "sha256": "4d8e1ad6794675eafdc36f8697b7ff545b764bf64ee0bcc2bdf1062176b437c8"
+  },
+  {
+   "docid": "220261",
+   "so_ky_hieu": "11560/VPCP-CN",
+   "loai": "Công văn",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220261.pdf",
+   "sha256": "69945acb7465bff7b887e199503889289212212b322973e38e0b92b2e4a871a7"
+  },
+  {
+   "docid": "220306",
+   "so_ky_hieu": "11814/VPCP-QHĐP",
+   "loai": "Công văn",
+   "cap": "trung_uong",
+   "vai_tro": "du_phong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220306.pdf",
+   "sha256": "15907378faf1369bdc81011af38d07ef23a724703f7b3ab443d1d67e07cf2745"
+  },
+  {
+   "docid": "hy-1380_SYT_NVY-02072022",
+   "so_ky_hieu": "1380/SYT-NVY",
+   "loai": "Công văn",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-1380_SYT_NVY-02072022.pdf",
+   "sha256": "046613ba7addfc27e2abfe37a68ce277e537fa62a79a3614cd064b0cd892a05b"
+  },
+  {
+   "docid": "hy-3299_SXD_KTHT-31122024",
+   "so_ky_hieu": "3299/SXD-KTHT",
+   "loai": "Công văn",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-3299_SXD_KTHT-31122024.pdf",
+   "sha256": "eda5013b26b293cde23a0bda14e5e68687619f8a6f2dbb3109badd1ee3be705c"
+  },
+  {
+   "docid": "hy-9368_BTNMT_KSONMT-02112023",
+   "so_ky_hieu": "9368/BTNMT-KSONMT",
+   "loai": "Công văn",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-9368_BTNMT_KSONMT-02112023.pdf",
+   "sha256": "eebc1383c79deb1fccaf97e035e66e41d62d93701049061803e6b51b92a12caf"
+  },
+  {
+   "docid": "hy-1876_SYT_NVY-24092023",
+   "so_ky_hieu": "1876/SYT-NVY",
+   "loai": "Công văn",
+   "cap": "dia_phuong",
+   "vai_tro": "du_phong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-1876_SYT_NVY-24092023.pdf",
+   "sha256": "b9c70dafc864271bd75783d6651475890ecc84d20664ad3d1c343f5a89d6cfd0"
+  },
+  {
+   "docid": "220207",
+   "so_ky_hieu": "574/TB-VPCP",
+   "loai": "Thông báo",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220207.pdf",
+   "sha256": "7514db94433bfe12657f4a03d3261bf9b5e84f146a547f7091599107c2a7e754"
+  },
+  {
+   "docid": "220220",
+   "so_ky_hieu": "576/TB-VPCP",
+   "loai": "Thông báo",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220220.pdf",
+   "sha256": "397fedd951012d4ecc90c6eac18aa23da6c04e86634ebe387c8664cb48f3f8de"
+  },
+  {
+   "docid": "219464",
+   "so_ky_hieu": "481/TB-VPCP",
+   "loai": "Thông báo",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219464.pdf",
+   "sha256": "a9069fa4e9ac4da38c7481b59cdbba72c94443e6394e20af37719410e33cd351"
+  },
+  {
+   "docid": "219891",
+   "so_ky_hieu": "521/TB-VPCP",
+   "loai": "Thông báo",
+   "cap": "trung_uong",
+   "vai_tro": "du_phong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219891.pdf",
+   "sha256": "2b2781284fe279b324b8e01c7580cd341263903411cf76eb0a0ce751189c7259"
+  },
+  {
+   "docid": "hy-76_TB_UBND-27072023",
+   "so_ky_hieu": "76/TB-UBND",
+   "loai": "Thông báo",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-76_TB_UBND-27072023.pdf",
+   "sha256": "afd1b22674abca2ba4b61847274b68e840f828c0712fde945e88610adeeaa0a8"
+  },
+  {
+   "docid": "hy-66_TB_UBND-25082022",
+   "so_ky_hieu": "66/TB-UBND",
+   "loai": "Thông báo",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-66_TB_UBND-25082022.pdf",
+   "sha256": "b9e2bf2805bb08d3407380636e399fcc4753aaed2a8f1c5a71f3deeeac793fe8"
+  },
+  {
+   "docid": "hy-71_TB_UBND-11062024",
+   "so_ky_hieu": "71/TB-UBND",
+   "loai": "Thông báo",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-71_TB_UBND-11062024.pdf",
+   "sha256": "fb0d49fe10bbf3c5ce2d4beb00736c26cc50a45898765809af9737f212f0e023"
+  },
+  {
+   "docid": "hy-11_TB_UBND-07022024",
+   "so_ky_hieu": "11/TB-UBND",
+   "loai": "Thông báo",
+   "cap": "dia_phuong",
+   "vai_tro": "du_phong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/hy-11_TB_UBND-07022024.pdf",
+   "sha256": "1a3d2809d0a5c76f5a1af14111a7b3a73342b522d17d4c17b79d456cd72d7cde"
+  },
+  {
+   "docid": "205170",
+   "so_ky_hieu": "4531/QĐ-UBND",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/205170.pdf",
+   "sha256": "c943b4f30a7ba9801d670063e5d9404ef1a86d287ebb3f18a0e6db35831a4c95"
+  },
+  {
+   "docid": "217574",
+   "so_ky_hieu": "525/QĐ-BVHTTDL",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/217574.pdf",
+   "sha256": "2c7ad8d7bec9a45eb7ba4261cb515ec3df26aec432d5ece54661a0237cb4fa41"
+  },
+  {
+   "docid": "220257",
+   "so_ky_hieu": "3491/QĐ-BYT",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/220257.pdf",
+   "sha256": "4e5621aa694f7fa659f2d77f8dbeec04b2f0b2846ffab8a8715f39907ff89053"
+  },
+  {
+   "docid": "219396",
+   "so_ky_hieu": "2656/QĐ-BYT",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "trung_uong",
+   "vai_tro": "du_phong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219396.pdf",
+   "sha256": "cb4fd89440f8ccb58b461dd00d8f07616fd987857182cb32afea46458cc367a9"
+  },
+  {
+   "docid": "tn-82407",
+   "so_ky_hieu": "1730/QĐ-UBND",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-82407.pdf",
+   "sha256": "0c077d07f75d3d1e8adcb89273a63a7d02991a28b41d781491dd4812e3bbb739"
+  },
+  {
+   "docid": "tn-80323",
+   "so_ky_hieu": "1029/QĐ-UBND",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-80323.pdf",
+   "sha256": "5fa75f99f9441d08c5163a3432dc8ab3f5665f03d6b26b846889b34fbe0d6c82"
+  },
+  {
+   "docid": "tn-73888",
+   "so_ky_hieu": "2275/QĐ-UBND",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "dia_phuong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-73888.pdf",
+   "sha256": "dc3e5a1e9bed1722d5c595c033bccc9888d5e5d876db02290088f9ab887b507c"
+  },
+  {
+   "docid": "tn-77714",
+   "so_ky_hieu": "87/QĐ-SNNMT",
+   "loai": "Quyết định (cá biệt)",
+   "cap": "dia_phuong",
+   "vai_tro": "du_phong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/tn-77714.pdf",
+   "sha256": "9175f3dfc970af45b1bad6cb4cd696b71875d2cbb3879cef5c876f2edbcbdb49"
+  },
+  {
+   "docid": "219267",
+   "so_ky_hieu": "",
+   "loai": "Công điện",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219267.pdf",
+   "sha256": "9f8998086c0d04203f3ec958c490d632738f20df7972b5ab1ec8b6741319f11f"
+  },
+  {
+   "docid": "219505",
+   "so_ky_hieu": "",
+   "loai": "Công điện",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219505.pdf",
+   "sha256": "0ec068edc6e15b2cc9e0dc1dd1bbb728636f95692b8bb69542c583960c042be1"
+  },
+  {
+   "docid": "219448",
+   "so_ky_hieu": "",
+   "loai": "Công điện",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf/219448.pdf",
+   "sha256": "7e98fe0feed330ae4464be8e573580de6203dd6ca0f476d1cffcb9bd82090954"
+  },
+  {
+   "docid": "220539",
+   "so_ky_hieu": "",
+   "loai": "Công điện",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf_moi/220539.pdf",
+   "sha256": "fe367c6d8ff12563e94683ddc9110a3aae3b7165362404c909c85e2bbfc88176"
+  },
+  {
+   "docid": "220381",
+   "so_ky_hieu": "",
+   "loai": "Công điện",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf_moi/220381.pdf",
+   "sha256": "67b4763abdb25b47d6dd0020f93c781158ffb81fa2afa08de3774f5fa92db317"
+  },
+  {
+   "docid": "220353",
+   "so_ky_hieu": "",
+   "loai": "Công điện",
+   "cap": "trung_uong",
+   "vai_tro": "cong",
+   "duong_dan": "/home/claude/vbhc/data/raw_pdf_moi/220353.pdf",
+   "sha256": "ff6169ee43dc6cfdd71badbfe284aa29301971ce418ca8aef20b38c15d1bbb6c"
+  }
+ ]
+}

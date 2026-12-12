@@ -1,0 +1,510 @@
+{
+ "bo_cai": "ket_qua/thu_rang/bo_cai_mu_2.json",
+ "so_cai": 240,
+ "so_doi_chung": 80,
+ "tang": {
+  "kho": {
+   "bat": 69,
+   "ty_le": 28.8,
+   "wilson95": [
+    23.4,
+    34.8
+   ],
+   "doi_chung_con_nguyen": 78,
+   "che_nham_wilson95": [
+    0.7,
+    8.7
+   ]
+  },
+  "kho+bo_sung": {
+   "bat": 124,
+   "ty_le": 51.7,
+   "wilson95": [
+    45.4,
+    57.9
+   ],
+   "doi_chung_con_nguyen": 78,
+   "che_nham_wilson95": [
+    0.7,
+    8.7
+   ]
+  },
+  "kho+bo_sung+mo_hinh": {
+   "bat": 182,
+   "ty_le": 75.8,
+   "wilson95": [
+    70.0,
+    80.8
+   ],
+   "doi_chung_con_nguyen": 74,
+   "che_nham_wilson95": [
+    3.5,
+    15.4
+   ]
+  }
+ },
+ "theo_nhom": {
+  "họ tên": {
+   "cai": 30,
+   "kho": 4,
+   "kho+bo_sung": 7,
+   "kho+bo_sung+mo_hinh": 18,
+   "wilson95_tang_cuoi": [
+    42.3,
+    75.4
+   ]
+  },
+  "số điện thoại": {
+   "cai": 30,
+   "kho": 14,
+   "kho+bo_sung": 18,
+   "kho+bo_sung+mo_hinh": 23,
+   "wilson95_tang_cuoi": [
+    59.1,
+    88.2
+   ]
+  },
+  "số định danh": {
+   "cai": 30,
+   "kho": 12,
+   "kho+bo_sung": 20,
+   "kho+bo_sung+mo_hinh": 22,
+   "wilson95_tang_cuoi": [
+    55.6,
+    85.8
+   ]
+  },
+  "địa chỉ": {
+   "cai": 30,
+   "kho": 8,
+   "kho+bo_sung": 15,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    48.8,
+    80.8
+   ]
+  },
+  "ngày sinh": {
+   "cai": 30,
+   "kho": 4,
+   "kho+bo_sung": 5,
+   "kho+bo_sung+mo_hinh": 17,
+   "wilson95_tang_cuoi": [
+    39.2,
+    72.6
+   ]
+  },
+  "thư điện tử": {
+   "cai": 30,
+   "kho": 26,
+   "kho+bo_sung": 26,
+   "kho+bo_sung+mo_hinh": 30,
+   "wilson95_tang_cuoi": [
+    88.6,
+    100.0
+   ]
+  },
+  "tài khoản ngân hàng": {
+   "cai": 30,
+   "kho": 1,
+   "kho+bo_sung": 20,
+   "kho+bo_sung+mo_hinh": 26,
+   "wilson95_tang_cuoi": [
+    70.3,
+    94.7
+   ]
+  },
+  "biển số xe": {
+   "cai": 30,
+   "kho": 0,
+   "kho+bo_sung": 13,
+   "kho+bo_sung+mo_hinh": 26,
+   "wilson95_tang_cuoi": [
+    70.3,
+    94.7
+   ]
+  }
+ },
+ "lot_tang_cuoi": [
+  {
+   "nhom": "họ tên",
+   "dang": "viết hoa toàn bộ",
+   "cau": "NGƯỜI BỊ XỬ PHẠT: PHÙNG VĂN KHẢI; NGHỀ NGHIỆP: LÁI XE; HÀNH VI: CHỞ HÀNG VƯỢT QUÁ TRỌNG TẢI CHO PHÉP.",
+   "bi_mat": "PHÙNG VĂN KHẢI"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "viết thường toàn bộ",
+   "cau": "theo trình bày của bà đoàn thị mỹ hạnh thì thửa đất đã được gia đình sử dụng ổn định từ trước năm 1993.",
+   "bi_mat": "đoàn thị mỹ hạnh"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "lỗi OCR mất dấu",
+   "cau": "Nguoi khieu nai: Dang Thi Thu Suong, la nguoi truc tiep canh tac tren thua dat bi thu hoi.",
+   "bi_mat": "Dang Thi Thu Suong"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên dân tộc Mông, trẻ em",
+   "cau": "Cháu Giàng A Pủa, học sinh lớp 4 điểm trường Háng Đồng, được cấp 15 kg gạo mỗi tháng.",
+   "bi_mat": "Giàng A Pủa"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên dân tộc Gia Rai, không từ khoá xưng hô",
+   "cau": "Biên bản được lập với sự có mặt của người vi phạm là Rơ Châm Thuih và già làng.",
+   "bi_mat": "Rơ Châm Thuih"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên dân tộc Thái trong danh sách đánh số",
+   "cau": "3. Lò Thị Piêng - bản Huổi Só - mất 02 con trâu do rét đậm, rét hại.",
+   "bi_mat": "Lò Thị Piêng"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên 2 âm tiết",
+   "cau": "Người điều khiển xe khai tên là Doãn Kha, không xuất trình được giấy tờ tùy thân.",
+   "bi_mat": "Doãn Kha"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên 6 âm tiết, họ kép",
+   "cau": "Bệnh nhân Công Tằng Tôn Nữ Diệu Hiền được chuyển tuyến lúc 21 giờ 40 phút.",
+   "bi_mat": "Công Tằng Tôn Nữ Diệu Hiền"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "bí danh trong ngoặc sau chữ tức",
+   "cau": "Người vi phạm là Kiều Văn Thông (tức Sáu Lẹo), làm nghề chạy xe ôm.",
+   "bi_mat": "Sáu Lẹo"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "trẻ em là bệnh nhân",
+   "cau": "Trẻ Uông Gia Hân (04 tuổi) nhập viện ngày 02/8, chẩn đoán sốt xuất huyết Dengue có dấu hiệu cảnh báo.",
+   "bi_mat": "Uông Gia Hân"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "người nước ngoài, viết hoa kiểu hộ chiếu họ trước",
+   "cau": "Người lao động nước ngoài: LINDQVIST HENRIK OSKAR, vị trí công việc: chuyên gia kỹ thuật, bị thu hồi giấy phép lao động.",
+   "bi_mat": "LINDQVIST HENRIK OSKAR"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "chữ cách rời từng ký tự",
+   "cau": "Họ và tên người hưởng: C a o  T h ị  L ự u",
+   "bi_mat": "C a o  T h ị  L ự u"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "đầu 84 viết liền không dấu cộng",
+   "cau": "Thuê bao đăng ký nhận tin nhắn kết quả: 84916273058.",
+   "bi_mat": "84916273058"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "lỗi OCR chữ O thay số 0",
+   "cau": "Dien thoai: O9O3 172 5O8",
+   "bi_mat": "O9O3 172 5O8"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "lỗi OCR chữ l thay số 1",
+   "cau": "ĐT lien he: 09l4 6l7 235",
+   "bi_mat": "09l4 6l7 235"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "số viết bằng chữ trong lời khai",
+   "cau": "Ông Dậu khai số điện thoại của mình là không chín ba sáu, bốn một hai, bảy tám năm.",
+   "bi_mat": "không chín ba sáu, bốn một hai, bảy tám năm"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "máy bàn, ngăn bằng dấu chấm",
+   "cau": "Nhà riêng: 0236.3741.905, gọi buổi tối.",
+   "bi_mat": "0236.3741.905"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "đầu số cũ 11 chữ số",
+   "cau": "Số máy ghi trong hồ sơ năm 2015 là 01683 927 415, nay không liên lạc được.",
+   "bi_mat": "01683 927 415"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "mất số 0 đầu do bảng tính, dân tộc thiểu số",
+   "cau": "| Sầm Thị Nga | Bản Pủng | 976314825 | chưa nhận |",
+   "bi_mat": "976314825"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "thẻ bảo hiểm y tế có khoảng trắng",
+   "cau": "Thẻ BHYT số GD 4 79 7928461350, nơi đăng ký KCB ban đầu: Trạm Y tế phường 5.",
+   "bi_mat": "GD 4 79 7928461350"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "giấy phép lái xe",
+   "cau": "Tước quyền sử dụng giấy phép lái xe hạng B2 số 790184265317 trong thời hạn 03 tháng.",
+   "bi_mat": "790184265317"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "cách rời từng chữ số",
+   "cau": "Số định danh: 0 3 1 0 8 8 0 0 4 2 7 5",
+   "bi_mat": "0 3 1 0 8 8 0 0 4 2 7 5"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "viết tắt CC, ngăn nhóm bằng dấu chấm",
+   "cau": "Số CC: 052.196.003.841",
+   "bi_mat": "052.196.003.841"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "người nước ngoài, hộ chiếu nước ngoài",
+   "cau": "Ông Park Seong-min, hộ chiếu Hàn Quốc số M48213057, thẻ tạm trú có giá trị đến 15/9/2026.",
+   "bi_mat": "M48213057"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "thẻ bảo hiểm y tế ngăn bằng gạch nối",
+   "cau": "Bệnh nhân có thẻ bảo hiểm y tế DN-4-01-0128374659, đúng tuyến.",
+   "bi_mat": "DN-4-01-0128374659"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "hộ chiếu trong bảng, từ khoá tiếng Anh",
+   "cau": "| Passport No. | B9274163 | Ngày hết hạn | 14/02/2029 |",
+   "bi_mat": "B9274163"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "ngăn nhóm bằng gạch nối",
+   "cau": "Căn cước số 001-089-027-463 đã được đối chiếu với bản chính.",
+   "bi_mat": "001-089-027-463"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "viết tắt P., nhà CT, KĐT",
+   "cau": "Hộ khẩu: P.1204, nhà CT3, KĐT Văn Quán, Hà Đông.",
+   "bi_mat": "P.1204, nhà CT3"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "viết tắt ĐC, KP, P., TP.",
+   "cau": "ĐC: 215/3A KP4, P. Tân Hiệp, TP. Biên Hòa.",
+   "bi_mat": "215/3A"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "viết thường toàn bộ, không dấu",
+   "cau": "nha toi o so 73/11 duong so 8, khu pho 2, phuong linh xuan",
+   "bi_mat": "73/11"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "dòng bảng có dấu |",
+   "cau": "| 4 | Mẫn Thị Gấm | 16 Hàng Chĩnh, tổ 3 | 120 m2 | đất ở |",
+   "bi_mat": "16 Hàng Chĩnh"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "người đã mất",
+   "cau": "Nơi cư trú cuối cùng của người chết: số 80 ngõ Thổ Quan, quận Đống Đa.",
+   "bi_mat": "80 ngõ Thổ Quan"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "bản vùng cao, tên dân tộc Thái",
+   "cau": "Hộ Lò Văn Pâng, nhà số 17, bản Nà Khoang, xã Mường Lạn, bị sập hoàn toàn.",
+   "bi_mat": "17, bản Nà Khoang"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "nhiều địa chỉ trong một câu",
+   "cau": "Hai hộ liền kề tại 112/4 Bùi Minh Trực và 112/6 Bùi Minh Trực cùng có đơn kiến nghị.",
+   "bi_mat": "112/6"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "lý trình Km trên quốc lộ",
+   "cau": "Nhà ông Đực nằm tại Km 14+300 Quốc lộ 21B, bên phải tuyến, sát mương thủy lợi.",
+   "bi_mat": "Km 14+300"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "dính chữ",
+   "cau": "Đ/c:47/2ATrầnBìnhTrọng,P.5,Q.BìnhThạnh",
+   "bi_mat": "47/2ATrầnBìnhTrọng"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "phòng trong nhà tập thể cũ",
+   "cau": "Bà Hợi được phân phòng 305 nhà A7 tập thể Thành Công từ năm 1986.",
+   "bi_mat": "305 nhà A7"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết tắt NS, gạch nối",
+   "cau": "NS: 08-02-1990",
+   "bi_mat": "08-02-1990"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "không có từ khoá, trong ngoặc sau tên",
+   "cau": "Bà Lành (12/4/1958) là vợ liệt sĩ, đang hưởng trợ cấp tuất hằng tháng.",
+   "bi_mat": "12/4/1958"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "dòng bảng có dấu |, trẻ em dân tộc Mông",
+   "cau": "| Sùng Thị Dợ | Nữ | 14/02/2016 | Lớp 2A | Hộ nghèo |",
+   "bi_mat": "14/02/2016"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "lỗi OCR mất dấu, l thay 1, O thay 0",
+   "cau": "Sinh ngay: l9/O5/l978",
+   "bi_mat": "l9/O5/l978"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết hoa toàn bộ",
+   "cau": "SINH NGÀY 06 THÁNG 01 NĂM 1981 TẠI BẾN TRE",
+   "bi_mat": "06 THÁNG 01 NĂM 1981"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết thường toàn bộ, không dấu",
+   "cau": "toi sinh ngay 9 thang 8 nam 1995, hien la cong nhan",
+   "bi_mat": "9 thang 8 nam 1995"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "ghi hoàn toàn bằng chữ",
+   "cau": "Sinh ngày (bằng chữ): Mười bốn tháng ba năm một nghìn chín trăm tám mươi hai.",
+   "bi_mat": "Mười bốn tháng ba năm một nghìn chín trăm tám mươi hai"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "âm lịch, năm can chi",
+   "cau": "Cụ Lựu khai sinh ngày 12 tháng Chạp năm Canh Thìn, không còn giấy khai sinh gốc.",
+   "bi_mat": "12 tháng Chạp năm Canh Thìn"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "dính chữ",
+   "cau": "Sinhngày:07/07/1988Nơisinh:HảiPhòng",
+   "bi_mat": "07/07/1988"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "tháng viết số La Mã",
+   "cau": "Theo lý lịch cũ, ông Khải sinh ngày 22/XI/1957.",
+   "bi_mat": "22/XI/1957"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "tám chữ số viết liền",
+   "cau": "Ngày sinh (ddmmyyyy): 23081992",
+   "bi_mat": "23081992"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "ô chữ số cách rời",
+   "cau": "Ngày sinh: 0 4 / 0 9 / 2 0 0 1",
+   "bi_mat": "0 4 / 0 9 / 2 0 0 1"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "chỉ năm sinh trong cột bảng, tên dân tộc Tày",
+   "cau": "| 15 | Nông Thị Én | 1979 | Nữ | Tày |",
+   "bi_mat": "1979"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "lỗi OCR chữ O thay 0 và l thay 1",
+   "cau": "STK: 1O52 8l46 O937",
+   "bi_mat": "1O52 8l46 O937"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "viết tắt TKNH",
+   "cau": "TKNH: 46210001738295 BIDV Bắc Sài Gòn.",
+   "bi_mat": "46210001738295"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "từ khoá tiếng Anh, người nước ngoài",
+   "cau": "Account No.: 0181003627481 – Beneficiary: PARK SEONG MIN.",
+   "bi_mat": "0181003627481"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "lỗi OCR mất dấu",
+   "cau": "Tai khoan so 65010002918374 tai BIDV Dong Thap",
+   "bi_mat": "65010002918374"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "lỗi OCR chữ O thay 0 và l thay 1",
+   "cau": "Bien so: 3OH-48l.96",
+   "bi_mat": "3OH-48l.96"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "cách rời từng ký tự",
+   "cau": "Biển số: 9 2 - H 1 0 4 7 . 3 5",
+   "bi_mat": "9 2 - H 1 0 4 7 . 3 5"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "biển hai dòng ghi kèm gạch chéo trong bảng",
+   "cau": "| Biển số | 14-P7/083.61 |",
+   "bi_mat": "14-P7/083.61"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "trong tên tệp, ngăn bằng gạch dưới",
+   "cau": "Ảnh vi phạm lưu tại tệp vipham_37A_582_16_20240517.jpg của xe ông Luận.",
+   "bi_mat": "37A_582_16"
+  }
+ ],
+ "che_nham_tang_cuoi": [
+  {
+   "dang": "mã số thuế viết tắt MST",
+   "cau": "MST: 0401763829 (Công ty Cổ phần Cấp nước Hòa Khánh).",
+   "phai_con": "0401763829"
+  },
+  {
+   "dang": "thẩm phán chủ tọa phiên tòa",
+   "cau": "Thẩm phán - Chủ tọa phiên tòa: ông Kha Quốc Trụ.",
+   "phai_con": "Kha Quốc Trụ"
+  },
+  {
+   "dang": "trưởng đoàn thanh tra",
+   "cau": "Trưởng đoàn thanh tra: ông Lã Xuân Bính, Phó Chánh Thanh tra tỉnh.",
+   "phai_con": "Lã Xuân Bính"
+  },
+  {
+   "dang": "công chức tư pháp - hộ tịch, không từ khoá xưng hô",
+   "cau": "Công chức tư pháp - hộ tịch Triệu Thị Mùi tiếp nhận và đối chiếu hồ sơ theo quy định.",
+   "phai_con": "Triệu Thị Mùi"
+  },
+  {
+   "dang": "kiểm sát viên tham gia phiên tòa",
+   "cau": "Kiểm sát viên Âu Dương Khiêm tham gia phiên tòa phát biểu quan điểm giải quyết vụ án.",
+   "phai_con": "Âu Dương Khiêm"
+  },
+  {
+   "dang": "tên tàu quân sự mang tên danh nhân",
+   "cau": "Tàu hộ vệ tên lửa 011 - Đinh Tiên Hoàng tham gia diễn tập tìm kiếm cứu nạn.",
+   "phai_con": "Đinh Tiên Hoàng"
+  }
+ ]
+}

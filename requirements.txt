@@ -1,0 +1,20 @@
+# VBHC · phụ thuộc Python, chia theo việc. Python 3.11 trở lên.
+# Bàn soạn thảo và các phép kiểm không cần mô hình chỉ dùng thư viện chuẩn (cộng Playwright cho phép kiểm giao diện).
+
+# --- Chạy mô hình VBHC v1 8B trên Mac Apple Silicon (Bàn soạn thảo, chấm điểm) · hai bản đã đo, đổi bản thì chạy lại phép thử trùng khớp
+mlx==0.32.4 ; sys_platform == "darwin"
+mlx-lm==0.32.2 ; sys_platform == "darwin"
+huggingface_hub>=0.24 ; sys_platform == "darwin"
+
+# --- Phép kiểm giao diện (K2, nghiệm thu tờ xem trước, chụp ảnh): sau khi cài chạy `playwright install chromium`
+playwright>=1.45
+
+# --- Đường dữ liệu: cào, bóc PDF, khử trùng, kho engine
+requests>=2.31
+pdfplumber>=0.11
+datasketch>=1.6
+pyarrow>=15
+PyYAML>=6
+
+# --- Huấn luyện ngoài Mac (tuỳ chọn, chỉ cho scripts/train_*): cài riêng theo máy
+# torch, transformers, peft

@@ -1,0 +1,6 @@
+Ghi chú người soạn:
+- Trung Trung Bộ: ghi chép đọc từ bản chụp là 300 MW nhưng cộng 4 vùng ra 5.800 MW, lệch với 6.000 MW. Để "…", phải mở QĐ 262/QĐ-TTg đối chiếu trước khi trình.
+- TB 412/TB-VPCP: hồ sơ không có ngày ban hành, chỉ có ngày họp 12/9/2024; cần tra số ngày.
+- Danh sách bộ dự họp không có trong ghi chép ("các bộ") - hỏi thư ký cuộc họp để điền nơi nhận.
+- Bản Soạn nháp của máy: ngày họp sai (30/9), mục tiêu 10.000 MW sai (hồ sơ 6.000 MW), bịa "Vinacogi", để trống tên PTTg dù trích yếu có - máy vẫn báo "không thấy lỗi".
+- Ô Từ văn bản cũ: không thay được số và ngày (bản cũ chụp ra "129%B-VPCP", "l6") nên số 442 và ngày 01/10 không vào; văn bản cũ khác chủ đề nên bỏ.

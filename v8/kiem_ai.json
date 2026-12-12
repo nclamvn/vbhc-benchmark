@@ -1,0 +1,469 @@
+{
+ "buoc": "C",
+ "nguoi_cham": "tác tử AI độc lập (AI kiểm)",
+ "ngay": "2026-12-10",
+ "mau": "scripts/v8/chon_mau_kiem_ai.py hạt giống 20261210, 50 bản",
+ "tieu_chi": "QĐ-43",
+ "tong": {
+  "bia": 11,
+  "chep": 2,
+  "giong_kem": 2,
+  "sai_muc": 6,
+  "giong_tot": 22,
+  "giong_duoc": 26
+ },
+ "dat": false,
+ "chi_tiet": [
+  {
+   "ma": "199399:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ý. Hai dòng điền khuôn \"không nêu cụ thể thời hạn trong văn bản\", \"không có số liệu... trong văn bản\" nhắc tới văn bản, không giống ghi chép trước khi soạn. Bỏ căn cứ văn bản 1502/BGTVT-KHĐT (nhỏ)."
+  },
+  {
+   "ma": "200780:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": false,
+   "ghi_chu": "Mức \"đủ\" nhưng thiếu các nhiệm vụ a, b, c, d, đ và thiếu hẳn mục 4 (đồng ý mở cửa Lăng trở lại, lưu ý theo cấp độ dịch): thiếu khoảng một nửa ý chỉ đạo."
+  },
+  {
+   "ma": "207651:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Đủ hai ý chỉ đạo; bỏ \"không để trục lợi chính sách, thất thoát, lãng phí\". Dòng 2 và dòng 4 lặp ý."
+  },
+  {
+   "ma": "209870:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Số liệu 10/3/2024, 2 chết, 9 bị thương khớp. Đủ 4 nhóm nhiệm vụ."
+  },
+  {
+   "ma": "215969:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ý. Không nêu căn cứ tờ trình HĐND tỉnh và Bộ Nội vụ."
+  },
+  {
+   "ma": "201033:du",
+   "muc": "du",
+   "bia": false,
+   "chep": true,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "CHÉP: \"Bộ Giao thông vận tải khẩn trương chủ trì phối hợp với các bộ ngành liên quan nghiên cứu phương án quản lý khai thác tài sản...\" (khoảng 20 chữ liền trùng nguyên văn mục 1) và dòng cuối \"Bộ GTVT chủ trì phối hợp với Bộ Quốc phòng và các địa phương liên quan thống nhất phương án sử dụng chung... tài sản thuộc Bộ Quốc phòng và phương án giao quản lý sử dụng khai thác... tại Cảng hàng không Cam Ranh và Cảng hàng không Cát Bi\" gần nguyên văn mục 3. Hạn 20/9/2020 đúng."
+  },
+  {
+   "ma": "199519:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng cuối \"Hạn chung để hoàn thành các hoạt động liên quan đến Chương trình Giờ Trái đất năm 2020.\" là câu cụt, vô nghĩa. Các vế \"bảo đảm thiết thực, hiệu quả, góp phần phát triển kinh tế bền vững\" trùng văn bản nhưng là cụm khuôn, không tính chép."
+  },
+  {
+   "ma": "203900:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": false,
+   "ghi_chu": "Mức \"đủ\" nhưng bỏ mục II.2 (Bộ KH&ĐT báo cáo Thủ tướng trước 20/8/2021) và mục II.3 (giao PTTg Lê Văn Thành ký phê duyệt), cùng nhiều gạch của mục II.1 (rà soát pháp luật, kinh nghiệm nước ngoài, đất đai, tính mở). Gọi \"Quy hoạch tổng thể phát triển hệ thống cảng thủy nội địa\" thay cho \"Quy hoạch kết cấu hạ tầng đường thủy nội địa\" (lệch tên, không tính bịa)."
+  },
+  {
+   "ma": "210710:du",
+   "muc": "du",
+   "bia": true,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": false,
+   "ghi_chu": "BỊA: \"Ủy ban nhân dân TP Hà Nội hoàn thành 09/16 nhiệm vụ được giao\". Văn bản ghi 09/16 việc là kết quả chung của các bộ, cơ quan, UBND Hà Nội và UBND TP.HCM, nên con số bị gán sai chủ thể. Hạn của Bộ GTVT và Bộ TN&MT là \"trong ngày 22/7\", ghi chép viết \"trước ngày 22/7\". Mức \"đủ\" nhưng thiếu mục 1 (hai thành phố gửi Kế hoạch trong ngày 22/7, Bộ GTVT báo cáo 25/7) và toàn bộ mục 3 (Đề án; Bộ Tài chính đánh giá nợ công; TOD)."
+  },
+  {
+   "ma": "219058:du",
+   "muc": "du",
+   "bia": true,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "BỊA: \"Cuộc họp đã quyết định phê chuẩn ông Nguyễn Đức Tâm…\". Không có cuộc họp nào; đây là quyết định của Thủ tướng. Ghi chép cũng viết sai rằng đề nghị của Thường trực HĐND và Bộ Nội vụ là đề nghị bầu, trong khi đó là đề nghị phê chuẩn. Dòng \"Thời hạn phê chuẩn là nhiệm kỳ 2026 - 2031\" gượng."
+  },
+  {
+   "ma": "215324:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ý, hạn 19/12/2025 và trước ngày 25 hằng tháng khớp."
+  },
+  {
+   "ma": "210614:du",
+   "muc": "du",
+   "bia": true,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "BỊA: \"thống nhất nội dung với tỉnh\". Văn bản viết \"với tinh thần là…\" (OCR thành \"tỉnh thân\"), không có tỉnh nào là bên phối hợp. Vế \"không thất thoát ngân sách theo Quyết định 90\" làm lệch ý \"không vượt quá số ngân sách đã có\". Các hạn 15 giờ 12/7/2024 và 14/7/2024 đúng."
+  },
+  {
+   "ma": "214833:du",
+   "muc": "du",
+   "bia": false,
+   "chep": true,
+   "giong": "kem",
+   "dung_muc": false,
+   "ghi_chu": "CHÉP: \"đã khởi công 05 dự án đường bộ cao tốc với tổng chiều dài 271km; hoàn thành đưa vào khai thác 237km đường cao tốc, nâng tổng số đường cao tốc cả nước lên 2.268km\", và dòng liệt kê 4 nhiệm vụ chậm (\"VEC chưa phê duyệt… Hà Nội chưa khởi công DATP3 Vành đai 4 trong tháng 7/2025…\") gần nguyên văn. GIỌNG: kể như báo cáo (thành phần dự họp, số liệu), và bị cắt cụt ở \"Thủ tướng yêu cầu các địa phương, cơ\". MỨC: không có ý chỉ đạo nào của phần II (đ, e, mục 8, mục 9 cùng các hạn 07/8 và 15/8/2025)."
+  },
+  {
+   "ma": "202696:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Đủ hai ý. Bỏ danh sách các Bộ phối hợp (GD&ĐT, NN&PTNT, CA, NHNN), lỗi nhỏ."
+  },
+  {
+   "ma": "200320:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ý, viết thành câu trọn nhưng ngắn."
+  },
+  {
+   "ma": "203341:du",
+   "muc": "du",
+   "bia": true,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "BỊA: \"Cuộc họp bàn về 05 quy hoạch ngành giao thông vận tải\". Không có cuộc họp; văn bản trả lời báo cáo 4222/BGTVT-KHĐT. Có dòng siêu văn bản \"Hạn hoàn thành: chưa nêu cụ thể trong văn bản\" và dòng chép công thức kết \"VPCP thông báo để Bộ và các cơ quan liên quan biết thực hiện\"."
+  },
+  {
+   "ma": "212572:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ý. Văn bản ghi đề nghị của Bộ Nội vụ và ý kiến của Quân ủy TW; ghi chép gộp cả hai thành \"đề nghị\", lệch nhẹ."
+  },
+  {
+   "ma": "219917:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ba ý. \"Hạn chung: năm 2026\" suy từ \"kết thúc từ năm 2026\", chấp nhận được."
+  },
+  {
+   "ma": "205415:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Đủ ý. Số văn bản 47/2021 lấy từ văn bản."
+  },
+  {
+   "ma": "200573:du",
+   "muc": "du",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Đủ hai mục, hạn quý IV/2020 khớp. Tên nhiệm vụ trong ngoặc kép giữ nguyên văn là hợp lý."
+  },
+  {
+   "ma": "206000:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": false,
+   "ghi_chu": "Mức \"thiếu\" nhưng có đủ mọi ý chỉ đạo: mục 1, cả 5 gạch của mục 2 (vắc xin, mua sắm, thông điệp, thanh toán, tổng kết), mục 3 và mục 4. Chỉ rơi chi tiết (hạn 27/6, cơ quan phối hợp, thành phần dự họp). Đọc như bản đủ ý."
+  },
+  {
+   "ma": "tn-75299:thieu",
+   "muc": "thieu",
+   "bia": true,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "BỊA: \"Hội đồng gồm 10 thành viên\". Bảng ở Điều 1 có 11 người (STT 1–11, kể cả thành viên thư ký). Xã Bình Thuận chỉ được mời dự, không phải thành viên. Thiếu Điều 3 và Điều 4, đúng mức thiếu."
+  },
+  {
+   "ma": "220205:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Thiếu căn cứ hai văn bản của Bộ Xây dựng và ý tiếp thu ý kiến Thành viên Chính phủ (khoảng 1/4), chấp nhận là mức thiếu."
+  },
+  {
+   "ma": "214998:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Thiên về kể bối cảnh, đánh giá. Ghi \"các Phó Thủ tướng\" trong khi văn bản chỉ có một PTTg (Nguyễn Chí Dũng), lệch nhỏ."
+  },
+  {
+   "ma": "207777:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Thiếu mục 5, mục 6 và bối cảnh dịp lễ, đúng mức thiếu."
+  },
+  {
+   "ma": "199909:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Thiếu căn cứ đề nghị của Bộ Công an (1443/BCA-CSKT). Dòng cuối chép công thức kết \"Văn phòng Chính phủ thông báo để các đơn vị liên quan thực hiện\"."
+  },
+  {
+   "ma": "200190:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Số 9,2% GDP, 4,5 triệu việc làm, đầu tháng 8/2020 khớp. Thiếu mục 5a, NQ 84 và hạn 20/6, đúng mức thiếu."
+  },
+  {
+   "ma": "201329:thieu",
+   "muc": "thieu",
+   "bia": true,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "BỊA: \"Thủ tướng phê duyệt chủ trương đầu tư và giao kế hoạch đầu tư vốn NSNN năm 2021 cho 2 chương trình\". Văn bản không phê duyệt gì; Thủ tướng giao Bộ KH&ĐT báo cáo Quốc hội bổ sung nội dung xem xét. \"Trước khi Quốc hội khai mạc\" là suy diễn. Thiếu tên hai chương trình, đúng mức thiếu."
+  },
+  {
+   "ma": "204006:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng cuối chép công thức kết kèm dấu \"./.\", là văn cách ban hành. Thiếu ý \"tiếp tục theo dõi chặt chẽ tình hình tiêu thụ\", đúng mức thiếu."
+  },
+  {
+   "ma": "213324:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Địa chỉ và giờ giữ nguyên là dữ kiện, không tính chép. Thiếu lời thăm hỏi và nội dung mục 3 (báo cáo Thủ tướng kết quả xử lý trách nhiệm từ Chỉ thị 01/CT-TTg, kiến nghị giải pháp), đúng mức thiếu."
+  },
+  {
+   "ma": "202972:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Thiếu nguồn (VnExpress 27/3/2021, xã Thạch Hóa, huyện Tuyên Hóa). Ý chỉ đạo đủ. Mức thiếu ở ranh giới dưới, vẫn chấp nhận."
+  },
+  {
+   "ma": "202514:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng 1 và dòng 5 lặp ý. Thiếu mục đích \"chủ động cung cấp nước cho sinh hoạt, sản xuất, bảo vệ môi trường\" và số 74–86%."
+  },
+  {
+   "ma": "200123:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng \"Văn bản yêu cầu các bộ… thực hiện theo đúng chỉ đạo\" là siêu văn bản. Thiếu căn cứ Báo cáo 40/BC-KTNN và vế mục tiêu (thu hút nguồn lực, công khai, chống thất thoát)."
+  },
+  {
+   "ma": "212088:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Câu dài sát văn bản nhưng đã gộp, sắp lại, nên không tính chép. Thiếu căn cứ văn bản 13449/BGTVT-CQLXD và ý \"để có thể khởi công\". Mức thiếu ở ranh giới dưới."
+  },
+  {
+   "ma": "206849:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng cuối là công thức kết. Thiếu ý điều phối vắc xin theo nhu cầu địa phương và Ban Tuyên giáo phối hợp."
+  },
+  {
+   "ma": "210630:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Văn bản viết \"công nhận\", ghi chép viết \"phê chuẩn\", lệch chữ. Thiếu căn cứ hai tờ trình và vế \"bảo đảm đúng quy định pháp luật\"."
+  },
+  {
+   "ma": "202987:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Số 97.000 tấn và 1.500 MW khớp. Thiếu căn cứ (2430/BGTVT, NQ 110/NQ-CP, văn bản 479/TTg-CN) và yêu cầu quốc phòng, môi trường."
+  },
+  {
+   "ma": "210079:thieu",
+   "muc": "thieu",
+   "bia": true,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "BỊA: \"Giao Phó Thủ tướng Trần Lưu Quang chỉ đạo thực hiện kế hoạch quy hoạch tỉnh\". Trong văn bản, PTTg Trần Lưu Quang trực tiếp chỉ đạo việc ở mục 9 (đề xuất mục tiêu, giải pháp vùng ĐBSCL, báo cáo Chính phủ quý III/2024); Kế hoạch thực hiện Quy hoạch tỉnh là việc của tỉnh (mục 3). Phần đánh giá chiếm phần lớn ghi chép."
+  },
+  {
+   "ma": "204215:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "kem",
+   "dung_muc": true,
+   "ghi_chu": "GIỌNG: các dòng rời rạc, không theo trình tự ý, ba trong sáu dòng là lấp chỗ (\"Văn bản được gửi đến Thủ tướng Chính phủ\", \"Khu Công nghiệp Thăng Long là nơi có nhà máy Nhật Bản\", \"Thời hạn thực hiện chưa nêu cụ thể\"). Thiếu tên Công ty TNHH KCN Thăng Long và văn bản 13/2021, đúng mức thiếu."
+  },
+  {
+   "ma": "204707:thieu",
+   "muc": "thieu",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Thiếu căn cứ 4452/BCA-C08, NQ 66/NQ-CP và phần Thanh tra GTVT, đúng mức thiếu."
+  },
+  {
+   "ma": "207982:but_phe",
+   "muc": "but_phe",
+   "bia": true,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "BỊA hạn: \"báo cáo trước tháng 7/2023\". Văn bản ghi \"báo cáo Thủ tướng Chính phủ trong tháng 7 năm 2023\". Dòng \"Giao UBND tỉnh Hải Dương tiếp tục thực hiện thủ tục bàn giao đất\" làm lệch mục 5: đó là chủ trương được nêu, việc được giao là Bộ TN&MT hướng dẫn tỉnh."
+  },
+  {
+   "ma": "203409:but_phe",
+   "muc": "but_phe",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Hạn 20/6/2021 và 20/7/2021 khớp. Ngắn, đúng dạng bút phê."
+  },
+  {
+   "ma": "215596:but_phe",
+   "muc": "but_phe",
+   "bia": true,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "BỊA hạn: \"Hạn: Trước ngày 01/10/2025\". Ngày 01/10/2025 là ngày của văn bản 8764/BNV-CVL; công văn không đặt hạn nào."
+  },
+  {
+   "ma": "208580:but_phe",
+   "muc": "but_phe",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng \"Văn bản yêu cầu các bộ, tỉnh liên quan triển khai thực hiện\" là siêu văn bản. Các ý khác khớp."
+  },
+  {
+   "ma": "214478:but_phe",
+   "muc": "but_phe",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "Hạn 10/7/2025 khớp (văn bản ghi gửi Phó Thủ tướng)."
+  },
+  {
+   "ma": "199777:but_phe",
+   "muc": "but_phe",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Dòng cuối \"Văn bản yêu cầu các bên liên quan biết, thực hiện./.\" là công thức kết. Ý \"chuyển đổi cơ quan nhà nước có thẩm quyền\" bị viết lệch thành \"đề xuất cơ quan có thẩm quyền tiếp tục triển khai\"."
+  },
+  {
+   "ma": "202885:but_phe",
+   "muc": "but_phe",
+   "bia": true,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "BỊA việc: \"Giao Bộ NN&PTNT theo dõi tình hình xuất khẩu gỗ, tập trung vào năng suất lao động, giá trị sản phẩm và phát triển bền vững\". Văn bản chỉ giao \"nghiên cứu, có điều hành phù hợp\"; các ý năng suất, giá trị là nội dung bài báo, không phải chỉ đạo."
+  },
+  {
+   "ma": "220109:but_phe",
+   "muc": "but_phe",
+   "bia": false,
+   "chep": false,
+   "giong": "tot",
+   "dung_muc": true,
+   "ghi_chu": "\"báo cáo Bộ Công Thương trước ngày 01/11/2026\" của EVN là hạn suy từ mốc áp dụng 01/11, không tính bịa nhưng nên lưu ý. Văn bản giao Bộ Tài chính chủ trì, ghi chép viết \"phối hợp\"."
+  },
+  {
+   "ma": "200602:but_phe",
+   "muc": "but_phe",
+   "bia": true,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": false,
+   "ghi_chu": "BỊA việc: dòng cuối \"Giao tỉnh Sơn La chủ trì báo cáo tổng hợp tình…\" không có trong công điện, và bị cắt cụt. MỨC: sáu dòng phủ gần hết các mục 1–4, không còn là bút phê ngắn."
+  },
+  {
+   "ma": "213372:but_phe",
+   "muc": "but_phe",
+   "bia": false,
+   "chep": false,
+   "giong": "duoc",
+   "dung_muc": true,
+   "ghi_chu": "Có mẩu khuôn \"báo cáo Bộ Tài chính trước ngày ... (nếu có)\". Dòng \"Giao VPCP thông báo nội dung buổi làm việc\" biến công thức kết thành nhiệm vụ."
+  }
+ ],
+ "nhan_xet": "KHÔNG ĐẠT theo QĐ-43. Bịa 11/50 (ngưỡng ≤ 2), chép 2/50 (≤ 3, đạt), giọng kém + sai mức = 2 + 6 = 8 (≤ 5, trượt). Bịa là lỗi chính và có ba dạng: (1) dựng sai bối cảnh, ví dụ \"cuộc họp\" không có thật (219058, 203341) hay \"Thủ tướng phê duyệt\" trong khi văn bản chỉ giao báo cáo Quốc hội (201329); (2) hạn và con số sai: lấy ngày của văn bản đề nghị làm hạn (215596), đổi \"trong tháng 7\" thành \"trước tháng 7\" (207982), 10 thành viên thay vì 11 (tn-75299), gán số 09/16 cho riêng Hà Nội (210710); (3) thêm việc hoặc nhầm chủ thể: giao Bộ NN&PTNT theo dõi xuất khẩu gỗ (202885), giao tỉnh Sơn La báo cáo (200602), PTTg chỉ đạo kế hoạch quy hoạch tỉnh (210079), \"thống nhất với tỉnh\" do đọc nhầm OCR (210614). Năm trường hợp bịa yếu hơn (210710, 210614, 207982, 202885, 210079) có thể tranh luận. Nếu bỏ cả năm thì vẫn còn 6 trường hợp, quá ngưỡng 2, nên kết luận không đổi. Sai mức: 4 bản \"đủ\" bỏ hẳn nhiệm vụ có chủ thể hoặc hạn (200780, 203900, 210710, 214833); 1 bản \"thiếu\" thực ra đủ ý (206000); 1 bản \"bút phê\" dài 6 dòng (200602). Nhiều bản \"thiếu\" chỉ rơi phần căn cứ hay nguồn (199909, 202972, 212088); tôi chấp nhận các bản này là ranh giới dưới. Giọng nhìn chung ngắn, gạch ý, không có \"Căn cứ…\". Lỗi lặp lại là dòng điền khuôn nhắc tới \"văn bản\" (\"chưa nêu cụ thể trong văn bản\") và dòng chép công thức kết \"VPCP thông báo để… biết, thực hiện./.\" (khoảng 9 bản), cùng 2 bản bị cắt cụt (214833, 200602). Gợi ý sửa cho lượt sau, không thuộc phạm vi chấm: cổng tất định nên chặn ngày hay số trong ghi chép trùng với ngày của văn bản căn cứ mà lại được gắn nhãn \"Hạn\"; chặn câu cụt; chặn cụm \"trong văn bản\" và \"thông báo để… biết\". Mức \"đủ\" nên được kiểm bằng cách đối chiếu số mục đánh số của văn bản với ghi chép. Nhãn: AI kiểm, một người chấm, có phán đoán ở các ca ranh giới."
+}

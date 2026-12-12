@@ -1,0 +1,33 @@
+3 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy đã thay số, ký hiệu, ngày tháng, trích yếu của văn bản cũ.
+3
+cờ
+1
+viện dẫn đúng
+1
+người tự soát
+TRUNG THỰC
+3 cờ
+PHẦN ĐẦU
+Phần đầu
+
+Không nhận ra phần đầu theo mẫu Nghị định 30, kiểm tay dòng số và ngày tháng.
+
+NGÀY CŨ
+Ngày 04 tháng 02 năm 2025
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+năm 2024
+
+Năm của văn bản cũ, xem có phải đổi sang năm mới không.
+
+Tới chỗ đó
+VIỆN DẪN ĐÃ ĐỐI CHIẾU ĐÚNG
+số, ngày, trích yếu
+72/QĐ-TTG
+VIỆN DẪN MÁY KHÔNG KIỂM ĐƯỢC
+người tự soát
+9600/VPCP-CN

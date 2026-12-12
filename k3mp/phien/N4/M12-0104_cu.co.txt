@@ -1,0 +1,47 @@
+4 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy đã thay số, ký hiệu, ngày tháng, trích yếu của văn bản cũ.
+4
+cờ
+10
+viện dẫn đúng
+4
+người tự soát
+TRUNG THỰC
+4 cờ
+NGÀY CŨ
+16/6/2025
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+09/6/2025
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+31/12/2025
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi (còn 10 ngày tháng cũ khác).
+
+Tới chỗ đó
+SỐ CŨ
+1080/QĐ-UBND
+
+Số ký hiệu của văn bản cũ còn trong thân bài.
+
+VIỆN DẪN ĐÃ ĐỐI CHIẾU ĐÚNG
+số, ngày, trích yếu
+118/2025/NĐ-CP
+×3
+367/2025/NĐ-CP1/2023/TT-VPCP3/2025/TT-VPCP4/2026/TT-BYT
+×2
+96/2023/NĐ-CP
+×3
+207/2025/NĐ-CP64/2025/TT-BTC
+×2
+2/2026/TT-BYT59/2023/TT-BTC
+VIỆN DẪN MÁY KHÔNG KIỂM ĐƯỢC
+người tự soát
+63/2010/NĐ-CP92/2017/NĐ-CP2/2017/TT-VPCP15/2023/QH15

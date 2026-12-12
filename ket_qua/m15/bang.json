@@ -1,0 +1,771 @@
+{
+ "nhan": "M15 · 30 việc K3 mô phỏng; ý chỉ đạo từ hồ sơ AI (lạc quan, QĐ-34)",
+ "doi_chung": {
+  "cu": {
+   "cong_rong": 0.7423500000000001,
+   "thua": 0.6306,
+   "tu_them": 1.0,
+   "n": 30
+  },
+  "co": {
+   "cong_rong": 0.7579499999999999,
+   "thua": 0.30555,
+   "tu_them": 0.0,
+   "n": 30
+  }
+ },
+ "cach": {
+  "kd": {
+   "cong_rong": 0.7857,
+   "thua": 0.31189999999999996,
+   "tu_them": 1.0,
+   "n": 30,
+   "hieu_voi_cu": 0.0282,
+   "tot_hon_cu": "12/30",
+   "cong": {
+    "1": false,
+    "2": false,
+    "3": true,
+    "4": false
+   },
+   "ket_luan": "KHÔNG ĐẠT"
+  },
+  "kdv": {
+   "cong_rong": 0.7613000000000001,
+   "thua": 0.28585,
+   "tu_them": 1.0,
+   "n": 30,
+   "hieu_voi_cu": 0.0292,
+   "tot_hon_cu": "13/30",
+   "cong": {
+    "1": false,
+    "2": false,
+    "3": true,
+    "4": false
+   },
+   "ket_luan": "KHÔNG ĐẠT"
+  }
+ },
+ "tung_viec": [
+  {
+   "id": "M12-0030",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.5631,
+    "thua": 0.3959,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.6997,
+    "thua": 0.4505,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.8362,
+    "thua": 1.0341,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.5256,
+    "thua": 0.3447,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0048",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.7196,
+    "thua": 0.8851,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.6115,
+    "thua": 0.3142,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.5845,
+    "thua": 0.2331,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.6182,
+    "thua": 0.4797,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0016",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.6174,
+    "thua": 0.5772,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.5034,
+    "thua": 0.6644,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.5973,
+    "thua": 0.5403,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.4698,
+    "thua": 0.3557,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0040",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.8166,
+    "thua": 0.2045,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.7504,
+    "thua": 0.3216,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.7927,
+    "thua": 0.3131,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.7419,
+    "thua": 0.1862,
+    "tu_them": 2
+   }
+  },
+  {
+   "id": "M12-0014",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.6341,
+    "thua": 0.5543,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.4493,
+    "thua": 0.4203,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.5652,
+    "thua": 0.6739,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.5507,
+    "thua": 0.5906,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0046",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.6083,
+    "thua": 0.7229,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.6592,
+    "thua": 0.5478,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.6561,
+    "thua": 0.9395,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.7707,
+    "thua": 0.4682,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0143",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.7064,
+    "thua": 0.6766,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.9019,
+    "thua": 0.1211,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.839,
+    "thua": 0.207,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.8342,
+    "thua": 0.2855,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0115",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.8188,
+    "thua": 1.2706,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.8332,
+    "thua": 0.2945,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.8196,
+    "thua": 0.4174,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.7773,
+    "thua": 0.4294,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0137",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.7982,
+    "thua": 1.4805,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.7833,
+    "thua": 0.3635,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.7752,
+    "thua": 0.1927,
+    "tu_them": 2
+   },
+   "kdv": {
+    "cong_rong": 0.7328,
+    "thua": 0.4323,
+    "tu_them": 2
+   }
+  },
+  {
+   "id": "M12-0112",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.7427,
+    "thua": 0.4159,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.7894,
+    "thua": 0.2866,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.861,
+    "thua": 0.8382,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.7763,
+    "thua": 0.2888,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0141",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.7158,
+    "thua": 0.6417,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.8158,
+    "thua": 0.2504,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.8158,
+    "thua": 0.2504,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.8158,
+    "thua": 0.2504,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0120",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.8069,
+    "thua": 0.7773,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.8666,
+    "thua": 0.1183,
+    "tu_them": 2
+   },
+   "kd": {
+    "cong_rong": 0.8666,
+    "thua": 0.1183,
+    "tu_them": 2
+   },
+   "kdv": {
+    "cong_rong": 0.8666,
+    "thua": 0.1183,
+    "tu_them": 2
+   }
+  },
+  {
+   "id": "M12-0078",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.9,
+    "thua": 0.3831,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.8969,
+    "thua": 0.2969,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.7692,
+    "thua": 0.3662,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.8338,
+    "thua": 0.4015,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0073",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.8403,
+    "thua": 1.2057,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.7232,
+    "thua": 0.2298,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.7867,
+    "thua": 0.3107,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.7057,
+    "thua": 0.2002,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0083",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.427,
+    "thua": 0.6348,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.4916,
+    "thua": 0.3343,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.3652,
+    "thua": 0.236,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.3848,
+    "thua": 0.5618,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0079",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.7582,
+    "thua": 0.5795,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.9258,
+    "thua": 0.2779,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.9258,
+    "thua": 0.2779,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.9258,
+    "thua": 0.2779,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0077",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.8308,
+    "thua": 0.4675,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.84,
+    "thua": 0.3325,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.81,
+    "thua": 0.3467,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.8842,
+    "thua": 0.2217,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0088",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.8841,
+    "thua": 0.4663,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.6442,
+    "thua": 0.1819,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.6442,
+    "thua": 0.1765,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.6402,
+    "thua": 0.2156,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0103",
+   "loai": "Quyết định (cá biệt)",
+   "cu": {
+    "cong_rong": 0.5953,
+    "thua": 0.4241,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.5924,
+    "thua": 0.2743,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.5691,
+    "thua": 0.6128,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.7519,
+    "thua": 0.4329,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0106",
+   "loai": "Quyết định (cá biệt)",
+   "cu": {
+    "cong_rong": 0.7733,
+    "thua": 0.3603,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.7655,
+    "thua": 0.2004,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.8109,
+    "thua": 0.1819,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.8195,
+    "thua": 0.2374,
+    "tu_them": 2
+   }
+  },
+  {
+   "id": "M12-0100",
+   "loai": "Quyết định (cá biệt)",
+   "cu": {
+    "cong_rong": 0.5295,
+    "thua": 0.4138,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.5703,
+    "thua": 0.8333,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.5624,
+    "thua": 0.2982,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.5544,
+    "thua": 0.2302,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0097",
+   "loai": "Quyết định (cá biệt)",
+   "cu": {
+    "cong_rong": 0.8522,
+    "thua": 0.4035,
+    "tu_them": 4
+   },
+   "co": {
+    "cong_rong": 0.8824,
+    "thua": 0.5902,
+    "tu_them": 2
+   },
+   "kd": {
+    "cong_rong": 0.8881,
+    "thua": 0.1547,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.9138,
+    "thua": 0.5531,
+    "tu_them": 2
+   }
+  },
+  {
+   "id": "M12-0098",
+   "loai": "Quyết định (cá biệt)",
+   "cu": {
+    "cong_rong": 0.5348,
+    "thua": 0.7766,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.7363,
+    "thua": 0.2473,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.7921,
+    "thua": 0.4542,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.6987,
+    "thua": 0.2335,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0104",
+   "loai": "Quyết định (cá biệt)",
+   "cu": {
+    "cong_rong": 0.4793,
+    "thua": 0.8592,
+    "tu_them": 3
+   },
+   "co": {
+    "cong_rong": 0.7429,
+    "thua": 0.38,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.7372,
+    "thua": 0.1546,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.6355,
+    "thua": 0.2026,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0026",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.5189,
+    "thua": 0.1856,
+    "tu_them": 0
+   },
+   "co": {
+    "cong_rong": 0.5842,
+    "thua": 0.6495,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.5326,
+    "thua": 0.3952,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.4811,
+    "thua": 0.2749,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0061",
+   "loai": "Công văn",
+   "cu": {
+    "cong_rong": 0.5921,
+    "thua": 0.9699,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.81,
+    "thua": 0.3418,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.7683,
+    "thua": 0.2955,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.8806,
+    "thua": 0.2862,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0111",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.8265,
+    "thua": 0.7987,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.6424,
+    "thua": 0.2185,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.6424,
+    "thua": 0.2185,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.6424,
+    "thua": 0.2185,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0127",
+   "loai": "Thông báo",
+   "cu": {
+    "cong_rong": 0.8619,
+    "thua": 0.7435,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.8784,
+    "thua": 0.2132,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.8854,
+    "thua": 0.38,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.9007,
+    "thua": 0.1324,
+    "tu_them": 0
+   }
+  },
+  {
+   "id": "M12-0081",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.8611,
+    "thua": 0.6264,
+    "tu_them": 2
+   },
+   "co": {
+    "cong_rong": 0.9055,
+    "thua": 0.1721,
+    "tu_them": 0
+   },
+   "kd": {
+    "cong_rong": 0.9675,
+    "thua": 1.4549,
+    "tu_them": 0
+   },
+   "kdv": {
+    "cong_rong": 0.8798,
+    "thua": 0.3611,
+    "tu_them": 1
+   }
+  },
+  {
+   "id": "M12-0087",
+   "loai": "Công điện",
+   "cu": {
+    "cong_rong": 0.742,
+    "thua": 0.9982,
+    "tu_them": 1
+   },
+   "co": {
+    "cong_rong": 0.7847,
+    "thua": 0.6299,
+    "tu_them": 1
+   },
+   "kd": {
+    "cong_rong": 0.7847,
+    "thua": 0.6299,
+    "tu_them": 1
+   },
+   "kdv": {
+    "cong_rong": 0.7847,
+    "thua": 0.6299,
+    "tu_them": 1
+   }
+  }
+ ]
+}

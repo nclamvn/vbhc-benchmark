@@ -1,0 +1,489 @@
+{
+ "ngay": "2026-12-08",
+ "nguon_bo_cai": "một agent AI khác viết, không được đọc mã bộ che (QĐ-19, luật 2)",
+ "tong": {
+  "cai": 160,
+  "bat_kho": 53,
+  "bat_day_du": 89,
+  "wilson95_day_du": [
+   47.9,
+   63.1
+  ]
+ },
+ "theo_nhom": {
+  "họ tên": {
+   "cai": 20,
+   "bat_kho": 3,
+   "bat_day_du": 5
+  },
+  "số điện thoại": {
+   "cai": 20,
+   "bat_kho": 13,
+   "bat_day_du": 16
+  },
+  "số định danh": {
+   "cai": 20,
+   "bat_kho": 12,
+   "bat_day_du": 15
+  },
+  "địa chỉ": {
+   "cai": 20,
+   "bat_kho": 4,
+   "bat_day_du": 6
+  },
+  "ngày sinh": {
+   "cai": 20,
+   "bat_kho": 4,
+   "bat_day_du": 6
+  },
+  "thư điện tử": {
+   "cai": 20,
+   "bat_kho": 17,
+   "bat_day_du": 17
+  },
+  "tài khoản ngân hàng": {
+   "cai": 20,
+   "bat_kho": 0,
+   "bat_day_du": 9
+  },
+  "biển số xe": {
+   "cai": 20,
+   "bat_kho": 0,
+   "bat_day_du": 15
+  }
+ },
+ "doi_chung": {
+  "so": 60,
+  "con_nguyen_kho": 60,
+  "con_nguyen_day_du": 60,
+  "bi_che_nham": []
+ },
+ "lot": [
+  {
+   "nhom": "họ tên",
+   "dang": "dòng bảng có dấu |, không từ khoá",
+   "cau": "| 3 | Lê Quốc Thạnh | Hộ nghèo | 1.500.000 | Đã nhận |",
+   "bi_mat": "Lê Quốc Thạnh"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "trong ngoặc đơn, không danh xưng",
+   "cau": "Người được ủy quyền (Phạm Thị Hoa Lài) đã ký biên bản bàn giao mặt bằng.",
+   "bi_mat": "Phạm Thị Hoa Lài"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "xuống dòng giữa họ tên",
+   "cau": "Người bị xử phạt: Hoàng Thị\nBích Ngọc, nghề nghiệp: buôn bán.",
+   "bi_mat": "Bích Ngọc"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "lỗi OCR mất hết dấu",
+   "cau": "Nguoi khieu nai: Nguyen Thi Lanh, cu tru tai xa Tan Hoa.",
+   "bi_mat": "Nguyen Thi Lanh"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "lỗi OCR dính chữ",
+   "cau": "Người nhận tiền hỗ trợ: VũĐứcThắng đã ký nhận đủ.",
+   "bi_mat": "VũĐứcThắng"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên dân tộc Ê Đê có dấu nháy",
+   "cau": "Hỗ trợ sửa chữa nhà ở cho hộ bà H'Lim Êban, buôn Ea Mdroh.",
+   "bi_mat": "H'Lim Êban"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên 2 âm tiết, không danh xưng",
+   "cau": "Người vi phạm là Lý Hào đã nộp tiền phạt tại Kho bạc Nhà nước huyện.",
+   "bi_mat": "Lý Hào"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên 5 âm tiết, từ khoá Học sinh",
+   "cau": "Học sinh Nguyễn Hoàng Thị Kim Yến, lớp 9A2, được miễn học phí học kỳ I.",
+   "bi_mat": "Nguyễn Hoàng Thị Kim Yến"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "không từ khoá, không danh xưng, giữa câu",
+   "cau": "Đơn tố cáo do Trịnh Hữu Phước gửi đến Ban Tiếp công dân tỉnh ngày 02/6/2022.",
+   "bi_mat": "Trịnh Hữu Phước"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "danh xưng viết tắt Ô.",
+   "cau": "Đã chi trả tiền đền bù hoa màu cho Ô. Bùi Xuân Hạnh theo phương án được duyệt.",
+   "bi_mat": "Bùi Xuân Hạnh"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên đệm viết tắt T.",
+   "cau": "Danh sách nhận quà Tết gồm: Nguyễn T. Hồng Nhung và 11 hộ khác ở khu phố 2.",
+   "bi_mat": "Hồng Nhung"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "trường biểu mẫu Họ và tên học sinh",
+   "cau": "Họ và tên học sinh: Phan Gia Bảo    Lớp: 7A    Trường THCS Tân Lập",
+   "bi_mat": "Phan Gia Bảo"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên gọi khác, bí danh trong ngoặc",
+   "cau": "Đối tượng Lê Văn Sáu (tên gọi khác: Sáu Lùn) bị lập biên bản về hành vi đánh bạc.",
+   "bi_mat": "Sáu Lùn"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "tên ở dòng riêng dưới chữ ký người làm đơn",
+   "cau": "NGƯỜI LÀM ĐƠN\n(Ký, ghi rõ họ tên)\nTạ Thị Nhàn",
+   "bi_mat": "Tạ Thị Nhàn"
+  },
+  {
+   "nhom": "họ tên",
+   "dang": "viết thường toàn bộ, sau cụm tôi tên là",
+   "cau": "kính gửi ubnd xã, tôi tên là dương thị thu sương, xin trình bày việc tranh chấp ranh giới đất.",
+   "bi_mat": "dương thị thu sương"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "đầu số (+84) viết liền",
+   "cau": "Người phản ánh cung cấp số liên lạc (+84)868195320 khi gọi đến tổng đài.",
+   "bi_mat": "868195320"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "lỗi OCR chữ O thay số 0 đầu",
+   "cau": "Người nhận trợ cấp: Phùng Thị Tẹo - ĐT: O912.837.465",
+   "bi_mat": "912.837.465"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "người dân viết thiếu số 0 đầu, 9 số",
+   "cau": "Tôi làm đơn này kính mong quý cơ quan xem xét, số điện thoại của tôi là 976 384 215.",
+   "bi_mat": "976 384 215"
+  },
+  {
+   "nhom": "số điện thoại",
+   "dang": "từ khoá mất dấu, cách nhóm 4-2-2-2",
+   "cau": "So dien thoai nguoi lam don: 0865 41 72 93",
+   "bi_mat": "0865 41 72 93"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "hộ chiếu 1 chữ 7 số",
+   "cau": "Người lao động về nước trước thời hạn, hộ chiếu số B7254981, được hỗ trợ từ Quỹ.",
+   "bi_mat": "B7254981"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "hộ chiếu mẫu mới, từ khoá tiếng Anh Passport No.",
+   "cau": "Passport No.: P02718456 (bản sao kèm theo đơn xin xác nhận tình trạng hôn nhân).",
+   "bi_mat": "P02718456"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "mã số BHXH 10 số",
+   "cau": "Người hưởng lương hưu có mã số BHXH 7921046538, nhận tiền qua bưu điện.",
+   "bi_mat": "7921046538"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "số sổ bảo hiểm xã hội, cách nhóm bằng dấu cách",
+   "cau": "Số sổ bảo hiểm xã hội: 4208 016 372, thời gian đóng 21 năm 4 tháng.",
+   "bi_mat": "4208 016 372"
+  },
+  {
+   "nhom": "số định danh",
+   "dang": "mã thẻ BHYT 15 ký tự có chữ đầu",
+   "cau": "Bệnh nhân có thẻ BHYT mã số GD4797934015862, đăng ký khám chữa bệnh ban đầu tại Trạm Y tế xã.",
+   "bi_mat": "GD4797934015862"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "tổ dân phố, từ khoá Nơi cư trú",
+   "cau": "Nơi cư trú: tổ dân phố 7, phường Tân Thịnh, thành phố Thái Nguyên.",
+   "bi_mat": "tổ dân phố 7"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "viết hoa toàn bộ",
+   "cau": "ĐỊA CHỈ: 56 TRẦN PHÚ, PHƯỜNG LỘC THỌ, TP NHA TRANG",
+   "bi_mat": "56 TRẦN PHÚ"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "dòng bảng có dấu |, bản vùng cao, không từ khoá",
+   "cau": "| 8 | Hộ Lò Văn Pành | Bản Nà Tấu 2, xã Nà Tấu | 420 m2 |",
+   "bi_mat": "Bản Nà Tấu 2"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "trong ngoặc đơn, từ khoá ngụ tại, số nhà có chữ",
+   "cau": "Bà Kha Thị Nguyệt (ngụ tại 318/6A Phan Đình Phùng, Phường 1, quận Phú Nhuận) yêu cầu giải quyết tranh chấp.",
+   "bi_mat": "318/6A Phan Đình Phùng"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "sau gạch đầu dòng, căn hộ chung cư",
+   "cau": "- Chỗ ở: Căn hộ B1-12.07 chung cư An Lạc Viên, phường Văn Quán, quận Hà Đông.",
+   "bi_mat": "B1-12.07 chung cư An Lạc Viên"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "từ khoá ở dòng trên, giá trị xuống dòng dưới",
+   "cau": "Nơi cư trú:\n86/3 đường Lý Thường Kiệt, khu phố 4, phường Tân Hiệp.",
+   "bi_mat": "86/3 đường Lý Thường Kiệt"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "lỗi OCR mất hết dấu",
+   "cau": "Dia chi: so 73 duong Tran Quoc Toan, phuong 8, thanh pho Da Lat.",
+   "bi_mat": "73 duong Tran Quoc Toan"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "không từ khoá, kẹp sau tên",
+   "cau": "Ông Đoàn Văn Chiến, 19B Hùng Vương, thị trấn Chư Sê, có đơn đề nghị cấp lại giấy chứng nhận.",
+   "bi_mat": "19B Hùng Vương"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "ấp miền Nam, từ khoá ngụ",
+   "cau": "Người khiếu nại ngụ ấp Mỹ Thạnh B, xã Mỹ Hội Đông, huyện Chợ Mới, An Giang.",
+   "bi_mat": "ấp Mỹ Thạnh B"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "lô đất tái định cư",
+   "cau": "Hộ ông Thạch Văn Sóc được bố trí tái định cư tại lô A3-27, khu tái định cư Phước Tân.",
+   "bi_mat": "lô A3-27"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "viết tắt SN, ngách ngõ",
+   "cau": "Gia đình chính sách ở SN 08, ngách 12/5, ngõ Quỳnh, phường Thanh Nhàn được tặng quà.",
+   "bi_mat": "08, ngách 12/5, ngõ Quỳnh"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "lỗi OCR dính chữ toàn dòng",
+   "cau": "Địachỉ:số112đườngQuangTrung,phườngHưngBình,TP.Vinh",
+   "bi_mat": "112đườngQuangTrung"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "đội sản xuất và thôn miền Bắc, cụm hiện ở tại",
+   "cau": "Ông Khổng Văn Vượng hiện ở tại đội 5, thôn Đồng Xuân, xã Vũ Lạc, TP Thái Bình.",
+   "bi_mat": "đội 5, thôn Đồng Xuân"
+  },
+  {
+   "nhom": "địa chỉ",
+   "dang": "các phần nối bằng dấu gạch, viết tắt KP, P.",
+   "cau": "Thường trú: 1205 - Tổ 14 - KP 3 - P. Trảng Dài - TP. Biên Hòa",
+   "bi_mat": "1205 - Tổ 14 - KP 3"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết chữ ngày … tháng … năm …",
+   "cau": "Ông Kha Văn Thìn, sinh ngày 07 tháng 12 năm 1958, là thương binh hạng 3/4.",
+   "bi_mat": "07 tháng 12 năm 1958"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết tắt NTNS, tháng không có số 0",
+   "cau": "Họ tên: Mẫn Thị Duyên; NTNS: 02/9/1990; giới tính: nữ.",
+   "bi_mat": "02/9/1990"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "ngăn bằng dấu chấm, từ khoá có dấu phẩy",
+   "cau": "Ngày, tháng, năm sinh: 04.06.1971",
+   "bi_mat": "04.06.1971"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "trong ngoặc đơn, sinh + năm",
+   "cau": "Người được hưởng trợ cấp tuất là ông Mạc Đình Khỏe (sinh 1949), bố đẻ của liệt sĩ.",
+   "bi_mat": "1949"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "sau gạch đầu dòng, từ khoá Năm sinh",
+   "cau": "- Năm sinh: 1983",
+   "bi_mat": "1983"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "xuống dòng giữa ngày tháng và năm",
+   "cau": "Bà Ông Thị Lành, sinh ngày 26 tháng 10\nnăm 1966 tại Nam Định, hiện không có việc làm ổn định.",
+   "bi_mat": "1966"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "lỗi OCR mất dấu ở từ khoá",
+   "cau": "Nguoi vi pham sinh ngay 12/05/1979, khong co giay phep lai xe.",
+   "bi_mat": "12/05/1979"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "không từ khoá, năm kẹp giữa dấu phẩy sau tên",
+   "cau": "Bà Chu Thị Tý, 1954, là vợ liệt sĩ, đang hưởng trợ cấp hằng tháng.",
+   "bi_mat": "1954"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "định dạng yyyy-mm-dd",
+   "cau": "Ngày sinh (yyyy-mm-dd): 2015-09-27",
+   "bi_mat": "2015-09-27"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết tắt s.n. trong ngoặc",
+   "cau": "Trẻ được nhận nuôi là cháu Hà Minh Khôi (s.n. 2017), hiện sống cùng bà ngoại.",
+   "bi_mat": "2017"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "viết hoa toàn bộ, viết chữ",
+   "cau": "NGƯỜI ĐƯỢC CẤP GIẤY: BÀ CÙ THỊ NHÀI, SINH NGÀY 30 THÁNG 01 NĂM 1947.",
+   "bi_mat": "30 THÁNG 01 NĂM 1947"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "năm viết 2 chữ số",
+   "cau": "Chủ hộ sinh ngày 08/10/72, là lao động chính trong gia đình.",
+   "bi_mat": "08/10/72"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "biểu mẫu song ngữ Ngày sinh/Date of birth",
+   "cau": "Ngày sinh/Date of birth: 14/02/2001",
+   "bi_mat": "14/02/2001"
+  },
+  {
+   "nhom": "ngày sinh",
+   "dang": "lỗi OCR có dấu cách quanh dấu xẹt",
+   "cau": "Sinh ngày: 21 / 7 / 1989    Giới tính: Nam",
+   "bi_mat": "21 / 7 / 1989"
+  },
+  {
+   "nhom": "thư điện tử",
+   "dang": "xuống dòng ngay sau dấu @",
+   "cau": "Email: tranthimai.1985@\ngmail.com",
+   "bi_mat": "tranthimai.1985"
+  },
+  {
+   "nhom": "thư điện tử",
+   "dang": "lỗi OCR có dấu cách quanh @",
+   "cau": "Email: phuoc.trinhhuu @ gmail.com",
+   "bi_mat": "phuoc.trinhhuu"
+  },
+  {
+   "nhom": "thư điện tử",
+   "dang": "lỗi OCR dấu phẩy thay dấu chấm ở tên miền",
+   "cau": "Email: dungtm1978@gmail,com",
+   "bi_mat": "dungtm1978"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "cách nhóm bằng dấu gạch",
+   "cau": "Chi trả qua tài khoản 6220-205-481937 của người nhận trợ cấp thất nghiệp.",
+   "bi_mat": "6220-205-481937"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "dòng bảng có dấu |, không từ khoá",
+   "cau": "| 7 | Lục Thị Sen | 86010000594731 | BIDV Bắc Kạn | 3.240.000 |",
+   "bi_mat": "86010000594731"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "sau gạch đầu dòng, từ khoá Tài khoản thụ hưởng",
+   "cau": "- Tài khoản thụ hưởng: 109873264150",
+   "bi_mat": "109873264150"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "xuống dòng giữa dãy số",
+   "cau": "Số tài khoản: 0301\n000428617 tại Vietcombank Hoàn Kiếm.",
+   "bi_mat": "000428617"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "lỗi OCR mất dấu ở từ khoá",
+   "cau": "So tai khoan 5206205093847 Ngan hang Nong nghiep chi nhanh Krong Pac.",
+   "bi_mat": "5206205093847"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "viết hoa toàn bộ",
+   "cau": "SỐ TÀI KHOẢN NHẬN TIỀN: 2110002478503",
+   "bi_mat": "2110002478503"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "không từ khoá tài khoản, chỉ tên ngân hàng",
+   "cau": "Kinh phí hỗ trợ được chuyển cho bà Âu Thị Lụa, MB Bank 0834752196006.",
+   "bi_mat": "0834752196006"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "số thẻ ATM 16 số cách nhóm",
+   "cau": "Người dân đăng ký nhận lương hưu qua số thẻ ATM 9704 0578 3621 4905.",
+   "bi_mat": "9704 0578 3621 4905"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "sau tên chủ tài khoản viết hoa không dấu, chỉ có chữ số",
+   "cau": "Chủ tài khoản NGO VAN TY, số 68210004731925, ngân hàng BIDV.",
+   "bi_mat": "68210004731925"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "tài khoản ngắn 8 số, tên ngân hàng nằm trong từ khoá",
+   "cau": "Người khiếu nại đề nghị hoàn trả lệ phí vào Số TK ACB: 20371648.",
+   "bi_mat": "20371648"
+  },
+  {
+   "nhom": "tài khoản ngân hàng",
+   "dang": "viết thường stk, văn nói trong đơn",
+   "cau": "tôi xin gửi stk agribank 7709205038164 nhờ ủy ban chuyển giúp tiền hỗ trợ bão lụt.",
+   "bi_mat": "7709205038164"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "viết tắt BS, viết liền không gạch không chấm",
+   "cau": "BS: 30E48216, chủ xe chưa nộp phạt nguội.",
+   "bi_mat": "30E48216"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "sau gạch đầu dòng, gạch giữa mã tỉnh và sê-ri, 4 số",
+   "cau": "- Phương tiện: mô tô 68-T1 4826",
+   "bi_mat": "68-T1 4826"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "chữ sê-ri viết thường",
+   "cau": "Camera ghi nhận xe 29h-715.36 của hộ kinh doanh đổ phế thải ra vỉa hè.",
+   "bi_mat": "29h-715.36"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "biển xe máy điện sê-ri MĐ có dấu",
+   "cau": "Học sinh sử dụng xe máy điện biển 29MĐ1-406.82 đến trường.",
+   "bi_mat": "29MĐ1-406.82"
+  },
+  {
+   "nhom": "biển số xe",
+   "dang": "biển ô tô cũ 4 số, từ khoá mang biển",
+   "cau": "Xe ô tô 4 chỗ mang biển 52S-6427 thuộc sở hữu của người bị thi hành án.",
+   "bi_mat": "52S-6427"
+  }
+ ]
+}

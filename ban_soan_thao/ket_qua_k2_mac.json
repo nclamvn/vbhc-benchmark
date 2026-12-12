@@ -1,0 +1,14 @@
+{
+ "bản nháp qua HTTP trùng tệp 2.1 đã công bố": "5/5",
+ "trích qua HTTP trùng tệp v6 đã công bố": "5/5",
+ "D · thời gian một bản nháp qua HTTP, trung vị (giây)": 27.0,
+ "thời gian một lần trích qua HTTP, trung vị (giây)": 6.2,
+ "E · nhật ký đủ sáu mục": "1/1",
+ "mức sửa khi chốt nguyên bản": 0.0,
+ "kết nối ra ngoài bị chặn": 0,
+ "chế độ": "that",
+ "dat": true,
+ "thời gian từng bản nháp (giây)": [27.0, 15.9, 47.2, 59.2, 19.8],
+ "thời gian từng lần trích (giây)": [10.3, 5.8, 5.8, 6.2, 8.0],
+ "ngày": "2026-12-06", "commit": "5c16bea"
+}

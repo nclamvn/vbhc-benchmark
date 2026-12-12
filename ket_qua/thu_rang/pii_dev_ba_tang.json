@@ -1,0 +1,130 @@
+{
+ "bo_cai": "ket_qua/thu_rang/bo_cai_doc_lap.json",
+ "so_cai": 160,
+ "so_doi_chung": 60,
+ "tang": {
+  "kho": {
+   "bat": 53,
+   "ty_le": 33.1,
+   "wilson95": [
+    26.3,
+    40.7
+   ],
+   "doi_chung_con_nguyen": 60,
+   "che_nham_wilson95": [
+    -0.0,
+    6.0
+   ]
+  },
+  "kho+bo_sung": {
+   "bat": 120,
+   "ty_le": 75.0,
+   "wilson95": [
+    67.8,
+    81.1
+   ],
+   "doi_chung_con_nguyen": 60,
+   "che_nham_wilson95": [
+    -0.0,
+    6.0
+   ]
+  },
+  "kho+bo_sung+mo_hinh": {
+   "bat": 160,
+   "ty_le": 100.0,
+   "wilson95": [
+    97.7,
+    100.0
+   ],
+   "doi_chung_con_nguyen": 60,
+   "che_nham_wilson95": [
+    -0.0,
+    6.0
+   ]
+  }
+ },
+ "theo_nhom": {
+  "họ tên": {
+   "cai": 20,
+   "kho": 3,
+   "kho+bo_sung": 8,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "số điện thoại": {
+   "cai": 20,
+   "kho": 13,
+   "kho+bo_sung": 17,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "số định danh": {
+   "cai": 20,
+   "kho": 12,
+   "kho+bo_sung": 20,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "địa chỉ": {
+   "cai": 20,
+   "kho": 4,
+   "kho+bo_sung": 17,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "ngày sinh": {
+   "cai": 20,
+   "kho": 4,
+   "kho+bo_sung": 7,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "thư điện tử": {
+   "cai": 20,
+   "kho": 17,
+   "kho+bo_sung": 17,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "tài khoản ngân hàng": {
+   "cai": 20,
+   "kho": 0,
+   "kho+bo_sung": 19,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  },
+  "biển số xe": {
+   "cai": 20,
+   "kho": 0,
+   "kho+bo_sung": 15,
+   "kho+bo_sung+mo_hinh": 20,
+   "wilson95_tang_cuoi": [
+    83.9,
+    100.0
+   ]
+  }
+ },
+ "lot_tang_cuoi": [],
+ "che_nham_tang_cuoi": []
+}

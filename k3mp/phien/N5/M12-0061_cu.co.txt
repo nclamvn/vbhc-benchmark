@@ -1,0 +1,44 @@
+5 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy chưa thay được phần đầu, sửa tay.
+5
+cờ
+0
+viện dẫn đúng
+2
+người tự soát
+TRUNG THỰC
+5 cờ
+PHẦN ĐẦU
+Phần đầu
+
+Không nhận ra phần đầu theo mẫu Nghị định 30, kiểm tay dòng số và ngày tháng.
+
+PHẦN ĐẦU
+Trích yếu
+
+Không tìm thấy chỗ trích yếu để thay, sửa tay.
+
+NGÀY CŨ
+ngày 2 tháng 4 năm 2026
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+14/04/2026
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+19/04/2026
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi (còn 4 ngày tháng cũ khác).
+
+Tới chỗ đó
+VIỆN DẪN MÁY KHÔNG KIỂM ĐƯỢC
+người tự soát
+185/TB-VPCP
+×2
+206/2025/QH15
+×2

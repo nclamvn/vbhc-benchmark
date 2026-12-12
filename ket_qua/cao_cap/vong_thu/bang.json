@@ -1,0 +1,43 @@
+{
+ "so_thong_bao_thu": 49,
+ "ghep_duoc": 36,
+ "phu_co_quan_trung_vi": 0.2222222222222222,
+ "phu_ngay_trung_vi": 0.0,
+ "cap_phu_it_nhat_mot_nua_co_quan_va_han": 1,
+ "cong": "ghép đúng ≥90% (kiểm mẫu) và ≥60% cặp ghép được có tin chứa ≥ nửa cơ quan được giao và ≥ nửa ngày/hạn của thông báo",
+ "ty_le_dat_phu": 0.028,
+ "kiem_ghep_AI": {
+  "nhan": "AI kiểm: đọc tiêu đề thông báo và tiêu đề tin của cả 36 cặp, đúng khi tin nói về chính cuộc họp/buổi làm việc của thông báo",
+  "dung": 18,
+  "tren": 36,
+  "ty_le": 0.5,
+  "cap_dung": [
+   "524/TB-VPCP",
+   "482/TB-VPCP",
+   "601/TB-VPCP",
+   "734/TB-VPCP",
+   "599/TB-VPCP",
+   "655/TB-VPCP",
+   "568/TB-VPCP",
+   "586/TB-VPCP",
+   "521/TB-VPCP",
+   "554/TB-VPCP",
+   "664/TB-VPCP",
+   "641/TB-VPCP",
+   "576/TB-VPCP",
+   "553/TB-VPCP",
+   "587/TB-VPCP",
+   "600/TB-VPCP",
+   "497/TB-VPCP",
+   "598/TB-VPCP"
+  ]
+ },
+ "tren_cap_dung": {
+  "phu_co_quan_trung_vi": 0.449,
+  "phu_ngay_trung_vi": 0.121,
+  "phu_so_lieu_trung_vi": 0.528,
+  "dat_cong_2": 1
+ },
+ "ket_luan": "TRƯỢT cả hai cổng: ghép đúng 18/36 (cần ≥90%); trên 18 cặp đúng, chỉ 1 cặp có tin chứa ≥ nửa cơ quan được giao và ≥ nửa ngày/hạn (cần ≥60%).",
+ "ocr": 23
+}

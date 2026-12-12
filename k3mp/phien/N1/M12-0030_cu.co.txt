@@ -1,0 +1,41 @@
+5 chỗ cần soát
+Sửa trong bản nháp rồi chốt. Máy đã thay số, ký hiệu, ngày tháng của văn bản cũ.
+5
+cờ
+0
+viện dẫn đúng
+0
+người tự soát
+TRUNG THỰC
+4 cờ
+PHẦN ĐẦU
+Trích yếu
+
+Không tìm thấy chỗ trích yếu để thay, sửa tay.
+
+NGÀY CŨ
+ngày 01 tháng 12 năm 2021
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+ngày 10 tháng 12 năm 2021
+
+Ngày tháng của văn bản cũ còn trong thân bài: hạn, mốc thời gian hoặc kỳ báo cáo có thể phải đổi.
+
+Tới chỗ đó
+NGÀY CŨ
+năm 2021
+
+Năm của văn bản cũ, xem có phải đổi sang năm mới không.
+
+Tới chỗ đó
+THỂ THỨC
+1 cờ
+THỂ THỨC
+Công văn thiếu trích yếu V/v
+
+Công văn thiếu trích yếu "V/v"
+
+PL I Phần I mục II.5.b

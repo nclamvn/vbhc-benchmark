@@ -1,0 +1,215 @@
+{
+ "nhan": "M14 · suy luận v6 không học thêm; gốc là tệp Mac cùng cấu hình",
+ "ket_qua": {
+  "chon/kt": {
+   "so_de": 77,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 17,
+   "ty_le_tot_hon": 0.221,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    1,
+    1
+   ],
+   "chua_xong": [
+    19,
+    0
+   ],
+   "loi_the_thuc": [
+    57,
+    19
+   ],
+   "giay_trung_vi": 0.1,
+   "cong": "ĐẠT"
+  },
+  "chon/kt2": {
+   "so_de": 77,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 17,
+   "ty_le_tot_hon": 0.221,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    1,
+    1
+   ],
+   "chua_xong": [
+    19,
+    0
+   ],
+   "loi_the_thuc": [
+    57,
+    5
+   ],
+   "giay_trung_vi": 0.1,
+   "cong": "ĐẠT"
+  },
+  "chon/n3": {
+   "so_de": 77,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 24,
+   "ty_le_tot_hon": 0.312,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    1,
+    1
+   ],
+   "chua_xong": [
+    19,
+    0
+   ],
+   "loi_the_thuc": [
+    57,
+    8
+   ],
+   "giay_trung_vi": 69.3,
+   "cong": "KHÔNG ĐẠT"
+  },
+  "chon/vd": {
+   "so_de": 77,
+   "hieu_thieu_trung_vi": -0.0135,
+   "tot_hon": 46,
+   "ty_le_tot_hon": 0.597,
+   "hieu_thua_trung_vi": 0.0147,
+   "tu_them_trung_vi": [
+    1,
+    1
+   ],
+   "chua_xong": [
+    19,
+    0
+   ],
+   "loi_the_thuc": [
+    57,
+    42
+   ],
+   "giay_trung_vi": 30.9,
+   "cong": "KHÔNG ĐẠT"
+  },
+  "kiem/kt": {
+   "so_de": 76,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 13,
+   "ty_le_tot_hon": 0.171,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    1.0,
+    1.0
+   ],
+   "chua_xong": [
+    13,
+    0
+   ],
+   "loi_the_thuc": [
+    40,
+    14
+   ],
+   "giay_trung_vi": 0.0,
+   "cong": "ĐẠT"
+  },
+  "kiem/kt2": {
+   "so_de": 76,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 13,
+   "ty_le_tot_hon": 0.171,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    1.0,
+    1.0
+   ],
+   "chua_xong": [
+    13,
+    0
+   ],
+   "loi_the_thuc": [
+    40,
+    5
+   ],
+   "giay_trung_vi": 0.0,
+   "cong": "ĐẠT"
+  },
+  "ycd/kt": {
+   "so_de": 30,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 6,
+   "ty_le_tot_hon": 0.2,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    0.0,
+    0.0
+   ],
+   "chua_xong": [
+    6,
+    0
+   ],
+   "loi_the_thuc": [
+    22,
+    10
+   ],
+   "giay_trung_vi": 0.0,
+   "cong": "chỉ báo cáo"
+  },
+  "ycd/kt2": {
+   "so_de": 30,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 6,
+   "ty_le_tot_hon": 0.2,
+   "hieu_thua_trung_vi": 0.0,
+   "tu_them_trung_vi": [
+    0.0,
+    0.0
+   ],
+   "chua_xong": [
+    6,
+    0
+   ],
+   "loi_the_thuc": [
+    22,
+    5
+   ],
+   "giay_trung_vi": 0.0,
+   "cong": "chỉ báo cáo"
+  },
+  "ycd/n3": {
+   "so_de": 30,
+   "hieu_thieu_trung_vi": 0.0,
+   "tot_hon": 7,
+   "ty_le_tot_hon": 0.233,
+   "hieu_thua_trung_vi": 0.0017,
+   "tu_them_trung_vi": [
+    0.0,
+    0.0
+   ],
+   "chua_xong": [
+    6,
+    0
+   ],
+   "loi_the_thuc": [
+    22,
+    5
+   ],
+   "giay_trung_vi": 129.6,
+   "cong": "chỉ báo cáo"
+  },
+  "ycd/vd": {
+   "so_de": 30,
+   "hieu_thieu_trung_vi": -0.0081,
+   "tot_hon": 19,
+   "ty_le_tot_hon": 0.633,
+   "hieu_thua_trung_vi": 0.084,
+   "tu_them_trung_vi": [
+    0.0,
+    0.5
+   ],
+   "chua_xong": [
+    6,
+    0
+   ],
+   "loi_the_thuc": [
+    22,
+    28
+   ],
+   "giay_trung_vi": 34.150000000000006,
+   "cong": "chỉ báo cáo"
+  }
+ }
+}

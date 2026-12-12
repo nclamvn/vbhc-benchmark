@@ -1,0 +1,29 @@
+{
+ "so_de": 153,
+ "ung_vien_qua_loc": 314,
+ "theo_loai": {
+  "Công văn": 68,
+  "Thông báo": 46,
+  "Công điện": 26,
+  "Quyết định (cá biệt)": 13
+ },
+ "theo_nam": {
+  "2020": 19,
+  "2021": 23,
+  "2022": 16,
+  "2023": 18,
+  "2024": 20,
+  "2025": 30,
+  "2026": 27
+ },
+ "theo_nguon": {
+  "vanban.chinhphu.vn": 137,
+  "thainguyen.gov.vn": 12,
+  "hungyen.gov.vn": 4
+ },
+ "phia_chia_tap": {
+  "test": 141,
+  "giu_ngoai": 12
+ },
+ "hat_giong": 20261208
+}

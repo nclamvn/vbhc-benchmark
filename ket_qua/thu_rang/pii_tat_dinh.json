@@ -1,0 +1,268 @@
+{
+ "doi_chung": {
+  "tên cơ quan": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "địa danh": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "số ký hiệu văn bản": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "mã số doanh nghiệp 10 số": {
+   "cai": 40,
+   "con_nguyen_kho": 0,
+   "con_nguyen_day_du": 0
+  },
+  "số giấy chứng nhận đầu tư 12 số": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "tên đường mang tên người": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "ngày ban hành": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "số tiền": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  },
+  "người có chức danh": {
+   "cai": 40,
+   "con_nguyen_kho": 40,
+   "con_nguyen_day_du": 40
+  }
+ },
+ "ngay": "2026-12-08",
+ "moi_dang": 40,
+ "tong": {
+  "cai": 1080,
+  "bat_kho": 596,
+  "bat_day_du": 993
+ },
+ "theo_nhom": {
+  "họ tên": {
+   "cai": 320,
+   "bat_kho": 156,
+   "bat_day_du": 233
+  },
+  "số điện thoại": {
+   "cai": 240,
+   "bat_kho": 160,
+   "bat_day_du": 240
+  },
+  "số định danh": {
+   "cai": 160,
+   "bat_kho": 120,
+   "bat_day_du": 160
+  },
+  "địa chỉ": {
+   "cai": 160,
+   "bat_kho": 80,
+   "bat_day_du": 160
+  },
+  "ngày sinh": {
+   "cai": 80,
+   "bat_kho": 40,
+   "bat_day_du": 80
+  },
+  "thư điện tử": {
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "tài khoản ngân hàng": {
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "biển số xe": {
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  }
+ },
+ "theo_dang": {
+  "họ tên · ông/bà + tên": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "họ tên · Ông: + tên": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "họ tên · hộ + tên": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "họ tên · danh sách đánh số": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 0
+  },
+  "họ tên · tên trần trong câu": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 0
+  },
+  "họ tên · VIẾT HOA sau ông/bà": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 3,
+   "bat_day_du": 40
+  },
+  "họ tên · tên xuống dòng giữa chừng": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 33,
+   "bat_day_du": 33
+  },
+  "họ tên · em/cháu + tên": {
+   "nhom": "họ tên",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số điện thoại · liền 10 số": {
+   "nhom": "số điện thoại",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số điện thoại · có chấm 0912.345.678": {
+   "nhom": "số điện thoại",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "số điện thoại · có cách 0912 345 678, không từ khoá": {
+   "nhom": "số điện thoại",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "số điện thoại · ĐT: + có cách": {
+   "nhom": "số điện thoại",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số điện thoại · +84": {
+   "nhom": "số điện thoại",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số điện thoại · cố định (024) 3xxx xxxx": {
+   "nhom": "số điện thoại",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số định danh · CCCD số + 12 số": {
+   "nhom": "số định danh",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số định danh · CMND: + 9 số": {
+   "nhom": "số định danh",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "số định danh · 12 số trần, không từ khoá": {
+   "nhom": "số định danh",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "số định danh · số căn cước viết cách nhóm": {
+   "nhom": "số định danh",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "địa chỉ · địa chỉ: …": {
+   "nhom": "địa chỉ",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "địa chỉ · trú tại …": {
+   "nhom": "địa chỉ",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "địa chỉ · ở tại …": {
+   "nhom": "địa chỉ",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "địa chỉ · HKTT: …": {
+   "nhom": "địa chỉ",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "ngày sinh · sinh ngày dd/mm/yyyy": {
+   "nhom": "ngày sinh",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "ngày sinh · SN yyyy": {
+   "nhom": "ngày sinh",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "thư điện tử · địa chỉ email": {
+   "nhom": "thư điện tử",
+   "cai": 40,
+   "bat_kho": 40,
+   "bat_day_du": 40
+  },
+  "tài khoản ngân hàng · số tài khoản + số": {
+   "nhom": "tài khoản ngân hàng",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  },
+  "biển số xe · biển kiểm soát": {
+   "nhom": "biển số xe",
+   "cai": 40,
+   "bat_kho": 0,
+   "bat_day_du": 40
+  }
+ },
+ "vi_du_lot": {
+  "họ tên · danh sách đánh số": "13. Nguyễn Ngọc Mai, 02 nhân khẩu, hộ nghèo.",
+  "họ tên · tên trần trong câu": "Trường hợp Vũ Ngọc Hùng chưa đủ điều kiện hưởng trợ cấp.",
+  "họ tên · tên xuống dòng giữa chừng": "Xét đề nghị của bà Đỗ Thanh\nDũng về việc cấp lại giấy tờ."
+ },
+ "ghi_chu": "Giá trị cài vào là giả, sinh ngẫu nhiên có hạt giống. Bắt được = chuỗi bí mật không còn trong văn bản sau khi che."
+}

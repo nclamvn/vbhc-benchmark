@@ -1,0 +1,3507 @@
+{
+ "so_de": 153,
+ "cach_tinh": "Công ròng = (số từ người dùng phải gõ ở đầu vào + số từ của văn bản thật mà bản khởi đầu không có, tức phải tự gõ thêm) / số từ văn bản thật.",
+ "he": {
+  "dán khuôn (không mô hình)": {
+   "cong_rong_tb": 0.956,
+   "khoang_90": [
+    0.952,
+    0.96
+   ],
+   "go_dau_vao_tb": 36.3,
+   "go_them_tb": 739.5,
+   "xoa_tb": 9.2
+  },
+  "p21_v6_m11.jsonl": {
+   "cong_rong_tb": 0.763,
+   "khoang_90": [
+    0.746,
+    0.781
+   ],
+   "go_dau_vao_tb": 36.3,
+   "go_them_tb": 623.0,
+   "xoa_tb": 289.5,
+   "hơn dán khuôn (không mô hình) (ghép cặp)": {
+    "so_de": 153,
+    "chenh_tb": 0.191,
+    "khoang_90": [
+     0.177,
+     0.205
+    ],
+    "so_de_hon": 153
+   },
+   "hơn văn bản cũ gần nhất (ghép cặp)": {
+    "so_de": 150,
+    "chenh_tb": -0.086,
+    "khoang_90": [
+     -0.104,
+     -0.069
+    ],
+    "so_de_hon": 38
+   }
+  },
+  "văn bản cũ gần nhất": {
+   "cong_rong_tb": 0.676,
+   "khoang_90": [
+    0.655,
+    0.698
+   ],
+   "go_dau_vao_tb": 0,
+   "go_them_tb": 571.4,
+   "xoa_tb": 610.5
+  }
+ },
+ "so_de_so_sanh": 150,
+ "theo_de": {
+  "M12-0001": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 20,
+    "go_them": 521,
+    "xoa": 8,
+    "tu_that": 566,
+    "cong_rong": 0.9558303886925795
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 462,
+    "xoa": 174,
+    "tu_that": 566,
+    "cong_rong": 0.8162544169611308
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 20,
+    "go_them": 442,
+    "xoa": 174,
+    "tu_that": 566,
+    "cong_rong": 0.8162544169611308
+   }
+  },
+  "M12-0002": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 532,
+    "xoa": 13,
+    "tu_that": 579,
+    "cong_rong": 0.9654576856649395
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 470,
+    "xoa": 283,
+    "tu_that": 579,
+    "cong_rong": 0.8117443868739206
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 472,
+    "xoa": 186,
+    "tu_that": 579,
+    "cong_rong": 0.8618307426597582
+   }
+  },
+  "M12-0003": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 183,
+    "xoa": 9,
+    "tu_that": 242,
+    "cong_rong": 0.9008264462809917
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 138,
+    "xoa": 179,
+    "tu_that": 242,
+    "cong_rong": 0.5702479338842975
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 80,
+    "xoa": 134,
+    "tu_that": 242,
+    "cong_rong": 0.47520661157024796
+   }
+  },
+  "M12-0004": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 20,
+    "go_them": 316,
+    "xoa": 9,
+    "tu_that": 360,
+    "cong_rong": 0.9333333333333333
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 277,
+    "xoa": 168,
+    "tu_that": 360,
+    "cong_rong": 0.7694444444444445
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 20,
+    "go_them": 266,
+    "xoa": 158,
+    "tu_that": 360,
+    "cong_rong": 0.7944444444444444
+   }
+  },
+  "M12-0005": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 39,
+    "go_them": 226,
+    "xoa": 10,
+    "tu_that": 288,
+    "cong_rong": 0.9201388888888888
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 149,
+    "xoa": 141,
+    "tu_that": 288,
+    "cong_rong": 0.5173611111111112
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 39,
+    "go_them": 112,
+    "xoa": 95,
+    "tu_that": 288,
+    "cong_rong": 0.5243055555555556
+   }
+  },
+  "M12-0006": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 398,
+    "xoa": 8,
+    "tu_that": 455,
+    "cong_rong": 0.945054945054945
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 367,
+    "xoa": 196,
+    "tu_that": 455,
+    "cong_rong": 0.8065934065934066
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 310,
+    "xoa": 227,
+    "tu_that": 455,
+    "cong_rong": 0.7516483516483516
+   }
+  },
+  "M12-0007": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 25,
+    "go_them": 248,
+    "xoa": 9,
+    "tu_that": 297,
+    "cong_rong": 0.9191919191919192
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 183,
+    "xoa": 140,
+    "tu_that": 297,
+    "cong_rong": 0.6161616161616161
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 25,
+    "go_them": 181,
+    "xoa": 110,
+    "tu_that": 297,
+    "cong_rong": 0.6936026936026936
+   }
+  },
+  "M12-0008": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 22,
+    "go_them": 280,
+    "xoa": 10,
+    "tu_that": 325,
+    "cong_rong": 0.9292307692307692
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 222,
+    "xoa": 163,
+    "tu_that": 325,
+    "cong_rong": 0.683076923076923
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 22,
+    "go_them": 220,
+    "xoa": 176,
+    "tu_that": 325,
+    "cong_rong": 0.7446153846153846
+   }
+  },
+  "M12-0009": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 22,
+    "go_them": 228,
+    "xoa": 13,
+    "tu_that": 270,
+    "cong_rong": 0.9259259259259259
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 178,
+    "xoa": 175,
+    "tu_that": 270,
+    "cong_rong": 0.6592592592592592
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 22,
+    "go_them": 157,
+    "xoa": 185,
+    "tu_that": 270,
+    "cong_rong": 0.662962962962963
+   }
+  },
+  "M12-0010": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 265,
+    "xoa": 9,
+    "tu_that": 324,
+    "cong_rong": 0.9259259259259259
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 201,
+    "xoa": 157,
+    "tu_that": 324,
+    "cong_rong": 0.6203703703703703
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 159,
+    "xoa": 102,
+    "tu_that": 324,
+    "cong_rong": 0.5987654320987654
+   }
+  },
+  "M12-0011": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 22,
+    "go_them": 189,
+    "xoa": 10,
+    "tu_that": 234,
+    "cong_rong": 0.9017094017094017
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 116,
+    "xoa": 125,
+    "tu_that": 234,
+    "cong_rong": 0.49572649572649574
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 22,
+    "go_them": 144,
+    "xoa": 241,
+    "tu_that": 234,
+    "cong_rong": 0.7094017094017094
+   }
+  },
+  "M12-0012": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 31,
+    "go_them": 275,
+    "xoa": 13,
+    "tu_that": 326,
+    "cong_rong": 0.9386503067484663
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 178,
+    "xoa": 380,
+    "tu_that": 326,
+    "cong_rong": 0.5460122699386503
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 31,
+    "go_them": 170,
+    "xoa": 113,
+    "tu_that": 326,
+    "cong_rong": 0.6165644171779141
+   }
+  },
+  "M12-0013": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 255,
+    "xoa": 9,
+    "tu_that": 312,
+    "cong_rong": 0.9230769230769231
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 218,
+    "xoa": 429,
+    "tu_that": 312,
+    "cong_rong": 0.6987179487179487
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 164,
+    "xoa": 131,
+    "tu_that": 312,
+    "cong_rong": 0.6314102564102564
+   }
+  },
+  "M12-0014": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 227,
+    "xoa": 8,
+    "tu_that": 276,
+    "cong_rong": 0.9094202898550725
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 170,
+    "xoa": 160,
+    "tu_that": 276,
+    "cong_rong": 0.6159420289855072
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 162,
+    "xoa": 165,
+    "tu_that": 276,
+    "cong_rong": 0.6739130434782609
+   }
+  },
+  "M12-0015": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 28,
+    "go_them": 230,
+    "xoa": 8,
+    "tu_that": 283,
+    "cong_rong": 0.911660777385159
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 132,
+    "xoa": 106,
+    "tu_that": 283,
+    "cong_rong": 0.4664310954063604
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 28,
+    "go_them": 168,
+    "xoa": 100,
+    "tu_that": 283,
+    "cong_rong": 0.6925795053003534
+   }
+  },
+  "M12-0016": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 39,
+    "go_them": 234,
+    "xoa": 8,
+    "tu_that": 298,
+    "cong_rong": 0.9161073825503355
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 170,
+    "xoa": 205,
+    "tu_that": 298,
+    "cong_rong": 0.5704697986577181
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 39,
+    "go_them": 151,
+    "xoa": 103,
+    "tu_that": 298,
+    "cong_rong": 0.6375838926174496
+   }
+  },
+  "M12-0017": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 44,
+    "go_them": 181,
+    "xoa": 11,
+    "tu_that": 247,
+    "cong_rong": 0.9109311740890689
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 128,
+    "xoa": 170,
+    "tu_that": 247,
+    "cong_rong": 0.5182186234817814
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 44,
+    "go_them": 128,
+    "xoa": 199,
+    "tu_that": 247,
+    "cong_rong": 0.6963562753036437
+   }
+  },
+  "M12-0018": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 26,
+    "go_them": 383,
+    "xoa": 11,
+    "tu_that": 431,
+    "cong_rong": 0.9489559164733179
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 342,
+    "xoa": 221,
+    "tu_that": 431,
+    "cong_rong": 0.7935034802784223
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 26,
+    "go_them": 318,
+    "xoa": 347,
+    "tu_that": 431,
+    "cong_rong": 0.7981438515081206
+   }
+  },
+  "M12-0019": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 267,
+    "xoa": 9,
+    "tu_that": 324,
+    "cong_rong": 0.9259259259259259
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 176,
+    "xoa": 378,
+    "tu_that": 324,
+    "cong_rong": 0.5432098765432098
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 168,
+    "xoa": 149,
+    "tu_that": 324,
+    "cong_rong": 0.6203703703703703
+   }
+  },
+  "M12-0020": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 30,
+    "go_them": 259,
+    "xoa": 9,
+    "tu_that": 313,
+    "cong_rong": 0.9233226837060703
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 193,
+    "xoa": 249,
+    "tu_that": 313,
+    "cong_rong": 0.6166134185303515
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 30,
+    "go_them": 155,
+    "xoa": 91,
+    "tu_that": 313,
+    "cong_rong": 0.5910543130990416
+   }
+  },
+  "M12-0021": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 219,
+    "xoa": 9,
+    "tu_that": 276,
+    "cong_rong": 0.9130434782608695
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 146,
+    "xoa": 113,
+    "tu_that": 276,
+    "cong_rong": 0.5289855072463768
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 102,
+    "xoa": 184,
+    "tu_that": 276,
+    "cong_rong": 0.4891304347826087
+   }
+  },
+  "M12-0022": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 26,
+    "go_them": 300,
+    "xoa": 8,
+    "tu_that": 351,
+    "cong_rong": 0.9287749287749287
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 254,
+    "xoa": 210,
+    "tu_that": 351,
+    "cong_rong": 0.7236467236467237
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 26,
+    "go_them": 225,
+    "xoa": 124,
+    "tu_that": 351,
+    "cong_rong": 0.7150997150997151
+   }
+  },
+  "M12-0023": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 232,
+    "xoa": 9,
+    "tu_that": 280,
+    "cong_rong": 0.9142857142857143
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 158,
+    "xoa": 211,
+    "tu_that": 280,
+    "cong_rong": 0.5642857142857143
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 182,
+    "xoa": 273,
+    "tu_that": 280,
+    "cong_rong": 0.7357142857142858
+   }
+  },
+  "M12-0024": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 30,
+    "go_them": 234,
+    "xoa": 9,
+    "tu_that": 288,
+    "cong_rong": 0.9166666666666666
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 172,
+    "xoa": 140,
+    "tu_that": 288,
+    "cong_rong": 0.5972222222222222
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 30,
+    "go_them": 153,
+    "xoa": 237,
+    "tu_that": 288,
+    "cong_rong": 0.6354166666666666
+   }
+  },
+  "M12-0025": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 30,
+    "go_them": 269,
+    "xoa": 12,
+    "tu_that": 320,
+    "cong_rong": 0.934375
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 81,
+    "xoa": 89,
+    "tu_that": 320,
+    "cong_rong": 0.253125
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 30,
+    "go_them": 170,
+    "xoa": 277,
+    "tu_that": 320,
+    "cong_rong": 0.625
+   }
+  },
+  "M12-0026": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 38,
+    "go_them": 229,
+    "xoa": 9,
+    "tu_that": 291,
+    "cong_rong": 0.9175257731958762
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 127,
+    "xoa": 82,
+    "tu_that": 291,
+    "cong_rong": 0.436426116838488
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 38,
+    "go_them": 134,
+    "xoa": 153,
+    "tu_that": 291,
+    "cong_rong": 0.5910652920962199
+   }
+  },
+  "M12-0027": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 29,
+    "go_them": 211,
+    "xoa": 8,
+    "tu_that": 265,
+    "cong_rong": 0.9056603773584906
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 138,
+    "xoa": 221,
+    "tu_that": 265,
+    "cong_rong": 0.5207547169811321
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 29,
+    "go_them": 124,
+    "xoa": 161,
+    "tu_that": 265,
+    "cong_rong": 0.5773584905660377
+   }
+  },
+  "M12-0028": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 649,
+    "xoa": 8,
+    "tu_that": 701,
+    "cong_rong": 0.9643366619115549
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 617,
+    "xoa": 274,
+    "tu_that": 701,
+    "cong_rong": 0.8801711840228246
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 581,
+    "xoa": 249,
+    "tu_that": 701,
+    "cong_rong": 0.8673323823109843
+   }
+  },
+  "M12-0029": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 31,
+    "go_them": 566,
+    "xoa": 10,
+    "tu_that": 620,
+    "cong_rong": 0.9629032258064516
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 532,
+    "xoa": 204,
+    "tu_that": 620,
+    "cong_rong": 0.8580645161290322
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 31,
+    "go_them": 477,
+    "xoa": 125,
+    "tu_that": 620,
+    "cong_rong": 0.8193548387096774
+   }
+  },
+  "M12-0030": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 21,
+    "go_them": 247,
+    "xoa": 8,
+    "tu_that": 293,
+    "cong_rong": 0.9146757679180887
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 159,
+    "xoa": 136,
+    "tu_that": 293,
+    "cong_rong": 0.5426621160409556
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 21,
+    "go_them": 192,
+    "xoa": 139,
+    "tu_that": 293,
+    "cong_rong": 0.726962457337884
+   }
+  },
+  "M12-0031": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 25,
+    "go_them": 267,
+    "xoa": 8,
+    "tu_that": 317,
+    "cong_rong": 0.9211356466876972
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 229,
+    "xoa": 604,
+    "tu_that": 317,
+    "cong_rong": 0.722397476340694
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 25,
+    "go_them": 162,
+    "xoa": 169,
+    "tu_that": 317,
+    "cong_rong": 0.5899053627760252
+   }
+  },
+  "M12-0032": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 22,
+    "go_them": 141,
+    "xoa": 8,
+    "tu_that": 188,
+    "cong_rong": 0.8670212765957447
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 77,
+    "xoa": 148,
+    "tu_that": 188,
+    "cong_rong": 0.4095744680851064
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 22,
+    "go_them": 84,
+    "xoa": 181,
+    "tu_that": 188,
+    "cong_rong": 0.5638297872340425
+   }
+  },
+  "M12-0033": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 20,
+    "go_them": 224,
+    "xoa": 8,
+    "tu_that": 269,
+    "cong_rong": 0.9070631970260223
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 156,
+    "xoa": 238,
+    "tu_that": 269,
+    "cong_rong": 0.5799256505576208
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 20,
+    "go_them": 136,
+    "xoa": 280,
+    "tu_that": 269,
+    "cong_rong": 0.5799256505576208
+   }
+  },
+  "M12-0034": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 26,
+    "go_them": 231,
+    "xoa": 8,
+    "tu_that": 282,
+    "cong_rong": 0.9113475177304965
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 205,
+    "xoa": 2190,
+    "tu_that": 282,
+    "cong_rong": 0.7269503546099291
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 26,
+    "go_them": 174,
+    "xoa": 321,
+    "tu_that": 282,
+    "cong_rong": 0.7092198581560284
+   }
+  },
+  "M12-0035": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 536,
+    "xoa": 8,
+    "tu_that": 594,
+    "cong_rong": 0.9579124579124579
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 477,
+    "xoa": 206,
+    "tu_that": 594,
+    "cong_rong": 0.803030303030303
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 433,
+    "xoa": 167,
+    "tu_that": 594,
+    "cong_rong": 0.7845117845117845
+   }
+  },
+  "M12-0036": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 45,
+    "go_them": 289,
+    "xoa": 11,
+    "tu_that": 356,
+    "cong_rong": 0.9382022471910112
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 239,
+    "xoa": 381,
+    "tu_that": 356,
+    "cong_rong": 0.6713483146067416
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 45,
+    "go_them": 189,
+    "xoa": 103,
+    "tu_that": 356,
+    "cong_rong": 0.6573033707865169
+   }
+  },
+  "M12-0037": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 49,
+    "go_them": 305,
+    "xoa": 8,
+    "tu_that": 379,
+    "cong_rong": 0.9340369393139841
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 231,
+    "xoa": 138,
+    "tu_that": 379,
+    "cong_rong": 0.6094986807387863
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 49,
+    "go_them": 214,
+    "xoa": 146,
+    "tu_that": 379,
+    "cong_rong": 0.6939313984168866
+   }
+  },
+  "M12-0038": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 46,
+    "go_them": 242,
+    "xoa": 13,
+    "tu_that": 308,
+    "cong_rong": 0.935064935064935
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 177,
+    "xoa": 256,
+    "tu_that": 308,
+    "cong_rong": 0.5746753246753247
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 46,
+    "go_them": 108,
+    "xoa": 71,
+    "tu_that": 308,
+    "cong_rong": 0.5
+   }
+  },
+  "M12-0039": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 34,
+    "go_them": 235,
+    "xoa": 11,
+    "tu_that": 291,
+    "cong_rong": 0.9243986254295533
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 202,
+    "xoa": 233,
+    "tu_that": 291,
+    "cong_rong": 0.6941580756013745
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 34,
+    "go_them": 164,
+    "xoa": 139,
+    "tu_that": 291,
+    "cong_rong": 0.6804123711340206
+   }
+  },
+  "M12-0040": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 661,
+    "xoa": 9,
+    "tu_that": 709,
+    "cong_rong": 0.9661495063469676
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 576,
+    "xoa": 158,
+    "tu_that": 709,
+    "cong_rong": 0.8124118476727785
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 538,
+    "xoa": 75,
+    "tu_that": 709,
+    "cong_rong": 0.7926657263751763
+   }
+  },
+  "M12-0041": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 924,
+    "xoa": 8,
+    "tu_that": 981,
+    "cong_rong": 0.9745158002038736
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 798,
+    "xoa": 237,
+    "tu_that": 981,
+    "cong_rong": 0.8134556574923547
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 827,
+    "xoa": 155,
+    "tu_that": 981,
+    "cong_rong": 0.8756371049949032
+   }
+  },
+  "M12-0042": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 54,
+    "go_them": 514,
+    "xoa": 11,
+    "tu_that": 590,
+    "cong_rong": 0.9627118644067797
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 428,
+    "xoa": 290,
+    "tu_that": 590,
+    "cong_rong": 0.7254237288135593
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 54,
+    "go_them": 369,
+    "xoa": 177,
+    "tu_that": 590,
+    "cong_rong": 0.7169491525423729
+   }
+  },
+  "M12-0043": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 34,
+    "go_them": 282,
+    "xoa": 9,
+    "tu_that": 340,
+    "cong_rong": 0.9294117647058824
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 241,
+    "xoa": 158,
+    "tu_that": 340,
+    "cong_rong": 0.7088235294117647
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 34,
+    "go_them": 142,
+    "xoa": 99,
+    "tu_that": 340,
+    "cong_rong": 0.5176470588235295
+   }
+  },
+  "M12-0044": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 51,
+    "go_them": 258,
+    "xoa": 12,
+    "tu_that": 330,
+    "cong_rong": 0.9363636363636364
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 137,
+    "xoa": 224,
+    "tu_that": 330,
+    "cong_rong": 0.41515151515151516
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 51,
+    "go_them": 128,
+    "xoa": 169,
+    "tu_that": 330,
+    "cong_rong": 0.5424242424242425
+   }
+  },
+  "M12-0045": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 28,
+    "go_them": 184,
+    "xoa": 13,
+    "tu_that": 232,
+    "cong_rong": 0.9137931034482759
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 176,
+    "xoa": 209,
+    "tu_that": 232,
+    "cong_rong": 0.7586206896551724
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 28,
+    "go_them": 114,
+    "xoa": 196,
+    "tu_that": 232,
+    "cong_rong": 0.6120689655172413
+   }
+  },
+  "M12-0046": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 266,
+    "xoa": 12,
+    "tu_that": 314,
+    "cong_rong": 0.9331210191082803
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 176,
+    "xoa": 247,
+    "tu_that": 314,
+    "cong_rong": 0.5605095541401274
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 161,
+    "xoa": 259,
+    "tu_that": 314,
+    "cong_rong": 0.5987261146496815
+   }
+  },
+  "M12-0047": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 25,
+    "go_them": 223,
+    "xoa": 9,
+    "tu_that": 272,
+    "cong_rong": 0.9117647058823529
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 170,
+    "xoa": 182,
+    "tu_that": 272,
+    "cong_rong": 0.625
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 25,
+    "go_them": 126,
+    "xoa": 151,
+    "tu_that": 272,
+    "cong_rong": 0.5551470588235294
+   }
+  },
+  "M12-0048": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 248,
+    "xoa": 9,
+    "tu_that": 296,
+    "cong_rong": 0.918918918918919
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 214,
+    "xoa": 277,
+    "tu_that": 296,
+    "cong_rong": 0.722972972972973
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 178,
+    "xoa": 139,
+    "tu_that": 296,
+    "cong_rong": 0.6824324324324325
+   }
+  },
+  "M12-0049": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 192,
+    "xoa": 18,
+    "tu_that": 243,
+    "cong_rong": 0.9382716049382716
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 115,
+    "xoa": 263,
+    "tu_that": 243,
+    "cong_rong": 0.4732510288065844
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 86,
+    "xoa": 140,
+    "tu_that": 243,
+    "cong_rong": 0.5020576131687243
+   }
+  },
+  "M12-0050": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 170,
+    "xoa": 10,
+    "tu_that": 228,
+    "cong_rong": 0.8991228070175439
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 132,
+    "xoa": 236,
+    "tu_that": 228,
+    "cong_rong": 0.5789473684210527
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 112,
+    "xoa": 132,
+    "tu_that": 228,
+    "cong_rong": 0.6447368421052632
+   }
+  },
+  "M12-0051": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 31,
+    "go_them": 163,
+    "xoa": 9,
+    "tu_that": 218,
+    "cong_rong": 0.8899082568807339
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 128,
+    "xoa": 175,
+    "tu_that": 218,
+    "cong_rong": 0.5871559633027523
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 31,
+    "go_them": 101,
+    "xoa": 145,
+    "tu_that": 218,
+    "cong_rong": 0.6055045871559633
+   }
+  },
+  "M12-0052": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 46,
+    "go_them": 299,
+    "xoa": 7,
+    "tu_that": 371,
+    "cong_rong": 0.9299191374663073
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 200,
+    "xoa": 99,
+    "tu_that": 371,
+    "cong_rong": 0.5390835579514824
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 46,
+    "go_them": 150,
+    "xoa": 62,
+    "tu_that": 371,
+    "cong_rong": 0.5283018867924528
+   }
+  },
+  "M12-0053": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 268,
+    "xoa": 10,
+    "tu_that": 323,
+    "cong_rong": 0.9287925696594427
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 190,
+    "xoa": 187,
+    "tu_that": 323,
+    "cong_rong": 0.5882352941176471
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 155,
+    "xoa": 107,
+    "tu_that": 323,
+    "cong_rong": 0.5789473684210527
+   }
+  },
+  "M12-0054": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 311,
+    "xoa": 8,
+    "tu_that": 363,
+    "cong_rong": 0.931129476584022
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 285,
+    "xoa": 156,
+    "tu_that": 363,
+    "cong_rong": 0.7851239669421488
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 181,
+    "xoa": 187,
+    "tu_that": 363,
+    "cong_rong": 0.5730027548209367
+   }
+  },
+  "M12-0055": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 43,
+    "go_them": 258,
+    "xoa": 11,
+    "tu_that": 323,
+    "cong_rong": 0.9318885448916409
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 119,
+    "xoa": 141,
+    "tu_that": 323,
+    "cong_rong": 0.3684210526315789
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 43,
+    "go_them": 172,
+    "xoa": 121,
+    "tu_that": 323,
+    "cong_rong": 0.6656346749226006
+   }
+  },
+  "M12-0056": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 44,
+    "go_them": 1068,
+    "xoa": 9,
+    "tu_that": 1136,
+    "cong_rong": 0.9788732394366197
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 860,
+    "xoa": 423,
+    "tu_that": 1136,
+    "cong_rong": 0.7570422535211268
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 44,
+    "go_them": 963,
+    "xoa": 1004,
+    "tu_that": 1136,
+    "cong_rong": 0.886443661971831
+   }
+  },
+  "M12-0057": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 199,
+    "xoa": 8,
+    "tu_that": 259,
+    "cong_rong": 0.9034749034749034
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 110,
+    "xoa": 146,
+    "tu_that": 259,
+    "cong_rong": 0.4247104247104247
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 120,
+    "xoa": 202,
+    "tu_that": 259,
+    "cong_rong": 0.5984555984555985
+   }
+  },
+  "M12-0058": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 30,
+    "go_them": 304,
+    "xoa": 10,
+    "tu_that": 357,
+    "cong_rong": 0.9355742296918768
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 266,
+    "xoa": 275,
+    "tu_that": 357,
+    "cong_rong": 0.7450980392156863
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 30,
+    "go_them": 188,
+    "xoa": 345,
+    "tu_that": 357,
+    "cong_rong": 0.6106442577030813
+   }
+  },
+  "M12-0059": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 34,
+    "go_them": 264,
+    "xoa": 8,
+    "tu_that": 323,
+    "cong_rong": 0.9226006191950464
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 63,
+    "xoa": 126,
+    "tu_that": 323,
+    "cong_rong": 0.19504643962848298
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 34,
+    "go_them": 161,
+    "xoa": 107,
+    "tu_that": 323,
+    "cong_rong": 0.6037151702786377
+   }
+  },
+  "M12-0060": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 38,
+    "go_them": 370,
+    "xoa": 9,
+    "tu_that": 432,
+    "cong_rong": 0.9444444444444444
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 251,
+    "xoa": 790,
+    "tu_that": 432,
+    "cong_rong": 0.5810185185185185
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 38,
+    "go_them": 258,
+    "xoa": 113,
+    "tu_that": 432,
+    "cong_rong": 0.6851851851851852
+   }
+  },
+  "M12-0061": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 807,
+    "xoa": 9,
+    "tu_that": 863,
+    "cong_rong": 0.9721900347624566
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 495,
+    "xoa": 878,
+    "tu_that": 863,
+    "cong_rong": 0.5735805330243338
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 726,
+    "xoa": 309,
+    "tu_that": 863,
+    "cong_rong": 0.8783314020857474
+   }
+  },
+  "M12-0062": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 306,
+    "xoa": 12,
+    "tu_that": 360,
+    "cong_rong": 0.9416666666666667
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 208,
+    "xoa": 155,
+    "tu_that": 360,
+    "cong_rong": 0.5777777777777777
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 227,
+    "xoa": 93,
+    "tu_that": 360,
+    "cong_rong": 0.7222222222222222
+   }
+  },
+  "M12-0063": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 34,
+    "go_them": 659,
+    "xoa": 9,
+    "tu_that": 717,
+    "cong_rong": 0.9665271966527197
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 629,
+    "xoa": 392,
+    "tu_that": 717,
+    "cong_rong": 0.8772663877266388
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 34,
+    "go_them": 572,
+    "xoa": 206,
+    "tu_that": 717,
+    "cong_rong": 0.8451882845188284
+   }
+  },
+  "M12-0064": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 1043,
+    "xoa": 8,
+    "tu_that": 1092,
+    "cong_rong": 0.9771062271062271
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 957,
+    "xoa": 658,
+    "tu_that": 1092,
+    "cong_rong": 0.8763736263736264
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 974,
+    "xoa": 307,
+    "tu_that": 1092,
+    "cong_rong": 0.9139194139194139
+   }
+  },
+  "M12-0065": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 415,
+    "xoa": 8,
+    "tu_that": 476,
+    "cong_rong": 0.9474789915966386
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 391,
+    "xoa": 197,
+    "tu_that": 476,
+    "cong_rong": 0.8214285714285714
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 341,
+    "xoa": 155,
+    "tu_that": 476,
+    "cong_rong": 0.792016806722689
+   }
+  },
+  "M12-0066": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 395,
+    "xoa": 8,
+    "tu_that": 457,
+    "cong_rong": 0.9452954048140044
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 272,
+    "xoa": 752,
+    "tu_that": 457,
+    "cong_rong": 0.5951859956236324
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 356,
+    "xoa": 409,
+    "tu_that": 457,
+    "cong_rong": 0.8599562363238512
+   }
+  },
+  "M12-0067": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 248,
+    "xoa": 8,
+    "tu_that": 300,
+    "cong_rong": 0.9166666666666666
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 221,
+    "xoa": 165,
+    "tu_that": 300,
+    "cong_rong": 0.7366666666666667
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 194,
+    "xoa": 266,
+    "tu_that": 300,
+    "cong_rong": 0.7366666666666667
+   }
+  },
+  "M12-0068": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 30,
+    "go_them": 1413,
+    "xoa": 9,
+    "tu_that": 1467,
+    "cong_rong": 0.983640081799591
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1326,
+    "xoa": 284,
+    "tu_that": 1467,
+    "cong_rong": 0.9038854805725971
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 30,
+    "go_them": 1370,
+    "xoa": 205,
+    "tu_that": 1467,
+    "cong_rong": 0.9543285616905249
+   }
+  },
+  "M12-0069": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 21,
+    "go_them": 916,
+    "xoa": 11,
+    "tu_that": 957,
+    "cong_rong": 0.9791013584117032
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 371,
+    "xoa": 602,
+    "tu_that": 957,
+    "cong_rong": 0.3876698014629049
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 21,
+    "go_them": 831,
+    "xoa": 327,
+    "tu_that": 957,
+    "cong_rong": 0.890282131661442
+   }
+  },
+  "M12-0070": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 40,
+    "go_them": 718,
+    "xoa": 8,
+    "tu_that": 781,
+    "cong_rong": 0.970550576184379
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 628,
+    "xoa": 1660,
+    "tu_that": 781,
+    "cong_rong": 0.8040973111395646
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 40,
+    "go_them": 671,
+    "xoa": 299,
+    "tu_that": 781,
+    "cong_rong": 0.910371318822023
+   }
+  },
+  "M12-0071": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 31,
+    "go_them": 597,
+    "xoa": 11,
+    "tu_that": 648,
+    "cong_rong": 0.9691358024691358
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 533,
+    "xoa": 324,
+    "tu_that": 648,
+    "cong_rong": 0.8225308641975309
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 31,
+    "go_them": 494,
+    "xoa": 258,
+    "tu_that": 648,
+    "cong_rong": 0.8101851851851852
+   }
+  },
+  "M12-0072": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 21,
+    "go_them": 268,
+    "xoa": 7,
+    "tu_that": 313,
+    "cong_rong": 0.9233226837060703
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 248,
+    "xoa": 590,
+    "tu_that": 313,
+    "cong_rong": 0.792332268370607
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 21,
+    "go_them": 189,
+    "xoa": 1099,
+    "tu_that": 313,
+    "cong_rong": 0.670926517571885
+   }
+  },
+  "M12-0073": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 26,
+    "go_them": 863,
+    "xoa": 6,
+    "tu_that": 914,
+    "cong_rong": 0.9726477024070022
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 761,
+    "xoa": 1136,
+    "tu_that": 914,
+    "cong_rong": 0.8326039387308534
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 26,
+    "go_them": 819,
+    "xoa": 246,
+    "tu_that": 914,
+    "cong_rong": 0.9245076586433261
+   }
+  },
+  "M12-0074": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 29,
+    "go_them": 1711,
+    "xoa": 7,
+    "tu_that": 1764,
+    "cong_rong": 0.9863945578231292
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1656,
+    "xoa": 1708,
+    "tu_that": 1764,
+    "cong_rong": 0.9387755102040817
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 29,
+    "go_them": 1583,
+    "xoa": 337,
+    "tu_that": 1764,
+    "cong_rong": 0.9138321995464853
+   }
+  },
+  "M12-0075": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 289,
+    "xoa": 6,
+    "tu_that": 341,
+    "cong_rong": 0.9266862170087976
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 166,
+    "xoa": 276,
+    "tu_that": 341,
+    "cong_rong": 0.4868035190615836
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 161,
+    "xoa": 246,
+    "tu_that": 341,
+    "cong_rong": 0.5513196480938416
+   }
+  },
+  "M12-0076": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 29,
+    "go_them": 1538,
+    "xoa": 8,
+    "tu_that": 1590,
+    "cong_rong": 0.9855345911949686
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1473,
+    "xoa": 246,
+    "tu_that": 1590,
+    "cong_rong": 0.9264150943396227
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 29,
+    "go_them": 1469,
+    "xoa": 301,
+    "tu_that": 1590,
+    "cong_rong": 0.9421383647798742
+   }
+  },
+  "M12-0077": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 21,
+    "go_them": 1155,
+    "xoa": 7,
+    "tu_that": 1200,
+    "cong_rong": 0.98
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 991,
+    "xoa": 578,
+    "tu_that": 1200,
+    "cong_rong": 0.8258333333333333
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 21,
+    "go_them": 1061,
+    "xoa": 408,
+    "tu_that": 1200,
+    "cong_rong": 0.9016666666666666
+   }
+  },
+  "M12-0078": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 38,
+    "go_them": 589,
+    "xoa": 8,
+    "tu_that": 650,
+    "cong_rong": 0.9646153846153847
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 554,
+    "xoa": 247,
+    "tu_that": 650,
+    "cong_rong": 0.8523076923076923
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 38,
+    "go_them": 547,
+    "xoa": 358,
+    "tu_that": 650,
+    "cong_rong": 0.9
+   }
+  },
+  "M12-0079": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 1463,
+    "xoa": 7,
+    "tu_that": 1522,
+    "cong_rong": 0.9842312746386334
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1139,
+    "xoa": 1388,
+    "tu_that": 1522,
+    "cong_rong": 0.7483574244415243
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 1334,
+    "xoa": 426,
+    "tu_that": 1522,
+    "cong_rong": 0.8994743758212878
+   }
+  },
+  "M12-0080": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 871,
+    "xoa": 5,
+    "tu_that": 921,
+    "cong_rong": 0.9717698154180239
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 560,
+    "xoa": 341,
+    "tu_that": 921,
+    "cong_rong": 0.6080347448425625
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 773,
+    "xoa": 329,
+    "tu_that": 921,
+    "cong_rong": 0.8653637350705755
+   }
+  },
+  "M12-0081": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 1539,
+    "xoa": 9,
+    "tu_that": 1598,
+    "cong_rong": 0.986232790988736
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1370,
+    "xoa": 1034,
+    "tu_that": 1598,
+    "cong_rong": 0.8573216520650814
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 1421,
+    "xoa": 162,
+    "tu_that": 1598,
+    "cong_rong": 0.9123904881101377
+   }
+  },
+  "M12-0082": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 487,
+    "xoa": 8,
+    "tu_that": 534,
+    "cong_rong": 0.9569288389513109
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 425,
+    "xoa": 508,
+    "tu_that": 534,
+    "cong_rong": 0.795880149812734
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 419,
+    "xoa": 260,
+    "tu_that": 534,
+    "cong_rong": 0.8295880149812734
+   }
+  },
+  "M12-0083": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 295,
+    "xoa": 6,
+    "tu_that": 356,
+    "cong_rong": 0.9297752808988764
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 139,
+    "xoa": 233,
+    "tu_that": 356,
+    "cong_rong": 0.3904494382022472
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 134,
+    "xoa": 138,
+    "tu_that": 356,
+    "cong_rong": 0.47752808988764045
+   }
+  },
+  "M12-0084": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 876,
+    "xoa": 6,
+    "tu_that": 933,
+    "cong_rong": 0.9732047159699893
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 727,
+    "xoa": 666,
+    "tu_that": 933,
+    "cong_rong": 0.7792068595927116
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 745,
+    "xoa": 400,
+    "tu_that": 933,
+    "cong_rong": 0.8327974276527331
+   }
+  },
+  "M12-0085": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 64,
+    "go_them": 1490,
+    "xoa": 10,
+    "tu_that": 1575,
+    "cong_rong": 0.9866666666666667
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1285,
+    "xoa": 342,
+    "tu_that": 1575,
+    "cong_rong": 0.8158730158730159
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 64,
+    "go_them": 1426,
+    "xoa": 358,
+    "tu_that": 1575,
+    "cong_rong": 0.946031746031746
+   }
+  },
+  "M12-0086": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 52,
+    "go_them": 1050,
+    "xoa": 7,
+    "tu_that": 1126,
+    "cong_rong": 0.9786856127886323
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 741,
+    "xoa": 658,
+    "tu_that": 1126,
+    "cong_rong": 0.6580817051509769
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 52,
+    "go_them": 925,
+    "xoa": 248,
+    "tu_that": 1126,
+    "cong_rong": 0.8676731793960923
+   }
+  },
+  "M12-0087": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 503,
+    "xoa": 7,
+    "tu_that": 562,
+    "cong_rong": 0.9572953736654805
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 388,
+    "xoa": 571,
+    "tu_that": 562,
+    "cong_rong": 0.6903914590747331
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 433,
+    "xoa": 465,
+    "tu_that": 562,
+    "cong_rong": 0.8327402135231317
+   }
+  },
+  "M12-0088": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 27,
+    "go_them": 689,
+    "xoa": 5,
+    "tu_that": 742,
+    "cong_rong": 0.9649595687331537
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 651,
+    "xoa": 360,
+    "tu_that": 742,
+    "cong_rong": 0.8773584905660378
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 27,
+    "go_them": 585,
+    "xoa": 250,
+    "tu_that": 742,
+    "cong_rong": 0.8247978436657682
+   }
+  },
+  "M12-0089": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 28,
+    "go_them": 1486,
+    "xoa": 7,
+    "tu_that": 1538,
+    "cong_rong": 0.9843953185955787
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1193,
+    "xoa": 2038,
+    "tu_that": 1538,
+    "cong_rong": 0.7756827048114434
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 28,
+    "go_them": 1434,
+    "xoa": 81,
+    "tu_that": 1538,
+    "cong_rong": 0.9505851755526658
+   }
+  },
+  "M12-0090": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 48,
+    "go_them": 940,
+    "xoa": 9,
+    "tu_that": 1010,
+    "cong_rong": 0.9782178217821782
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 778,
+    "xoa": 840,
+    "tu_that": 1010,
+    "cong_rong": 0.7702970297029703
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 48,
+    "go_them": 844,
+    "xoa": 584,
+    "tu_that": 1010,
+    "cong_rong": 0.8831683168316832
+   }
+  },
+  "M12-0091": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 24,
+    "go_them": 878,
+    "xoa": 7,
+    "tu_that": 926,
+    "cong_rong": 0.9740820734341252
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 734,
+    "xoa": 1454,
+    "tu_that": 926,
+    "cong_rong": 0.7926565874730022
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 24,
+    "go_them": 784,
+    "xoa": 468,
+    "tu_that": 926,
+    "cong_rong": 0.8725701943844493
+   }
+  },
+  "M12-0092": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 1018,
+    "xoa": 5,
+    "tu_that": 1076,
+    "cong_rong": 0.9758364312267658
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 407,
+    "xoa": 474,
+    "tu_that": 1076,
+    "cong_rong": 0.37825278810408924
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 866,
+    "xoa": 335,
+    "tu_that": 1076,
+    "cong_rong": 0.8345724907063197
+   }
+  },
+  "M12-0093": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 1599,
+    "xoa": 5,
+    "tu_that": 1658,
+    "cong_rong": 0.9843184559710495
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1460,
+    "xoa": 2025,
+    "tu_that": 1658,
+    "cong_rong": 0.8805790108564535
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 1491,
+    "xoa": 318,
+    "tu_that": 1658,
+    "cong_rong": 0.9191797346200241
+   }
+  },
+  "M12-0094": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 434,
+    "xoa": 7,
+    "tu_that": 495,
+    "cong_rong": 0.9515151515151515
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 306,
+    "xoa": 139,
+    "tu_that": 495,
+    "cong_rong": 0.6181818181818182
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 291,
+    "xoa": 148,
+    "tu_that": 495,
+    "cong_rong": 0.6626262626262627
+   }
+  },
+  "M12-0095": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 46,
+    "go_them": 648,
+    "xoa": 10,
+    "tu_that": 715,
+    "cong_rong": 0.9706293706293706
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 358,
+    "xoa": 1504,
+    "tu_that": 715,
+    "cong_rong": 0.5006993006993007
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 46,
+    "go_them": 580,
+    "xoa": 503,
+    "tu_that": 715,
+    "cong_rong": 0.8755244755244755
+   }
+  },
+  "M12-0097": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 1698,
+    "xoa": 11,
+    "tu_that": 1754,
+    "cong_rong": 0.9885974914481186
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1482,
+    "xoa": 731,
+    "tu_that": 1754,
+    "cong_rong": 0.8449258836944128
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 1561,
+    "xoa": 1017,
+    "tu_that": 1754,
+    "cong_rong": 0.9104903078677309
+   }
+  },
+  "M12-0098": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 23,
+    "go_them": 1046,
+    "xoa": 8,
+    "tu_that": 1092,
+    "cong_rong": 0.9789377289377289
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 571,
+    "xoa": 854,
+    "tu_that": 1092,
+    "cong_rong": 0.5228937728937729
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 23,
+    "go_them": 911,
+    "xoa": 542,
+    "tu_that": 1092,
+    "cong_rong": 0.8553113553113553
+   }
+  },
+  "M12-0099": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 52,
+    "go_them": 1497,
+    "xoa": 9,
+    "tu_that": 1571,
+    "cong_rong": 0.9859961807765755
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 555,
+    "xoa": 759,
+    "tu_that": 1571,
+    "cong_rong": 0.3532781667727562
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 52,
+    "go_them": 1229,
+    "xoa": 707,
+    "tu_that": 1571,
+    "cong_rong": 0.8154042011457671
+   }
+  },
+  "M12-0100": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 823,
+    "xoa": 9,
+    "tu_that": 882,
+    "cong_rong": 0.9750566893424036
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 440,
+    "xoa": 373,
+    "tu_that": 882,
+    "cong_rong": 0.4988662131519274
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 493,
+    "xoa": 66,
+    "tu_that": 882,
+    "cong_rong": 0.6009070294784581
+   }
+  },
+  "M12-0101": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 54,
+    "go_them": 888,
+    "xoa": 11,
+    "tu_that": 962,
+    "cong_rong": 0.9792099792099792
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 391,
+    "xoa": 392,
+    "tu_that": 962,
+    "cong_rong": 0.40644490644490644
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 54,
+    "go_them": 445,
+    "xoa": 187,
+    "tu_that": 962,
+    "cong_rong": 0.5187110187110187
+   }
+  },
+  "M12-0102": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 25,
+    "go_them": 1090,
+    "xoa": 13,
+    "tu_that": 1133,
+    "cong_rong": 0.9841129744042365
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 413,
+    "xoa": 679,
+    "tu_that": 1133,
+    "cong_rong": 0.3645189761694616
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 25,
+    "go_them": 853,
+    "xoa": 448,
+    "tu_that": 1133,
+    "cong_rong": 0.7749338040600177
+   }
+  },
+  "M12-0103": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 46,
+    "go_them": 959,
+    "xoa": 8,
+    "tu_that": 1028,
+    "cong_rong": 0.9776264591439688
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 585,
+    "xoa": 447,
+    "tu_that": 1028,
+    "cong_rong": 0.5690661478599222
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 46,
+    "go_them": 549,
+    "xoa": 144,
+    "tu_that": 1028,
+    "cong_rong": 0.5787937743190662
+   }
+  },
+  "M12-0104": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 39,
+    "go_them": 1167,
+    "xoa": 8,
+    "tu_that": 1229,
+    "cong_rong": 0.9812855980471928
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 562,
+    "xoa": 1062,
+    "tu_that": 1229,
+    "cong_rong": 0.45728234336859236
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 39,
+    "go_them": 842,
+    "xoa": 294,
+    "tu_that": 1229,
+    "cong_rong": 0.7168429617575265
+   }
+  },
+  "M12-0105": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 52,
+    "go_them": 1176,
+    "xoa": 9,
+    "tu_that": 1250,
+    "cong_rong": 0.9824
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 388,
+    "xoa": 351,
+    "tu_that": 1250,
+    "cong_rong": 0.3104
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 52,
+    "go_them": 906,
+    "xoa": 712,
+    "tu_that": 1250,
+    "cong_rong": 0.7664
+   }
+  },
+  "M12-0106": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 44,
+    "go_them": 1342,
+    "xoa": 10,
+    "tu_that": 1407,
+    "cong_rong": 0.9850746268656716
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1068,
+    "xoa": 524,
+    "tu_that": 1407,
+    "cong_rong": 0.7590618336886994
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 44,
+    "go_them": 1166,
+    "xoa": 986,
+    "tu_that": 1407,
+    "cong_rong": 0.8599857853589197
+   }
+  },
+  "M12-0107": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 43,
+    "go_them": 1464,
+    "xoa": 8,
+    "tu_that": 1530,
+    "cong_rong": 0.984967320261438
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 939,
+    "xoa": 436,
+    "tu_that": 1530,
+    "cong_rong": 0.6137254901960785
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 43,
+    "go_them": 1238,
+    "xoa": 452,
+    "tu_that": 1530,
+    "cong_rong": 0.8372549019607843
+   }
+  },
+  "M12-0108": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 1708,
+    "xoa": 10,
+    "tu_that": 1762,
+    "cong_rong": 0.9880817253121453
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1599,
+    "xoa": 1037,
+    "tu_that": 1762,
+    "cong_rong": 0.9074914869466515
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 1597,
+    "xoa": 314,
+    "tu_that": 1762,
+    "cong_rong": 0.9250851305334846
+   }
+  },
+  "M12-0109": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 67,
+    "go_them": 603,
+    "xoa": 11,
+    "tu_that": 690,
+    "cong_rong": 0.9710144927536232
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 485,
+    "xoa": 379,
+    "tu_that": 690,
+    "cong_rong": 0.7028985507246377
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 67,
+    "go_them": 510,
+    "xoa": 405,
+    "tu_that": 690,
+    "cong_rong": 0.836231884057971
+   }
+  },
+  "M12-0110": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 41,
+    "go_them": 1051,
+    "xoa": 8,
+    "tu_that": 1115,
+    "cong_rong": 0.979372197309417
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 919,
+    "xoa": 1376,
+    "tu_that": 1115,
+    "cong_rong": 0.8242152466367713
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 41,
+    "go_them": 894,
+    "xoa": 599,
+    "tu_that": 1115,
+    "cong_rong": 0.8385650224215246
+   }
+  },
+  "M12-0111": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 698,
+    "xoa": 9,
+    "tu_that": 755,
+    "cong_rong": 0.9708609271523179
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 601,
+    "xoa": 607,
+    "tu_that": 755,
+    "cong_rong": 0.7960264900662252
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 568,
+    "xoa": 243,
+    "tu_that": 755,
+    "cong_rong": 0.7986754966887417
+   }
+  },
+  "M12-0112": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 51,
+    "go_them": 849,
+    "xoa": 10,
+    "tu_that": 921,
+    "cong_rong": 0.9771986970684039
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 654,
+    "xoa": 391,
+    "tu_that": 921,
+    "cong_rong": 0.7100977198697068
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 51,
+    "go_them": 722,
+    "xoa": 264,
+    "tu_that": 921,
+    "cong_rong": 0.8393051031487514
+   }
+  },
+  "M12-0113": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 43,
+    "go_them": 903,
+    "xoa": 8,
+    "tu_that": 969,
+    "cong_rong": 0.9762641898864809
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 771,
+    "xoa": 1528,
+    "tu_that": 969,
+    "cong_rong": 0.7956656346749226
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 43,
+    "go_them": 783,
+    "xoa": 181,
+    "tu_that": 969,
+    "cong_rong": 0.8524251805985552
+   }
+  },
+  "M12-0114": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 40,
+    "go_them": 1352,
+    "xoa": 13,
+    "tu_that": 1410,
+    "cong_rong": 0.9872340425531915
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1101,
+    "xoa": 1539,
+    "tu_that": 1410,
+    "cong_rong": 0.7808510638297872
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 40,
+    "go_them": 1228,
+    "xoa": 189,
+    "tu_that": 1410,
+    "cong_rong": 0.8992907801418439
+   }
+  },
+  "M12-0115": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 43,
+    "go_them": 1189,
+    "xoa": 10,
+    "tu_that": 1253,
+    "cong_rong": 0.9832402234636871
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1005,
+    "xoa": 1600,
+    "tu_that": 1253,
+    "cong_rong": 0.8020750199521149
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 43,
+    "go_them": 1081,
+    "xoa": 146,
+    "tu_that": 1253,
+    "cong_rong": 0.897047086991221
+   }
+  },
+  "M12-0116": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 47,
+    "go_them": 1689,
+    "xoa": 11,
+    "tu_that": 1756,
+    "cong_rong": 0.9886104783599089
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1379,
+    "xoa": 1249,
+    "tu_that": 1756,
+    "cong_rong": 0.7853075170842825
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 47,
+    "go_them": 1575,
+    "xoa": 536,
+    "tu_that": 1756,
+    "cong_rong": 0.9236902050113895
+   }
+  },
+  "M12-0117": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 40,
+    "go_them": 1284,
+    "xoa": 10,
+    "tu_that": 1345,
+    "cong_rong": 0.9843866171003718
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1079,
+    "xoa": 1510,
+    "tu_that": 1345,
+    "cong_rong": 0.8022304832713755
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 40,
+    "go_them": 1122,
+    "xoa": 313,
+    "tu_that": 1345,
+    "cong_rong": 0.8639405204460967
+   }
+  },
+  "M12-0118": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 44,
+    "go_them": 531,
+    "xoa": 9,
+    "tu_that": 597,
+    "cong_rong": 0.9631490787269682
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 453,
+    "xoa": 364,
+    "tu_that": 597,
+    "cong_rong": 0.7587939698492462
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 44,
+    "go_them": 382,
+    "xoa": 280,
+    "tu_that": 597,
+    "cong_rong": 0.7135678391959799
+   }
+  },
+  "M12-0119": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 1060,
+    "xoa": 10,
+    "tu_that": 1117,
+    "cong_rong": 0.981199641897941
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 722,
+    "xoa": 1368,
+    "tu_that": 1117,
+    "cong_rong": 0.6463742166517458
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 901,
+    "xoa": 227,
+    "tu_that": 1117,
+    "cong_rong": 0.8388540734109221
+   }
+  },
+  "M12-0120": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 31,
+    "go_them": 1738,
+    "xoa": 8,
+    "tu_that": 1792,
+    "cong_rong": 0.9871651785714286
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1428,
+    "xoa": 1399,
+    "tu_that": 1792,
+    "cong_rong": 0.796875
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 31,
+    "go_them": 1606,
+    "xoa": 196,
+    "tu_that": 1792,
+    "cong_rong": 0.9135044642857143
+   }
+  },
+  "M12-0121": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 786,
+    "xoa": 10,
+    "tu_that": 843,
+    "cong_rong": 0.9750889679715302
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 643,
+    "xoa": 1652,
+    "tu_that": 843,
+    "cong_rong": 0.7627520759193357
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 655,
+    "xoa": 419,
+    "tu_that": 843,
+    "cong_rong": 0.8196915776986952
+   }
+  },
+  "M12-0122": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 46,
+    "go_them": 1351,
+    "xoa": 10,
+    "tu_that": 1418,
+    "cong_rong": 0.9851904090267983
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1204,
+    "xoa": 1492,
+    "tu_that": 1418,
+    "cong_rong": 0.849083215796897
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 46,
+    "go_them": 1197,
+    "xoa": 229,
+    "tu_that": 1418,
+    "cong_rong": 0.8765867418899859
+   }
+  },
+  "M12-0123": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 649,
+    "xoa": 11,
+    "tu_that": 706,
+    "cong_rong": 0.9716713881019831
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 569,
+    "xoa": 1051,
+    "tu_that": 706,
+    "cong_rong": 0.8059490084985835
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 538,
+    "xoa": 210,
+    "tu_that": 706,
+    "cong_rong": 0.8144475920679887
+   }
+  },
+  "M12-0124": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 34,
+    "go_them": 1152,
+    "xoa": 10,
+    "tu_that": 1207,
+    "cong_rong": 0.9826014913007457
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1032,
+    "xoa": 586,
+    "tu_that": 1207,
+    "cong_rong": 0.8550124275062138
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 34,
+    "go_them": 965,
+    "xoa": 246,
+    "tu_that": 1207,
+    "cong_rong": 0.827671913835957
+   }
+  },
+  "M12-0125": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 59,
+    "go_them": 1868,
+    "xoa": 11,
+    "tu_that": 1947,
+    "cong_rong": 0.9897277863379559
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1773,
+    "xoa": 1257,
+    "tu_that": 1947,
+    "cong_rong": 0.9106317411402157
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 59,
+    "go_them": 1730,
+    "xoa": 225,
+    "tu_that": 1947,
+    "cong_rong": 0.9188495120698511
+   }
+  },
+  "M12-0126": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 60,
+    "go_them": 1614,
+    "xoa": 10,
+    "tu_that": 1695,
+    "cong_rong": 0.9876106194690265
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1077,
+    "xoa": 783,
+    "tu_that": 1695,
+    "cong_rong": 0.6353982300884956
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 60,
+    "go_them": 1472,
+    "xoa": 371,
+    "tu_that": 1695,
+    "cong_rong": 0.9038348082595871
+   }
+  },
+  "M12-0127": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 63,
+    "go_them": 1485,
+    "xoa": 8,
+    "tu_that": 1571,
+    "cong_rong": 0.9853596435391471
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1323,
+    "xoa": 1183,
+    "tu_that": 1571,
+    "cong_rong": 0.8421387651177594
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 63,
+    "go_them": 1356,
+    "xoa": 681,
+    "tu_that": 1571,
+    "cong_rong": 0.9032463399108848
+   }
+  },
+  "M12-0129": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 39,
+    "go_them": 422,
+    "xoa": 9,
+    "tu_that": 483,
+    "cong_rong": 0.9544513457556936
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 330,
+    "xoa": 1188,
+    "tu_that": 483,
+    "cong_rong": 0.6832298136645962
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 39,
+    "go_them": 287,
+    "xoa": 135,
+    "tu_that": 483,
+    "cong_rong": 0.6749482401656315
+   }
+  },
+  "M12-0130": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 42,
+    "go_them": 1394,
+    "xoa": 10,
+    "tu_that": 1457,
+    "cong_rong": 0.9855868222374743
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1217,
+    "xoa": 726,
+    "tu_that": 1457,
+    "cong_rong": 0.8352779684282773
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 42,
+    "go_them": 1308,
+    "xoa": 503,
+    "tu_that": 1457,
+    "cong_rong": 0.9265614275909403
+   }
+  },
+  "M12-0131": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 36,
+    "go_them": 531,
+    "xoa": 11,
+    "tu_that": 587,
+    "cong_rong": 0.9659284497444633
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 411,
+    "xoa": 284,
+    "tu_that": 587,
+    "cong_rong": 0.7001703577512777
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 36,
+    "go_them": 437,
+    "xoa": 306,
+    "tu_that": 587,
+    "cong_rong": 0.8057921635434412
+   }
+  },
+  "M12-0132": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 43,
+    "go_them": 458,
+    "xoa": 8,
+    "tu_that": 524,
+    "cong_rong": 0.9561068702290076
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 339,
+    "xoa": 264,
+    "tu_that": 524,
+    "cong_rong": 0.6469465648854962
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 43,
+    "go_them": 292,
+    "xoa": 160,
+    "tu_that": 524,
+    "cong_rong": 0.6393129770992366
+   }
+  },
+  "M12-0133": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 34,
+    "go_them": 1376,
+    "xoa": 9,
+    "tu_that": 1432,
+    "cong_rong": 0.9846368715083799
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1186,
+    "xoa": 513,
+    "tu_that": 1432,
+    "cong_rong": 0.8282122905027933
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 34,
+    "go_them": 1241,
+    "xoa": 436,
+    "tu_that": 1432,
+    "cong_rong": 0.8903631284916201
+   }
+  },
+  "M12-0134": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 1069,
+    "xoa": 20,
+    "tu_that": 1112,
+    "cong_rong": 0.9901079136690647
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 607,
+    "xoa": 553,
+    "tu_that": 1112,
+    "cong_rong": 0.545863309352518
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 1013,
+    "xoa": 448,
+    "tu_that": 1112,
+    "cong_rong": 0.939748201438849
+   }
+  },
+  "M12-0135": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 47,
+    "go_them": 690,
+    "xoa": 9,
+    "tu_that": 759,
+    "cong_rong": 0.9710144927536232
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 557,
+    "xoa": 184,
+    "tu_that": 759,
+    "cong_rong": 0.7338603425559947
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 47,
+    "go_them": 509,
+    "xoa": 230,
+    "tu_that": 759,
+    "cong_rong": 0.7325428194993412
+   }
+  },
+  "M12-0136": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 38,
+    "go_them": 913,
+    "xoa": 15,
+    "tu_that": 967,
+    "cong_rong": 0.983453981385729
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 565,
+    "xoa": 656,
+    "tu_that": 967,
+    "cong_rong": 0.5842812823164426
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 38,
+    "go_them": 861,
+    "xoa": 1127,
+    "tu_that": 967,
+    "cong_rong": 0.9296794208893485
+   }
+  },
+  "M12-0137": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 816,
+    "xoa": 8,
+    "tu_that": 872,
+    "cong_rong": 0.9736238532110092
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 681,
+    "xoa": 1311,
+    "tu_that": 872,
+    "cong_rong": 0.7809633027522935
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 684,
+    "xoa": 219,
+    "tu_that": 872,
+    "cong_rong": 0.8222477064220184
+   }
+  },
+  "M12-0138": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 1137,
+    "xoa": 9,
+    "tu_that": 1196,
+    "cong_rong": 0.9816053511705686
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1022,
+    "xoa": 1400,
+    "tu_that": 1196,
+    "cong_rong": 0.8545150501672241
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 1016,
+    "xoa": 221,
+    "tu_that": 1196,
+    "cong_rong": 0.8804347826086957
+   }
+  },
+  "M12-0139": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 40,
+    "go_them": 821,
+    "xoa": 9,
+    "tu_that": 883,
+    "cong_rong": 0.9750849377123443
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 681,
+    "xoa": 207,
+    "tu_that": 883,
+    "cong_rong": 0.7712344280860702
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 40,
+    "go_them": 620,
+    "xoa": 602,
+    "tu_that": 883,
+    "cong_rong": 0.7474518686296716
+   }
+  },
+  "M12-0140": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 42,
+    "go_them": 1478,
+    "xoa": 10,
+    "tu_that": 1541,
+    "cong_rong": 0.9863724853990915
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1174,
+    "xoa": 966,
+    "tu_that": 1541,
+    "cong_rong": 0.7618429591174561
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 42,
+    "go_them": 1331,
+    "xoa": 529,
+    "tu_that": 1541,
+    "cong_rong": 0.890979883192732
+   }
+  },
+  "M12-0141": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 35,
+    "go_them": 1333,
+    "xoa": 9,
+    "tu_that": 1390,
+    "cong_rong": 0.9841726618705036
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 971,
+    "xoa": 901,
+    "tu_that": 1390,
+    "cong_rong": 0.6985611510791367
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 35,
+    "go_them": 1137,
+    "xoa": 997,
+    "tu_that": 1390,
+    "cong_rong": 0.8431654676258993
+   }
+  },
+  "M12-0143": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 37,
+    "go_them": 1420,
+    "xoa": 10,
+    "tu_that": 1478,
+    "cong_rong": 0.9857916102841678
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1012,
+    "xoa": 1010,
+    "tu_that": 1478,
+    "cong_rong": 0.6847090663058186
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 37,
+    "go_them": 1296,
+    "xoa": 806,
+    "tu_that": 1478,
+    "cong_rong": 0.9018944519621109
+   }
+  },
+  "M12-0144": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 815,
+    "xoa": 9,
+    "tu_that": 870,
+    "cong_rong": 0.9747126436781609
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 650,
+    "xoa": 622,
+    "tu_that": 870,
+    "cong_rong": 0.7471264367816092
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 672,
+    "xoa": 630,
+    "tu_that": 870,
+    "cong_rong": 0.8103448275862069
+   }
+  },
+  "M12-0145": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 928,
+    "xoa": 10,
+    "tu_that": 982,
+    "cong_rong": 0.9786150712830958
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 611,
+    "xoa": 830,
+    "tu_that": 982,
+    "cong_rong": 0.6221995926680245
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 849,
+    "xoa": 127,
+    "tu_that": 982,
+    "cong_rong": 0.8981670061099797
+   }
+  },
+  "M12-0146": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 65,
+    "go_them": 1258,
+    "xoa": 9,
+    "tu_that": 1345,
+    "cong_rong": 0.9836431226765799
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1118,
+    "xoa": 1059,
+    "tu_that": 1345,
+    "cong_rong": 0.8312267657992565
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 65,
+    "go_them": 1053,
+    "xoa": 234,
+    "tu_that": 1345,
+    "cong_rong": 0.8312267657992565
+   }
+  },
+  "M12-0147": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 62,
+    "go_them": 1432,
+    "xoa": 10,
+    "tu_that": 1515,
+    "cong_rong": 0.9861386138613861
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 921,
+    "xoa": 724,
+    "tu_that": 1515,
+    "cong_rong": 0.6079207920792079
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 62,
+    "go_them": 1288,
+    "xoa": 232,
+    "tu_that": 1515,
+    "cong_rong": 0.8910891089108911
+   }
+  },
+  "M12-0148": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 32,
+    "go_them": 1533,
+    "xoa": 10,
+    "tu_that": 1586,
+    "cong_rong": 0.9867591424968474
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1323,
+    "xoa": 1152,
+    "tu_that": 1586,
+    "cong_rong": 0.8341740226986128
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 32,
+    "go_them": 1442,
+    "xoa": 250,
+    "tu_that": 1586,
+    "cong_rong": 0.9293820933165196
+   }
+  },
+  "M12-0149": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 64,
+    "go_them": 1376,
+    "xoa": 11,
+    "tu_that": 1460,
+    "cong_rong": 0.9863013698630136
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 960,
+    "xoa": 818,
+    "tu_that": 1460,
+    "cong_rong": 0.6575342465753424
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 64,
+    "go_them": 1196,
+    "xoa": 216,
+    "tu_that": 1460,
+    "cong_rong": 0.863013698630137
+   }
+  },
+  "M12-0150": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 33,
+    "go_them": 733,
+    "xoa": 11,
+    "tu_that": 786,
+    "cong_rong": 0.9745547073791349
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 501,
+    "xoa": 916,
+    "tu_that": 786,
+    "cong_rong": 0.6374045801526718
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 33,
+    "go_them": 587,
+    "xoa": 463,
+    "tu_that": 786,
+    "cong_rong": 0.7888040712468194
+   }
+  },
+  "M12-0151": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 47,
+    "go_them": 1603,
+    "xoa": 8,
+    "tu_that": 1673,
+    "cong_rong": 0.986252241482367
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 1263,
+    "xoa": 1197,
+    "tu_that": 1673,
+    "cong_rong": 0.7549312612074118
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 47,
+    "go_them": 1508,
+    "xoa": 153,
+    "tu_that": 1673,
+    "cong_rong": 0.9294680215182307
+   }
+  },
+  "M12-0152": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 97,
+    "go_them": 643,
+    "xoa": 7,
+    "tu_that": 764,
+    "cong_rong": 0.9685863874345549
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 569,
+    "xoa": 1363,
+    "tu_that": 764,
+    "cong_rong": 0.7447643979057592
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 97,
+    "go_them": 410,
+    "xoa": 163,
+    "tu_that": 764,
+    "cong_rong": 0.6636125654450262
+   }
+  },
+  "M12-0153": {
+   "dán khuôn (không mô hình)": {
+    "go_dau_vao": 54,
+    "go_them": 1087,
+    "xoa": 8,
+    "tu_that": 1164,
+    "cong_rong": 0.9802405498281787
+   },
+   "văn bản cũ gần nhất": {
+    "go_dau_vao": 0,
+    "go_them": 801,
+    "xoa": 3082,
+    "tu_that": 1164,
+    "cong_rong": 0.6881443298969072
+   },
+   "p21_v6_m11.jsonl": {
+    "go_dau_vao": 54,
+    "go_them": 909,
+    "xoa": 333,
+    "tu_that": 1164,
+    "cong_rong": 0.8273195876288659
+   }
+  }
+ }
+}

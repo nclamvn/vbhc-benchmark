@@ -1,0 +1,82 @@
+{
+ "ghi_chu": "Ánh xạ vai bộ nhãn (docs/bo_nhan/luoc_do.md, theo ô NĐ 30) -> vai vb.js, chép đúng bảng trong luoc_do.md. Chỉ dùng lúc đối chiếu. Tên vai vb.js là tên sau khi doi_chieu.js làm phẳng cây VB.dung: phần đầu 'dau.qh|dau.tn|dau.cq|dau.so|dau.dd', 'vv', 'khan', khối thân theo b.vai, mục Kính gửi 'kinh_gui.muc', dòng điện 'dien' và mục 'dien.muc', phần cuối 'nn_tieu|nn|nn_o12|ky|hoTen', phụ lục 'pl_tieu|doan'. Cập nhật theo luoc_do.md bổ sung vai dien/dien_muc (công điện).",
+ "anh_xa": {
+  "quoc_hieu": [
+   "dau.qh"
+  ],
+  "tieu_ngu": [
+   "dau.tn"
+  ],
+  "co_quan": [
+   "dau.cq"
+  ],
+  "so_ky_hieu": [
+   "dau.so"
+  ],
+  "dia_danh_ngay": [
+   "dau.dd"
+  ],
+  "ten_loai": [
+   "ten_loai"
+  ],
+  "trich_yeu": [
+   "trich_yeu"
+  ],
+  "vv": [
+   "vv"
+  ],
+  "do_khan": [
+   "khan"
+  ],
+  "kinh_gui": [
+   "kinh_gui"
+  ],
+  "kinh_gui_muc": [
+   "kinh_gui.muc"
+  ],
+  "chu_the": [
+   "chu_the"
+  ],
+  "dien": [
+   "dien"
+  ],
+  "dien_muc": [
+   "dien.muc"
+  ],
+  "can_cu": [
+   "can_cu"
+  ],
+  "menh_lenh": [
+   "menh_lenh"
+  ],
+  "dieu": [
+   "dieu"
+  ],
+  "muc": [
+   "muc",
+   "muc_la_ma"
+  ],
+  "doan": [
+   "doan"
+  ],
+  "nn_tieu": [
+   "nn_tieu"
+  ],
+  "nn": [
+   "nn"
+  ],
+  "o12": [
+   "nn_o12"
+  ],
+  "ky_chuc_vu": [
+   "ky"
+  ],
+  "ky_ho_ten": [
+   "hoTen"
+  ],
+  "pl_tieu": [
+   "pl_tieu"
+  ],
+  "khac": []
+ }
+}

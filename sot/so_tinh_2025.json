@@ -1,0 +1,18 @@
+{
+ "mo_ta": "Tên cơ quan cấp tỉnh không còn sau sắp xếp bộ máy 2025, dùng để gắn cờ trong Bàn soạn thảo (QĐ-28). Cờ chỉ nói tên này không còn từ ngày hiệu lực; cơ quan kế thừa ghi 'thường là' vì từng tỉnh có quyết định riêng, người soạn phải tra lại.",
+ "nguon": [
+  {"van_ban": "Nghị định 45/2025/NĐ-CP ngày 28/02/2025, hiệu lực 01/03/2025", "url": "https://luatminhkhue.vn/van-ban/nghi-dinh-45-2025-nd-cp.aspx"},
+  {"van_ban": "Nghị định 150/2025/NĐ-CP, hiệu lực 16/06/2025, thay Nghị định 45/2025/NĐ-CP", "url": "https://luatvietnam.vn/linh-vuc-khac/7-diem-dang-chu-y-tai-nghi-dinh-150-2025-nd-cp-ve-to-chuc-so-phong-cap-tinh-cap-xa-883-102553-article.html"},
+  {"van_ban": "Quyết định 1376/QĐ-CT của Cục Thuế, hiệu lực 01/07/2025: 34 Thuế tỉnh, thành phố", "url": "https://luatvietnam.vn/thue/quyet-dinh-1376-qd-ct-2025-quy-dinh-chuc-nang-nhiem-vu-quyen-han-va-co-cau-to-chuc-cua-thue-tinh-thanh-pho-404310-d1.html"}
+ ],
+ "ban_ghi": [
+  {"ten": ["Sở Kế hoạch và Đầu tư", "Sở KH&ĐT", "Sở KHĐT"], "den": "2025-02-28", "thuong_la": "Sở Tài chính", "can_cu": "Nghị định 45/2025/NĐ-CP"},
+  {"ten": ["Sở Giao thông vận tải", "Sở GTVT"], "den": "2025-02-28", "thuong_la": "Sở Xây dựng", "can_cu": "Nghị định 45/2025/NĐ-CP"},
+  {"ten": ["Sở Tài nguyên và Môi trường", "Sở TN&MT", "Sở TNMT"], "den": "2025-02-28", "thuong_la": "Sở Nông nghiệp và Môi trường", "can_cu": "Nghị định 45/2025/NĐ-CP"},
+  {"ten": ["Sở Nông nghiệp và Phát triển nông thôn", "Sở NN&PTNT", "Sở NNPTNT"], "den": "2025-02-28", "thuong_la": "Sở Nông nghiệp và Môi trường", "can_cu": "Nghị định 45/2025/NĐ-CP"},
+  {"ten": ["Sở Thông tin và Truyền thông", "Sở TT&TT", "Sở TTTT"], "den": "2025-02-28", "thuong_la": "Sở Khoa học và Công nghệ", "can_cu": "Nghị định 45/2025/NĐ-CP"},
+  {"ten": ["Sở Lao động - Thương binh và Xã hội", "Sở Lao động, Thương binh và Xã hội", "Sở LĐTBXH", "Sở LĐ-TB&XH"], "den": "2025-02-28", "thuong_la": "Sở Nội vụ", "can_cu": "Nghị định 45/2025/NĐ-CP"},
+  {"ten": ["Cục Thuế tỉnh", "Cục Thuế thành phố"], "den": "2025-02-28", "thuong_la": "Thuế tỉnh, thành phố (từ 01/07/2025)", "can_cu": "Quyết định 1376/QĐ-CT"}
+ ],
+ "thanh_pho_truc_thuoc_tw": ["Hà Nội", "Hồ Chí Minh", "Hải Phòng", "Đà Nẵng", "Cần Thơ", "Huế"]
+}

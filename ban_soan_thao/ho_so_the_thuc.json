@@ -1,0 +1,18 @@
+{
+  "ma": "nd30-2020",
+  "can_cu": "Nghị định 30/2020/NĐ-CP, Phụ lục I",
+  "kiem_hieu_luc": "2026-12-10",
+  "ket_qua_kiem": "Còn hiệu lực; chưa có nghị định sửa đổi hay dự thảo công khai. Bộ Nội vụ mới nêu ý định sửa (3/2026).",
+  "kiem_lai_sau_ngay": 92,
+  "nguon_kiem": [
+    "https://vanban.vcci.com.vn/hm_content/uploads/van-ban/ND_30-2020-ND-CP_Phu_luc.pdf",
+    "https://hieuluat.vn/hanh-chinh/nghi-dinh-30-2020-nd-cp-chinh-phu-2c3dc.html"
+  ],
+  "khong_ap_dung": ["văn bản của Đảng (Hướng dẫn 05-HD/VPTW ngày 27/5/2026)", "văn bản quy phạm pháp luật (Nghị định 78/2025/NĐ-CP, sửa bởi 187/2025/NĐ-CP)"],
+  "kinh_gui": {
+    "mot_noi": "Kính gửi và tên nơi nhận cùng một dòng",
+    "nhieu_noi": "xuống dòng; mỗi nơi một dòng có gạch đầu dòng; các gạch thẳng hàng ngay sau dấu hai chấm; dòng tràn thẳng với gạch; cả khối canh giữa vùng chữ, cách lề trái ít nhất 1 cm",
+    "can_cu": "PL I, Phần I, mục II.9.d (ô 9a); khảo sát 16 công văn 2026: 15/16 xuống dòng",
+    "nguon_quyet": "docs/hoi_dong_ui/H_A_phap_ly.md"
+  }
+}

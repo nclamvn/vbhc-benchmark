@@ -1,0 +1,20 @@
+Máy không thấy lỗi
+Vẫn cần người đọc lại trước khi ký. Máy viết trong 1,2 giây.
+0
+cờ
+1
+viện dẫn đúng
+2
+người tự soát
+LƯU Ý
+
+Văn bản từ năm 2026: trên 20 văn bản năm 2026 mà mô hình chưa từng học, chỉ 65% bản nháp sạch lỗi, phần lớn sai tên cơ quan hoặc địa danh theo thời điểm. Soát kỹ tên người, tên cơ quan.
+
+VIỆN DẪN ĐÃ ĐỐI CHIẾU ĐÚNG
+số, ngày, trích yếu
+3/2025/TT-VPCP
+VIỆN DẪN MÁY KHÔNG KIỂM ĐƯỢC
+người tự soát
+92/2017/NĐ-CP2/2017/TT-VPCP
+CĂN CỨ MÁY ĐÃ ĐƯA
+3/8 có trong bản nháp

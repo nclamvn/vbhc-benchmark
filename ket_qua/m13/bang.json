@@ -1,0 +1,566 @@
+{
+ "so_viec": 30,
+ "thieu_trung_vi": {
+  "khong": 0.7864,
+  "co": 0.7331
+ },
+ "hieu_trung_vi": -0.0309,
+ "co_tot_hon": "21/30",
+ "tu_them_trung_vi": {
+  "khong": 1.0,
+  "co": 0.0
+ },
+ "chua_xong": {
+  "khong": 8,
+  "co": 6
+ },
+ "cong": {
+  "1_thieu_giam": false,
+  "2_khong_bia_them": true,
+  "3_khong_cut_them": true
+ },
+ "ket_luan": "KHÔNG ĐẠT",
+ "tung_viec": [
+  {
+   "id": "M12-0030",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.6553,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 240
+   },
+   "co": {
+    "thieu": 0.6587,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 232
+   }
+  },
+  {
+   "id": "M12-0048",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.6014,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 257
+   },
+   "co": {
+    "thieu": 0.5608,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 223
+   }
+  },
+  {
+   "id": "M12-0016",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.5067,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "2",
+    "so_tu": 250
+   },
+   "co": {
+    "thieu": 0.4027,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 376
+   }
+  },
+  {
+   "id": "M12-0040",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.7588,
+    "tu_them": 2,
+    "chua_xong": false,
+    "bo_sot": "7",
+    "so_tu": 246
+   },
+   "co": {
+    "thieu": 0.7292,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "6",
+    "so_tu": 420
+   }
+  },
+  {
+   "id": "M12-0014",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.587,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "4",
+    "so_tu": 279
+   },
+   "co": {
+    "thieu": 0.3949,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "2",
+    "so_tu": 283
+   }
+  },
+  {
+   "id": "M12-0046",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.5127,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "4",
+    "so_tu": 412
+   },
+   "co": {
+    "thieu": 0.6019,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 297
+   }
+  },
+  {
+   "id": "M12-0143",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.8769,
+    "tu_them": 2,
+    "chua_xong": false,
+    "bo_sot": "5",
+    "so_tu": 988
+   },
+   "co": {
+    "thieu": 0.8829,
+    "tu_them": 0,
+    "chua_xong": true,
+    "bo_sot": "3",
+    "so_tu": 352
+   }
+  },
+  {
+   "id": "M12-0115",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.8627,
+    "tu_them": 0,
+    "chua_xong": true,
+    "bo_sot": "3",
+    "so_tu": 318
+   },
+   "co": {
+    "thieu": 0.8061,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "1",
+    "so_tu": 612
+   }
+  },
+  {
+   "id": "M12-0137",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.7844,
+    "tu_them": 2,
+    "chua_xong": false,
+    "bo_sot": "12",
+    "so_tu": 407
+   },
+   "co": {
+    "thieu": 0.7557,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "11",
+    "so_tu": 530
+   }
+  },
+  {
+   "id": "M12-0112",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.7839,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "1",
+    "so_tu": 463
+   },
+   "co": {
+    "thieu": 0.7438,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 500
+   }
+  },
+  {
+   "id": "M12-0141",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.818,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "2",
+    "so_tu": 1250
+   },
+   "co": {
+    "thieu": 0.7971,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 630
+   }
+  },
+  {
+   "id": "M12-0120",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.8962,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 382
+   },
+   "co": {
+    "thieu": 0.8544,
+    "tu_them": 2,
+    "chua_xong": true,
+    "bo_sot": "0",
+    "so_tu": 473
+   }
+  },
+  {
+   "id": "M12-0078",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.8415,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "4",
+    "so_tu": 461
+   },
+   "co": {
+    "thieu": 0.8523,
+    "tu_them": 0,
+    "chua_xong": true,
+    "bo_sot": "4",
+    "so_tu": 289
+   }
+  },
+  {
+   "id": "M12-0073",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.8961,
+    "tu_them": 0,
+    "chua_xong": true,
+    "bo_sot": "2",
+    "so_tu": 341
+   },
+   "co": {
+    "thieu": 0.7046,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 480
+   }
+  },
+  {
+   "id": "M12-0083",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.3764,
+    "tu_them": 2,
+    "chua_xong": false,
+    "bo_sot": "2",
+    "so_tu": 360
+   },
+   "co": {
+    "thieu": 0.4157,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "1",
+    "so_tu": 327
+   }
+  },
+  {
+   "id": "M12-0079",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.8765,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "2",
+    "so_tu": 614
+   },
+   "co": {
+    "thieu": 0.9087,
+    "tu_them": 1,
+    "chua_xong": true,
+    "bo_sot": "0",
+    "so_tu": 562
+   }
+  },
+  {
+   "id": "M12-0077",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.8842,
+    "tu_them": 1,
+    "chua_xong": true,
+    "bo_sot": "3",
+    "so_tu": 547
+   },
+   "co": {
+    "thieu": 0.83,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "1",
+    "so_tu": 603
+   }
+  },
+  {
+   "id": "M12-0088",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.7884,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "5",
+    "so_tu": 407
+   },
+   "co": {
+    "thieu": 0.6199,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 417
+   }
+  },
+  {
+   "id": "M12-0103",
+   "loai": "Quyết định (cá biệt)",
+   "khong": {
+    "thieu": 0.534,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "6",
+    "so_tu": 623
+   },
+   "co": {
+    "thieu": 0.5516,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "4",
+    "so_tu": 741
+   }
+  },
+  {
+   "id": "M12-0106",
+   "loai": "Quyết định (cá biệt)",
+   "khong": {
+    "thieu": 0.8287,
+    "tu_them": 1,
+    "chua_xong": true,
+    "bo_sot": "10",
+    "so_tu": 1227
+   },
+   "co": {
+    "thieu": 0.737,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "9",
+    "so_tu": 650
+   }
+  },
+  {
+   "id": "M12-0100",
+   "loai": "Quyết định (cá biệt)",
+   "khong": {
+    "thieu": 0.559,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "4",
+    "so_tu": 455
+   },
+   "co": {
+    "thieu": 0.5329,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 1145
+   }
+  },
+  {
+   "id": "M12-0097",
+   "loai": "Quyết định (cá biệt)",
+   "khong": {
+    "thieu": 0.9098,
+    "tu_them": 1,
+    "chua_xong": true,
+    "bo_sot": "11",
+    "so_tu": 1187
+   },
+   "co": {
+    "thieu": 0.8659,
+    "tu_them": 2,
+    "chua_xong": true,
+    "bo_sot": "9",
+    "so_tu": 1269
+   }
+  },
+  {
+   "id": "M12-0098",
+   "loai": "Quyết định (cá biệt)",
+   "khong": {
+    "thieu": 0.8342,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "8",
+    "so_tu": 723
+   },
+   "co": {
+    "thieu": 0.7189,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "6",
+    "so_tu": 575
+   }
+  },
+  {
+   "id": "M12-0104",
+   "loai": "Quyết định (cá biệt)",
+   "khong": {
+    "thieu": 0.6851,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "6",
+    "so_tu": 681
+   },
+   "co": {
+    "thieu": 0.7152,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "5",
+    "so_tu": 816
+   }
+  },
+  {
+   "id": "M12-0026",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.4605,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "4",
+    "so_tu": 310
+   },
+   "co": {
+    "thieu": 0.4845,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 339
+   }
+  },
+  {
+   "id": "M12-0061",
+   "loai": "Công văn",
+   "khong": {
+    "thieu": 0.8413,
+    "tu_them": 2,
+    "chua_xong": true,
+    "bo_sot": "8",
+    "so_tu": 446
+   },
+   "co": {
+    "thieu": 0.7833,
+    "tu_them": 1,
+    "chua_xong": true,
+    "bo_sot": "5",
+    "so_tu": 482
+   }
+  },
+  {
+   "id": "M12-0111",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.7523,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "3",
+    "so_tu": 430
+   },
+   "co": {
+    "thieu": 0.6079,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "1",
+    "so_tu": 461
+   }
+  },
+  {
+   "id": "M12-0127",
+   "loai": "Thông báo",
+   "khong": {
+    "thieu": 0.8631,
+    "tu_them": 2,
+    "chua_xong": false,
+    "bo_sot": "13",
+    "so_tu": 896
+   },
+   "co": {
+    "thieu": 0.844,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "11",
+    "so_tu": 580
+   }
+  },
+  {
+   "id": "M12-0081",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.8892,
+    "tu_them": 1,
+    "chua_xong": true,
+    "bo_sot": "1",
+    "so_tu": 339
+   },
+   "co": {
+    "thieu": 0.888,
+    "tu_them": 0,
+    "chua_xong": false,
+    "bo_sot": "0",
+    "so_tu": 454
+   }
+  },
+  {
+   "id": "M12-0087",
+   "loai": "Công điện",
+   "khong": {
+    "thieu": 0.7705,
+    "tu_them": 0,
+    "chua_xong": true,
+    "bo_sot": "2",
+    "so_tu": 594
+   },
+   "co": {
+    "thieu": 0.7384,
+    "tu_them": 1,
+    "chua_xong": false,
+    "bo_sot": "1",
+    "so_tu": 501
+   }
+  }
+ ],
+ "nhan": "Ý chỉ đạo lấy từ hồ sơ việc do tác tử AI viết từ văn bản thật (K3 mô phỏng): số đo lạc quan hơn ghi chép của người thật."
+}

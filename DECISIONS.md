@@ -1,0 +1,1039 @@
+# Nhật ký quyết định
+
+Mỗi quyết định ghi ngày, người quyết, nội dung, lý do và điều kiện để xem lại. Quyết định mới không xoá quyết định cũ; nếu đổi, ghi một mục mới tham chiếu mục cũ.
+
+---
+
+## QĐ-01 · Sửa điều kiện số nguồn của cổng M0
+
+- **Ngày:** 21/11/2026
+- **Người quyết:** Claude, theo ủy quyền của Nguyễn Cảnh Lâm ("tất cả đều uỷ thác")
+- **Cũ:** ít nhất 10 nguồn hợp lệ.
+- **Mới:** ít nhất 4 nguồn hợp lệ, trong đó ít nhất 2 cổng cấp tỉnh có toàn văn.
+- **Lý do:** Điều kiện 10 nguồn nhằm bảo đảm khối lượng và độ đa dạng. Khối lượng đã vượt (6.282 văn bản so với mục tiêu 5.000). Phần lớn cổng tỉnh còn lại hoặc chặn truy cập tự động, hoặc tải nội dung bằng JavaScript, hoặc cấm thư mục tệp trong robots.txt. Cố đạt 10 sẽ tốn nhiều công mà không thêm loại văn bản mới.
+- **Trạng thái:** Đạt (Cổng TTĐT Chính phủ, Thái Nguyên, Hưng Yên có toàn văn; Quảng Trị chỉ có chỉ mục).
+- **Xem lại khi:** bản 2 của bộ dữ liệu, hoặc khi cần văn bản cấp xã.
+
+## QĐ-02 · Chốt 5 loại văn bản cho bản đầu
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Claude, theo ủy quyền
+- **Đề xuất cũ:** công văn, tờ trình, báo cáo, quyết định cá biệt, thông báo.
+- **Chốt:** công văn, thông báo, quyết định cá biệt, công điện, chỉ thị.
+- **Lý do:** Chọn theo dữ liệu thật. Toàn văn đang có: công văn 2.490, thông báo 1.352, quyết định cá biệt 1.054, công điện 529, chỉ thị 262. Tờ trình có 0 và báo cáo có 42, không đủ để dựng 60 tình huống chuẩn vàng mỗi loại. Cả 5 loại đã chốt đều có trong 29 loại văn bản hành chính của Nghị định 30/2020.
+- **Hệ quả:** Bộ chuẩn vàng M3 chia 300 tình huống thành 5 loại × 60. Tờ trình và báo cáo chuyển sang bản 2, kèm việc tìm nguồn riêng cho hai loại này.
+- **Xem lại khi:** có nguồn tờ trình, báo cáo đủ 300 văn bản mỗi loại.
+
+## QĐ-03 · Giữ họ tên người ký, che họ tên người dân
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Claude, theo ủy quyền
+- **Chốt:**
+  - Giữ họ tên cán bộ khi gắn với chức vụ công: người ký, người được giao nhiệm vụ, cán bộ được bổ nhiệm.
+  - Che họ tên, địa chỉ, số định danh, ngày sinh, email và số điện thoại của người dân.
+  - Loại hẳn văn bản mà trích yếu nêu một người dân cụ thể.
+- **Lý do:**
+  - Họ tên và chức vụ người ký là một thành phần thể thức bắt buộc theo Nghị định 30. Thay bằng chỗ giữ chỗ thì bộ đánh giá không kiểm được thành phần này.
+  - Đây là thông tin công vụ do chính cơ quan nhà nước công bố.
+  - Thông tin của người dân thì không có lý do công vụ nào để công bố lại, nên phải che theo Luật Bảo vệ dữ liệu cá nhân 2025.
+- **Rủi ro còn lại:** bộ phát hiện tên dựa trên mẫu "ông/bà/anh/chị + họ tên", nên có thể sót tên người dân viết không kèm danh xưng. Đã kiểm 100 mẫu bằng hai bộ dò độc lập, không thấy sót; người kiểm tay vẫn cần xác nhận.
+- **Xem lại khi:** có phản hồi từ cơ quan ban hành hoặc người được nêu tên.
+
+## QĐ-04 · Giấy phép
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Claude, theo ủy quyền
+- **Chốt:** mã nguồn theo Apache License 2.0 (`LICENSE`); dữ liệu do dự án tạo ra (chỉ mục, nhãn, kết quả đối chiếu, bộ chuẩn vàng) theo CC BY 4.0 (`LICENSE-DATA.md`).
+- **Lý do:** Văn bản gốc không thuộc đối tượng bảo hộ quyền tác giả (khoản 2 Điều 15 Luật Sở hữu trí tuệ), nhưng quy chế các cổng yêu cầu ghi nguồn. CC BY 4.0 buộc người dùng lại ghi công, khớp yêu cầu đó. Apache 2.0 cho phép dùng thương mại, có điều khoản về bằng sáng chế.
+
+## QĐ-05 · Dời điều kiện "hai người chấm nhận lời" sang cổng vào M3
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Claude, theo ủy quyền
+- **Chốt:** M0 đóng có điều kiện. Việc có hai người chấm trở thành điều kiện bắt buộc trước khi bắt đầu M3 (hạn: hết tuần 6).
+- **Lý do:** M1 (luật máy kiểm thể thức) và M2 (dữ liệu) không cần người chấm. Giữ điều kiện này ở M0 sẽ chặn hai mốc làm được ngay.
+- **Không giả lập:** không ghi nhận người chấm nào khi chưa có người thật nhận lời. Bộ hồ sơ mời (`docs/thu_moi_nguoi_cham.md`, `docs/mo_ta_cong_viec_nguoi_cham.md`, `docs/huong_dan_cham_v0.md`) đã sẵn sàng để gửi.
+
+## QĐ-06 · Vai trò: đầu mối và nhóm cộng sự
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm
+- **Chốt:**
+  - Nguyễn Cảnh Lâm là đầu mối: duyệt ở các cổng, chuyển việc giữa nhóm và Claude, ký nghiệm thu.
+  - Các việc cần người (chấm chuẩn vàng, kiểm tay thông tin cá nhân, xác nhận luật thể thức, chạy lại độc lập) do cộng sự của đầu mối đảm nhận.
+- **Thay cho:** bản QĐ-06 trước đó ghi nhầm Nguyễn Cảnh Lâm là người chấm 1.
+- **Nguyên tắc độc lập:**
+  1. Hai người chấm là hai cộng sự khác nhau, làm riêng.
+  2. Người chấm không tham gia viết luật thể thức hay dựng đáp án.
+  3. Chấm mù: bài không ghi nguồn sinh ra.
+  4. Đầu mối không chấm.
+- **Trạng thái cổng vào M3:** 0/2 người chấm được chỉ định đích danh.
+
+## QĐ-07 · Ba luật sửa sau lượt kiểm đầu tiên (bản v3)
+
+- **Ngày:** 21/11/2026 · **Đề xuất:** người kiểm (tệp `meta/Ket-qua-kiem-VBHC-v2.xlsx`, 17 nhận định; chưa ghi tên) · **Áp dụng:** Claude, theo ủy thác · **Trạng thái:** chờ đầu mối duyệt
+- **Chốt:**
+  1. Khử gần trùng chỉ loại khi hai văn bản vừa gần trùng nội dung vừa cùng số ký hiệu và cùng ngày. Văn bản định kỳ chung mẫu được giữ.
+  2. Văn bản có nhiều tệp đính kèm: lấy PDF có số trong tên trùng số ký hiệu; không có thì lấy PDF đầu tiên.
+  3. Thêm trường `so_ky_hieu_chuan`; trường `so_ky_hieu` giữ nguyên văn trang nguồn.
+- **Kết quả:** 6.294 văn bản giữ lại (v2: 6.282), 150 loại (v2: 162), 1 ô tranh chấp (v2: 2). Build digest `30c98055d74a2ebe`.
+- **Còn mở:** tn-84190 và tn-84111 chờ xác minh bản chính thức; số của 218224 ghi theo xác nhận của người kiểm; lượt kiểm tay 100 mẫu thông tin cá nhân (cổng M2) chưa làm.
+
+## QĐ-08 · Chuyên gia mô phỏng cho giai đoạn pilot
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm (yêu cầu tăng tốc pilot vì việc cần người đang là điểm nghẽn)
+- **Chốt:** trong pilot, Claude làm thay các việc cần người (kiểm thông tin cá nhân, xác nhận luật thể thức, chấm). Mọi kết quả ghi nhãn "chuyên gia mô phỏng (AI)", không ghi dưới tên người.
+- **Giới hạn phải ghi kèm khi công bố:**
+  1. Số liệu chấm mô phỏng không phải chuẩn vàng do người chấm; độ đồng thuận giữa hai lượt AI không thay được độ đồng thuận giữa hai người.
+  2. AI vừa dựng luật vừa chấm nên thiếu độc lập; lượt chấm chạy tách phiên, chấm mù.
+  3. Các cổng M2, M3 ghi "đạt ở mức pilot (mô phỏng)". Đạt chính thức cần người kiểm lại một phần mẫu.
+- **Liên quan:** nới QĐ-05 cho riêng pilot; QĐ-06 vẫn áp cho bản chính thức.
+
+## QĐ-09 · Bộ che và loại giấy phép (áp cho bản v4)
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm, theo đề xuất từ lượt kiểm mô phỏng
+- **Chốt:**
+  1. Không che tên cán bộ khi ngay sau tên là chức vụ hoặc văn bản là quyết định nhân sự (đúng QĐ-03).
+  2. Giữ văn bản vinh danh liệt sĩ (1636/QĐ-TTg).
+  3. Vá luật che: bắt cả mẫu "ông/bà" bị dấu phẩy, ngoặc kép chen trước tên.
+  4. Tên tắt người soạn thảo ở dòng "Lưu:" để nguyên.
+  5. Giấy phép (ký hiệu GP, GPMT...) là văn bản công khai, giữ trong bộ dữ liệu, tách thành loại "Giấy phép" theo chữ viết tắt trong ký hiệu. Loại này nằm ngoài năm loại của QĐ-02 nên không vào bộ đánh giá.
+
+## QĐ-10 · Mô hình cơ sở và cách chạy (M4–M5)
+
+- **Ngày:** 21/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm giao Claude quyết ở vai tổng công trình sư
+- **Máy:** MacBook Pro 16 inch, M1 Max, 32 GB. Chạy bằng MLX, mô hình lượng tử hóa 4-bit.
+- **Chốt:**
+  1. Ba mốc so sánh không tinh chỉnh: một mô hình mở đa ngữ cỡ 8 tỉ tham số (dự kiến Qwen3-8B), một mô hình cùng cỡ của hãng khác (dự kiến Gemma), một mô hình chuyên Đông Nam Á (dự kiến SeaLLMs). Tên bản cụ thể chốt lúc tải, theo bản mới nhất có sẵn cho MLX.
+  2. Một mô hình tinh chỉnh: QLoRA trên mô hình ở mục 1 có điểm tốt nhất, dùng tập huấn luyện của dự án.
+  3. Chia tập theo cụm mẫu: các văn bản gần trùng mẫu (trường gan_trung_mau_voi) phải nằm cùng một phía, để mô hình không được chấm trên mẫu đã học.
+  4. Ba nhiệm vụ: soạn văn bản từ yêu cầu; tìm lỗi thể thức; trích số, ngày, cơ quan, trích yếu.
+- **Điều kiện xin lùi:** nếu một lượt tinh chỉnh trên máy này quá 12 giờ, hoặc mô hình tinh chỉnh không hơn mốc không tinh chỉnh, báo đầu mối trước 28/11.
+
+## QĐ-11 · Chạy M4–M5 không chờ người, hai máy song song
+
+- **Ngày:** 24/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm (phép thử: AI tự đi hết quy trình huấn luyện, đầu mối chỉ là người duyệt cuối; cho phép toàn quyền dùng máy Mac)
+- **Chốt:**
+  1. Lượt nhỏ trên máy của Claude (2 nhân CPU, 7 GB, không GPU): Qwen2.5-0.5B-Instruct, chấm gốc, tinh chỉnh LoRA, chấm lại.
+  2. Lượt lớn trên máy Mac M1 Max 32 GB bằng MLX, chạy bằng một lệnh duy nhất (`scripts/chay_tat_ca_mac.sh`). Đầu mối chỉ dán lệnh; kết quả ghi vào `~/Documents/vbhc-ketqua`, Claude tự đọc.
+  3. Chấm nội dung T1 do chuyên gia mô phỏng (AI) làm theo `docs/huong_dan_cham_T1.md`, chấm mù (QĐ-08).
+- **Sai lệch so với QĐ-10, ghi lại:**
+  1. SeaLLMs không có bản MLX công khai: thay bằng Gemma-3-12B.
+  2. Gemma-3-12B không chạy được vì ổ cứng Mac đầy (còn 2 GB trống trên 461 GB). Bảng điểm chỉ có hai mô hình 8B chưa tinh chỉnh.
+  3. Kịch bản chọn mô hình để tinh chỉnh bằng bộ chấm 1.0, ra Llama-3.1-8B (56,4 so với Qwen3-8B 56,0). Chấm lại bằng bộ chấm 1.1 thì Qwen3-8B cao hơn (60,5 so với 59,0). Chênh 1,5 điểm, nằm trong mức nhiễu của bộ 285 mục; giữ lượt tinh chỉnh Llama, không chạy lại.
+  4. Lượt nhỏ cắt văn bản dài ở giữa để vừa 1.024 token khi huấn luyện, và chỉ giữ 94/269 ví dụ T1 vừa trọn khung. Lúc chấm không cắt.
+- **Bộ chấm 1.1 (24/11/2026):** chỉ số `dung_ngay` của T1 chỉ kiểm giá trị ngày, không phân biệt hoa thường. Bản 1.0 bắt buộc chữ "ngày" viết thường, nên cho 0 điểm với bài viết đúng ngày nhưng mở đầu bằng "Ngày". Cách trình bày ngày vẫn do luật L05, L15 chấm. Mọi hệ được chấm lại bằng bản 1.1.
+
+## QĐ-12 · M6: ưu tiên chất lượng mô hình
+
+- **Ngày:** 24/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm giao Claude quyết ở vai tổng công trình sư ("chất lượng mô hình là ưu tiên cao nhất")
+- **Căn cứ:** M5 cho thấy tinh chỉnh dạy được khuôn văn bản nhưng không giảm bịa. Qwen3-8B gốc đứng đầu về nội dung (4,69/8 khi chấm mù mô phỏng).
+- **Chốt:**
+  1. **Đo bịa bằng máy** (`scripts/kiem_trung_thuc.py`, phần bổ sung của bộ chấm 1.2; không đổi `tong_hop`). Có bốn nhóm lỗi:
+     - viện dẫn văn bản trung ương 2020–2026 sai so với chỉ mục 24.874 văn bản;
+     - người ký sai vai;
+     - tên bộ đã hợp nhất hoặc cấp huyện xuất hiện sau mốc;
+     - lặp.
+
+     Kết quả thử trên chính 41 văn bản thật: 97,6% bài sạch, 98,6% viện dẫn kiểm được là đúng. Đó là mức báo nhầm của bộ kiểm.
+  2. **Tập huấn luyện v2** (`scripts/m6_du_lieu_v2.py`, thư mục `m6/`). Bộ kiểm tra giữ nguyên.
+     - **Lọc T1:** dùng độ nhiễu chữ (≤ 2%) thay cho độ tin OCR. Bỏ các dòng do dấu chữ ký số và con dấu sinh ra. Cho phép vi phạm L11 và L12 (L11 báo nhầm khi người đứng đầu tự ký; L12 chưa có căn cứ). Kết quả: T1 tăng từ 269 lên 804 ví dụ.
+     - **Che chi tiết không suy ra được từ lời yêu cầu bằng "…":** gồm số, ngày văn bản viện dẫn không phải quy phạm trung ương, và họ tên người ký. Mục đích là dạy mô hình để trống thay vì bịa.
+     - **Cân lại các nhiệm vụ:** T3 600 (đã bão hòa), T2 600, T1 804.
+  3. **Mô hình:** Qwen3-8B 4-bit, QLoRA rank 16 trên 16 lớp, LR 2e-5 cosine có khởi động 100 vòng, khoảng 1 lượt dữ liệu (2.000 vòng).
+     - Chấm toàn bộ tập thẩm định mỗi 250 vòng. **Chọn checkpoint có val loss thấp nhất**, không lấy checkpoint cuối.
+     - Bài học từ M5: val loss của Llama thấp nhất ở vòng 300/600.
+  4. **Điều kiện nhận:** mô hình v2 phải không thua Qwen3-8B gốc ở cả hai chỉ số:
+     - `tong_hop` máy;
+     - tỷ lệ bài sạch theo bộ kiểm trung thực.
+
+     Sau đó mới chấm mù nội dung. Nếu thua, báo đầu mối kèm phân tích và không công bố là mô hình cơ sở.
+- **Rủi ro đã biết:**
+  - Che tên người ký làm giảm độ giống văn bản thật. Điểm thể thức T1 có thể giảm nhẹ.
+  - Bộ kiểm trung thực chỉ thấy lỗi viện dẫn có số hiệu. Nó không thấy nội dung bịa không có số hiệu.
+- **Sự cố lượt 1 (24/11, 19:45 đến 22:20):**
+  - **Hiện tượng:** ở vòng 500, cả train loss lẫn val loss thành `nan`.
+  - **Nguyên nhân:** hai ví dụ T3 có lời yêu cầu dài 3.383 và 3.447 token, vượt max-seq-length 3.072. Khi bị cắt, chúng mất cả phần trả lời nên không còn token nào để tính loss. Bộ dựng có giới hạn theo số ký tự, nhưng không bắt được hai ví dụ này vì văn bản OCR nhiễu tách ra nhiều token hơn.
+  - **Sửa:**
+    - Bộ dựng lọc bằng tokenizer, bỏ mọi ví dụ quá 3.000 token.
+    - Lượt 2 tiếp từ checkpoint vòng 250 của lượt 1 (val loss 1,022 trên toàn tập thẩm định), chạy thêm 1.750 vòng, LR cosine từ 2e-5.
+    - Val loss lượt 2 đo trên 60 ví dụ đầu của tập thẩm định để rút thời gian, nên không so trực tiếp được với con số 1,022.
+- **Sự cố lượt 2 (24/11, 22:26 đến 25/11, 03:00):**
+  - **Hiện tượng:** `nan` lại xuất hiện ở đúng vị trí dữ liệu như lượt 1.
+  - **Nguyên nhân:** kịch bản chỉ giải nén `train.jsonl.xz` khi chưa có `train.jsonl`. Máy Mac còn tệp cũ chưa lọc từ lượt 1 nên dùng lại tệp đó. Nhật ký xác nhận: số token tích lũy trùng từng dòng với lượt 1, và vẫn có cảnh báo câu dài 3.570 token.
+  - **Hệ quả:** checkpoint tốt nhất hiện có là vòng 250 của lượt 2. Nó đã qua 500 vòng nhưng chỉ học 250 ví dụ đầu, mỗi ví dụ hai lần. Val loss là 0,872 trên 60 ví dụ.
+  - **Sửa:**
+    - Kịch bản luôn giải nén lại.
+    - Lượt 3 tiếp từ checkpoint trên với LR cosine 1,5e-5, chạy 1.500 vòng.
+    - Val ở vòng 1 của lượt 3 chính là của checkpoint xuất phát. Vì vậy, nếu huấn luyện thêm không giúp gì, việc chọn checkpoint sẽ giữ lại checkpoint xuất phát.
+  - **Kết quả chấm của checkpoint lượt 2** được giữ làm bản v2, để đo xem lượt 3 có thêm giá trị không.
+- **Kết quả bản v2 (checkpoint vòng 250 lượt 2, 25/11 04:05):**
+  - **Điểm máy:** tổng hợp 66,7 (Qwen3 gốc 60,5). T1 máy 93,7, thể thức 78,9. T3 98,9. T2 7,4, thấp hơn bản gốc 9,6: bản v2 luôn trả `ngay_thieu_so_0`.
+  - **Bộ kiểm trung thực:** 41,5% bài sạch (gốc 31,7%), nên đạt hai điều kiện nhận của QĐ-12.
+  - **Hai điểm yếu:**
+    - **Bài bị lặp:** 36,6%, bản gốc chỉ 4,9%.
+    - **Viện dẫn NĐ 30/2020:** vẫn bịa ngày. Phần lớn 147 lỗi sai ngày là NĐ 30/2020 bị lặp trong các bài lặp.
+  - **Lỗi dữ liệu phát hiện thêm:** ký hiệu có chữ thường ("…/TTr-") chỉ bị che số, ngày vẫn lộ (246 chỗ). Mô hình học theo nên vẫn bịa ngày tờ trình. Đã sửa trước lượt 3: còn 41 chỗ lộ, đều do ký hiệu OCR lỗi.
+- **Kết quả bản v3 (vòng 1.000 lượt 3, 25/11 14:50):**
+  - **Điểm máy:** tổng hợp 71,3, cao nhất từ trước đến nay. 48,8% bài sạch.
+  - **Chấm mù nội dung:** 3,85/8, thua Qwen3 gốc (4,69).
+  - **Kết luận:** v3 chưa phải mô hình cơ sở cho phần soạn văn bản. Bảng công bố ghi cả hai hệ. Báo cáo ở `docs/m6_bao_cao.md`.
+
+## QĐ-13 · M6b: sửa ba lỗi còn lại của bản v3
+
+- **Ngày:** 25/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm ("triển khai trọn vẹn"), Claude đề xuất ở vai tổng công trình sư.
+- **Chốt:**
+  1. **Giao thức chấm 1.2 cho phần soạn văn bản (T1):** giải mã có phạt lặp (`repetition_penalty` 1,1, cửa sổ 64 token).
+     - Chạy lại cho mọi hệ 8B: Qwen3 gốc, Llama gốc, Llama tinh chỉnh M5, Qwen3 v3, Qwen3 v4.
+     - Giao thức 1.1 (tham lam) vẫn giữ làm bảng chính. Hai bảng công bố song song, không trộn.
+     - Mô hình 0,5B không chạy lại vì đó là hệ chạy trên CPU, ghi rõ là thiếu.
+  2. **Tập huấn luyện v4** (`scripts/m6_du_lieu_v4.py`, thư mục `m6b/`):
+     - **T1:** bỏ dòng "Cơ quan: …" của dấu chữ ký số. Dòng này có ở 261/804 mục tiêu, và bản v3 chép nó vào bài.
+     - **T2 đối chứng:** 60 văn bản, mỗi văn bản sinh đủ các phiên bản lỗi cài, tổng cộng 600 ví dụ. Bản v3 trả `thieu_ket_thuc` cho 71/94 câu.
+     - **T4 phụ, mốc thời gian bộ máy (420 ví dụ):** ngày lấy từ văn bản thật trong tập huấn luyện, đáp án suy tất định từ ba mốc:
+       - Nghị quyết 176/2025/QH15: cơ cấu Chính phủ mới từ 01/3/2025.
+       - Bỏ cấp huyện từ 01/7/2025.
+       - Nhiệm kỳ Thủ tướng: Nguyễn Xuân Phúc đến 05/4/2021, Phạm Minh Chính từ 05/4/2021. Chỉ dùng ngày trước 2026, vì sau mốc hiểu biết của Claude không chắc.
+     - **T3:** 300 ví dụ.
+  3. **Mô hình v4:** tiếp từ bản v3, chạy 2.100 vòng, LR khởi động 50 vòng rồi cosine 1e-5. Chọn checkpoint theo val loss trên 60 ví dụ. Vòng 1 là bản v3, để luôn có điểm so.
+  4. **Điều kiện nhận v4:** như QĐ-12, cộng thêm một điều kiện: chấm mù nội dung T1 phải không thua Qwen3 gốc. Khi đó v4 mới được gọi là mô hình cơ sở cho T1.
+- **Rủi ro đã biết:**
+  - Chưa rõ T4 có chuyển sang phần soạn văn bản hay không. Đây chính là điều lượt này cần đo.
+  - Phạt lặp có thể làm câu chữ kém tự nhiên, vì tiếng Việt lặp âm tiết nhiều. Vì vậy bảng 1.1 vẫn được giữ.
+- **Kết quả M6b (25/11 23:07):**
+  - **Giao thức 1.2** làm giảm lặp ở mọi hệ đã tinh chỉnh: v3 từ 29% xuống 2%, Llama tinh chỉnh từ 41% xuống 7%.
+  - **v4 (vòng 900):** tổng hợp 71,8. Chấm mù nội dung theo 1.2 trong cùng phiên được 4,92/8, so với 3,92 của Qwen3 gốc, thắng 8/13 đề (chưa có ý nghĩa thống kê).
+  - **Không cải thiện:** T2 đối chứng không sửa được thiên lệch (81/94 câu `thieu_ket_thuc`). T4 chỉ làm giảm nhẹ lỗi thời điểm.
+  - **Quyết định:** v4 + giao thức 1.2 là **mô hình cơ sở của pilot**. Bảng công bố ghi đủ ba điểm yếu: bịa, tên bộ theo thời điểm, và T2. Báo cáo ở `docs/m6b_bao_cao.md`.
+- **Đóng gói (25/11 23:30):**
+  - **Bộ kiểm trung thực không chấm viện dẫn luật, nghị quyết Quốc hội nữa (QH14/QH15).** Lý do: chỉ mục thiếu một số luật (ví dụ 254/2025/QH15), và văn bản thật hay dẫn ngày Quốc hội thông qua thay vì ngày ký công bố. Bỏ phần này thì tỷ lệ báo nhầm trên văn bản thật vẫn là 97,6% bài sạch. Trong bảng xếp hạng chỉ đổi một ô: tỷ lệ bài sạch của Llama gốc theo giao thức 1.2, từ 70,7% lên 73,2%.
+  - **Bảng xếp hạng** `BANG_XEP_HANG.md` được tính lại từ tệp trả lời bằng `scripts/bang_xep_hang.py`.
+  - **Kiểm tái lập** `scripts/kiem_tai_lap.sh` chạy từ bản clone sạch, và khớp từng byte ở mọi bước: bảng xếp hạng, bộ M3, tập v2, tập v4.
+
+## QĐ-14 · Đính chính bộ kiểm lặp, giao thức 1.3, hướng nâng chất lượng
+
+- **Ngày:** 26/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm ("triển khai ngay theo đề xuất"). Căn cứ là lượt chạy thử 6 bài do đầu mối gõ trên Mac.
+- **Đính chính bảng đo:** bộ kiểm lặp được bổ sung phần bắt lặp nguyên khối. Bộ kiểm thời điểm được bổ sung 29 tỉnh đã sáp nhập (Nghị quyết 202/2025/QH15, từ 01/7/2025) và Thừa Thiên Huế (từ 01/01/2025). Mức báo nhầm trên văn bản thật không đổi (97,6% bài sạch). Bảng xếp hạng đã tính lại.
+  - **v4 theo giao thức 1.1:** bài sạch giảm từ 39,0% xuống 22,0%, thua Qwen3 gốc (31,7%).
+  - **v4 theo giao thức 1.2:** bài sạch giảm từ 63,4% xuống 51,2%, vẫn hơn Qwen3 gốc (41,5%).
+  - **Quyết định:** v4 chỉ là mô hình cơ sở khi dùng kèm giải mã chống lặp.
+- **Giao thức 1.3:** phạt lặp 1,1 cộng với dừng khi một đoạn từ 60 ký tự lặp lại (`scripts/chan_lap.py`). Đã áp vào kịch bản chạy thử `thu_v4.py` và vào `chay_mlx.py --chan-lap-khoi`. Bảng 1.3 cho 5 hệ 8B chờ chạy `scripts/chay_p13_mac.sh`.
+- **Hướng nâng chất lượng (đề xuất, chưa triển khai):** cào thêm có mục tiêu; tra cứu căn cứ khi soạn (giao thức 2.0, bảng riêng); làm sạch nơi nhận và khối ký; huấn luyện ưu tiên chống bịa. Chi tiết ở phần trả lời ngày 26/11 và `docs/de_xuat_nang_chat_luong.md`.
+
+## QĐ-15 · M7 nâng chất lượng: tra cứu trước, dò quy mô song song
+
+- **Ngày:** 26/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm ("hãy thiết kế milestone nâng chất lượng mô hình sau đó triển khai"). Phương án B được chọn: tra cứu căn cứ khi soạn, trước khi nâng cỡ mô hình.
+- **Căn cứ:** v4 bịa viện dẫn vì phải nhớ số hiệu và ngày. Tăng cỡ mô hình giảm bịa chậm và tốn kém. Đưa danh sách văn bản có thật vào lời yêu cầu thì mô hình chỉ cần chọn và chép.
+- **Nội dung:** kế hoạch `docs/m7_ke_hoach.md`, các bước 7.0 đến 7.7.
+  - Giao thức 2.0 là bảng riêng, không thay bảng 1.x, vì đề bài khác (có thêm tư liệu).
+  - Bộ tra cứu chỉ dùng chỉ mục công khai và tập huấn luyện. Độ phủ công bố cùng kết quả: 65,9% ở k=8.
+  - Dò quy mô (14B, 30B-A3B gốc) chạy cùng đợt, để quyết định có nâng cỡ ở M8 hay không.
+- **Điều kiện nhận v5:**
+  1. Bài sạch T1 theo 2.0 cao hơn cả Qwen3 gốc có tra cứu và v4 có tra cứu.
+  2. Viện dẫn sai mỗi bài không quá một nửa của v4 theo giao thức 1.3.
+  3. Thể thức T1 không thấp hơn v4 theo 1.3 quá 3 điểm.
+  4. Chấm mù nội dung không thua Qwen3 gốc có tra cứu.
+- **Rủi ro đã biết:** khoảng một phần ba căn cứ đúng không có trong tư liệu. Mô hình có thể học chép thừa căn cứ không liên quan từ danh sách. Bộ kiểm trung thực không bắt được lỗi này, nên chấm mù nội dung là bắt buộc.
+
+## QĐ-16 · M7b: dạy chép số từ tư liệu (v6)
+
+- **Ngày:** 26/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm ("đồng ý"), theo đề xuất sau khi chấm v5.
+- **Căn cứ:** v5 qua ba điều kiện của QĐ-15 (bài sạch 90,2%, viện dẫn sai 0, thể thức 90,9) nhưng gần như không dẫn số hiệu (phủ căn cứ thật 1,8%). Đây là học quá tay việc "để …", do lỗi dựng dữ liệu v5. Chưa nhận v5.
+- **Nội dung:**
+  - Tập v6 (`scripts/m7b_du_lieu_v6.py` → `m7b/`): 70% bài T1 có tư liệu luôn chứa các căn cứ bài thật dẫn (trộn văn bản nhiễu, xếp ngẫu nhiên); 30% giữ điều kiện tra cứu thật. Chỉ che căn cứ không có trong tư liệu. Ôn T2 150, T3 150, T4 100. Bộ kiểm tra không đổi.
+  - Huấn luyện v6 từ v5, 800 vòng (`scripts/chay_m7b_mac.sh`).
+  - Giao thức 2.1 (2.0 cộng bước điền căn cứ tất định) báo cáo thành cột riêng, ghi rõ là có bước hậu xử lý không dùng mô hình.
+- **Điều kiện nhận v6:** ba điều kiện của QĐ-15 theo 2.0, cộng thêm: độ chính xác căn cứ (so với văn bản thật) không thấp hơn v4 có tra cứu (20,7%), và phủ căn cứ thật không thấp hơn v4 có tra cứu (49%). Chấm mù nội dung vẫn bắt buộc.
+
+## QĐ-17 · Chốt mô hình cơ sở pilot: v6 + giao thức 2.1
+
+- **Ngày:** 27/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm ("Triển khai"), theo đề xuất sau khi chấm v6.
+- **Kết quả v6 (giao thức 2.0/2.1):** bài sạch 87,8%/85,4%, viện dẫn sai 0,02/0,05 mỗi bài, thể thức 88,9, căn cứ đúng chỗ 57,1%/50,0%, phủ căn cứ thật 7,0%/17,5%. Chấm mù nội dung phiên M7: v6 + 2.1 được 4,38/8, v4 + 2.0 được 3,92, Qwen3 gốc + 2.0 được 3,77.
+- **Quyết định:**
+  - v6 + 2.1 là mô hình cơ sở của pilot. Đạt 4/5 điều kiện QĐ-16 và điều kiện nội dung; **trượt điều kiện phủ căn cứ**, ghi rõ trong bảng công bố.
+  - v6 chỉ dùng kèm tra cứu và giải mã chống lặp (không tra cứu, giải mã tham lam: lặp 48,8%).
+  - Không huấn luyện thêm trước 01/12.
+- **Lỗi đã biết, sửa ở M8:** che họ tên che nhầm "Hà Nội" và "Bộ Tài"; bộ chặn lặp không bắt lặp trong đoạn dài; thói quen để "…" từ v3–v5.
+- **Báo cáo:** `docs/m7_bao_cao.md`.
+
+## QĐ-18 · Bộ tiêu chuẩn M8, sổ SOT bộ máy, các đợt cào lọc có tiêu chuẩn
+
+- **Ngày:** 27/11/2026 · **Người quyết:** Nguyễn Cảnh Lâm ("bắt đầu nâng cấp dataset… tạo các milestone từng vòng để làm giàu dữ liệu bằng cào lọc có tiêu chuẩn").
+- **Phương pháp:** con người ở ba chỗ (mục tiêu, tiêu chuẩn, nghiệm thu), cùng AI bàn ở cả ba. Mỗi tiêu chuẩn chạy thử trên dữ liệu thật trước khi dùng và có ngưỡng dừng.
+- **Bộ tiêu chuẩn A–F và năm lớp cho mỗi đợt cào:** `docs/m8_ke_hoach.md`.
+- **Sổ SOT bộ máy v1** (`sot/bo_may.json`, `scripts/sot_bo_may.py`): 99 bản ghi (bộ, cơ quan ngang bộ, Thủ tướng, Phó Thủ tướng 2026–2031, cấp chính quyền, tỉnh), mỗi dòng có mức xác minh và căn cứ. Cổng kiểm sổ qua 4 phép tiêm lỗi. Bộ chấm, bộ tra cứu và dữ liệu T4 đọc chung sổ; giao thức tra cứu cũ giữ chế độ `v0` để tái lập v5, v6. Kiểm tái lập vẫn khớp từng byte, bảng xếp hạng không đổi.
+  - Bổ sung từ nguồn web: Thủ tướng Lê Minh Hưng từ 07/4/2026 (Nghị quyết 10/2026/QH16); 6 Phó Thủ tướng nhiệm kỳ 2026–2031 từ 08/4/2026.
+  - Còn mức thấp: nhiệm kỳ Thủ tướng Nguyễn Xuân Phúc chưa đính nguồn; Thừa Thiên Huế cần đối chiếu nội dung căn cứ.
+- **Che tên M8** (`scripts/m8_lam_sach.py`): sửa lỗi che nhầm "Hà Nội" sau "…-TTg" và "Bộ Tài"; qua 12 phép thử. Trên 804 mục tiêu T1: còn 1 "[Họ và tên], ngày" (trước 295), 0 "Bộ trưởng [Họ và tên] nguyên".
+- **Hiệu chỉnh ngưỡng:** nhiễu chữ ≤ 3% thay cho 2% (2% loại 24% kho v4).
+- **Mốc kho v4:** lớp 3 đạt 87,9%; lớp 4 trượt ở công văn (40,3% > 35%), chỉ thị (4,9%), tờ trình/báo cáo/kế hoạch (≈0%), văn bản từ 03/2025 (29% < 40%).
+- **M8.1 (27/11):** kho v5 bù trang cho 415 văn bản từ PDF có sẵn; tập v7 hai bản (khung 3.000 và 6.000 token). Khung 6.000: 1.484 bài soạn văn bản, công văn 35%, chỉ thị 4,7% (trượt nhẹ ngưỡng 5%), 0 lỗi che tên, tên người ngoài đề tối đa 1,2%. Chờ đầu mối chọn khung độ dài. Chi tiết: `docs/m8_ke_hoach.md` mục 4.
+- **M8.2 (27/11):** đợt cào B nhận 872 văn bản từ 03/2025; tập v7b 2.136 bài soạn văn bản, 48,2% từ 03/2025, không loại nào quá 35%, độ phủ tra cứu 68,3%. Đầu mối chưa chọn khung độ dài; AI chạy theo đề xuất khung 6.000 token và bù chỉ thị qua đợt B (đợt B không có chỉ thị mới nên chỉ thị giảm còn 3,3%). Chờ kiểm tay 100 mẫu thông tin cá nhân.
+- **M8.3 → M8.4 (27/11), đầu mối "đồng ý":** hạ ngưỡng loại hiếm trong M8: kế hoạch ≥ 5%, chỉ thị ≥ 5%, báo cáo ≥ 2%; bỏ tờ trình khỏi phạm vi M8 (để M9, từ tệp đính kèm dự thảo); đợt cào C lấy Quảng Ninh, Lai Châu, Đà Nẵng, ưu tiên kế hoạch, chỉ thị, báo cáo. Bộ dựng tập thêm "Kế hoạch" và "Báo cáo" vào các loại dùng để soạn khi có văn bản đợt C.
+- **M8.4 (27/11):** đợt cào C nhận 710 văn bản từ Quảng Ninh và Lai Châu; tập v7c 2.623 bài soạn văn bản, kế hoạch 10,0% ✓, chỉ thị 5,4% ✓, báo cáo 1,7% ✗, loại lớn nhất 31,3% ✓, từ 03/2025 46,7% ✓, độ phủ tra cứu 68,3% ✗ (không nhích, theo điều kiện dừng không cào thêm cho chỉ số này, chuyển sang M8.5). AI tự quyết trong phạm vi "đồng ý" đã có: bỏ tệp quét trên 6 MB (kiểm trên 310 tệp, không tệp nào lọt khung), lấy tên cơ quan từ phần đầu văn bản, loại văn bản Đảng, sửa lỗi che tên "[Họ và tên] Hòa Bình" ở bản m8.4. Đà Nẵng chưa cào. Chờ kiểm tay 100 mẫu đợt C.
+- **M8.4 nghiệm thu (27/11), chuyên gia mô phỏng (AI) quyết thay theo giao của đầu mối:** kiểm tay 200 mẫu (đợt B và C) không còn thông tin người dân; 1 văn bản đợt C còn số di động cán bộ, đã thêm che số di động (bản m8.4) và dựng lại v7c. Nhận báo cáo 1,7% (ngưỡng 2%) làm ngoại lệ có ghi, không cào Đà Nẵng; chuyển sang M8.5 vì độ phủ tra cứu là chỉ số đang kẹt và gắn với lỗi viện dẫn. Quay lại bù báo cáo nếu bộ đề M8.6 cho thấy loại này kém rõ.
+- **M9 (28/11):** huấn luyện v7 từ v6 trên v7c, 1.500 vòng ở khung 6.144 token sau khi thử bộ nhớ (cổng dưới 28 GB). Đo hai điều kiện (khối bộ máy cũ để so thẳng bảng xếp hạng, khối v1.1 để so công bằng với v6 chạy lại). Thêm bộ 20 văn bản mới nhất chưa từng huấn luyện, chỉ ghi số. Ưu tiên M9 trước M8.5 vì chưa có mô hình nào kiểm đầu ra của ba bản dữ liệu mới và hạn pilot 01/12.
+- **M8.5a (28/11):** dừng theo điều kiện dừng. Ngưỡng phủ 75% ở k = 8 không với tới (trần ở k = 50 là 75,6%), ngưỡng đặt ở M8.0 chưa thử trên dữ liệu thật. Thay bằng cổng đo trên tập dò 400 văn bản (tăng ≥ 3 điểm, đúng chỗ không giảm); bốn hướng gộp đạt +3,3, để dành cho giao thức 2.2 ở M8.6, không đổi 2.0 trong M9.
+- **M9 (28/11):** thử bộ nhớ trên Mac: đỉnh 9,8 GB ở khung 6.144 token (cổng dưới 28 GB đạt). Bỏ luật dừng theo swap: máy đã dùng sẵn 9,1 GB swap trước khi chạy, phần tăng đến từ ứng dụng khác; giữ làm cảnh báo.
+- **M9 (28/11):** Mac hết pin ở khoảng vòng 870 (val loss 1,068 → 1,002 → 0,937 ở vòng 0, 300, 600). Sửa gói: tiếp từ checkpoint mới nhất trong các phần đã chạy (trước đây chỉ tìm trong thư mục gộp, chạy lại sẽ bắt đầu từ đầu), lịch LR phần còn lại tiếp đúng đường cosine, lưu checkpoint mỗi 150 vòng, caffeinate chặn cả ngủ màn hình và ngủ hệ thống.
+- **M9 (28/11):** lần chạy tiếp bị macOS ngắt GPU ("Impacting Interactivity", đỉnh 11 GB, không phải thiếu bộ nhớ). Sửa: chia lệnh Metal nhỏ (MLX_MAX_OPS_PER_BUFFER=2, MLX_MAX_MB_PER_BUFFER=256), để màn hình được tắt, tự thử lại 6 lần từ checkpoint gần nhất. Đọc mã mlx_lm 0.32.2 thấy val trong lúc huấn luyện bốc ngẫu nhiên 60/120 ví dụ mỗi lần, nên 1,068/1,002/0,937 không so được với nhau; chọn checkpoint bằng một bước đo riêng trên cùng 60 ví dụ (seed 0).
+- **M9 (28/11, 23:40):** phát hiện khi đọc mã mlx_lm: mỗi lần chạy tiếp, thứ tự dữ liệu sinh lại từ seed 0 nên phần sau lặp lại đúng các ví dụ đầu của phần trước (phần 0 học 850 ví dụ đầu, phần 600 học lại 619 ví dụ đầu đó). Sửa: seed = vòng bắt đầu của phần. Số ví dụ khác nhau đã học sẽ ghi trong báo cáo M9; v7 học trên khoảng một phần ba v7c chứ không phải 0,44 lượt như kế hoạch.
+- **M9 (29/11, 00:25):** phần cuối (vòng 1.200 → 1.500, seed 1200) lỗi GPU 4 lần liền ngay sau đo val đầu phần (3 lần Impacting Interactivity, 1 lần GPU Hang), không lưu thêm được checkpoint. Theo điều kiện dừng mới (3 lần lỗi liền ở cùng checkpoint), dừng huấn luyện ở vòng 1.200 và sang bước chọn checkpoint (v6, 300, 600, 900, 1.200) rồi chấm. 300 vòng bỏ lại có LR thấp (2,2e-6 → 1e-6). v7 học khoảng 850 ví dụ khác nhau của v7c (25%), phần lớn hai lượt; ghi vào báo cáo M9.
+- **M9 kết quả (29/11):** v7 (vòng 600) không qua cổng. So cùng khối bộ máy v1.1: bài sạch bằng v6 (82,9%), viện dẫn sai 0,02 so với 0,00, căn cứ đúng chỗ 38,9% so với 56,2%. Pilot 01/12 giữ v6 với giao thức 2.1. Theo điều kiện dừng, không cào thêm. Chẩn đoán: v7 dẫn nhiều hơn nhưng chọn kém (tra cứu lúc dùng chỉ đúng 8,5%), chỉ học 25% dữ liệu. Hướng M10 ghi trong docs/m9_bao_cao.md.
+- **M10.0 (29/11):** đo suy luận v6 trên Mac, tách pha nạp prompt và pha sinh, so chạy đơn với mlx_lm.batch_generate lô 4 và lô 8 trên 41 đề T1 (không dừng sớm theo đoạn lặp ở cả hai để so từng token). Cổng: trùng từng token, nhanh hơn ≥ 2 lần, đỉnh < 28 GB. Không đạt thì giữ chạy đơn. Gợi ý từ việc lọc bài llm.asm: mức tăng nằm ở đường suy luận, không ở hệ điều hành.
+- **M10.0 kết quả (29/11):** chạy theo lô không qua cổng (lô 4: 1,25 lần, 3/41 đề trùng token; lô 8: 1,30 lần, 2/41). Giữ chạy đơn. Nạp prompt chỉ chiếm 6,9% thời gian, nút thắt là pha sinh 24,5 tok/s. Giả thuyết kế tiếp: MLX_MAX_OPS_PER_BUFFER=2 làm chậm suy luận.
+- **M10.0b (29/11):** đạt. Bỏ MLX_MAX_OPS_PER_BUFFER khi suy luận: sinh 24,9 → 34,1 tok/s (1,37 lần), trùng từng token 5/5. Chấm không đặt biến; huấn luyện vẫn đặt.
+- **Đóng gói v0.2-pilot (29/11):** README cập nhật, thêm docs/chay_offline_v6.md, tag v0.2-pilot. Kho v7 và bộ tinh chỉnh v6 chưa công bố, chia sẻ riêng qua Drive cho tới khi có người thật kiểm thông tin cá nhân.
+- **Kiến trúc Bàn soạn thảo (06/12):** bản 1 gồm ba ô bám số đã đo (soạn nháp 4 loại v6 đã học, rà thể thức bằng luật, trích 4 trường), chạy trên Mac không mạng, đường sản phẩm trùng đường chấm. Không làm: chat tự do, chỉ thị/kế hoạch/báo cáo, nhiều người dùng, Windows, .docx. Chọn căn cứ trước khi viết để sau, chờ phép đo danh sách đúng. Xem docs/kien_truc_ban_soan_thao.md.
+- **K1 phần máy chứa (06/12):** đạt 7/7 phép thử trùng khớp (lời yêu cầu 41/41 và 150/150, điền căn cứ 41/41, cờ sạch 41/41, rà thể thức 94/94). Phát hiện: luật thể thức báo lỗi trên 59,1% văn bản thật qua OCR và 25,3% văn bản có lớp chữ, đọc tay 15 cờ thì 13 báo nhầm. Quyết định hẹp phạm vi: bản 1 chỉ rà thể thức trên bản nháp soạn trong ứng dụng; rà văn bản dán từ ngoài chờ số đo độ đúng của cờ. Sửa scripts/moc_khong_mo_hinh.py thêm chốt __main__ (đầu ra m3/moc_luat.jsonl không đổi).
+- **K1 trên Mac (06/12): ĐẠT.** Bản nháp trùng tệp đã công bố 41/41 (cả 2.0 và 2.1), trích 150/150, 0 kết nối ra ngoài, trung vị 25,9 giây một bản nháp và 10,6 giây một lần trích. Sản phẩm nạp mô hình bằng đường dẫn trong máy sau một bước chuẩn bị có mạng. K1 đóng.
+- **K2 phần máy chứa (06/12):** dựng máy chủ trong máy (127.0.0.1, hàng đợi một việc một lúc, từ chối ở cửa), trang một tệp không gọi tài nguyên ngoài, sổ nhật ký đo mức sửa theo từ. 12/12 phép thử đạt với mô hình giả; bản nháp qua HTTP trùng tệp 2.1. Ô Rà thể thức hiện trên trang nhưng chưa mở, ghi rõ lý do. Không nhập PDF, không xuất .docx ở mốc này. Phần mô hình thật (cổng D, E) chạy trên Mac bằng scripts/chay_k2_mac.sh.
+- **K2 trên Mac (06/12): ĐẠT.** Lượt đầu cả 10 việc lỗi vì gọi mô hình từ luồng khác luồng đã nạp; sửa cho luồng chính vừa nạp vừa chạy hàng đợi, mô hình giả cũng gắn luồng để phép thử máy chứa bắt được. Lượt sau: bản nháp qua HTTP trùng tệp 2.1 5/5, trích 5/5, trung vị 27,0 giây một bản nháp (dài nhất 59,2) và 6,2 giây một lần trích, nhật ký đủ sáu mục, 0 kết nối ra ngoài. K2 đóng.
+- **K3 chuẩn bị (06/12):** đặt tiêu chuẩn trước khi thu dữ liệu, neo vào số mốc đo trên bộ đề: bản nháp → văn bản thật 0,715, bản nháp → văn bản khác cùng loại 0,861, trích giữ nguyên 69,3%. Luật: soạn dưới 0,715 tiếp, từ 0,861 dừng, ở giữa thì giữ chưa mở rộng; trích từ 52,5% tiếp. Cần 3 người và 30 phiên chốt mới kết luận; sát biên thì kéo thêm một tuần. Thứ rời máy người dùng chỉ là bản số không có chữ của văn bản. AI không đóng vai người chấm ở K3. Gói cài đặt cho máy người dùng thử chưa làm, chờ biết máy. Xem docs/k3_ke_hoach.md.
+- **Phim trải nghiệm (06/12):** quay màn hình giao diện thật bằng Chrome không màn hình (ban_soan_thao/quay_phim/). Mô hình được phát lại từ đầu ra đã công bố của v6 (T1-0025, T3-0003) với đúng thời gian đo trên Mac (41 giây và 5 giây); đoạn chờ 41 giây tua nhanh 6 lần, bộ đếm giây trên màn hình vẫn là số thật. Chân trang ghi "phát lại". Khi quay phát hiện và sửa bốn chỗ ở trang: tắt gạch chân chính tả ở các ô nhập, nút chép không bôi đen cả bản nháp, khung dán văn bản thấp lại để nút Trích nằm trong màn hình, thông báo từ chối tự cuộn vào tầm nhìn.
+- **Bảng kiểm dựng lại (06/12):** sau khi có bản nháp, biểu mẫu thu gọn thành một dòng và bảng kiểm lên đầu cột trái, luôn nằm cạnh bản nháp. Mỗi cờ là một thẻ có nhãn loại, lời giải thích và gợi ý sửa lấy từ chính nguồn bộ kiểm dùng: ngày và trích yếu thật trong chỉ mục cho cờ viện dẫn, tên cơ quan kế nhiệm trong sổ bộ máy cho cờ thời điểm. Hai thao tác: "Tới chỗ đó" (cuộn và bôi chọn trong bản nháp) và "Thay bằng …" (thay các chỗ khớp nguyên văn, hoàn tác được). Viện dẫn đã đối chiếu hiện thành thẻ bấm được. Danh sách tám căn cứ thu gọn, văn bản nào có trong bản nháp xếp lên trước. Gợi ý không đổi kết quả kiểm; các phép thử trùng khớp K1, K2 vẫn đạt. Phim trải nghiệm dựng lại: 2 phút, phát nhanh 1,5 lần, bốn bản nháp và hai lần trích, đoạn chờ tua còn 2,5 giây.
+- **Tên mô hình (06/12):** trong sản phẩm, mô hình pilot gọi là VBHC v1 8B. Nguồn gốc không giấu: rê chuột vào chân trang hiện "Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0), nén 4-bit, bộ tinh chỉnh v6, giao thức 2.1", README ghi cùng nội dung và ghi rõ mọi số đo cho "Qwen3-8B v6 + giao thức 2.1" là của VBHC v1 8B. Khi phát hành trọng số phải kèm giấy phép và ghi chú thay đổi theo Apache 2.0.
+- **Phần đầu văn bản hai khối (06/12):** bản nháp của mô hình viết tên cơ quan và quốc hiệu trên cùng một dòng (dấu vết của chữ quét hai cột). Trang nay bày phần đầu thành hai khối như mẫu Nghị định 30: trái là tên cơ quan và số ký hiệu, phải là quốc hiệu, tiêu ngữ, địa danh và ngày; từng dòng sửa được. Chữ của mô hình giữ nguyên: không sửa phần đầu thì bản chốt ghép lại đúng từng ký tự bản gốc (mức sửa 0), nên các phép thử trùng khớp không đổi. Tách được 41/41 bản nháp đã công bố; không tách được thì trang hiện nguyên văn như cũ. Nút Chốt và sao chép chép thêm bản có định dạng, trong đó phần đầu là bảng hai cột để dán sang Word vẫn là hai khối.
+- **Công bố bộ tinh chỉnh v6 (06/12, đầu mối quyết):** đưa `adapters.safetensors` (77,6 MB, 19.398.656 tham số) vào kho ở mo_hinh/vbhc_v1_8b, giấy phép Apache 2.0, để ai fork cũng chạy và phát triển tiếp được. Quyết định này thay phần về bộ tinh chỉnh trong quyết định 29/11 (chia sẻ riêng). Đã biết trước khi công bố: chưa có người thật kiểm thông tin cá nhân; quét 489 đầu ra đã công bố của v6 thấy 0 số điện thoại, 0 số định danh, 0 thư điện tử; mô hình có thể viết ra tên người trong văn bản công khai đã học. Bỏ đường dẫn tuyệt đối của máy huấn luyện khỏi adapter_config.json. Kho văn bản v7 vẫn chưa công bố.
+- **Kiểm tệp công bố trên Mac (06/12, 23:26):** nạp bộ tinh chỉnh từ mo_hinh/vbhc_v1_8b, đầu ra trùng từng ký tự với tệp đã công bố (bản nháp 5/5, trích 5/5), 0 kết nối ra ngoài. Lượt này chậm 4 đến 8 lần so với lượt 19:27 (trung vị 205,5 giây một bản nháp so với 27,0), chưa rõ nguyên nhân, nên cổng thời gian không đạt và số thời gian của lượt này không dùng. Số đo tốc độ vẫn là của lượt 19:27 cho tới khi chạy lại trên máy rảnh. Phép thử K2 đổi sang tự xin cổng trống vì cổng 8791 trên Mac đã có chương trình khác dùng.
+- **Kiểm tệp công bố, lượt sáng 07/12: ĐẠT.** Mô hình nạp từ mo_hinh/vbhc_v1_8b, bản nháp trùng 5/5, trích trùng 5/5, 0 kết nối ra ngoài, trung vị 47,8 giây một bản nháp và 7,6 giây một lần trích. Bốn trong năm bản nháp chạy đúng tốc độ lượt 19:27 hôm trước (lệch dưới 15%); riêng bài đầu sau khi nạp mất 47,8 giây thay vì 27,0, kéo trung vị lên. Lượt chậm tối 06/12 vì vậy là do máy bận, không do tệp hay mã. Ghi nhận: trung vị trên 5 bài không ổn định, chỉ dùng làm cổng; số đo tốc độ lấy từ K1 (41 bài, 25,9 giây).
+- **Đưa kho v4 vào GitHub (07/12, đầu mối quyết):** chuyển các tệp phù hợp từ thư mục Drive Vong4 vào kho_v4: toàn văn (3 phần, 7 MB nén), chỉ mục, đối chiếu, loại bỏ, cần người xem. Mã băm khớp bản đã ghi ở docs/thay_doi_v4.md. Giữ lại không đưa: gói bản chụp nguyên trang nguồn goi_snap_v4, vì chưa qua bước che thông tin cá nhân. Thư mục Drive giữ nguyên, vẫn riêng tư. Quét trước khi đưa: 16 chuỗi dạng số điện thoại và 4 dãy 12 số trong trường văn bản, đọc từng chỗ thì là chữ OCR nhiễu, số bảng biểu, mã doanh nghiệp, và 3 số điện thoại của cơ quan hoặc người phát ngôn cơ quan in trong văn bản công khai; không thấy số của người dân. Vẫn chưa có người thật kiểm.
+
+## QĐ-19 · Chiến lược xuyên suốt: mô hình nhỏ, cổng kiểm do AI đảm nhiệm
+
+- **Ngày:** 08/12/2026 · **Người quyết:** Nguyễn Cảnh Lâm
+- **Chốt:**
+  1. **Quy mô:** dự án làm mô hình nhỏ chạy trong máy người dùng và làm thật tốt ở cỡ đó. Không so sánh với mô hình khác loại (mô hình trung tâm dữ liệu cỡ trăm tỷ tham số). Bỏ hướng nâng lên 26 tỷ tham số nêu ngày 07/12. So sánh trong cùng cỡ vẫn làm.
+  2. **Con người chỉ ở ba điểm:** giám sát dữ liệu đầu vào và định hướng; đặt tiêu chuẩn rõ ràng; nghiệm thu đầu ra. Mọi công đoạn còn lại giao cho AI: thiết kế, chia việc, tạo agent xử lý, phản biện, chọn phương án.
+  3. **Mọi cổng kiểm trước đây chờ người thật nay do AI đảm nhiệm:** chấm nội dung, kiểm thông tin cá nhân, soát lỗi lọt bộ kiểm. Thay phần "AI không đóng vai người chấm" của kế hoạch K3 và điều kiện "chờ người thật kiểm" của các quyết định 29/11, 06/12, 07/12.
+- **Điều kiện vận hành để cổng AI đáng tin (do Claude đặt, cùng nguyên tắc với engine refinery: cổng chưa chứng minh là cắn thì chưa tin):**
+  1. Cổng nào cũng phải có răng: trước khi dùng, cài lỗi giả vào mẫu và đo tỷ lệ cổng bắt được. Ngưỡng đặt sau khi đo thử trên dữ liệu thật, không đặt trước.
+  2. Agent chấm độc lập với agent làm: không thấy quá trình làm, chấm mù, không biết bài của hệ nào.
+  3. Chỗ nào kiểm tất định được thì kiểm tất định; AI chấm chỉ dùng cho phần còn lại.
+  4. Quyết định lớn có một agent phản biện riêng trước khi chọn.
+  5. Ghi nhãn đúng sự thật: kết quả do AI chấm thì ghi "AI chấm" kèm số đo của cổng. Không ghi là người chấm.
+- **Không thuộc diện cổng kiểm, giữ nguyên:** người dùng thật trong K3 là nguồn dữ liệu đầu vào (mức họ sửa bản nháp), không phải người gác cổng. Việc công bố dữ liệu ra ngoài là nghiệm thu đầu ra, do đầu mối quyết.
+- **Rủi ro đã biết, ghi lại:** AI chấm cùng họ với AI làm có thể chung điểm mù (đã ghi ở M4–M5). Ba lần cổng AI của dự án đã lọt lỗi (ngưỡng M8.5a đặt khi chưa đo, mô hình giả không bắt lỗi luồng ở K2, khẳng định Rà thể thức 95,7 trước khi đo trên văn bản thật), cả ba đều do cổng chưa được thử răng.
+
+## QĐ-20 · Vòng nghiên cứu và phản biện đầu tiên theo QĐ-19; phương án làm tốt mô hình nhỏ
+- **Ngày:** 08/12/2026. **Người giao:** đầu mối ("toàn quyền khởi động quy trình cào lọc tìm kiếm dữ liệu các nguồn và phương pháp tốt nhất… phản biện so sánh đối chiếu bằng các agent chuyên môn mà bạn tự phân vai").
+- **Cách làm:** sáu agent AI nghiên cứu độc lập (mô hình gốc, phương pháp huấn luyện, dữ liệu và đầu vào, tra cứu, đánh giá và cổng AI, chạy trong máy) → Claude tổng hợp bản nháp → hai agent AI phản biện không tham gia viết nháp (kiểm chứng nguồn; người dùng và chi phí) → Claude chốt. Không có người chấm ở bất kỳ bước nào. Tài liệu: `docs/phuong_an_qd20.md`.
+- **Đo trong kho (chạy lại được):**
+  1. Thử răng bộ che thông tin cá nhân của kho: bắt 55,2% trên 1.080 thông tin giả cài vào văn bản thật (`scripts/thu_rang_pii.py`). Cổng này trước đây chưa từng được thử răng.
+  2. Lớp luật bổ sung `scripts/che_bo_sung.py` nâng lên 91,9% trên cùng bộ cài, nhưng con số này không độc lập (luật viết sau khi nhìn bộ cài). Trên bộ cài ĐỘC LẬP do một agent khác viết, không được đọc mã (160 câu cài, 60 đối chứng): bộ che của kho bắt 33,1%, thêm lớp bổ sung 55,6% (Wilson 95%: 47,9–63,1), đối chứng 60/60 còn nguyên (`ket_qua/thu_rang/pii_doc_lap.json`). Kết luận: luật viết tay không đủ; cần lớp mô hình và một bộ cài độc lập mới để nghiệm thu. Corpus v7 không công bố trước khi cổng đạt cận dưới Wilson 95% từng nhóm.
+  3. Độ phủ chỉ mục viện dẫn: 43,2% viện dẫn quy phạm trong văn bản thật của 41 đề không có trong chỉ mục (`scripts/do_do_phu_chi_muc.py`). Điểm yếu "căn cứ đúng chỗ" chủ yếu là thiếu văn bản, không phải xếp hạng kém.
+- **Đã sửa ngay:** kho v4 công bố có 7 văn bản để ngày sinh cạnh họ tên trong bảng nhân sự; đã thay 35 ngày sinh bằng `[NGÀY SINH]`, cập nhật mã băm. Bộ đề dựng lại từ kho vẫn đúng từng byte. Bản cũ còn trong lịch sử Git.
+- **Chốt phương án (chi tiết trong tài liệu):** hai tuyến song song. Tuyến sản phẩm: chữ hiện dần, xuất .docx đúng thể thức, bắt đầu từ văn bản cũ hoặc văn bản đến, kiểm thể thức tệp tự soạn, hồ sơ cho bộ phận CNTT, đo GGUF trên Windows không GPU làm cổng. Tuyến mô hình: (A) thước đo công ròng có đối chứng dán khuôn, bộ đề khoảng 200; (B) ba phép thử không huấn luyện về đầu vào, độ phủ tra cứu, mô hình gốc từ 9B trở xuống; (C) huấn luyện trên GPU thuê, lượt 0 giữ nguyên cấu hình cũ nhưng học hết dữ liệu, sau đó đổi từng yếu tố một.
+- **Bỏ hoặc hoãn:** biến thể LoRA, tinh chỉnh toàn bộ, ColBERT/SPLADE, tra cứu nhiều vòng, speculative decoding, tranh luận nhiều agent cùng họ, GRPO, mô hình trên khoảng 9B.
+- **Làm rõ luật 1 của QĐ-19 sau phản biện:** ngưỡng NGHIỆM THU của một cổng (ví dụ bắt từ 90% lỗi cài, báo nhầm không quá 10%) đặt trước khi đo, để phép thử có thể thất bại. Điểm cắt VẬN HÀNH bên trong cổng thì đặt sau khi đo. Lỗi M8.5a là lẫn hai thứ này.
+- **Điều Claude đã sai trong vòng này, ghi lại:** xếp việc vá kho công bố vào đợt một tuần thay vì làm ngay; thiết kế phép thử "thêm ý chính" không thể thất bại; đo trên máy của người làm thay vì máy của người dùng; trước đó từng đề xuất RL và tra cứu nhiều vòng làm việc đầu tiên mà chưa có bằng chứng.
+- **Chờ đầu mối (ba điểm của con người):** tiêu chuẩn che biển số xe và số di động cạnh tên cơ quan, có xoá bản cũ khỏi lịch sử Git không; người dùng thử là ai, máy gì; duyệt chi thuê GPU ước 40–150 USD.
+
+## QĐ-21 · Triển khai đợt 1 của QĐ-20: chỉ mục mở rộng, thước công ròng, cổng thông tin cá nhân thử mù
+- **Ngày:** 08/12/2026. **Người giao:** đầu mối ("Triển khai chuẩn theo yêu cầu"). Không coi là duyệt chi GPU hay xoá lịch sử Git.
+- **M11 chỉ mục mở rộng:** thêm văn bản quy phạm trung ương từ vbpl.vn (CC BY 4.0, ghi trong LICENSE-DATA.md). Độ phủ 75,3% → 98,7%; tra đúng trong 8 gợi ý 36,4% → 61,0% (41 đề), 23,7% → 36,8% (20 văn bản mới). Bật bằng biến môi trường, mặc định giữ nguyên hành vi cũ (đã kiểm trùng từng byte). Đo đầu-cuối trên Mac chờ chạy; cổng đặt trước trong `scripts/m11_cham.py`.
+- **Thước công ròng:** mô hình 0,817; dán khuôn 0,977; văn bản cũ gần nhất 0,596. Mô hình thua cách làm quen thuộc của văn thư nếu xoá rẻ hơn nửa công gõ. Không kết luận được khi chưa có số đo công xoá; ưu tiên tính năng bắt đầu từ văn bản cũ và nhánh đầu vào "văn bản cũ + một dòng thay đổi".
+- **Cổng thông tin cá nhân:** ba tầng (luật kho, luật bổ sung, mô hình OpenMed-PII-Vietnamese-BigMed 278M Apache-2.0 + luật lọc). Đóng băng ở ce01f55 rồi mới thử bộ cài mù 240 câu: 75,8% (Wilson 70,0–80,8), che nhầm 6/80. Trên bộ đã chỉnh là 100%. Chưa đạt ngưỡng; corpus v7 không công bố. Bộ mù thứ hai thành bộ dò; vòng sau cần bộ mù thứ ba.
+- **Kỷ luật đã giữ:** bộ cài mù do agent không đọc mã viết; người chỉnh luật không mở bộ mù trước khi đóng băng; mã băm tệp lúc đóng băng ghi trong commit.
+
+## QĐ-22 · M11 đo đầu-cuối: chỉ mục mở rộng nâng căn cứ đúng chỗ; sửa một lỗi chấm nhầm của bộ kiểm
+- **Ngày:** 08/12/2026. Chạy trên Mac 10:09–10:52, chấm trên máy (tệp đầu ra ở `~/Documents/vbhc-ketqua/m11/`, mã băm trong `ket_qua/m11/bang_m11.md`).
+- **Kết quả (VBHC v1 8B, cùng mô hình, chỉ đổi bộ tra cứu):** 41 đề: căn cứ đúng chỗ 52,6% → 71,1%, phủ 13,0% → 35,1%, bài sạch 82,9% → 90,2%, điểm T1 97,4 → 97,8. 20 văn bản mới: căn cứ đúng chỗ 0% → 50,0%, phủ 0% → 13,2%, bài sạch giữ 65,0%.
+- **Cổng đặt trước:** theo bộ kiểm gốc KHÔNG ĐẠT, trượt một tiêu chí vì một viện dẫn đúng (168/2024/NĐ-CP) bị bộ kiểm chấm nhầm. Phán quyết gốc giữ nguyên trong hồ sơ.
+- **Sửa bộ kiểm** `kiem_trung_thuc.kiem_trich_dan`: cụm "và/cùng các văn bản…" sau viện dẫn không còn bị coi là mô tả nội dung. Thử răng trước khi dùng: 7/1.556 bản nháp cũ đổi kết quả, đều đúng dạng đã sửa; khả năng bắt trích yếu sai không giảm (8/10 cả hai bản); báo nhầm trên viện dẫn đúng 3/8 → 0/8. Với bộ kiểm đã sửa, M11 ĐẠT mọi tiêu chí.
+- **Số liệu cũ:** các bảng đã công bố trước 08/12 chấm bằng bộ kiểm cũ, không chấm lại. 7 bản nháp cũ đổi kết quả đều thuộc mô hình gốc và v4, không thuộc v6 đã công bố.
+- **Chưa làm:** bàn soạn thảo vẫn dùng chỉ mục cũ, vì phép kiểm K2 đối chiếu từng ký tự với tệp v6 đã công bố. Bật chỉ mục mở rộng cho bàn soạn thảo cần đặt lại mốc K2 và một lượt chạy Mac. Tệp đầu ra M11 chưa vào kho Git (kênh chuyển tệp từ máy về bị chặn với tệp này); lượt chạy Mac sau sẽ tự đẩy kết quả.
+- **Theo dõi:** một bài lặp trên 20 văn bản mới ở cấu hình mở rộng.
+
+## QĐ-23 · Triển khai đợt 2: bàn soạn thảo theo phương án, bộ đề mở rộng 153 đề
+- **Ngày:** 08/12/2026. **Người giao:** đầu mối ("Tiếp tục triển khai theo kế hoạch").
+- **Bàn soạn thảo, mặc định mới:**
+  1. Sổ nhật ký **tắt**; bật bằng `--nhat-ky` (đợt dùng thử K3). Khi bật, sổ nằm ở thư mục dữ liệu ứng dụng (macOS `~/Library/Application Support/VBHC/`), không ở Documents; máy chủ cảnh báo nếu thư mục nằm trong vùng đồng bộ đám mây (iCloud, OneDrive, Google Drive, Dropbox).
+  2. Tra cứu bằng **chỉ mục mở rộng** (đúng điều kiện đã qua cổng ở QĐ-22). `--tra-cuu cu` giữ điều kiện cũ cho phép thử trùng khớp với tệp v6 đã công bố.
+  3. **Chữ hiện dần** khi mô hình viết (chỉ đọc chuỗi đang sinh, không đổi đầu ra).
+  4. **Tải .docx** đúng thể thức NĐ 30 (A4, lề, Times New Roman, phần đầu và phần cuối hai cột), dựng tất định bằng thư viện chuẩn. Kiểm: 41/41 bản nháp đã công bố xuất ra không mất ký tự nào (trừ đường gạch trang trí thay bằng đường kẻ); xem bằng mắt 4 trang in.
+  5. Ô **Từ văn bản cũ**: dán văn bản cũ, máy thay số, ngày, trích yếu và gắn cờ ngày tháng cũ, số cũ, căn cứ hết hiệu lực tại ngày mới (theo vbpl.vn), tên cơ quan, địa danh không còn đúng, cộng luật thể thức. Không mô hình. Kiểm: trên 40 bản sạch thay đủ số, ngày, trích yếu 40/40; trên 29 văn bản OCR thật thay được số 23, ngày 21, trích yếu 21 (phần đầu OCR nhiễu không nhận ra ở 16).
+- **Phép kiểm K2 không mô hình:** 14 → 19 tiêu chí, đều đạt. Hai tiêu chí mới (nhật ký tắt, chỉ mục mở rộng) đã thử răng bằng lỗi cài: cả hai bắt được.
+- **Bộ đề mở rộng (M12):** 153 đề T1 từ kho công khai, mọi cụm giữ ngoài đạt lọc, một văn bản mỗi cụm, không văn bản nào thuộc tập huấn luyện hay thẩm định của v6. Kế hoạch ghi khoảng 200; không lấy thêm từ phía thẩm định vì đã dùng chọn điểm dừng v6. Bộ lọc nới so với 41 đề (bỏ điều kiện không lỗi thể thức, OCR từ 85, độ dài 800–9.000). Ước độ nhạy: chênh công ròng phát hiện được khoảng 0,04 (41 đề: 0,08), tính từ độ lệch chuẩn hiệu ghép cặp đo được 0,182.
+- **Mốc không mô hình trên M12:** dán khuôn 0,976; văn bản cũ gần nhất 0,711 (82 đề có văn bản cũ cùng loại, cùng cơ quan).
+- **Chờ Mac** (`scripts/chay_m12_mac.sh`, khoảng 2 giờ): K2 mô hình thật với cấu hình mới, mốc VBHC v1 8B trên 153 đề, tự đẩy kết quả và tệp đầu ra M11 lên kho.
+- **Biết mà chưa sửa:** cờ "tỉnh cũ" bắn với Bắc Ninh ở văn bản sau 01/7/2025 (tên tỉnh mới giữ tên Bắc Ninh); cờ này dùng chung cho bản nháp mô hình, cần sửa ở sổ bộ máy.
+
+## QĐ-24 · Kết quả Mac đợt 2; mốc trên bộ đề 153 đề; đính chính đối chứng "văn bản cũ"
+- **Ngày:** 08/12/2026. Mac chạy 11:20–12:27, tự đẩy kết quả (commit 9bd9fe6). Tệp đầu ra M11 đã vào kho, mã băm khớp `ket_qua/m11/bang_m11.md`.
+- **K2 mô hình thật, cấu hình mới: ĐẠT.** 5/5 bản nháp qua bàn soạn thảo trùng từng ký tự lượt M11; 5/5 lần trích trùng tệp đã công bố; chữ hiện dần ở 5/5 bản nháp, chữ đầu hiện sau trung vị 2,9 giây; bản nháp trung vị 27,1 giây; 0 kết nối ra ngoài. Máy chủ cảnh báo đúng khi thư mục thử nằm trong Documents.
+- **Mốc VBHC v1 8B trên 153 đề (chỉ mục mở rộng, giao thức 2.1):** bài sạch 92,2%; viện dẫn sai 0,0 mỗi bài; căn cứ đúng chỗ 44,6%; phủ 22,8%; bài lặp 0%. Căn cứ đúng chỗ thấp hơn nhiều so với 71,1% trên 41 đề: con số trên 41 đề lạc quan, mốc để so từ nay là 153 đề.
+- **Đính chính:** đối chứng "văn bản cũ gần nhất" trong `scripts/do_cong_rong.py` lấy mã cơ quan sai với công văn (lấy phần sau dấu gạch của "1721/VPCP-KTTH"), nên mọi đề công văn bị loại khỏi đối chứng. Số ở QĐ-21 (văn bản cũ 0,596 trên 30 đề, mô hình thua 27/30) và mốc không mô hình ở QĐ-23 (0,711 trên 82 đề) sai vì thiếu công văn. Đã sửa (lấy mã cơ quan từ kho theo docid). Số đúng:
+  - 41 đề (40 có văn bản cũ): mô hình 0,807; văn bản cũ 0,627; dán khuôn 0,971. Mô hình hơn văn bản cũ ở 4/40 đề.
+  - 153 đề (150 có văn bản cũ): mô hình 0,763 (khoảng 90%: 0,746–0,781); văn bản cũ 0,676 (0,655–0,698); dán khuôn 0,956. Mô hình hơn văn bản cũ ở 38/150 đề, chênh ghép cặp −0,086 (−0,104 đến −0,069). Theo loại: công văn 0,680 so với 0,635 (mô hình hơn 27/68); công điện 0,839/0,735 (4/26); thông báo 0,847/0,750 (7/44); quyết định 0,759/0,517 (0/12).
+- **Kết luận không đổi hướng:** tính riêng công gõ, lấy văn bản cũ ra sửa vẫn đỡ việc hơn bản nháp mô hình. Khoảng cách nhỏ nhất ở công văn. Ô "Từ văn bản cũ" (QĐ-23) và nhánh đầu vào "văn bản cũ cộng một dòng thay đổi" vẫn là việc nên thử trước khi huấn luyện lại.
+
+## QĐ-25 · Che biển số xe; đưa tệp mang văn bản kho v7 ra khỏi kho công khai
+- **Ngày:** 08/12/2026. **Người giao:** đầu mối ("Che biển số xe").
+- **Che biển số:** thay 32 biển số trong 18 văn bản của kho v4 bằng `[BIỂN SỐ]` (luật `BIEN_SO` của `scripts/che_bo_sung.py`). Mã băm toàn văn mới `70d4b02b…`, bản trước `650ad29d…` còn trong lịch sử. Bộ đề dựng lại từ kho đã vá: đổi T1-0036, T1-0037 (đáp án), T2-0070, T3-0116 (lời yêu cầu) của `m3/` và một đáp án của `m12/`; số đo trên 41 đề và 153 đề không đổi ở độ chính xác đã báo. Cũng che trong các tệp huấn luyện đã công bố (`m3`, `m6`, `m6b`, `m7`, `m7b`, `m8_3000`, `m8_6000`) và `m1/bo_cai_loi_giu_rieng_7.json`. Quét lại mọi tệp đang theo dõi: 0 biển số còn lại.
+- **Hệ quả về nguồn gốc:** các bộ tinh chỉnh v4–v7 (gồm v6 đã công bố) học trên bản tệp trước khi che; bản đó còn nguyên trong lịch sử Git. Phép kiểm tái lập bước 6–9 dựng từ kho riêng chưa che sẽ lệch ở đúng các dòng có biển số.
+- **Phát hiện khi quét: tệp mang văn bản kho v7 đã nằm công khai từ 27/11.** `m8b_6000/` và `m8c_6000/` (tập huấn luyện v7b, v7c) chứa nguyên đoạn của văn bản chỉ có ở kho v7 (đo trên mẫu 200 văn bản: 52 và 104 văn bản có đoạn trùng nguyên văn; tập v6 và tập dựng từ kho v4 chỉ 6–9, mức trùng đoạn mẫu chung). `m9/dap_an_moi.jsonl` chứa toàn văn 20 văn bản v7 mới nhất. Điều này trái với quyết định giữ kho v7 riêng (ghi ở mục đóng gói v0.2-pilot và README), và phần chữ đó mới qua bộ che cũ (bắt 33,1% trên bộ cài mù, QĐ-21).
+- **Đã làm (đảo ngược được):** bỏ theo dõi năm tệp đó (`git rm --cached`), thêm vào `.gitignore`; tệp vẫn ở máy làm việc. Bản sao lấy về sau commit này không còn các tệp đó; các bản clone cũ và lịch sử Git vẫn còn. `scripts/m11_cham.py` và `m11_chi_muc_mo_rong.py` bỏ qua bộ 20 văn bản mới khi không có đáp án.
+- **Chờ đầu mối (không đảo ngược được):** có viết lại lịch sử Git để xoá hẳn các tệp này và bản kho v4 trước khi che khỏi mọi commit cũ không. Việc này đổi mã mọi commit, làm hỏng các liên kết đã chia sẻ theo mã commit và mọi bản fork.
+- **Bài học cho cổng:** "không công bố kho v7" chỉ được giữ ở cấp kho toàn văn, không được kiểm ở cấp tệp phái sinh (tập huấn luyện, đáp án). Từ nay mọi tệp sắp đưa lên kho phải qua phép quét văn bản chỉ có ở v7 cộng cổng thông tin cá nhân.
+
+## QĐ-26 · Che họ tên người khiếu nại bị bỏ lọt (tn-73655)
+
+- **Ngày:** 08/12/2026. **Ai phát hiện:** tác tử viết hồ sơ việc cho mô phỏng K3. Khi chép trích yếu M12-0097, tác tử tự che tên và báo lại. Người không phải đọc lại.
+- **Lỗi:** văn bản tn-73655 (2727/QĐ-UBND, Thái Nguyên) để nguyên họ tên một công dân khiếu nại ở trích yếu và hai chỗ trong thân văn bản. Bộ che kho dựa vào chữ "ông/bà" đứng trước tên. Chỗ này viết "khiếu nại của <tên>" và "đối thoại với <tên>", không có "ông/bà", nên tên lọt.
+- **Phạm vi đã quét:** (1) mẫu "khiếu nại/tố cáo/kiến nghị/phản ánh/đơn/tranh chấp + của/đối với + tên", phân biệt hoa thường, loại tổ chức (Đoàn, Ủy ban, địa danh); (2) mẫu rộng hơn "với/của/cho/và/bị/đơn + họ Việt + 1–3 âm tiết viết hoa, không có chức danh đứng trước" trên 539 văn bản có dấu hiệu công dân. Mẫu (1) chỉ trúng tn-73655. Mẫu (2) trúng 30 chỗ, đọc từng chỗ thì đều là tổ chức hoặc địa danh ("Đoàn đại biểu Quốc hội", "Thái Thụy", "Ngô Quyền"). Kết luận: lỗi đơn lẻ, không thành lớp. Đây là kết luận của phép quét theo mẫu, không phải bằng chứng kho sạch. Cổng che vẫn ở mức 75,8% trên bộ cài mù 2 (QĐ-24).
+- **Đã sửa (thay đúng chuỗi tên bằng `[HỌ TÊN]`):** kho v4 toàn văn (SHA-256 mới `3fb55ad2…7b4596d`, trước đó `70d4b02b…3fef7224`), chỉ mục văn bản v4, `m3/test_de.jsonl` (một đề T2), `m12/de.jsonl`, `m12/dap_an.jsonl`, `m1/bo_cai_loi_20.json`, hai tệp đầu ra máy `ket_qua/m12/p2{0,1}_v6_m11.jsonl`. Dựng lại m3 và m12 từ kho mới thì kết quả trùng từng byte với bản đã vá, chỉ khác đúng chuỗi tên. Bộ dựng giữ tn-73655 trong vùng chọn qua biến `CHE_SAU`, để bộ đề không bị xáo.
+- **Ảnh hưởng điểm:** không có. Tên nằm ở trích yếu đầu vào, không nằm trong phần chấm (số, ngày, căn cứ, thể thức). Điểm đã công bố giữ nguyên.
+- **Còn lại:** tên vẫn còn trong lịch sử Git, cùng nhóm với việc viết lại lịch sử đang chờ đầu mối quyết (QĐ-25).
+
+## QĐ-27 · K3 mô phỏng (AI): năm vai dùng thử 30 việc; sửa ngay lỗi nặng nhất
+
+- **Ngày:** 08/12/2026. **Đầu mối yêu cầu:** "người dùng thử chưa có ngay, bạn vẫn đóng vai với agents mô phỏng thật tối đa người dùng thử".
+- **Làm gì:** năm tác tử AI đóng năm vai chuyên viên. Mỗi vai làm 6 việc của bộ m12 trên giao diện thật (Playwright). Máy phát lại bản nháp thật của v1 8B. Hồ sơ việc do một tác tử độc lập viết, không chép văn bản thật. Chấm tất định so với văn bản thật. Chi tiết và giới hạn ở `docs/k3_mo_phong.md`. Nhãn: **mô phỏng (AI)**. Mục này không thay cổng K3 với người thật.
+- **Kết quả:**
+  - Vai chọn văn bản cũ làm điểm bắt đầu 26/30 lần.
+  - Trên 17 việc vai thử cả hai điểm bắt đầu, bản nháp máy thiếu nhiều chữ của văn bản thật hơn: trung vị 0,863 so với 0,767, bản nháp tốt hơn ở 2/17 việc. Kết quả này cùng chiều với QĐ-24.
+  - Thời gian vai tự ước giảm 5%. Đây là số tự ước, không trích làm bằng chứng năng suất.
+  - Cả năm vai cùng nêu một lỗi nặng nhất: máy báo "không thấy lỗi" trên bản sai nặng (11/19 bản nháp trong mô phỏng).
+- **Đã sửa:**
+  - xuất .docx in đậm, căn giữa cả thân bài cho thông báo, công điện, quyết định;
+  - ba cờ tất định mới: Chỗ trống, Chưa xong, Máy tự thêm. Cờ Máy tự thêm đúng 90% trên 153 bản nháp m12. Phát lại 19 bản nháp, số bản báo sạch từ 11 xuống 0;
+  - nhãn "đối chiếu đúng" đổi thành "có trong chỉ mục" và nói rõ máy không kiểm được gì;
+  - thay trích yếu làm mất "Kính gửi:";
+  - mã thô cap_huyen.
+
+  Thêm hai phép thử có răng: `scripts/thu/thu_rang_docx.py` và `scripts/thu/thu_rang_k3mp.py`. Cả hai trượt trên bản trước sửa. Các kiểm K1 phần máy chứa, K2 mô hình giả và K3 bộ tổng hợp đều đạt. `sach` vẫn chỉ tính bốn nhóm cờ của bộ kiểm trung thực để trùng đường chấm. Sửa luôn một dòng bị gộp trong `thu_rang_kiem_noi_dung.py` làm phép thử đó không chạy được.
+- **Hướng sản phẩm rút ra (chờ đầu mối nghiệm thu):**
+  - Ưu tiên ô Từ văn bản cũ: dọn OCR trước khi thay; cờ cho thực thể và cơ quan, địa danh đã đổi sau 2025.
+  - Thêm nhánh đầu vào "ý chỉ đạo, ghi chép cuộc họp" cho Soạn nháp, trước khi mở rộng ô này.
+- **Không đổi:** điểm VBHC-Bench đã công bố; đường chấm; bản nháp mô hình.
+
+## QĐ-28 · Ô Từ văn bản cũ chịu lỗi bản quét, cờ việc cũ và bộ máy 2025; ô ý chỉ đạo thử nghiệm cho Soạn nháp
+
+- **Ngày:** 08/12/2026. **Đầu mối duyệt hướng:** "Được, triển khai". Hướng đã duyệt là ưu tiên ô Từ văn bản cũ, rồi thêm ô ý chỉ đạo cho Soạn nháp (QĐ-27).
+- **Ô Từ văn bản cũ, phần đầu.**
+  - Đã sửa:
+    - bỏ dòng rác của bản quét ở vùng phần đầu (dấu "công văn đến", dòng toàn chấm, dấu chữ ký số "Cơ quan: …", dòng lạ trên quốc hiệu) và gắn cờ báo đã bỏ bao nhiêu dòng;
+    - nhận dòng số khi chữ "Số" hoặc chữ số bị méo (Só, §317, 33{ /) hay mất hẳn chữ "Số";
+    - nhận ngày tháng bị dính chữ;
+    - nhận trích yếu V/v bị méo (V/y, V/w, VW) và trích yếu bị ngắt qua dòng trống;
+    - giữ ngày tháng hoặc "Kính gửi" dính cùng dòng V/v.
+  - Đo trên 150 đề m12 có văn bản cũ gần nhất (`scripts/do_van_ban_cu.py`, `ket_qua/m12/van_ban_cu_qd28.json`): thay được số từ 119 lên 143/150, ngày từ 115 lên 147/150, trích yếu từ 96 lên 120/150. Số từ của văn bản cũ bị xoá khi thay: trung vị 11, lớn nhất 38, đã đọc các ca lớn nhất.
+  - Phát lại 30 việc K3 mô phỏng: thay đủ cả ba phần từ 11 lên 23/30.
+  - Công ròng trung bình gần như không đổi (0,714 thành 0,712). Phần đầu chỉ là vài chữ; công sức chính vẫn nằm ở thân bài.
+  - Lỗi tìm thấy khi làm: dải `à-ỹ` trong regex của Python lẫn cả chữ hoa có dấu ("Ủ", "Ở"…), nên phép "chữ đầu viết thường" sai. Ở đây đã sửa bằng `str.islower`. Các mẫu khác trong kho dùng dải này cần rà lại; đó là việc riêng, chưa làm.
+- **Cờ.**
+  - Ngày cũ: chỉ lấy ngày trong khoảng ±400 ngày quanh ngày của văn bản cũ, bỏ ngày đứng sau tên luật hoặc số hiệu văn bản quy phạm, bỏ ngày đã có trong trích yếu mới. Cờ riêng cho ngày méo chữ.
+  - Cờ mới "Việc cũ": tên doanh nghiệp, dự án, diện tích, phiên họp không có trong trích yếu mới.
+  - Cờ mới "Bộ máy 2025": các sở đã sáp nhập từ 01/03/2025 và Cục Thuế tỉnh; cấp huyện, quận, thị xã, thành phố thuộc tỉnh từ 01/07/2025. Sổ có nguồn là `sot/so_tinh_2025.json` (Nghị định 45/2025/NĐ-CP, 150/2025/NĐ-CP, Quyết định 1376/QĐ-CT). Cơ quan kế thừa ghi "thường là", vì từng tỉnh có quyết định riêng.
+  - Cờ mới "đã có luật mới cùng tên": "Luật X ngày …" mà chỉ mục mở rộng có luật X ban hành sau ngày đó và không sau ngày văn bản. Cờ này bắt được Luật Đất đai 2013 và Luật Tổ chức CQĐP 2015, hai luật mà chỉ mục cũ không bắt vì thiếu ngày hết hiệu lực hoặc trùng khoá số.
+  - Ba nhóm cờ mới dùng cho cả hai ô và không thuộc bốn nhóm của bộ kiểm trung thực.
+  - Đo trên 150 đề, xấp xỉ bằng tỷ lệ cờ trỏ vào chuỗi thật sự phải đổi: ngày cũ 285/329 (87%; trước sửa 169/212, 80%), việc cũ 109/124, bộ máy 12/15, hết hiệu lực 11/13.
+  - Số cờ mỗi bản tăng từ 3,1 lên 4,9. Cờ trúng hơn nhưng nhiều hơn. Nếu người dùng thật thấy nhiễu thì phải gộp hoặc xếp hạng cờ.
+- **Ô ý chỉ đạo (thử nghiệm).**
+  - Ô tuỳ chọn, tối đa 3.000 ký tự. Khi có nội dung, khối ý chỉ đạo được chèn trước câu lệnh cuối của lời yêu cầu. Để trống thì lời yêu cầu trùng từng ký tự bản cũ (K1 đạt).
+  - Cờ mới "Bỏ sót ý": số liệu, ngày tháng, cơ quan có trong ý chỉ đạo mà bản nháp không có. Cờ "Máy tự thêm" coi ý chỉ đạo là đầu vào.
+  - v6 chưa từng học dạng lời yêu cầu này. Vì vậy ô mang nhãn "thử nghiệm", và có cảnh báo hiện trên trang.
+  - **Cổng đặt trước khi chạy** (`scripts/m13_y_chi_dao.py`, chạy trên Mac): 30 việc K3, mỗi việc soạn không và có ý chỉ đạo. ĐẠT khi:
+    1. tỷ lệ thiếu so với văn bản thật giảm, trung vị của hiệu ≤ −0,05 và bản có ý chỉ đạo tốt hơn ở ít nhất 20/30 việc;
+    2. trung vị số cờ "Máy tự thêm" không tăng;
+    3. số bản "Chưa xong" không tăng quá 3.
+  - Ý chỉ đạo lấy từ hồ sơ do tác tử AI viết từ văn bản thật, nên kết quả lạc quan. ĐẠT thì đầu mối quyết có bỏ nhãn thử nghiệm không. KHÔNG ĐẠT thì giữ nhãn, và lấy số đo này làm căn cứ dạy v8.
+- **Kiểm:**
+  - K1 phần máy chứa, K2 mô hình giả, K3 bộ tổng hợp: ĐẠT.
+  - `scripts/thu/thu_rang_k3mp.py` thêm hai phần (QĐ-28, ý chỉ đạo). Cả hai trượt trên bản trước sửa.
+  - `thu_rang_docx.py`, `thu_rang_kiem_noi_dung.py`, `thu_rang_pii.py`: không đổi kết quả.
+
+## QĐ-29 · Kết quả M13: ô ý chỉ đạo KHÔNG ĐẠT cổng; giữ nhãn thử nghiệm
+
+- **Ngày:** 08/12/2026. **Chạy trên Mac:** 30 việc K3, mỗi việc soạn hai lần (không và có ý chỉ đạo), commit 1aaa22d. Chấm lại trên máy chứa cho ra cùng số (`ket_qua/m13/bang.{json,md}`).
+- **Kết quả theo cổng đặt trước (QĐ-28):**
+  1. Tỷ lệ thiếu so với văn bản thật: trung vị từ 0,786 xuống 0,733. Hiệu trung vị −0,031, khoảng 90% bootstrap từ −0,044 đến −0,015. Bản có ý chỉ đạo tốt hơn ở 21/30 việc. Ngưỡng là −0,05 nên điều kiện này **trượt**: cải thiện có thật nhưng nhỏ hơn mức đã đặt.
+  2. Cờ "Máy tự thêm": trung vị từ 1 xuống 0; tổng 29 cờ xuống 14. Giảm ở công văn, thông báo, công điện; quyết định cá biệt 6 lên 7. **Đạt.**
+  3. Bản bị cắt (cờ "Chưa xong"): 8 xuống 6. **Đạt.**
+- **Kết luận: KHÔNG ĐẠT.** Không hạ ngưỡng sau khi đã thấy số. Ô vẫn mang nhãn "thử nghiệm" trên trang.
+- **Đọc kết quả:**
+  - Lợi ích rõ nhất là máy bịa ít hơn khi có ý chỉ đạo, chứ không phải bản nháp sát văn bản thật hơn.
+  - Bản có ý chỉ đạo dài hơn khoảng 15% số từ. Thước "thiếu" chỉ đếm chữ của văn bản thật bị thiếu, nên bản dài dễ được lợi. Mức cải thiện −0,031 vì vậy có thể còn nhỏ hơn thực tế.
+  - Ý chỉ đạo lấy từ hồ sơ do AI viết từ văn bản thật, nên với ghi chép của người thật, kết quả có thể kém hơn.
+  - Cờ "Bỏ sót ý": trung vị 3 chỗ mỗi bản. Máy chưa đưa đủ số liệu, cơ quan có trong ý chỉ đạo.
+- **Hướng tiếp (chờ đầu mối):** v6 chưa học dạng lời yêu cầu có ý chỉ đạo. Muốn bản nháp sát hơn thì phải dạy v8 bằng cặp (ý chỉ đạo → văn bản), và việc đó cần GPU (đang chờ quyết định thuê). Trước đó, ô vẫn để dùng thử với nhãn thử nghiệm, vì nó làm giảm bịa.
+
+## QĐ-30 · Không huấn luyện v8; nâng tối đa v6 bằng cách đổi lúc suy luận (M14, cổng đặt trước)
+
+- **Ngày:** 08/12/2026. **Đầu mối:** "Tạm thời không huấn luyện V8, tập trung vào nâng cấp tối đa khả năng của phiên bản hiện tại." Việc thuê GPU và dạy v8 hoãn lại.
+- **Ba cách thử, đều không đổi trọng số v6.** Lựa chọn mặc định tắt; tắt hết thì bản nháp trùng từng ký tự bản cũ (K1 đạt, K2 trên Mac sẽ kiểm lại):
+  1. *Viết tiếp phần cuối* (kt): 32/153 bản nháp m12 không có "Nơi nhận". Phần lớn là do bộ chặn lặp cắt khi mô hình bắt đầu lặp đoạn. Bản nào thiếu thì cho mô hình viết tiếp từ "Nơi nhận:" (tối đa 260 token).
+  2. *Văn bản mẫu* (vd): đưa vào lời yêu cầu thân của một văn bản cùng loại, cùng cơ quan, ban hành trước, trích yếu gần nhất (tối đa 1.500 ký tự). Văn bản mẫu chỉ lấy từ tập huấn luyện của kho v4 công khai (`scripts/vi_du.py`).
+     - Đã kiểm: không văn bản mẫu nào là bản gần trùng của đáp án.
+     - Ba văn bản mẫu của tập chọn có tỷ lệ thiếu so với đáp án dưới 0,5, vì là văn bản định kỳ cùng khuôn. Sản phẩm thật cũng sẽ dùng đúng loại văn bản cũ như vậy.
+  3. *Ba ứng viên* (n3): giữ bản giải mã tham lam như cũ, thêm hai bản lấy mẫu (nhiệt độ 0,7, hạt giống cố định). Chọn bản có điểm phạt cờ tất định thấp nhất (`loi.diem_ung_vien`); hoà điểm thì giữ bản tham lam.
+- **Cách đo:**
+  - Bộ đề m12 chia đôi theo số thứ tự: đề lẻ là tập chọn (77 đề), đề chẵn là tập kiểm (76 đề).
+  - Đợt này chỉ chạy tập chọn, cộng 30 việc có ý chỉ đạo (chỉ báo cáo, vì đã dùng ở M13). Cách nào đạt trên tập chọn mới chạy tiếp trên tập kiểm.
+  - Gốc so sánh là tệp Mac cùng cấu hình. M13 xác nhận giải mã tham lam lặp lại được: 29/30 bản trùng từng ký tự. Bản lệch là M12-0097, do trích yếu đầu vào đã được che tên sau lượt M12 (QĐ-26).
+- **Cổng (ghi trong `scripts/m14_suy_luan.py` trước khi chạy).** Mọi số so với gốc, tính trung vị theo từng đề.
+  - **vd và n3 thành mặc định khi đủ cả năm điều kiện trên tập chọn:**
+    1. tỷ lệ thiếu so với văn bản thật giảm ít nhất 0,02, và tốt hơn ở ít nhất 55% số đề;
+    2. tỷ lệ thừa tăng không quá 0,10;
+    3. cờ "Máy tự thêm" không tăng;
+    4. số bản "Chưa xong" không tăng;
+    5. thời gian không quá 2 lần gốc (gốc khoảng 25 giây).
+
+    n3 đạt mọi điều kiện trừ thời gian, nhưng thời gian không quá 3,5 lần, thì chỉ thành chế độ tuỳ chọn "kỹ".
+  - **kt thành mặc định khi:**
+    1. số bản "Chưa xong" giảm ít nhất một nửa;
+    2. tỷ lệ thiếu không xấu hơn quá 0,005;
+    3. cờ "Máy tự thêm" không tăng.
+  - **Trên tập kiểm phải giữ được:** tỷ lệ thiếu giảm ít nhất 0,01 và tốt hơn ở ít nhất 50% số đề. Riêng kt: số bản "Chưa xong" vẫn giảm ít nhất một nửa.
+
+## QĐ-31 · Kết quả M14 đợt 1: chỉ "viết tiếp phần cuối" đạt; chạy xác nhận trên tập kiểm
+
+- **Ngày:** 08/12/2026. **Mac:** commit 566feba. K2 với mô hình thật đạt trước khi đo, tức bản nháp mặc định vẫn trùng từng ký tự sau khi tách hàm sinh. Chấm lại trên máy chứa cho ra cùng số (`ket_qua/m14/bang.md`).
+- **Tập chọn, 77 đề, theo cổng QĐ-30:**
+  - **kt (viết tiếp phần cuối): ĐẠT.**
+    - Số bản chưa xong giảm từ 19 xuống 0.
+    - Lỗi thể thức giảm từ 57 xuống 19. 19 lỗi còn lại đều là thiếu dấu "./." trước "Nơi nhận".
+    - Tỷ lệ thiếu so với văn bản thật: 17 trong 19 bản được viết tiếp tốt hơn; cả tập trung vị không đổi.
+    - Cờ "Máy tự thêm" không tăng. Thời gian thêm khoảng 2 giây, chỉ ở bản cần viết tiếp.
+    - Phần cuối do máy viết dùng "[Họ và tên]" cho người ký và người nhận, không bịa tên. Nhưng 10/19 bản có ký hiệu người đánh máy lấy từ dữ liệu cũ sau dòng "Lưu" (ví dụ "mam", "nvq"). Cũng chưa có dòng chức danh người ký.
+  - **vd (văn bản mẫu): KHÔNG ĐẠT.**
+    - Tỷ lệ thiếu chỉ giảm 0,013 (ngưỡng 0,02), dù tốt hơn ở 46/77 đề. Tỷ lệ thừa tăng 0,015.
+    - Mô hình chép theo lỗi thể thức của văn bản mẫu: quốc hiệu viết tắt 9 lần, số thiếu dấu hai chấm 9 lần.
+    - Trên 30 việc có ý chỉ đạo: thiếu giảm 0,008, thừa tăng 0,084, cờ "Máy tự thêm" tăng từ 0 lên 0,5.
+  - **n3 (ba ứng viên): KHÔNG ĐẠT.** Tỷ lệ thiếu không đổi. Phần lỗi giảm (57 xuống 8) phần lớn nhờ bước kt đi kèm. Thời gian 69 giây, khoảng 2,8 lần gốc. Trên 30 việc có ý chỉ đạo: 130 giây.
+- **Không chạy vd, n3 trên tập kiểm.** Không hạ ngưỡng.
+- **Đợt 2 (`scripts/chay_m14b_mac.sh`, khoảng 15 phút):**
+  - Chạy kt và kt2 trên tập kiểm (76 đề chẵn, chưa dùng).
+  - kt2 = kt cộng dấu "./." đặt trước "Nơi nhận" khi câu cuối đã trọn. Vì kt2 là biến thể mới, nó phải qua cổng kt trên cả tập chọn lẫn tập kiểm.
+  - Cách nào giữ được cổng trên tập kiểm thì thành mặc định của bàn soạn thảo; nếu cả hai cùng đạt thì lấy kt2.
+
+## QĐ-32 · Viết tiếp phần cuối có "./." (kt2) thành mặc định của Soạn nháp
+
+- **Ngày:** 08/12/2026. **Mac M14 đợt 2:** commit c661226. Chấm lại trên máy chứa cho ra cùng số.
+- **kt2 qua cổng QĐ-30 trên cả hai tập.** Thời gian chỉ thêm ở bản cần viết tiếp (7–16 giây; trung vị cả tập là 0 giây).
+  - Tập chọn: bản chưa xong 19 xuống 0; lỗi thể thức 57 xuống 5; tỷ lệ thiếu không xấu đi; cờ Máy tự thêm không tăng.
+  - Tập kiểm (76 đề chưa dùng): bản chưa xong 13 xuống 0; lỗi thể thức 40 xuống 5; 13/13 bản được viết tiếp có tỷ lệ thiếu tốt hơn.
+  - kt (không có "./.") cũng đạt ở tập kiểm, nhưng lỗi thể thức chỉ giảm từ 40 xuống 14. Chọn kt2, đúng thứ tự đã ghi ở QĐ-31.
+  - 30 việc có ý chỉ đạo (chỉ báo cáo): bản chưa xong 6 xuống 0, lỗi thể thức 22 xuống 5.
+- **Đã làm:**
+  - `May.soan_nhap(ket_thuc=True)` thành mặc định. Bản đủ phần cuối giữ nguyên, có phép thử chứng minh.
+  - Bản được viết tiếp mang cờ "chưa xong / phần cuối do máy viết tiếp" để người soạn kiểm nơi nhận, người ký và đoạn ngay trước "./.". Phần viết tiếp cũng hiện dần trên trang.
+  - K2 trên Mac nay chấp nhận đúng một khác biệt so với tệp công bố: bản công bố thiếu phần cuối, còn bản mới là chính bản đó cộng "./." và phần cuối.
+  - Phép thử QĐ-32 trong `thu_rang_k3mp.py` trượt trên bản trước. K1 phần máy chứa, K2 mô hình giả, K3 bộ tổng hợp, docx: ĐẠT.
+- **Còn lại:**
+  - Phần cuối do máy viết chưa có dòng chức danh người ký.
+  - Một số bản chép ký hiệu người đánh máy từ dữ liệu cũ ("mam", "nvq") sau dòng "Lưu".
+  - Lượt Mac tới chạy lại K2 với mô hình thật để kiểm đường mặc định mới.
+- **Tổng kết M14:** trong ba cách nâng v6 không học thêm, chỉ cách sửa phần cuối có ích, và có ích về thể thức chứ không làm nội dung sát văn bản thật hơn. Văn bản mẫu và ba ứng viên không đạt. Muốn nội dung sát hơn mà không huấn luyện thì còn đường ô Từ văn bản cũ (QĐ-28) và ô ý chỉ đạo (QĐ-29).
+
+## QĐ-33 · Cào cặp đầu vào → văn bản: tiêu chuẩn và vòng thử
+
+- **Ngày:** 09/12/2026. **Đầu mối:** "Triển khai cào thêm theo đúng tiêu chuẩn mà bạn cho rằng nó phù hợp với dự án."
+- **Vì sao cào loại này:** chỗ thiếu là cặp (thông tin chuyên viên có trước khi viết → văn bản đã ban hành), không phải thêm văn bản đơn lẻ. Thư viện khung cấp trung ương đã đủ: 180/183 đề tìm được văn bản mẫu. Cặp thật dùng được ngay làm đầu vào trung thực cho M15, thay cho hồ sơ do AI viết. Sau này cũng chính là loại dữ liệu cần nếu quyết lại chuyện v8.
+- **Tiêu chuẩn cào (áp cho mọi vòng):**
+  1. Chỉ trang công khai. Kiểm robots.txt trước: baochinhphu.vn, vanban.chinhphu.vn và chinhphu.vn đều cho phép (09/12/2026).
+  2. Một yêu cầu mỗi 1,1 giây, thử lại có giãn cách. Tên trình cào trung thực, không gửi thông tin người dùng.
+  3. Văn bản hành chính được lưu toàn văn. Theo hiểu biết của dự án, Luật Sở hữu trí tuệ không bảo hộ loại văn bản này; đây không phải ý kiến luật sư.
+  4. Bài báo có bản quyền: kho chỉ lưu đường dẫn, tiêu đề và dữ kiện trích ra (cơ quan, ngày, số liệu), không lưu toàn văn.
+  5. Văn bản có dữ liệu công dân (quyết định cá biệt) chỉ dùng nội bộ cho tới khi cổng che dữ liệu cá nhân đạt ngưỡng. Vòng thử chỉ lấy thông báo kết luận, loại ít dữ liệu cá nhân.
+  6. Bản quét không có lớp chữ được nhận chữ bằng tesseract tiếng Việt (tessdata_best), và gắn nhãn `ocr: true`.
+  7. Ghép cặp bằng phép tất định: cùng người chủ trì, tin đăng trong 0–2 ngày kể từ ngày họp, trùng chủ đề ít nhất 30% âm tiết của trích yếu. Không dùng mô hình để ghép.
+- **Vòng thử (`scripts/cao_cap/vong_thu.py`, chạy trên máy ảo của thiết bị người dùng, nơi có mạng tới các trang này):** 50 thông báo kết luận TB-VPCP năm 2025–2026 có ghi rõ người chủ trì, chọn ngẫu nhiên với hạt giống 20261209, ghép với tin mục Chính trị của baochinhphu.vn.
+- **Cổng đặt trước:**
+  1. Ghép đúng ít nhất 90%, kiểm bằng cách đọc mẫu (AI đọc; nhãn "AI kiểm").
+  2. Ở ít nhất 60% số cặp ghép được, tin chứa ít nhất một nửa số cơ quan được giao và ít nhất một nửa số ngày, hạn trong phần kết luận của thông báo.
+
+  Đạt thì mở rộng 300–500 cặp và thêm một tỉnh cho loại tờ trình → quyết định. Trượt thì dừng: tin họp không đủ thay ghi chép, và hồ sơ AI vẫn là đường duy nhất, kèm nhãn lạc quan.
+
+## QĐ-34 · Vòng thử cào cặp TRƯỢT: tin họp không thay được ghi chép; dừng nguồn này
+
+- **Ngày:** 09/12/2026. **Chạy:** trên máy ảo của thiết bị người dùng, theo từng đoạn 3 phút có điểm dừng. Tổng cộng khoảng 1.000 yêu cầu, mỗi yêu cầu cách nhau 1,1 giây.
+  - Lấy được 92 thông báo kết luận (trang tìm kiếm của vanban.chinhphu.vn chỉ trả trang đầu mỗi năm; lỗi chuyển trang chưa sửa).
+  - 65 thông báo ghi rõ người chủ trì; 49 thông báo đọc được ngày họp. 23 thông báo là bản quét, phải nhận chữ bằng tesseract tiếng Việt.
+  - 8.347 tin mục Chính trị của baochinhphu.vn, từ 01/2025 đến 12/2026.
+  - Kết quả lưu ở `ket_qua/cao_cap/vong_thu/`. Kho chỉ lưu đường dẫn, tiêu đề và dữ kiện trích từ tin, không lưu bài.
+- **Kết quả theo cổng QĐ-33:**
+  1. *Ghép cặp:* phép tất định ghép được 36/49 cặp. AI đọc cả 36 cặp: chỉ 18 cặp đúng (50%), cần ít nhất 90%. Lỗi thường gặp là cùng người chủ trì nhưng khác sự kiện trong cùng ngày, hoặc tin trùng chữ mà khác chủ đề. **Trượt.**
+  2. *Độ phủ, chỉ tính trên 18 cặp đúng:* tin chứa trung vị 45% số cơ quan được giao, 12% số ngày và hạn, 53% số liệu của phần kết luận. Chỉ 1/18 cặp đạt cả hai ngưỡng (cần ít nhất 60%). **Trượt.**
+- **Kết luận:** tin họp thuật lại phát biểu và quang cảnh, không có phần "ai làm gì, hạn nào", mà đó là phần cốt lõi của thông báo kết luận. Phần này không công khai trước khi có văn bản. Dừng nguồn tin họp, đúng như đã đặt trước.
+- **Hệ quả cho chiến lược không huấn luyện:**
+  - Dữ kiện việc mới chỉ có thể đến từ người dùng, qua ô ý chỉ đạo.
+  - Hồ sơ do AI viết cho M13 và M15 chứa đủ phần giao việc và hạn, nên đầu vào đó giàu hơn ghi chép mà chuyên viên thường có. Số đo trên các hồ sơ ấy lạc quan, và nhãn "lạc quan" phải giữ.
+- **Còn dùng được từ vòng này:**
+  - 49 toàn văn thông báo kết luận năm 2025–2026, gồm các bản đã nhận chữ, nằm trên máy người dùng ở `~/Documents/vbhc-ketqua/cao_cap_vong1/tb.jsonl`. Đây là văn bản sau sắp xếp bộ máy, dùng được làm khung cho ô Từ văn bản cũ.
+  - Trình cào vanban.chinhphu.vn và bước nhận chữ bản quét.
+- **Chưa thử (chờ đầu mối):** cặp tờ trình → quyết định trên cổng tỉnh. Đây là nguồn có cả ba phần đầu vào, khung và đầu ra, nhưng mỗi tỉnh một kiểu trang và có dữ liệu công dân.
+
+## QĐ-35 · M15: thân bài theo ý chỉ đạo trên khung văn bản cũ (cổng đặt trước)
+
+- **Ngày:** 09/12/2026. **Đầu mối:** đồng ý làm M15 trước, chưa cào thêm (QĐ-34).
+- **Cách làm, không học thêm (`scripts/m15_khung.py`):**
+  1. Văn bản cũ cùng loại, cùng cơ quan cho qua ô Từ văn bản cũ để thay số, ngày, trích yếu.
+  2. Cắt phần đầu ngay sau dòng trích yếu mới, bỏ "Kính gửi" và thân bài của việc cũ.
+  3. Mô hình viết tiếp từ phần đầu đó, với lời yêu cầu có ý chỉ đạo. Bị cắt thì viết tiếp phần cuối (kt2).
+  - Có hai cách: kd (khung đầu) và kdv (khung đầu cộng thân văn bản cũ làm mẫu trình bày).
+  - 25/30 việc có khung. 5 văn bản cũ là bản quét hỏng, không thay được trích yếu; ở 5 việc đó sản phẩm rơi về soạn nháp có ý chỉ đạo (bản M13), và vẫn được tính vào 30 việc.
+  - Đã chạy khô bằng mô hình giả để kiểm luồng và bộ chấm.
+- **Đối chứng trên cùng 30 việc:**
+  - cu: chỉ dùng ô Từ văn bản cũ, người tự sửa thân bài. Công ròng 0,742; trên 153 đề là 0,676.
+  - co: M13, soạn nháp có ý chỉ đạo, không khung. Công ròng 0,758.
+- **Thước:** công ròng. Ý chỉ đạo tính là dán (0 chữ gõ); số, ngày, trích yếu tính là gõ. Kèm tỷ lệ "thừa", vì công ròng không phạt chữ thừa.
+- **Cổng.** kd hoặc kdv đạt khi đủ cả bốn điều kiện:
+  1. công ròng trung vị không quá 0,50;
+  2. công ròng thấp hơn cu ít nhất 0,03 (trung vị của hiệu), và thấp hơn cu ở ít nhất 60% số việc;
+  3. tỷ lệ thừa không quá của cu cộng 0,10;
+  4. cờ "Máy tự thêm" không nhiều hơn co.
+- **Nhãn:** ý chỉ đạo lấy từ hồ sơ do AI viết, giàu hơn ghi chép thật (QĐ-34), nên đạt ở đây là điều kiện cần, chưa đủ. Không đạt là bằng chứng đủ để kết luận chiến lược không huấn luyện chưa đạt mục tiêu tiết kiệm thời gian.
+- **Cùng lượt Mac:** chạy K2 với mô hình thật để kiểm đường mặc định mới của QĐ-32.
+- **Lượt Mac đầu (09/12/2026, 10:29–10:57) mất kết quả:**
+  - Mô hình đã soạn đủ 50 bản (nhật ký ghi từng bản), nhưng `ket_qua/m15/khung_v6.jsonl` trong Documents vẫn 0 byte, thời điểm sửa của tệp lại là lúc mới tạo. Bộ chấm vì vậy chỉ in được hai đối chứng.
+  - Nguyên nhân chưa rõ. Nghi Documents đồng bộ iCloud và tệp đang mở đã bị thay.
+  - Sửa: ghi tạm ra `~/.vbhc_tam/m15/` (ngoài Documents), gọi fsync sau mỗi dòng, chạy xong mới chép vào kho. Script báo lỗi ngay nếu tệp có ít hơn 60 dòng.
+  - K2 với mô hình thật của lượt này vẫn hợp lệ: ĐẠT, 5/5 bản nháp khớp tệp công bố với đường mặc định mới. Lượt chạy lại bỏ qua bước này.
+
+## QĐ-36 · Kết quả M15: KHÔNG ĐẠT, cách xa ngưỡng; chiến lược không huấn luyện chưa đạt mục tiêu tiết kiệm thời gian
+
+- **Ngày:** 09/12/2026. **Mac:** lượt chạy lại, commit 907a4d6, đủ 60 dòng (25 việc có khung × 2 cách, cộng 5 việc rơi về M13). Chấm lại trên máy chứa cho ra cùng số (`ket_qua/m15/bang.md`).
+- **Công ròng trung vị trên 30 việc:**
+  - cu (tự sửa văn bản cũ): 0,742
+  - co (soạn nháp có ý chỉ đạo): 0,758
+  - kd (khung đầu): 0,786
+  - kdv (khung đầu cộng văn bản mẫu): 0,761
+- **Đối chiếu với cổng:**
+  - kd và kdv đều cao hơn cu khoảng 0,03 (tốt hơn cu ở 12/30 và 13/30 việc).
+  - Cờ "Máy tự thêm" có trung vị 1 ở cả hai cách, trong khi co là 0.
+  - Cổng 1, 2, 4 trượt; chỉ cổng 3 đạt. **KHÔNG ĐẠT**, và cách xa ngưỡng 0,50.
+- **Trần:** nếu mỗi việc được chọn đúng cách tốt nhất trong bốn cách, công ròng trung vị vẫn là 0,706.
+- **Theo loại văn bản (cu / co / kd / kdv):**
+  - công văn: 0,61 / 0,64 / 0,63 / 0,58
+  - thông báo: 0,80 / 0,82 / 0,83 / 0,80
+  - công điện: 0,84 / 0,81 / 0,79 / 0,81
+  - quyết định cá biệt: 0,57 / 0,74 / 0,76 / 0,73. Riêng loại này, văn bản cũ tốt hơn hẳn mọi cách có mô hình.
+- **Đọc kết quả:**
+  - Khung đầu chỉ cho máy phần hình thức. Phần nội dung thì v6 không bám được ý chỉ đạo: nó vẫn thêm dữ kiện (ví dụ khu vực dự án không có trong hồ sơ) và vẫn để trống tên người chủ trì.
+  - Khung lấy từ bản quét còn mang rác (số ký hiệu méo, dấu "ĐẾN"), làm hỏng thêm phần đầu.
+  - Thước công ròng so từng chữ với một văn bản thật, nên khắt khe với mọi bản nháp viết khác lời mà vẫn đúng. Thời gian tiết kiệm thật có thể cao hơn số đo. Nhưng so sánh giữa các cách vẫn đứng: không cách nào có mô hình thắng được văn bản cũ.
+- **Kết luận theo điều đã đặt trước (QĐ-35):**
+  - Với v6 và mọi cách đổi lúc suy luận đã thử (M13, M14, M15), không huấn luyện thì chưa đạt mục tiêu tiết kiệm thời gian.
+  - Thứ có ích đã đo được: ô Từ văn bản cũ, viết tiếp phần cuối và các cờ tất định.
+  - Còn một phép thử chưa làm: M16, mô hình nền nhỏ mới hơn, dùng ngay không học thêm.
+- **Chờ đầu mối quyết:**
+  - (a) chạy M16;
+  - (b) quyết lại chuyện huấn luyện v8 với cặp ý chỉ đạo → văn bản;
+  - (c) định vị lại sản phẩm quanh ô Từ văn bản cũ và bộ kiểm, đo thời gian thật với người dùng thử.
+
+## QĐ-37 · Huấn luyện v8 trên base cũ Qwen3-8B: học "ý chỉ đạo → văn bản" bằng ghi chép ngược, cổng đặt trước
+
+- **Ngày:** 09/12/2026. **Đầu mối:** "huấn luyện v8 nhưng trên base cũ không cần mô hình mới, cào lọc các phương pháp tốt nhất để kết quả tốt nhất". M16 (đổi mô hình nền) bỏ.
+- **Kế hoạch đầy đủ:** `docs/v8_ke_hoach.md`. **Kịch bản Mac:** `scripts/chay_v8_mac.sh`.
+- **Phương pháp giữ lại (đã lọc theo bằng chứng):**
+  - chỉ dẫn ngược (LongForm);
+  - ít mà sạch (LIMA);
+  - tư liệu nhiễu (RAFT);
+  - học để "…" thay vì bịa (che trong đích mọi ngày tháng, số liệu không có trong đầu vào, theo luật của cờ "Máy tự thêm");
+  - LoRA hạng 32 trên mọi lớp tuyến tính của 36 hoặc 24 khối;
+  - nới bộ v6 sao cho v8 bắt đầu đúng bằng v6;
+  - mỗi ví dụ học đúng một lần (sửa lỗi M9).
+- **Phương pháp loại:** đổi base, tinh chỉnh toàn phần, RL trực tuyến, gộp v6 vào mô hình 4-bit. DPO để dành, chỉ chạy nếu trượt riêng cổng không bịa.
+- **Dữ liệu:**
+  - 1.044 văn bản đích của kho v4 công khai, qua mọi luật thể thức (kể cả L11 chức vụ người ký), có OCR ≥ 90, không lẫn dấu "ĐẾN";
+  - đã loại m3 test, m12 và các văn bản cũ của K3;
+  - mỗi văn bản có hai ghi chép ở hai mức, tổng 2.088 bản (`v8/viec.jsonl`).
+- **Cổng ghi chép:**
+  - Cổng tất định có răng (`scripts/thu/thu_rang_v8.py`, 7/7 đạt). Phải giữ ≥ 50% và ≥ 1.200 bản.
+  - Sau đó AI kiểm độc lập mẫu 50 bản; Mac dừng cho tới khi `v8/kiem_ai.json` có `"dat": true`.
+- **Răng đã chạy trên máy chứa:**
+  - Nới bộ tinh chỉnh (`scripts/thu/thu_rang_mo_rong.py`, mlx CPU, Qwen3 nhỏ lượng tử 4-bit): logits lệch 0,0. Bỏ B cũ thì lệch 1,05. Số khối nhỏ hơn v6 thì bị chặn.
+  - Bộ chấm `do_v8.py`: lấy văn bản thật làm v8 thì ĐẠT; lấy bản v6 làm v8 thì KHÔNG ĐẠT.
+- **Cổng nhận v8 (đặt trước, trong `scripts/v8/do_v8.py`):**
+  1. Công ròng trung vị: 30 việc K3 ≤ 0,50 **và** 50 việc m12 mới ≤ 0,55. Bộ m12 mới dùng ghi chép bóc tất định, khác giọng tập dạy.
+  2. Trung vị "Máy tự thêm" của v8 ≤ của v6, trên từng bộ.
+  3. Trung vị "Bỏ sót ý" của v8 ≤ ½ của v6 trên K3.
+  4. Không thoái lui trên 41 bài T1: bài sạch ≥ v6 − 2 điểm %, viện dẫn sai ≤ v6 + 0,02/bài, thể thức ≥ v6 − 2. Số bản "Chưa xong" của v8 ≤ của v6.
+  - v6 được chạy lại trên cùng mã hiện hành.
+- **Nhãn:** ghi chép do máy viết hoặc bóc. ĐẠT là điều kiện cần; phép thử cuối là chuyên viên thật.
+- **Dữ liệu sinh trên Mac** (`v8/ghi_chep.jsonl`, `v8/train.jsonl`) không đưa lên kho. Công bố hay không là việc của đầu mối.
+- **Sự cố khi dựng:** nhập `m6_du_lieu_v4` làm tệp đó tự chạy, ghi đè `m6b/train.jsonl` và đưa lại một biển số chưa che từ bản nguồn cục bộ cũ. Đã khôi phục từ bản nén đã che; bản cục bộ cũ của m6, m7, m7b cũng được thay bằng bản nén. Bộ dựng v8 không nhập tệp đó nữa và đọc bài ôn từ bản nén.
+
+## QĐ-38 · v8: cổng ghi chép lượt 1 loại 89%; sửa cổng theo lỗi đo được và thêm lượt 2 viết lại
+
+- **Ngày:** 10/12/2026.
+- **Mac, lượt 1:** 2.088 ghi chép, mất khoảng 5 giờ (trung vị 7,2 giây/bản). Cổng cũ chỉ giữ 220 bản (10,5%), dưới ngưỡng 50% và 1.200 bản, nên kịch bản tự dừng đúng như đã đặt.
+- **Đọc lý do bỏ (chạy lại trên máy ảo, đọc mẫu):**
+  - **"Chép 9 chữ": loại 1.636 bản.** Phần lớn chỉ trùng đúng 9 chữ ở các cụm cố định của văn hành chính (ví dụ "khẩn trương điều tra, xác minh và xử lý"). Đó không phải chép câu. Trung vị tỷ lệ chữ nằm trong đoạn trùng chỉ là 16%.
+  - **"Số lạ": có hai loại.**
+    - (a) Lỗi của bộ kiểm: "Ngày 29 tháng 6 năm 2020" viết hoa chữ "Ngày" không được nhận ra, và 07/9 không khớp 7/9.
+    - (b) Lỗi thật: máy tự đặt hạn kiểu "trình trước ngày 15/8/2021", do chính gợi ý bút phê của lời yêu cầu ("…, trình trước ngày..."). Cổng bắt đúng loại này.
+- **Sửa (răng `thu_rang_v8.py`, 9/9 đạt):**
+  - Đếm ngày không phân biệt hoa thường, mọi cách thêm số 0.
+  - Ghi chép bị coi là chép khi **quá 30% chữ** nằm trong các đoạn 9 chữ trùng nguyên văn; tên cơ quan vẫn được thay bằng một dấu trước khi so. Có răng hai chiều: ghi chép chép phần lớn văn bản bị bắt, một cụm cố định không bị bắt.
+  - Ngưỡng giữ của bước B (≥ 50%, ≥ 1.200 bản) giữ nguyên.
+- **Lượt 1 chấm lại theo cổng mới:** giữ 983/2.088 (47,1%), gồm 741 văn bản. Còn bỏ: chép 493, số lạ 553, thiếu cơ quan 243.
+- **Lượt 2:** viết lại riêng 1.105 bản trượt.
+  - Lời yêu cầu chặt hơn: cấm tự đặt hạn; ngày và số chỉ ghi khi văn bản có; diễn đạt bằng lời của chuyên viên.
+  - Lấy mẫu nhiệt độ 0,7, hạt giống cố định.
+  - Mỗi mã giữ bản đầu tiên qua cổng. Bản lượt 2 vẫn phải qua đúng cổng đó, không hạ ngưỡng.
+- **Đọc mẫu bản giữ:** ghi chép ngắn gọn, đúng giọng chuyên viên, có cơ quan và hạn lấy từ văn bản. Tác tử độc lập vẫn kiểm 50 bản ở bước C như QĐ-37.
+
+## QĐ-39 · Giao diện Bàn soạn thảo bản 2: hội đồng AI, phản biện chéo, nghiệm thu độc lập
+
+- **Làm gì:**
+  - Bốn tác tử khảo sát: mẫu giao diện LLM, insight người dùng (mô phỏng), thể thức NĐ 30, kiểm toán bản 1.
+  - Gộp thành đặc tả, rồi ba tác tử phản biện chéo.
+  - Dựng lại `trang.html`.
+  - Thêm `vb.js`: một bộ dựng cây khối cho cả màn hình, bản in và .docx.
+  - Hai tác tử nghiệm thu không tham gia dựng.
+  - Hồ sơ ở `docs/hoi_dong_ui/` và `docs/ui_v2_dac_ta.md`. Nhãn: **AI kiểm**, không thay người dùng thật.
+- **Bất biến:**
+  - Máy chủ từ chối dựng .docx nếu cây khối lệch chữ so với văn bản nguồn.
+  - Mọi sửa trên giao diện là ghép chuỗi nguồn, có hoàn tác.
+  - Răng `scripts/thu/thu_rang_vb.py`.
+- **Thiết kế cột soát:** bỏ thẻ có viền màu bên trái. Danh sách soát là sổ kẻ dòng:
+  - số thứ tự ở lề;
+  - chữ trích từ văn bản để bằng phông văn bản, mang đúng nét gạch đã dùng trên tờ (lượn đỏ là phải sửa, đứt hổ phách là nên xem lại).
+- **Còn mở:** cách trình bày Kính gửi (văn thư chốt); bộ 24 văn bản có nhãn văn thư; tra lại tình trạng sửa đổi NĐ 30 trước phát hành.
+
+## QĐ-40 · Kính gửi theo NĐ 30; hồ sơ thể thức có ngày kiểm; bộ nhãn vai trò thay "nhãn văn thư" bằng "nhãn suy (AI kiểm)"
+
+Hội đồng AI gồm A (pháp lý), B (dữ liệu) và C (phản biện chéo). Hồ sơ ở `docs/hoi_dong_ui/H_A_phap_ly.md`, `H_B_du_lieu.md` và `H_C_phan_bien.md`.
+
+- **Kính gửi** (theo NĐ 30, Phụ lục I, mục II.9.d; Mẫu 1.5 ở Phụ lục III):
+  - Gửi một nơi: "Kính gửi" và tên nơi nhận nằm cùng một dòng.
+  - Gửi nhiều nơi: nhãn đứng riêng một dòng. Các gạch đầu dòng thẳng hàng; dung sai chốt trước là x của gạch nằm trong khoảng từ đầu dấu ":" lùi 1 px đến cuối dấu ":" cộng 4 pt. Dòng tràn thẳng với gạch.
+  - Cả khối canh giữa vùng chữ. Đây là thói quen, NĐ 30 không quy định, nên bộ kiểm chỉ được báo "nên xem", không chặn.
+  - Khảo sát công văn năm 2026: đo được tọa độ trên 11/12 văn bản xuống dòng (4 văn bản khác chỉ đọc được thứ tự dòng).
+  - Màn hình, bản in và tệp .docx dùng chung một bố cục.
+- **NĐ 30/2020:**
+  - Còn hiệu lực tại ngày 10/12/2026. Không tìm thấy văn bản sửa đổi hay dự thảo công khai.
+  - Không viện dẫn "CV 1826/BNV-CVT&NN": không xác minh được.
+  - `ban_soan_thao/ho_so_the_thuc.json` ghi căn cứ và ngày kiểm hiệu lực. Giao diện tự nhắc kiểm lại sau 92 ngày.
+  - Trước khi phát hành phải đối chiếu hiệu lực với vbpl.vn hoặc Công báo.
+- **Bộ nhãn vai trò:**
+  - Thay tiêu chí "24 văn bản nhãn văn thư" bằng **nhãn suy từ PDF đã ban hành (AI kiểm)**. Lược đồ ở `docs/bo_nhan/luoc_do.md`: bộ vai định nghĩa theo các ô của NĐ 30, không lấy từ `vb.js`.
+  - Có 15 văn bản phát triển: 6 văn bản pilot của H_B và 9 văn bản H_C đã mở. Loại cả 15 khỏi mọi tập kiểm.
+  - Mẫu kiểm chọn bằng `scripts/bo_nhan/chon_mau.py`, hạt giống 20261211, trước khi mở tệp: 24 văn bản cho cổng và 8 dự phòng, mỗi loại công văn, thông báo, quyết định, công điện có 6 văn bản. Tệp `docs/bo_nhan/mau_kiem.json` có sha256 `f4c03c66db4d0959…`.
+  - **Ghim `vb.js` sha256 `8d9d15a38d500f71…`.** Không sửa bộ dựng cho tới khi chạy xong cổng.
+  - Hai bộ suy (`suy_ban_hanh_v0.2` và `doc_lap_v1`) phải qua răng trước khi dùng:
+    - `doi_chieu` bắt được 100% trong 200 lỗi cài;
+    - vòng có đáp án biết trước (cây khối → .docx → PDF → bộ suy) đạt ≥ 99% trên khối "chắc";
+    - hai bộ suy đồng thuận ≥ 97%.
+  - **Cổng đặt trước:**
+    - kiểu nháp: vai đúng ≥ 98% tính gộp mọi khối, không văn bản nào dưới 93%, không loại nào dưới 96%, ranh giới đúng ≥ 95%;
+    - kiểu layout: không có khối nào sai vai mà không có cờ;
+    - KHÔNG KẾT LUẬN nếu khối "không rõ" hoặc bất đồng vượt 10% của một loại.
+  - Không ghi "đạt có người kiểm" khi chưa có người thật chấm mù 6 văn bản. Bộ B (bản nháp do hai AI gắn nhãn) chỉ dùng để chẩn đoán, không làm cổng.
+- **Bổ sung trước khi chạy cổng (10/12/2026):**
+  - Thêm 3 công điện vào tập phát triển (hạt giống 20261212, `docs/bo_nhan/phat_trien_them.json`). Cả ba là bản quét có lớp chữ OCR, nên luật cho công điện PDF số mới chỉ được thử qua vòng có đáp án biết trước.
+  - Bảng vai thêm `dien` và `dien_muc`.
+  - Cổng chỉ chấm phần chính (từ đầu trang đến hết khối ký và nơi nhận); khối phụ lục được báo riêng.
+  - PDF lớp chữ OCR có độ tin tối đa `vua`, nên không vào mẫu số.
+  - Tỉ lệ để kết luận KHÔNG KẾT LUẬN (khối `khong_ro` cộng khối bất đồng) tính trên khối phần chính, không tính khối phụ lục và khối `khac`.
+  - Ba răng trên 18 văn bản phát triển đều ĐẠT, ngưỡng giữ nguyên (`docs/hoi_dong_ui/H_D_ket_qua.md`):
+    - `doi_chieu` bắt 200/200 lỗi cài, không báo nhầm lần nào trên 50 thay đổi vô hại;
+    - vòng có đáp án biết trước đúng 486/488 khối (99,59%);
+    - hai bộ suy đồng thuận 99,82% và 100%.
+  - Bộ suy độc lập ghi soát tay ở `docs/hoi_dong_ui/H_E_ket_qua.md`.
+  - Đóng băng công cụ ở `docs/bo_nhan/dong_bang.json`. Chạy cổng một lần duy nhất bằng `VBHC_CHAY_CONG=1 sh scripts/bo_nhan/chay_cong.sh`.
+
+## QĐ-41 · Cổng bộ nhãn vai trò, vòng 1: KHÔNG KẾT LUẬN. Xét riêng số đo thì cũng không đạt. Sửa `vb.js` theo lỗi đo được; vòng 2 dùng mẫu mới
+
+- **Kết quả vòng 1** (chạy đúng một lần với công cụ đóng băng, `ket_qua/bo_nhan_vong1/`, AI kiểm):
+  - Đủ 24 văn bản, không phải thay dự phòng lần nào.
+  - Kết luận KHÔNG KẾT LUẬN vì hai loại vượt ngưỡng 10%:
+    - Công điện: 60% khối không rõ, vì phần lớn công điện cấp tỉnh là bản quét OCR.
+    - Quyết định: 15% khối bất đồng giữa hai bộ suy, chủ yếu ở một văn bản có tên cơ quan bốn dòng.
+- **Số đo nếu không xét luật KHÔNG KẾT LUẬN** (vẫn là KHÔNG ĐẠT):
+
+  | Kiểu đầu vào | Vai đúng | Ranh giới đúng | Sai vai không cờ |
+  |---|---|---|---|
+  | Nháp m12 | 80,1% | 83,2% | 4 |
+  | Layout | 95,6% | — | 16 |
+
+  Nguyên nhân chính là văn bản ký số thật để trống số và ngày ("Số:   /QĐ-TTg", "ngày   tháng   năm"), nên `vb.js` không nhận ra phần đầu và lỗi kéo theo các khối sau. Đây là dạng văn bản rất phổ biến mà bộ dựng chưa từng gặp.
+- **Sửa `vb.js` theo lỗi đo được.** Từ đây 24 văn bản vòng 1 thành tập phát triển. Các chỗ sửa:
+  - chấp nhận số và ngày để trống;
+  - bỏ qua chữ của dấu ký số đứng trước Quốc hiệu, giữ lại thành khối có cờ;
+  - nhận tên cơ quan tối đa 5 dòng;
+  - số trang lọt vào chữ không mở phần thân và có cờ;
+  - vạch kẻ dính vào dòng tên loại;
+  - trích yếu tối đa 4 dòng.
+- **Đo lại trên chính 24 văn bản này** (chỉ để chẩn đoán, không tính điểm vì đã nhìn thấy): nháp m12 đạt vai 98,1%, layout đạt 99,5% với 2 lỗi không cờ. Ba răng cũ và 6 văn bản pilot vẫn đạt 268/268.
+- **Vòng 2:**
+  - Mẫu mới dùng hạt giống 20261213, loại mọi văn bản đã nhìn thấy (15 + 3 + 24 + 8 dự phòng của vòng 1).
+  - Công điện lấy bản PDF số mới tải từ vanban.chinhphu.vn, vì trong kho gần như chỉ có bản quét.
+  - Hai bộ suy được sửa riêng, độc lập nhau, trên các văn bản phát triển. Ba răng phải đạt lại.
+  - Ngưỡng giữ nguyên, không nới.
+- **Đóng băng vòng 2 (10/12/2026).** Hai bộ suy đã được sửa riêng, độc lập nhau, trên 42 văn bản phát triển: 18 văn bản cũ cộng 24 văn bản vòng 1. Ba răng đều ĐẠT, ngưỡng giữ nguyên:
+  - bắt 200/200 lỗi cài;
+  - vòng có đáp án biết trước đúng 490/490 khối;
+  - hai bộ suy đồng thuận 99,93% và 98,89%, chạy lại với bản `suy_doc_lap.py` cuối cùng (`fd1fb4ec…`).
+
+  Báo cáo ở `docs/hoi_dong_ui/H_D_vong2.md` và `H_E_ket_qua.md`, công cụ đóng băng ở `docs/bo_nhan/dong_bang_v2.json`. Chạy đúng một lần: `VBHC_CHAY_CONG=2 sh scripts/bo_nhan/chay_cong_v2.sh`.
+
+## QĐ-42 · Cổng bộ nhãn vai trò, vòng 2: KHÔNG KẾT LUẬN; vai đạt ngưỡng, ranh giới và lỗi không cờ chưa đạt
+
+- **Kết quả** (chạy đúng một lần với công cụ đóng băng, `ket_qua/bo_nhan_vong2/`, AI kiểm): KHÔNG KẾT LUẬN.
+  - **Công văn có 15,9% khối bất đồng giữa hai bộ suy**, vượt ngưỡng 10%.
+  - **Lỗi quy trình:** văn bản công điện 219267 (dự phòng vòng 1, chưa từng mở) được đưa vào mẫu vòng 2. Bộ chặn của `suy_nhan.py` vẫn cấm dự phòng vòng 1 nên từ chối văn bản này, và theo luật đặt trước nó bị tính 0%. Lỗi do điều phối giao hai chỉ dẫn mâu thuẫn. Không sửa gì sau khi đã chạy.
+- **Số đo của `vb.js` nếu không xét luật KHÔNG KẾT LUẬN** (vẫn chưa đạt):
+
+  | Kiểu đầu vào | Vai đúng | Ranh giới đúng | Sai vai không cờ |
+  |---|---|---|---|
+  | Nháp m12 | 98,07% (ngưỡng 98%) | 94,2% (ngưỡng 95%) | 12 |
+  | Nháp không dòng trống | 97,2% | 92,7% | 16 |
+  | Layout | 97,9% | — | 8 (ngưỡng 0) |
+
+  - Nháp m12 theo loại: thấp nhất là công điện, 97,1% (ngưỡng 96%).
+  - So với vòng 1 (nháp m12 80,1%, layout 16 lỗi không cờ): lỗi phần đầu của văn bản ký số đã hết.
+- **Lỗi còn lại:**
+  - ô 12 (ký hiệu người soạn) đọc thành nơi nhận;
+  - họ tên người ký đọc thành chức vụ hoặc nơi nhận;
+  - V/v xuống nhiều dòng thành đoạn thân;
+  - ranh giới đoạn khi dòng tràn.
+- **Việc tiếp theo, chưa làm:** vòng 3 cần ba thứ:
+  1. sửa các lỗi trên;
+  2. làm hai bộ suy đồng thuận hơn ở công văn;
+  3. mẫu mới, gỡ mâu thuẫn chặn và dự phòng ngay trong kịch bản chọn mẫu.
+
+  Công điện PDF số trong kho gần như đã dùng hết: vòng 3 phải tải thêm, hoặc chấp nhận một tập công điện nhỏ hơn và ghi rõ.
+
+## QĐ-43 · v8, bước C: tiêu chí AI kiểm 50 ghi chép, đặt trước khi đọc
+
+- Cổng tất định ở bước B giữ được 1.384/2.088 bản (66,3%) trên 883 văn bản, đạt ngưỡng ≥ 50% và ≥ 1.200 bản. Chi tiết trong `v8/loc.json` trên máy Mac.
+- **Mẫu:** chọn bằng `scripts/v8/chon_mau_kiem_ai.py`, hạt giống 20261210, phân tầng theo mức: đủ 20, thiếu 20, bút phê 10.
+- **Chấm từng bản:**
+  - *bịa*: có ít nhất một sự kiện không có trong văn bản đích (cơ quan, người, việc, hạn, con số);
+  - *chép*: có câu chép gần nguyên văn ngoài các cụm cố định;
+  - *giọng*: tốt / được / kém so với ghi chép thật của chuyên viên;
+  - *đúng mức*: ghi chép có khớp mức đủ / thiếu / bút phê không.
+- **ĐẠT** khi cả ba điều kiện sau cùng đúng; còn lại là KHÔNG ĐẠT, Mac không chạy tiếp:
+  - bịa ≤ 2/50;
+  - chép ≤ 3/50;
+  - giọng "kém" cộng sai mức ≤ 5/50.
+- Người chấm là một tác tử AI không tham gia viết ghi chép hay cổng. Nhãn: AI kiểm.
+
+## QĐ-44 · v8, bước C: KHÔNG ĐẠT, Mac dừng
+
+AI kiểm, một người chấm độc lập; chi tiết đủ 50 bản ở `v8/kiem_ai.json`.
+
+- **Kết quả trên mẫu 50 bản:**
+
+  | Lỗi | Số bản | Ngưỡng |
+  |---|---|---|
+  | Bịa | 11 | ≤ 2 |
+  | Chép | 2 | ≤ 3 |
+  | Giọng kém cộng sai mức | 8 | ≤ 5 |
+
+  Bỏ 5 ca bịa còn tranh luận được thì vẫn còn 6 ca bịa.
+- **Kiểu bịa chính:**
+  - tự đặt hạn bằng ngày của văn bản căn cứ;
+  - bịa bối cảnh "cuộc họp" cho văn bản không phải thông báo kết luận họp;
+  - đổi "trong tháng 7" thành "trước tháng 7";
+  - thêm việc không có trong văn bản.
+- **Lỗi mức và giọng:** bản mức "đủ" bỏ hẳn nhiệm vụ có chủ thể hoặc hạn; câu bị cắt cụt; dòng điền khuôn "chưa nêu trong văn bản" và câu kết "để… biết, thực hiện".
+- **Kết luận:**
+  - Cổng tất định ở bước B không bắt được bịa về nghĩa.
+  - Không huấn luyện trên tập này: dạy mô hình từ ghi chép có bịa sẽ dạy nó đặt hạn và bịa bối cảnh, đúng thứ v8 muốn chữa.
+  - Muốn đi tiếp phải sửa cổng và kiểm lại bằng mẫu mới. Không nới ngưỡng.
+
+## QĐ-45 · v8: thêm lọc nghĩa (luật tất định cộng thẩm định từng dòng) và lượt viết lại; AI kiểm lại bằng mẫu mới
+
+- **Luật nghĩa tất định `kiem2`.** Răng trong `thu_rang_v8.py`: 17/17 phép thử đều ĐẠT.
+  - Luật bắt bốn kiểu: ngày của văn bản viện dẫn bị dùng làm hạn; bịa "cuộc họp"; đổi giới từ mốc thời gian; câu cụt. Riêng mức "đủ", bản ghi thiếu việc cũng bị loại.
+  - Trên 50 bản đã chấm, luật bắt 4/11 bản bịa và loại nhầm 3/39 bản tốt.
+  - Chạy trên 1.384 bản thì giữ 1.269 bản.
+  - Dòng khuôn chỉ đếm, không loại.
+- **Phép thử chữ không đủ.** Độ trùng hai chữ liền nhau giữa ghi chép và văn bản không tách được bản bịa với bản tốt, nên cần thẩm định theo nghĩa.
+- **Thẩm định từng dòng** (`scripts/v8/tham_dinh.py`):
+  - Qwen3-8B gốc trả lời "CÓ/KHÔNG" cho từng dòng ghi chép, chọn tham lam, có bộ nhớ đệm.
+  - Một dòng không được xác nhận thì bỏ cả bản. Không sửa tay.
+  - Trước khi dùng phải qua hiệu chỉnh trên 50 bản đã chấm, với ngưỡng đặt trước: bắt ≥ 8/11 bản bịa và loại nhầm ≤ 10/39. Trượt thì Mac dừng ở B3.
+- **Lượt 3:** chỉ chạy khi số bản giữ dưới 1.200. Lời yêu cầu cấm đặt hạn, cấm bịa "cuộc họp" và cấm dòng khuôn; ở mức "đủ" phải ghi đủ mọi việc được giao. Bản viết lại phải qua cả hai cổng và thẩm định.
+- **Bước C2:** AI kiểm 50 bản mới của tập v2 với ngưỡng QĐ-43 giữ nguyên, ghi `v8/kiem_ai_2.json`. Tập dạy (bước D) đọc `ghi_chep_v2.jsonl`.
+
+## QĐ-46 · Giao diện theo concept đã duyệt (10/12/2026)
+
+Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ban_soan_thao/trang.html`:
+- **Khung ứng dụng:** phủ kín màn hình, mỗi ô tự cuộn.
+- **Thanh trên:** không logo, tab dạng gạch chân.
+- **Màn nhập:** cột trái 400px, nút chính duy nhất nằm cố định ở đáy cột. "Ngày ban hành" và "Độ khẩn" chung một hàng. Ô dán cao hết vùng, có đầu ô (số ký tự), và khi trống thì hiện hướng dẫn kèm hai nút "Dán từ bộ nhớ" và "Dùng một văn bản mẫu" (văn bản mẫu của tỉnh A, chỉ để thử).
+- **Màn kết quả:**
+  - Một thanh công cụ 56px gồm tóm tắt, hoàn tác, làm lại, "Sửa cả bài", trình đơn "Thêm" và các nút xuất; nút chính là "Tải về Word".
+  - Tờ A4 nằm trên nền tối riêng. Cột soát áp sát mép phải, cao hết màn hình.
+  - Thông báo hiện thành một dải nổi rồi tự tắt.
+- **Thống nhất:** ô nhập cao 40px, bo góc 8px; các phần ngăn nhau bằng đường kẻ mảnh, không lồng hộp. Bỏ vạch màu ở lề tờ, vì chữ đã có nét gạch đánh dấu.
+- **Màn nhỏ:** dưới 960px trở về trang cuộn thường; cột soát thành ngăn kéo.
+- **Máy chủ:** CSP thêm `img-src data:` để vẽ mũi tên của ô chọn.
+- **Kiểm:**
+  - Toàn luồng đạt, không cuộn ngang ở 1024, 768 và 390px.
+  - Kịch bản xác nhận của người nghiệm thu N1 đạt.
+  - Răng `thu_rang_vb` đạt 9/9.
+
+## QĐ-47 · Mô hình lai "khung tất định + định tuyến thân bài": hội đồng bác; giữ hai việc nhỏ cho ô Từ văn bản cũ (cổng đặt trước)
+
+- **Ngày:** 10/12/2026. **Đầu mối:** "lập hội đồng đánh giá phản biện ý kiến này trước… nếu nó thực sự hiệu quả, chúng ta hãy triển khai".
+- **Đề xuất được xét (Claude nêu trong chat):** khung văn bản tất định; thân bài qua bộ định tuyến: (1) có văn bản cũ đủ gần thì thay số, ngày, tên; (2) không có thì ghép đoạn từ kho câu văn bản thật; (3) cả hai không có mới gọi LLM.
+- **Hội đồng:** bốn agent AI độc lập, không ai viết đề xuất. A kiểm số liệu, B phản biện đối lập, C thiết kế cổng và thử thô, D nghiên cứu ngoài và thực tế văn thư. Mã và số của từng agent nằm ngoài kho (máy chứa, `/tmp/hd_*`), kết luận chép lại ở đây.
+- **Kết luận: KHÔNG triển khai bộ định tuyến và kho câu.**
+  - Đề xuất dựa trên số đã bị đính chính: 0,596 và 0,817 là số của QĐ-21, đã sửa ở QĐ-24. Số đúng trên 153 đề: văn bản cũ 0,676, mô hình 0,763. Claude dùng nhầm số cũ; docstring `ban_soan_thao/van_ban_cu.py` cũng còn số cũ.
+  - Bộ định tuyến chọn ngưỡng trên 77 đề lẻ, chạy trên 76 đề chẵn: công ròng 0,774, bằng đúng đường đơn lẻ tốt nhất (C). B ra cùng kết quả bằng cách đo khác (0,697 = 0,697). Trần khi biết trước nhánh tốt nhất cho từng việc chỉ thấp hơn đối chứng 0,026–0,031.
+  - Kho câu ghép bằng truy hồi: công ròng 0,868–0,884, kém cả văn bản cũ lẫn mô hình. Kho câu lấy từ v7 thì vướng QĐ-21, QĐ-25 (v7 chưa công bố, cổng thông tin cá nhân 75,8% trên bộ mù).
+  - Thước công ròng không tính công xoá. Văn bản cũ phải xoá khoảng gấp đôi bản nháp mô hình (B: 610 so với 290 chữ trên 153 đề; A: 683 so với 402 trên 41 đề). Với công xoá bằng một nửa công gõ, mô hình đã thắng. Thứ tự các nhánh phụ thuộc vào một tham số chưa ai đo.
+  - Thân bài của văn bản cũ mang nhiều dữ kiện lạ hơn bản nháp mô hình (B: trung vị 5 số lạ so với 1), nhưng ô Từ văn bản cũ chỉ thay phần đầu và chưa gắn cờ số liệu hay tên người trong thân bài.
+- **Hai việc nhỏ được giữ (rẻ, đảo lại được, không đụng mô hình).** Ngưỡng đặt trước khi đo; trượt thì không bật, không hạ ngưỡng. Phép đo: `scripts/qd47_do.py`.
+  1. **Cờ "dữ kiện việc cũ" trong thân bài** (`van_ban_cu.chuyen`). Trong thân bài trước "Nơi nhận", máy gắn cờ số liệu có đơn vị (đồng, %, ha, km, tấn, người, hộ, MW...) và tên người sau "ông/bà/đồng chí" hoặc chức danh, nếu không có trong trích yếu mới. Mỗi nhóm tối đa 3 cờ, cờ cuối ghi số chỗ còn lại. Chỉ gắn cờ, không đổi chữ.
+     - Đo trên 150 cặp m12: đề mới và văn bản cũ chọn bằng `do_cong_rong.gan_nhat`.
+     - G1 răng: cài một số liệu giả và một tên người giả vào thân bài từng văn bản cũ; cờ mới bắt **cả hai** ở ≥ 95% văn bản.
+     - G2 hữu ích: ≥ 70% cờ mới có đối tượng không xuất hiện trong văn bản thật (người soạn thật đã phải đổi).
+     - G3 phủ: trong các văn bản cũ có ít nhất một số liệu có đơn vị hoặc tên người ở thân bài mà văn bản thật không có, ≥ 80% nhận ít nhất một cờ mới.
+     - G4 mỏi cờ: trung vị số cờ mới mỗi văn bản ≤ 2.
+     - G5 không thoái lui: bản nháp trùng từng byte với trước; các cờ cũ giữ nguyên, đúng thứ tự.
+     - Báo kèm (không phải cổng): tỷ lệ hữu ích của cờ "việc cũ" hiện có, đo cùng cách.
+  2. **Ô Từ văn bản cũ nhận thêm Kế hoạch, Báo cáo, Chỉ thị.** Ô này không dùng mô hình, nên lý do chặn ("v6 chưa học") không áp dụng. Tờ trình vẫn chặn vì không có dữ liệu thử.
+     - Đo trên kho v7 cục bộ (chỉ ghi số đếm): mỗi loại lấy tối đa 60 văn bản đích (hạt giống 20261210), văn bản cũ = cùng loại, cùng mã cơ quan, ban hành trước, trích yếu gần nhất.
+     - G6: 0 lỗi chạy.
+     - G7: với mỗi loại mới, tỷ lệ thay đủ ba trường (số ký hiệu, ngày, trích yếu) ≥ tỷ lệ thấp nhất của bốn loại cũ đo cùng cách trừ 5 điểm %.
+- **Câu hỏi còn mở:** công xoá so với công gõ, chỉ đo được bằng đồng hồ trên người dùng thật (điều kiện (a), (f) của B). Bộ định tuyến chỉ đáng xét lại khi có số này và khi nhánh ghép đoạn có cách mới tốt lên hẳn.
+
+## QĐ-48 · Cổng QĐ-47 vòng 1: cờ dữ kiện việc cũ KHÔNG ĐẠT (G1, G2); Kế hoạch, Báo cáo ĐẠT; Chỉ thị KHÔNG ĐẠT. Vòng 2 trên mẫu mới
+
+- **Ngày:** 10/12/2026. Số đầy đủ: `ket_qua/qd47/ket_qua.json` (vòng 1). Chạy `python3 scripts/qd47_do.py do`.
+- **Cờ dữ kiện việc cũ, 150 cặp m12:**
+  - G1 răng 89,3% (ngưỡng 95%): **trượt**. G2 hữu ích 59,9% trên 167 cờ (ngưỡng 70%): **trượt**.
+  - G3 phủ 80,6% trên 72 văn bản (ngưỡng 80%): đạt. G4 trung vị 1 cờ mới mỗi văn bản: đạt. G5 bản nháp và cờ cũ trùng 150/150: đạt.
+  - Báo kèm: cờ "việc cũ" hiện có hữu ích 87,9% trên 124 cờ.
+  - **Không bật.**
+- **Loại mới ở ô Từ văn bản cũ (60 đích mỗi loại, kho v7):** G6 0 lỗi chạy. Sàn của bốn loại cũ là 66,7%, nên ngưỡng G7 là 61,7%.
+  - Kế hoạch 75,0%: **đạt, bật**.
+  - Báo cáo 90,0%: **đạt, bật**.
+  - Chỉ thị 55,0%: **trượt, vẫn chặn**.
+- **Lỗi đo được (đọc từng ca trượt):**
+  1. 16/16 ca G1 trượt là do giới hạn 3 cờ mỗi nhóm: dữ kiện giả đứng thứ tư trở đi chỉ còn trong câu "còn N chỗ khác", không hiện tên.
+  2. Bộ dò tên người nhận cả chữ thường đứng sau tên ("Nguyễn Xuân Phúc đã"), vì dải `[a-zà-ỹđ]` của regex lẫn chữ hoa có dấu.
+  3. 58/67 cờ thừa là tên người, phần lớn là lãnh đạo Chính phủ đương nhiệm ở ngày mới (Trần Hồng Hà, Phạm Minh Chính...), người vẫn xuất hiện trong văn bản mới. 137/153 đề m12 thuộc VPCP hoặc TTg nên lỗi này bị phóng to (B đã cảnh báo).
+- **Sửa cho vòng 2 (ghi trước khi chạy):**
+  1. Cờ thứ ba của mỗi nhóm liệt kê cả các chỗ còn lại (tối đa 10) trong phần giải thích, để không dữ kiện nào bị giấu.
+  2. Mỗi chữ trong tên người phải có chữ đầu hoa thật (`str.isupper`), các chữ sau thường.
+  3. Không gắn cờ tên người đang giữ chức trong sổ bộ máy (`sot/bo_may.json`) tại ngày mới. Việc người đó có còn đúng chức hay không đã do cờ thời điểm của sổ bộ máy lo.
+- **Mẫu vòng 2 (mới, chưa dùng, chọn trước khi chạy):** 150 văn bản đích từ kho v7 cục bộ, hạt giống 20261211.
+  - Thuộc bốn loại cũ, ban hành từ 01/01/2021, không thuộc m12 hay đề test m3.
+  - 75 văn bản cấp tỉnh hoặc dưới tỉnh và 75 văn bản trung ương; mỗi phần không quá 1/3 của VPCP hoặc TTg.
+  - Văn bản cũ chọn như G7: cùng loại, cùng mã cơ quan, ban hành trước, trích yếu gần nhất.
+  - Mốc G5 là mã ở commit 62a0230, khi chưa có cờ mới.
+- **Ngưỡng G1–G5 giữ nguyên.** Trượt vòng 2 thì bỏ cờ này, không có vòng 3 trên cùng thiết kế.
+- **Kết quả vòng 2 (`ket_qua/qd47/vong2.json`; chạy `python3 scripts/qd47_do.py vong2` cho lại đúng từng số):**
+  - Mẫu: 75 văn bản trung ương (25 của VPCP hoặc TTg) và 75 văn bản cấp tỉnh. Bỏ 1 cặp vì văn bản cũ dài quá 200.000 ký tự, mức ô Từ văn bản cũ vốn từ chối; lần chạy đầu dừng ở đúng chỗ này trước khi tính số nào.
+  - G1 răng 84,0% (ngưỡng 95%), G2 hữu ích 58,3% trên 120 cờ (ngưỡng 70%), G3 phủ 52,9% trên 85 văn bản (ngưỡng 80%): **trượt cả ba**. G4 trung vị 0, G5 trùng 150/150: đạt.
+  - Đọc ca trượt: 24/24 ca G1 trượt là do bộ dò có bắt được dữ kiện giả nhưng văn bản có quá nhiều dữ kiện (20 đến 68 mỗi văn bản, ví dụ báo cáo giải ngân), nên dữ kiện giả nằm ngoài 13 chỗ được liệt kê.
+  - Bài học: với văn bản nhiều số liệu, danh sách cờ là hình thức sai. Một cờ cho mỗi dữ kiện thì gây mỏi cờ, liệt kê có giới hạn thì giấu mất dữ kiện.
+- **Quyết định:** bỏ cờ dữ kiện việc cũ, không có vòng 3. Mã đã đo giữ ở `scripts/qd47_van_ban_cu_vong2.py` để tái lập; `ban_soan_thao/van_ban_cu.py` trở lại như trước, chỉ thêm Kế hoạch và Báo cáo.
+- **Đã bật:** ô Từ văn bản cũ nhận Kế hoạch, Báo cáo (máy chủ gửi `loai_cu_them`, trang chỉ mở hai loại này ở ô văn bản cũ; Soạn nháp vẫn chặn). Docstring của `van_ban_cu.py` đổi sang số đã đính chính.
+- **Sửa kèm:** K2 mô hình giả trượt từ QĐ-46 vì mũi tên SVG của ô chọn có chuỗi `http://www.w3.org/2000/svg` (không gọi ra ngoài, nhưng phép kiểm chặn mọi chuỗi `http://`). Đã mã hoá chuỗi trong data URI. K2 giả đạt; thu_rang_vb, thu_rang_docx, thu_rang_k3mp đạt; K1 máy chứa đạt; luồng Kế hoạch chạy trong trình duyệt, 0 lỗi console.
+
+## QĐ-49 · Rà kho trước khi chia sẻ: bộ quét `quet_cong_bo.py`; bỏ theo dõi thêm 10 tệp chép văn bản kho v7
+
+- **Ngày:** 10/12/2026. **Đầu mối:** "Rà soát GitHub đảm bảo chuẩn sạch đầy đủ. Để tôi chia sẻ."
+- **Bộ quét mới `scripts/quet_cong_bo.py`** thực hiện bài học của QĐ-25: kiểm ở cấp tệp phái sinh, không chỉ ở cấp kho toàn văn.
+  - Lấy mẫu đoạn 15 chữ của các văn bản chỉ có ở kho v7. Bỏ đoạn có trong kho v4, đoạn có ở từ hai văn bản v7 trở lên, và đoạn có trong danh mục công khai tên văn bản quy phạm.
+  - Một văn bản v7 coi là bị chép khi tệp chứa từ 5 đoạn riêng của nó. Một tệp bị báo khi chép từ 3 văn bản trở lên.
+  - Răng: cài 200 chữ của 3 văn bản v7 vào một tệp tạm thì tệp đó bị báo, còn README thì không. Đạt.
+  - Đối chứng âm: tệp dựng trước khi có kho v7 (`m7/`, kết quả ngày 24/11, `engine/`) không bị báo.
+  - Quét kèm mẫu khoá API, token, mật khẩu: không có.
+  - Hai lần đầu báo nhầm, phải siết lại. Lần thứ nhất do câu khuôn chung. Lần thứ hai do văn bản dẫn tên đầy đủ của luật, trùng với danh mục công khai. Lần đọc kết quả đầu, Claude chỉ xem cuối danh sách nên sót các tệp đứng đầu; đã đọc lại đủ.
+- **Bỏ theo dõi (`git rm --cached`, thêm vào `.gitignore`, tệp vẫn ở máy làm việc):**
+  - `ket_qua/dot_cao/ung_vien_kiem_tay_b.jsonl` và `ung_vien_kiem_tay_c.jsonl`: ứng viên họ tên kèm ngữ cảnh lấy từ văn bản đợt B, C.
+  - `m9/de_moi.jsonl` và năm tệp đầu ra trên 20 văn bản mới (`ket_qua/m9/moi*_v6/v7.jsonl`, `ket_qua/m11/moi_v6_m11.jsonl`).
+  - `m8_3000/train.jsonl.xz` và `m8_6000/train.jsonl.xz`: có văn bản VPCP 2025–2026 và Quảng Ninh 2026, chỉ có ở kho v7.
+  - Liên kết `data` trỏ vào thư mục riêng của máy làm việc, vô nghĩa với bản clone.
+- **Giữ, có ghi miễn trong bộ quét:** `m8/dong_vien_dan*.json` và `m11/dong_vien_dan_mo_rong.json`. Các tệp này chỉ có mã văn bản, trích yếu và số hiệu viện dẫn, không có toàn văn.
+- **Thông tin cá nhân** trên 363 tệp thêm hoặc sửa từ QĐ-25: bộ che `che_bo_sung` chỉ bắt số lô đất trong cụm công nghiệp ghi trong đề cho doanh nghiệp, không phải của người dân.
+- **README:** bảng hiện trạng cập nhật tới 10/12/2026; nhật ký quyết định tới QĐ-49.
+- **Chờ đầu mối (không đảo ngược được, như QĐ-25):** lịch sử Git vẫn còn các tệp đã bỏ theo dõi ở QĐ-25 và QĐ-49, cùng bản kho v4 trước khi che biển số. Ai có bản clone đều xem được. Muốn xoá hẳn thì phải viết lại lịch sử: đổi mã mọi commit, hỏng các liên kết theo mã commit và các bản fork. Cách khác là chia sẻ một kho mới chỉ có trạng thái hiện tại, không kèm lịch sử.
+
+## QĐ-50 · Ảnh giới thiệu sản phẩm ở độ phân giải MacBook Pro 16 inch; ghi một cờ báo nhầm của bộ kiểm viện dẫn
+
+- **Ngày:** 10/12/2026. **Đầu mối:** "chuẩn bị cho tôi 6 tấm ảnh chất lượng cao… để tôi giới thiệu về sản phẩm này".
+- **Cách chụp:** `ban_soan_thao/quay_phim/chup_anh_mac16.py`.
+  - Khung 1728×1117 điểm, mật độ 2, ra 3456×2234 px, đúng độ phân giải gốc của màn MacBook Pro 16 inch.
+  - Phông: Inter thay SF và Liberation Serif thay Times New Roman, vì máy chụp không có hai phông của Mac. Bố cục giữ nguyên.
+  - Ẩn dải "BẢN CHẠY THỬ". Dải này viết cho chế độ mẫu cố định, còn ở chế độ phát lại, chữ trên tờ là đầu ra thật đã công bố của VBHC v1 8B cho đúng đề đã nhập.
+- **Dữ liệu:** chỉ dùng kho v4 công khai (công văn 4869/UBND-NNTNMT của UBND tỉnh Thái Bình) và các đề T1-0024, T1-0025, T3-0003 của m3.
+- **Sửa máy chủ phát lại** `may_chu_phat_lai.py`: khớp chữ ký hàm soạn nháp hiện hành (chữ hiện dần, ý chỉ đạo). Bản cũ lỗi từ khi thêm chữ hiện dần, nên phép phát lại không chạy được.
+- **README:** thay bốn ảnh giao diện cũ bằng ảnh mới và bỏ ảnh nhật ký. Ghi chú loại văn bản ở ô Từ văn bản cũ thêm kế hoạch, báo cáo.
+- **Cờ báo nhầm ghi lại để sửa (chưa sửa, vì bộ kiểm này cũng là bộ chấm của benchmark):** trong công văn trên, câu "…Nghị định số 153/2024/NĐ-CP ngày 21/11/2024 của Chính phủ. Tổ chức thu phí…" bị gắn cờ "mô tả không khớp trích yếu thật", dù văn bản dẫn đúng. `kiem_trich_dan` đọc cả câu đứng sau dấu chấm như phần mô tả của nghị định. Ảnh giới thiệu cuộn cột soát qua cờ này.
+
+## QĐ-51 · Tờ xem trước trong ô dán (hướng B, QA thiết kế): tiêu chí đặt trước
+
+- **Ngày:** 11/12/2026. **Đầu mối:** "Chốt hướng B, hãy triển khai trọn vẹn."
+- **Lỗi QA nêu:** ô "Văn bản cũ" rộng khoảng 1.280 điểm nhưng chữ dán từ PDF giữ xuống dòng của bản gốc, nên chỉ chiếm khoảng 520 điểm bên trái. Màn nhập là ô chữ trắng, màn kết quả lại là tờ A4, hai hình ảnh khác nhau cho cùng một văn bản. Phần đầu căn bằng dấu cách bị lệch. Tab "Lấy thông tin vào sổ" mắc cùng lỗi. Gợi ý số ghi cứng ví dụ "UBND-KT".
+- **Cách sửa (hướng B):**
+  - Dán xong, văn bản hiện thành tờ A4 trên nền xám, dựng bằng vb.js, cùng khổ và cùng zoom với tờ kết quả.
+  - "Sửa chữ dán" (hoặc bấm đúp vào tờ) mở ô chữ. Bề ngang ô chữ bám dòng dài nhất, lề hai bên bằng nhau.
+  - Bộ dựng không nhận ra phần đầu thì tờ hiện nguyên chữ dán, không dựng dở.
+  - Áp cho cả ô văn bản đến. Gợi ý số đi theo số, ký hiệu vừa gõ.
+  - vb.js gộp dòng tiếp của trích yếu khi dòng đó thụt bằng dấu cách (lỗi lộ ra khi xem trước văn bản thật 4869/UBND-NNTNMT). Thêm răng vào `thu_rang_vb.py`: hỏng với vb.js cũ, đạt với vb.js mới.
+- **Tiêu chí nghiệm thu (đặt trước khi đo; `scripts/thu/nghiem_thu_xem_truoc.py`):**
+  - N1: ở 1280, 1440, 1728, 1920 điểm, tâm tờ xem trước và tâm ô chữ khi sửa lệch ≤ 8 điểm so với tâm vùng chứa, ở cả hai ô dán. Không bên nào trống quá 30% bề ngang.
+  - N2: tờ xem trước và tờ kết quả cùng bề ngang (lệch ≤ 2 điểm) và cùng zoom.
+  - N3: 20 văn bản kho v4 công khai (10 có lớp chữ, 10 bóc OCR, hạt giống 20261211, sáu loại). Mỗi bản phải hoặc có hai khối phần đầu, hoặc hiện nguyên chữ; không có tờ dựng dở; tâm lệch ≤ 8 điểm.
+  - N4: gợi ý số đi theo đúng số, ký hiệu vừa gõ.
+  - Kèm theo: 0 lỗi trang; K2 mô hình giả và `thu_rang_vb` đạt. Ảnh thu nhỏ 20 tờ N3 được soát bằng mắt.
+- **Đổi hướng giữa chừng (đầu mối: "căn chỉnh bố cục… văn bản bị lệch"):** đầu mối gửi ảnh chữ dán thô (xuống dòng cứng của PDF, cột căn bằng dấu cách). Nguyên tắc mới: văn bản chỉ hiện dưới một hình hài là tờ đúng thể thức.
+  - Muốn sửa thì bấm đúp vào từng đoạn trên tờ, giống màn kết quả. Ctrl+Enter hoặc bấm ra ngoài thì chốt, Esc thì bỏ. Tờ dựng lại ngay nên bố cục không vỡ.
+  - "Chữ gốc" thành công cụ phụ, hiện bằng phông đơn cách như trình soạn mã, kèm dòng "Chữ gốc như khi dán… không phải bố cục văn bản". Bề ngang bám dòng dài nhất, đặt giữa.
+  - Bộ dựng không nhận ra phần đầu thì mở chữ gốc kèm lời giải thích, không dựng tờ dở. Không bao giờ bày chữ thô lên tờ A4.
+- **Lỗi tìm thêm khi soát tờ thật, đã sửa, mỗi lỗi một phép răng trong `thu_rang_vb.py` (hỏng với vb.js trước, đạt với vb.js sau):**
+  - Trích yếu công văn hai dòng, dòng sau thụt bằng dấu cách: bị tách làm hai (4869/UBND-NNTNMT).
+  - Tờ xem trước tự chèn "[Họ và tên]" khi thiếu người ký, tức là thêm chữ không có trong nguồn. Thêm chế độ `nguyen_van` cho tờ xem trước; bản nháp vẫn giữ ô gợi ý, có răng giữ.
+  - Bản quét mất dòng chức vụ: họ tên ở dòng cuối sau "Lưu" bị xếp vào nơi nhận. Nay xếp vào khối ký (T3-0003).
+  - Tên loại có rác dấu câu ở hai đầu (": CÔNG ĐIỆN `") không được nhận vai, kéo theo trích yếu thành đoạn thân. Nay so khớp bỏ tối đa 3 ký tự rác mỗi đầu; dòng viết hoa dài hơn tên loại vẫn không nhận (răng).
+  - Trích yếu nuốt dòng sau dòng trống. Nay dừng ở dòng trống. 194 bản nháp mô hình đã lưu không đổi trích yếu nào.
+  - Ctrl+Enter khi sửa một đoạn lan ra phím tắt chung, nên chạy luôn bước "Bắt đầu" (N5 bắt được).
+  - Phông đơn cách dự phòng DejaVu Sans Mono thiếu mặt chữ cho dấu kép tiếng Việt. Đổi chuỗi phông (SF Mono, Menlo, Consolas, Liberation Mono). Chữ dán chuẩn hoá NFC (mặt chữ không đổi).
+- **Kết quả nghiệm thu (`ket_qua/qd51/nghiem_thu.json`): ĐẠT cả N1–N5, 0 lỗi trang.**
+  - N1: tâm lệch 0 điểm ở cả bốn bề ngang, cả hai ô dán, cả tờ và chữ gốc. Bên trống nhiều nhất 23% (ở 1920).
+  - N2: tờ xem trước và tờ kết quả cùng 793,7 điểm, cùng zoom 1 ở cả bốn bề ngang. Lần đo đầu trượt ở 1280 (zoom 0,98) vì khoảng đệm, đã giảm khoảng đệm.
+  - N3: 14/20 dựng tờ hai khối, 6/20 mở chữ gốc kèm giải thích (5 bản quét, 1 công điện). Soát bằng mắt 20 ảnh.
+  - N4 và N5 đạt.
+  - Kèm theo: K1, K2 mô hình giả, `thu_rang_vb` (18/18), `thu_rang_docx`, `thu_rang_k3mp` đạt.
+  - Bộ đo cũng có lỗi, đã sửa trước khi chốt: mẫu N3 lọc nhầm nhãn `lop_chu` (kho ghi `text_layer`) nên chỉ có 10 bản; phép kiểm "hai khối" đọc cả tờ đang ẩn.
+- **Còn lại:** văn bản quét có rác nhận dạng trong thân bài (chữ của dấu chữ ký số, dòng méo) thì tờ hiện đúng như chữ dán. Bộ dựng không tự xoá chữ.
+
+## QĐ-52 · Quét sâu và dọn nợ kỹ thuật trước khi mở trang thử công khai
+
+- **Ngày:** 11/12/2026. **Đầu mối:** "deep scan dự án dọn nợ kỹ thuật và codebase đảm bảo mạnh sạch chuẩn".
+- **Quét (140 tệp Python, khoảng 12.400 dòng; 4 tệp JS/HTML; 26 script shell; 231 tệp JSON/JSONL):**
+  - Lỗi tĩnh (ruff F, E9): 66 lỗi, không lỗi nào là tên chưa định nghĩa. Gồm 53 import không dùng, 8 f-string không có biến, 3 biến thừa, 1 khoá từ điển lặp (`'TTr'` trong `extract_index.py`, cùng giá trị nên vô hại), 1 import `*`.
+  - Đã sửa: 59 lỗi bằng ruff, cộng khoá lặp và biến thừa trong `thu_ocr.py`. Còn lại import `*` trong `the_thuc_nd30_v2.py`; tệp này chạy đúng nên giữ.
+  - **Không sửa** `scripts/bo_nhan/` và `scripts/qd47_van_ban_cu_vong2.py`: các tệp này bị đóng băng bằng mã băm trong `docs/bo_nhan/dong_bang*.json` hoặc là bản mã đã đo, sửa dù một dòng là phá hồ sơ tái lập.
+  - Mã chết trong sản phẩm (`ban_soan_thao/`): vulture không thấy gì thật (`do_GET`, `do_POST` là hàm máy chủ HTTP gọi). Trong vb.js có hằng `HOA` không ai dùng, đã gỡ. Mọi hàm JS trong `trang.html` đều có chỗ gọi.
+  - JSON và JSONL: 0 tệp hỏng. Không có tệp rác (.bak, ~, .pyc, .DS_Store) trong kho.
+  - Shell (shellcheck): 0 lỗi; 4 cảnh báo nhẹ, một nằm trong tệp đã đóng băng.
+- **Thêm:**
+  - `requirements.txt` (trước đây chưa có), chia theo việc: chạy mô hình trên Mac, kiểm giao diện, đường dữ liệu, huấn luyện tuỳ chọn.
+  - `scripts/kiem_nhanh.sh`: một lệnh chạy mọi phép kiểm không cần mô hình. Tự bật máy chủ mô hình giả cho K2 và nghiệm thu QĐ-51; bỏ qua có ghi lý do những phép cần MLX hoặc kho v7.
+  - Kết quả lần chạy này: ĐẠT 12 mục, BỎ QUA 1 mục (răng chỉ mục mở rộng, cần MLX), khoảng 1 phút 40 giây.
+
+## QĐ-53 · Trang thử công khai trên GitHub Pages, lõi chạy trong trình duyệt
+
+- **Ngày:** 12/12/2026. **Đầu mối:** "cho tôi một UI trên github page để mọi người test hoặc lên hugging face nếu bạn thấy tốt hơn".
+- **Chọn GitHub Pages, không chọn Hugging Face Space.**
+  - Space cần token Hugging Face của chủ kho, phiên này không có. Space miễn phí chạy CPU nên cũng không chạy nổi mô hình 8B; vẫn chỉ phát lại được như trang tĩnh.
+  - Trang tĩnh thì văn bản người thử dán vào không rời máy họ. Với văn bản hành chính, điểm này đáng giá hơn.
+- **Cách làm:** lõi Python của sản phẩm (`loi.py`, `van_ban_cu.py`, `xuat_docx.py`, lớp `Ban` của `may_chu.py`) chạy nguyên trong trình duyệt bằng Pyodide 0.27.7. Không viết lại luật nào bằng JS.
+  - `ban_soan_thao/web/cau_noi.js` chặn các yêu cầu `/api/...` của trang và chuyển sang `may_web.goi`.
+  - Pyodide lõi không có `lzma`, nên dữ liệu `.xz` được giải nén sẵn lúc dựng và một mô-đun `lzma` thay thế đọc tệp đã giải nén. Mã nguồn lõi không đổi.
+- **Chạy thật trên web:** sửa từ văn bản cũ, soát thể thức, sửa trên tờ, xuất Word, lấy thông tin vào sổ.
+- **Phát lại:** máy soạn bản nháp phát lại đầu ra đã công bố của VBHC v1 8B cho 16 đề có sẵn (4 đề mỗi loại).
+  - Đề rút ngẫu nhiên theo hạt giống 20261211 từ các đề có đầu ra p20 ở m3 và m12, không chọn tay, không lọc theo chất lượng.
+  - Bộ kiểm chạy thật trên đầu ra đó. Đề tự do bị từ chối kèm lời giải thích và đường tới bản chạy trong máy.
+- **Dữ liệu đóng vào trang:** chỉ gồm tệp đã công khai trong kho (chỉ mục m3, m11, dòng viện dẫn m7, m11, sổ bộ máy, đề và đáp án m3, m12, đầu ra p20). Không có gì từ kho v7. `quet_cong_bo.py`: SẠCH.
+- **Sửa trong lúc nghiệm thu:** dải ghi chú nổi ở góc dưới che nút "Bắt đầu từ văn bản này". Đã chuyển thành nhãn trên thanh đầu trang, bấm để mở giải thích. W9 đo đúng lỗi này.
+- **Nghiệm thu** (`scripts/thu/thu_trang_web.py`, `ket_qua/qd53/nghiem_thu.json`): W1 đến W9 ĐẠT.
+  - Lõi nạp được; văn bản cũ ra 8 cờ; tải Word có nhắc còn chỗ phải sửa; đủ 16 đề; phát lại ra cờ; đề tự do bị từ chối có giải thích.
+  - Lấy thông tin ra đúng 4869/UBND-NNTNMT ngày 12/12/2024; 0 lỗi trang; không nút nào bị che ở bề rộng 1280, 1440, 1728, 1920.
+- **Dựng và đăng:** `python3 scripts/dung_trang_thu.py <Pyodide> _site`, đẩy `_site` lên nhánh `gh-pages`. Nặng 17 MB, trong đó Pyodide 14 MB; lần đầu nạp khoảng 10 đến 20 giây, các lần sau trình duyệt giữ bộ đệm.
+- **Giới hạn ghi rõ trên trang:** không chạy mô hình; số liệu đánh giá không đo trên trang này.
+
+## QĐ-54 · Mở kho công khai mới chỉ chứa trạng thái hiện tại
+
+- **Ngày:** 12/12/2026. **Quyết định của chủ kho:** mở kho mới thay vì viết lại lịch sử.
+- Kho cũ (141 commit, QĐ-01 đến QĐ-53) đổi tên thành `vbhc-benchmark-lichsu` và chuyển riêng tư. Lịch sử cũ còn chứa các tệp đã gỡ khỏi kho ở QĐ-25 và QĐ-49.
+- Kho này bắt đầu từ một commit duy nhất, đúng trạng thái sau QĐ-53. Các mã commit dẫn trong hồ sơ này (ví dụ 9bd9fe6, 1aaa22d) thuộc kho lịch sử riêng tư.
+- Nội dung tệp không đổi, nên các mã băm đóng băng trong `docs/bo_nhan/` vẫn đúng. Trước khi đẩy lên đã chạy lại `quet_cong_bo.py`.

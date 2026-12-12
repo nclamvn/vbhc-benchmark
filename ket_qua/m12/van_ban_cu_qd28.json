@@ -1,0 +1,57 @@
+{
+ "mo_ta": "Ô Từ văn bản cũ trên 150 đề m12 có văn bản cũ gần nhất (scripts/do_van_ban_cu.py). \"trúng\": chuỗi bị cờ vắng trong văn bản thật, tức phải đổi thật; xấp xỉ, vì khác biệt do OCR cũng tính là trúng.",
+ "truoc_qd28": {
+  "so_de": 150,
+  "thay_duoc": {
+   "thay_ngày tháng": "115/150",
+   "thay_số, ký hiệu": "119/150",
+   "thay_trích yếu": "96/150"
+  },
+  "co_theo_nhom": {
+   "ngay_cu": 212,
+   "phan_dau": 158,
+   "cho_trong": 27,
+   "chua_xong": 25,
+   "thoi_diem": 24,
+   "het_hieu_luc": 11,
+   "so_cu": 4,
+   "vien_dan": 3
+  },
+  "co_tb_moi_ban": 3.09,
+  "cong_rong_tb": 0.7138,
+  "co_trung_tren_co_tro_chuoi": {
+   "het_hieu_luc": "9/11",
+   "ngay_cu": "169/212",
+   "so_cu": "4/4"
+  }
+ },
+ "sau_qd28": {
+  "so_de": 150,
+  "thay_duoc": {
+   "thay_ngày tháng": "147/150",
+   "thay_số, ký hiệu": "143/150",
+   "thay_trích yếu": "120/150"
+  },
+  "co_theo_nhom": {
+   "ngay_cu": 329,
+   "phan_dau": 184,
+   "viec_cu": 124,
+   "chua_xong": 25,
+   "thoi_diem": 25,
+   "cho_trong": 15,
+   "bo_may": 15,
+   "het_hieu_luc": 13,
+   "so_cu": 4,
+   "vien_dan": 3
+  },
+  "co_tb_moi_ban": 4.91,
+  "cong_rong_tb": 0.7115,
+  "co_trung_tren_co_tro_chuoi": {
+   "bo_may": "12/15",
+   "het_hieu_luc": "11/13",
+   "ngay_cu": "285/329",
+   "so_cu": "4/4",
+   "viec_cu": "109/124"
+  }
+ }
+}

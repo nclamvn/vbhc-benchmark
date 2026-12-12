@@ -1,0 +1,16 @@
+{
+ "ghi_chu": "Đóng băng vòng 2 (QĐ-41). Ba răng ĐẠT trên 42 văn bản phát triển: 200/200; 490/490; đồng thuận 99,93% và 98,89%.",
+ "pdfplumber": "0.11.10",
+ "sha256": {
+  "ban_soan_thao/vb.js": "15032ce0134fa5828c12f8dce96fd3bb20e5d667f645f3769a6d5ef63a245c29",
+  "scripts/bo_nhan/suy_nhan.py": "b2ebdf8a549155f52e5494bd04d4f061a4ac82154cc9e6663b8b8a43c3a9eeec",
+  "scripts/bo_nhan/suy_doc_lap.py": "fd1fb4ec3046b684b679307e2094c4e0b5d4adebcc79344e58b441f476e7a079",
+  "scripts/bo_nhan/doi_chieu.js": "97c394e5017defe1d540c58f97d89d5ade67d4d0140c87998a0292b1e67b0a92",
+  "scripts/bo_nhan/anh_xa.json": "79ea1843dcd0eaaf5c6388377e2d93987f9602f56e988de40c5e61dcd67bdd09",
+  "scripts/bo_nhan/dung_dau_vao.py": "80d2ce79977b34b394115712b76401ef53c796eece5bb84833913634f580d3b5",
+  "scripts/bo_nhan/tham_so_nhap_m12.json": "a13ef5038b0c21abbd5c18bdd9b2f54f11c4471702532d2bc2dc2d9b02293b67",
+  "scripts/bo_nhan/chay_cong_v2.sh": "b5c7a95c396645149f0e2fd80bcc797e456832516e66dc69a4d39d0e1ffe82cd",
+  "docs/bo_nhan/mau_kiem_v2.json": "0b45c963d2192cef657f09b94a62503b9484c347e2e6d2267ee9ad29004a1a6b",
+  "docs/bo_nhan/luoc_do.md": "9a5c0fb442126cb6ebc136b06d176220fb0a7e7ac3a7af7385e1d6c70bd5169a"
+ }
+}

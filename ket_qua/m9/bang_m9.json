@@ -1,0 +1,164 @@
+{
+ "bo_de_41": [
+  {
+   "he": "v6 (đã công bố, M7b)",
+   "dieu_kien": "khối bộ máy cũ",
+   "2.0": {
+    "tep": "ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl",
+    "n": 41,
+    "sach": 87.8,
+    "sai_moi_bai": 0.02,
+    "lap": 0.0,
+    "can_cu_dung_cho": 57.1,
+    "phu": 7.0,
+    "T1": 97.7,
+    "the_thuc": 88.9
+   },
+   "2.1": {
+    "tep": "ket_qua/m7b/p21_qwen3_8b_tinh_chinh_v6.jsonl",
+    "n": 41,
+    "sach": 85.4,
+    "sai_moi_bai": 0.05,
+    "lap": 0.0,
+    "can_cu_dung_cho": 50.0,
+    "phu": 17.5,
+    "T1": 97.7,
+    "the_thuc": 88.9
+   }
+  },
+  {
+   "he": "v7",
+   "dieu_kien": "khối bộ máy cũ",
+   "2.0": {
+    "tep": "ket_qua/m9/p20_v7_sot0.jsonl",
+    "n": 41,
+    "sach": 73.2,
+    "sai_moi_bai": 0.44,
+    "lap": 2.4,
+    "can_cu_dung_cho": 39.4,
+    "phu": 22.8,
+    "T1": 97.0,
+    "the_thuc": 90.4
+   },
+   "2.1": {
+    "tep": "ket_qua/m9/p21_v7_sot0.jsonl",
+    "n": 41,
+    "sach": 73.2,
+    "sai_moi_bai": 0.44,
+    "lap": 2.4,
+    "can_cu_dung_cho": 42.2,
+    "phu": 33.3,
+    "T1": 97.0,
+    "the_thuc": 90.4
+   }
+  },
+  {
+   "he": "v6",
+   "dieu_kien": "khối bộ máy v1.1",
+   "2.0": {
+    "tep": "ket_qua/m9/p20_v6_sot11.jsonl",
+    "n": 41,
+    "sach": 82.9,
+    "sai_moi_bai": 0.0,
+    "lap": 0.0,
+    "can_cu_dung_cho": 42.9,
+    "phu": 5.3,
+    "T1": 97.4,
+    "the_thuc": 90.1
+   },
+   "2.1": {
+    "tep": "ket_qua/m9/p21_v6_sot11.jsonl",
+    "n": 41,
+    "sach": 82.9,
+    "sai_moi_bai": 0.0,
+    "lap": 0.0,
+    "can_cu_dung_cho": 56.2,
+    "phu": 15.8,
+    "T1": 97.4,
+    "the_thuc": 90.1
+   }
+  },
+  {
+   "he": "v7",
+   "dieu_kien": "khối bộ máy v1.1",
+   "2.0": {
+    "tep": "ket_qua/m9/p20_v7.jsonl",
+    "n": 41,
+    "sach": 82.9,
+    "sai_moi_bai": 0.02,
+    "lap": 0.0,
+    "can_cu_dung_cho": 29.2,
+    "phu": 12.3,
+    "T1": 96.4,
+    "the_thuc": 87.5
+   },
+   "2.1": {
+    "tep": "ket_qua/m9/p21_v7.jsonl",
+    "n": 41,
+    "sach": 82.9,
+    "sai_moi_bai": 0.02,
+    "lap": 0.0,
+    "can_cu_dung_cho": 38.9,
+    "phu": 24.6,
+    "T1": 96.4,
+    "the_thuc": 87.5
+   }
+  }
+ ],
+ "van_ban_moi_20": [
+  {
+   "he": "v6",
+   "2.0": {
+    "tep": "ket_qua/m9/moi_v6.jsonl",
+    "n": 20,
+    "sach": 70.0,
+    "sai_moi_bai": 0.0,
+    "lap": 0.0,
+    "can_cu_dung_cho": 0.0,
+    "phu": 0.0
+   },
+   "2.1": {
+    "tep": "ket_qua/m9/moi21_v6.jsonl",
+    "n": 20,
+    "sach": 65.0,
+    "sai_moi_bai": 0.1,
+    "lap": 0.0,
+    "can_cu_dung_cho": 0.0,
+    "phu": 0.0
+   }
+  },
+  {
+   "he": "v7",
+   "2.0": {
+    "tep": "ket_qua/m9/moi_v7.jsonl",
+    "n": 20,
+    "sach": 85.0,
+    "sai_moi_bai": 0.0,
+    "lap": 10.0,
+    "can_cu_dung_cho": 44.4,
+    "phu": 10.5
+   },
+   "2.1": {
+    "tep": "ket_qua/m9/moi21_v7.jsonl",
+    "n": 20,
+    "sach": 85.0,
+    "sai_moi_bai": 0.0,
+    "lap": 10.0,
+    "can_cu_dung_cho": 40.0,
+    "phu": 10.5
+   }
+  }
+ ],
+ "cong": {
+  "v7 so với v6 đã công bố (khối cũ)": {
+   "bài sạch không thấp hơn": false,
+   "viện dẫn sai mỗi bài không cao hơn": false,
+   "căn cứ đúng chỗ tăng": false
+  },
+  "v7 so với v6 (khối v1.1)": {
+   "bài sạch không thấp hơn": true,
+   "viện dẫn sai mỗi bài không cao hơn": false,
+   "căn cứ đúng chỗ tăng": false
+  }
+ }
+}

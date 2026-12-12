@@ -1,0 +1,75 @@
+=== Đợt 2 bắt đầu 2026-12-08 11:20:12
+--- 1. K2 không mô hình
+  máy chủ: nhật ký BẬT: /var/folders/81/y445_2554tb49zsn_qtb_9v80000gn/T/tmpmzxhqslz/nhat_ky.jsonl
+  máy chủ: nhật ký tắt (bật bằng --nhat-ky)
+ĐẠT  trang tải được, không gọi tài nguyên ngoài
+ĐẠT  trạng thái: chế độ thử, đúng bốn loại
+ĐẠT  từ chối ngay loại chưa học, có lý do
+ĐẠT  từ chối thiếu trường, sai ngày, văn bản rỗng
+ĐẠT  hàng đợi: vào trước xong trước, báo số việc đứng trước
+ĐẠT  bản nháp qua HTTP trùng tệp 2.1 đã công bố
+ĐẠT  phần đầu: tách được khối cơ quan và khối quốc hiệu ở mọi bản nháp đã công bố, không đổi chữ nào
+ĐẠT  kết quả có đủ cờ, thể thức, căn cứ đã đưa
+ĐẠT  mức sửa: 0 khi giữ nguyên, lớn hơn 0 khi có sửa
+ĐẠT  trích trả bốn trường, chốt được
+ĐẠT  nhật ký: đủ sáu mục ở mọi phiên đã chốt, thống kê đúng
+ĐẠT  từ chối Host lạ và yêu cầu không phải JSON
+ĐẠT  tệp nhật ký ghi đủ sự kiện
+ĐẠT  lần bị từ chối chỉ ghi loại và lý do, không ghi nội dung
+ĐẠT  mặc định: tra cứu bằng chỉ mục mở rộng, bản nháp trùng điền căn cứ M11 trên tệp 2.0
+ĐẠT  chữ hiện dần: thấy bản đang viết trước khi xong, mỗi lần dài thêm, là đầu của bản thô
+ĐẠT  từ văn bản cũ: thay số, ngày, trích yếu; chốt được; từ chối khi chưa dán
+ĐẠT  xuất .docx: tệp Word hợp lệ, đủ chữ của bản nháp
+ĐẠT  mặc định: nhật ký tắt, không ghi tệp nào xuống máy
+=== K2 với mô hình giả: ĐẠT
+--- 2. K2 mô hình thật, cấu hình mới
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 985.97it/s]
+mô hình gốc: 9 tệp, 4.62 GB
+  máy chủ: đang nạp mô hình…
+  máy chủ: nhật ký BẬT: /Users/os/Documents/vbhc-ketqua/m12/k2/du_lieu_thu/nhat_ky.jsonl
+  máy chủ: CẢNH BÁO: Thư mục này nằm trong Documents hoặc Desktop. Nếu máy bật iCloud cho Desktop và Documents, nhật ký sẽ được đồng bộ lên mạng.
+máy chủ thật đã sẵn sàng
+soạn T1-0001 xong 27.1 (hiện dần 116 lần, chữ đầu sau 3.3 giây)
+soạn T1-0002 xong 14.8 (hiện dần 60 lần, chữ đầu sau 2.5 giây)
+soạn T1-0003 xong 30.3 (hiện dần 133 lần, chữ đầu sau 2.9 giây)
+soạn T1-0004 xong 43.1 (hiện dần 195 lần, chữ đầu sau 2.9 giây)
+soạn T1-0005 xong 20.0 (hiện dần 85 lần, chữ đầu sau 2.5 giây)
+trích T3-0001 xong 6.4
+trích T3-0002 xong 4.1
+trích T3-0003 xong 3.7
+trích T3-0004 xong 4.3
+trích T3-0005 xong 5.4
+{
+ "bản nháp qua HTTP trùng tệp 2.1 đã công bố": "5/5",
+ "trích qua HTTP trùng tệp v6 đã công bố": "5/5",
+ "D · thời gian một bản nháp qua HTTP, trung vị (giây)": 27.1,
+ "thời gian một lần trích qua HTTP, trung vị (giây)": 4.3,
+ "chữ hiện dần: số bản nháp thấy chữ trước khi xong": "5/5",
+ "thời gian tới chữ đầu, trung vị (giây)": 2.9,
+ "đối chiếu với": "m11",
+ "E · nhật ký đủ sáu mục": "1/1",
+ "mức sửa khi chốt nguyên bản": 0.0,
+ "kết nối ra ngoài bị chặn": 0,
+ "chế độ": "that",
+ "dat": true
+}
+=== K2 trên Mac: ĐẠT
+--- 3. Bộ đề mở rộng 153 đề
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1691.40it/s]
+10/153 mục, 16.3 giây mỗi mục
+20/153 mục, 18.4 giây mỗi mục
+30/153 mục, 18.6 giây mỗi mục
+40/153 mục, 18.5 giây mỗi mục
+50/153 mục, 18.4 giây mỗi mục
+60/153 mục, 19.3 giây mỗi mục
+70/153 mục, 19.8 giây mỗi mục
+80/153 mục, 20.5 giây mỗi mục
+90/153 mục, 20.9 giây mỗi mục
+100/153 mục, 22.3 giây mỗi mục
+110/153 mục, 23.7 giây mỗi mục
+120/153 mục, 23.6 giây mỗi mục
+130/153 mục, 23.8 giây mỗi mục
+140/153 mục, 24.2 giây mỗi mục
+150/153 mục, 24.7 giây mỗi mục
+xong ket_qua/m12/p20_v6_m11.jsonl
+--- 4. Đẩy kết quả lên kho
