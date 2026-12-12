@@ -25,6 +25,8 @@ Bộ tinh chỉnh v6 (mô hình VBHC v1 8B) công bố trong kho từ 06/12/2026
 
 ## Bàn soạn thảo VBHC
 
+**Trên Hugging Face:** mô hình [nclam/vbhc-v1-8b](https://huggingface.co/nclam/vbhc-v1-8b) · bộ dữ liệu [nclam/vbhc](https://huggingface.co/datasets/nclam/vbhc) · Space [nclam/vbhc-ban-soan-thao](https://huggingface.co/spaces/nclam/vbhc-ban-soan-thao).
+
 **Thử ngay trên web:** https://nclamvn.github.io/vbhc-benchmark/ · sửa từ văn bản cũ, soát thể thức, xuất Word và lấy thông tin vào sổ chạy thật trong trình duyệt, văn bản không gửi đi đâu; máy soạn nháp phát lại đầu ra đã công bố của VBHC v1 8B cho 16 đề có sẵn (QĐ-53).
 
 Ứng dụng chạy ngay trên máy, không gửi gì ra ngoài. Mô hình viết bản nháp, máy tự kiểm viện dẫn, thời điểm và thể thức, người duyệt, sửa và ký.

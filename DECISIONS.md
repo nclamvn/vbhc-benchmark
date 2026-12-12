@@ -1037,3 +1037,17 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
 - Kho cũ (141 commit, QĐ-01 đến QĐ-53) đổi tên thành `vbhc-benchmark-lichsu` và chuyển riêng tư. Lịch sử cũ còn chứa các tệp đã gỡ khỏi kho ở QĐ-25 và QĐ-49.
 - Kho này bắt đầu từ một commit duy nhất, đúng trạng thái sau QĐ-53. Các mã commit dẫn trong hồ sơ này (ví dụ 9bd9fe6, 1aaa22d) thuộc kho lịch sử riêng tư.
 - Nội dung tệp không đổi, nên các mã băm đóng băng trong `docs/bo_nhan/` vẫn đúng. Trước khi đẩy lên đã chạy lại `quet_cong_bo.py`.
+
+## QĐ-55 · Công bố song song trên Hugging Face
+
+- **Ngày:** 12/12/2026. **Đầu mối:** "song song với bản hiện tại cần đẩy lên hugging face". Tài khoản Hugging Face của chủ kho: `nclam`.
+- **Mô hình** [`nclam/vbhc-v1-8b`](https://huggingface.co/nclam/vbhc-v1-8b): `adapters.safetensors`, `adapter_config.json`, `SHA256SUMS` lấy nguyên từ `mo_hinh/vbhc_v1_8b/`. Đã tải ngược về, mã băm trùng (8585316527494034…). Thẻ mô hình là README cũ, thêm siêu dữ liệu Hugging Face, cách chạy bằng mlx và ghi rõ các số đã đo dùng giao thức 2.1, không phải mô hình trần.
+- **Bộ dữ liệu** [`nclam/vbhc`](https://huggingface.co/datasets/nclam/vbhc): 6 cấu hình. `kho_v4` (6.294), `bench` (285 đề test), `bench_dap_an`, `bench_huan_luyen` (2.069 + 132), `m12` (153), `m12_dap_an`.
+  - Chỉ gồm tệp đã công khai trên GitHub, không có gì từ kho v7.
+  - Định dạng Parquet. JSONL gốc không dùng được vì hai lý do:
+    - thư viện `datasets` 5.2 đọc mọi cấu hình bằng cùng một bộ đọc khi một kho trộn hai định dạng;
+    - kho v4 có trường rỗng ở các dòng đầu, khiến bộ suy kiểu báo lỗi.
+  - Mỗi tệp Parquet đã đọc lại và so từng bản ghi với JSONL gốc: khớp. Tập huấn luyện tách thành cấu hình riêng vì khác dạng với tập test.
+  - Cả 6 cấu hình tải được bằng `load_dataset` từ Hub.
+- **Space tĩnh** [`nclam/vbhc-ban-soan-thao`](https://huggingface.co/spaces/nclam/vbhc-ban-soan-thao): cùng bản dựng `_site` với GitHub Pages. Nghiệm thu W1–W9 trên `nclam-vbhc-ban-soan-thao.static.hf.space`: đạt cả 9.
+- Token ghi do chủ kho cấp chỉ dùng qua biến môi trường trong lúc đẩy, không ghi vào tệp hay git. Khuyến nghị chủ kho thu hồi sau khi đẩy xong.
