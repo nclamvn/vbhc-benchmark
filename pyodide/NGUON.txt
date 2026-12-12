@@ -1,0 +1,2 @@
+Pyodide 0.27.7, bản phân phối gốc không sửa, giấy phép Mozilla Public License 2.0.
+Mã nguồn: https://github.com/pyodide/pyodide (thẻ 0.27.7). Giấy phép: https://www.mozilla.org/MPL/2.0/
