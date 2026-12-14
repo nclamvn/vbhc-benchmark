@@ -67,6 +67,22 @@
     return {cq, so: r.so, qh: r.qh || null, tn: r.tn || null, dd: r.dd || null, tu: bd[i0], den, dong_cuoi: ic};
   }
 
+  // ---------- 1b. Bảng kẻ (QĐ-56): mỗi hàng là một dòng `| ô | ô |`; dòng `| --- | --- |` ngăn đầu bảng với thân bảng; ô chỉ có `<` là gộp vào ô bên
+  // trái, ô chỉ có `^` là gộp vào ô bên trên. Chữ trong ô giữ nguyên, mỗi ô giữ khoảng ký tự riêng để sửa tại chỗ từng ô.
+  const RE_HANG = /^[ \t]*\|.*\|[ \t]*$/, RE_NGAN = /^:?-{3,}:?$/;
+  function tachHang(raw, a) {
+    const o = []; let i = raw.indexOf('|');
+    for (;;) {
+      const j = raw.indexOf('|', i + 1); if (j < 0) break;
+      const s = raw.slice(i + 1, j), t = s.trim(); const k = t ? i + 1 + s.indexOf(t) : i + 1 + Math.min(1, s.length);
+      o.push({chu: t, tu: a + k, den: a + k + t.length}); i = j;
+    }
+    return o;
+  }
+  const soCot = b => Math.max(0, ...b.hang.map(h => h.length));
+  // Hình (QĐ-56): một dòng `![chú thích](hinh:mã)`; ảnh nằm trong phiên làm việc của trang (o.anh), chữ văn bản chỉ giữ chú thích và mã.
+  const RE_HINH = /^([ \t]*)!\[([^\]\n]*)\]\((hinh:[a-z0-9]{4,32})\)[ \t]*$/;
+
   // ---------- 2. Gộp dòng ngắt cứng thành đơn vị (luật 22)
   function donVi(src, tu, den) {
     const out = []; let cur = null; let p = tu;
@@ -78,6 +94,19 @@
     const theoThut = coChu.length >= 8 && nThut >= 0.15 * coChu.length && nSat >= 0.3 * coChu.length;
     for (const raw of dongs) {
       const a = p, b = p + raw.length; p = b + 1;
+      const mh = RE_HINH.exec(raw);
+      if (mh) {   // dòng hình: một khối riêng, chú thích sửa tại chỗ được
+        if (cur) { out.push(cur); cur = null; }
+        const t0 = a + mh[1].length; out.push({hinh: {mo_ta: mh[2], ma: mh[3], tu_mt: t0 + 2, den_mt: t0 + 2 + mh[2].length}, tu: t0, den: a + raw.trimEnd().length});
+        continue;
+      }
+      if (RE_HANG.test(raw)) {   // dòng bảng: không gộp với đoạn chữ; các dòng bảng liền nhau là một bảng
+        if (cur) { out.push(cur); cur = null; }
+        const o = tachHang(raw, a), tr = out[out.length - 1], ngan = o.length > 0 && o.every(x => RE_NGAN.test(x.chu)), het = a + raw.trimEnd().length;
+        if (tr && tr.bang && tr.het + 1 === a) { if (ngan && !tr.so_dau && tr.hang.length) tr.so_dau = tr.hang.length; else tr.hang.push(o); tr.den = het; tr.het = b; }
+        else out.push({bang: true, hang: ngan ? [] : [o], so_dau: 0, tu: a + raw.indexOf('|'), den: het, het: b});
+        continue;
+      }
       const g = raw.trim();
       if (!g) { if (cur) { out.push(cur); cur = null; } continue; }
       const s = a + raw.indexOf(g), e = s + g.length;
@@ -90,7 +119,8 @@
       else { cur.dong.push(g); cur.den = e; }
     }
     if (cur) out.push(cur);
-    return out.map(u => ({chu: u.dong.join(' ').replace(/\s+/g, ' '), tu: u.tu, den: u.den, so_dong: u.dong.length}));
+    return out.map(u => u.hinh ? {chu: u.hinh.mo_ta, tu: u.tu, den: u.den, so_dong: 1, hinh: u.hinh} : u.bang ? {chu: u.hang.flat().map(x => x.chu).join(' '), tu: u.tu, den: u.den, so_dong: u.hang.length, bang: {hang: u.hang, so_dau: u.so_dau}}
+                               : ({chu: u.dong.join(' ').replace(/\s+/g, ' '), tu: u.tu, den: u.den, so_dong: u.dong.length}));
   }
 
   // ---------- 3. Phần cuối: nơi nhận (trái) và quyền hạn, chức vụ, họ tên (phải). Cùng luật với xuat_docx._tach_cuoi, có khoảng ký tự.
@@ -153,6 +183,8 @@
     const khoi = []; let trangThai = 0, soTy = 0; let dien = null, kg = null, vv = null, khan = null; let daCoThan = false, coTenLoai = false;
     for (let i = 0; i < DV.length; i++) {
       const u = DV[i]; let g = u.chu;
+      if (u.hinh) { if (trangThai === 1) trangThai = 2; if (kg) kg.mo = false; if (dien) dien.mo = false; khoi.push(Object.assign({vai: 'hinh', chu: u.chu, tu: u.tu, den: u.den}, u.hinh)); daCoThan = true; continue; }
+      if (u.bang) { if (trangThai === 1) trangThai = 2; if (kg) kg.mo = false; if (dien) dien.mo = false; khoi.push({vai: 'bang', chu: u.chu, tu: u.tu, den: u.den, hang: u.bang.hang, so_dau: u.bang.so_dau}); daCoThan = true; continue; }
       if (!coTenLoai && !daCoThan) { const g2 = g.replace(/^[—–_\-]{3,}\s*/, ''); if (g2 !== g && TEN_LOAI.some(t => g2 === t || g2 === t + ':')) g = g2; }   // "————— QUYẾT ĐỊNH": vạch kẻ của cột trái dính vào dòng tên loại
       if (!daCoThan && !coTenLoai && !vv && /^V\/v\b/.test(g)) {   // trích yếu công văn: cột trái dưới số (ô 5b)
         vv = Object.assign({vai: 'vv'}, u); let j = i + 1;
@@ -199,7 +231,8 @@
     if (dau && dau.tu > 0 && src.slice(0, dau.tu).trim()) khoi.unshift(...donVi(src, 0, dau.tu).map(u => Object.assign({vai: 'doan', rac_dau: true}, u)));   // chữ đứng trước Quốc hiệu (dấu ký số, rác quét): giữ chữ, gắn cờ để xoá
     for (const b of khoi) { delete b.mo; delete b.so_dong; }
     const cuoi = mN ? tachCuoi(src, iN, iPL) : null;
-    const phuLuc = iPL < src.length ? donVi(src, iPL, src.length).map(u => Object.assign({vai: HOA_HET(u.chu) || /^Phụ\s+lục/.test(u.chu) ? 'pl_tieu' : 'doan'}, u)) : [];
+    const phuLuc = iPL < src.length ? donVi(src, iPL, src.length).map(u => u.hinh ? Object.assign({vai: 'hinh', chu: u.chu, tu: u.tu, den: u.den}, u.hinh) : u.bang ? {vai: 'bang', chu: u.chu, tu: u.tu, den: u.den, hang: u.bang.hang, so_dau: u.bang.so_dau}
+                                                                               : Object.assign({vai: HOA_HET(u.chu) || /^Phụ\s+lục/.test(u.chu) ? 'pl_tieu' : 'doan'}, u)) : [];
     if (!dau) ghi.push('khong_nhan_ra_phan_dau');
     if (!mN) ghi.push('khong_co_noi_nhan');
     if (cuoi && !cuoi.ky.length) ghi.push('thieu_chuc_vu_nguoi_ky');
@@ -221,6 +254,32 @@
     for (const [a, b, d] of vung) { o += ESC(chu.slice(p, a)) + `<mark class="${d.lop}"${d.so ? ` data-co="${d.so}"` : ''}${d.tieu_de ? ` title="${ESC(d.tieu_de)}"` : ''}>${ESC(chu.slice(a, b))}</mark>`; p = b; }
     return o + ESC(chu.slice(p));
   }
+  // bảng: đầu bảng là <thead> (in ra thì tự lặp lại ở đầu mỗi trang), ô gộp thành colspan/rowspan; mỗi ô sửa tại chỗ được
+  function veBang(b, dd, sua) {
+    const H = b.hang, n = soCot(b), dau = Math.min(b.so_dau || 0, H.length); let s = '<table class="bang">';
+    for (let i = 0; i < H.length; i++) {
+      if (i === 0) s += dau ? '<thead>' : '<tbody>'; else if (i === dau) s += '</thead><tbody>';
+      s += '<tr>';
+      for (let j = 0; j < n; j++) {
+        const o = H[i][j], th = i < dau, the = th ? 'th' : 'td';
+        if (!o) { s += `<${the}></${the}>`; continue; }
+        if (o.chu === '<' || o.chu === '^') continue;
+        let cs = 1; while (H[i][j + cs] && H[i][j + cs].chu === '<') cs++;
+        let rs = 1; while (H[i + rs] && H[i + rs][j] && H[i + rs][j].chu === '^') rs++;
+        const so = !th && /\d/.test(o.chu) && /^[\d.,%\s()+\-–/]+$/.test(o.chu);
+        s += `<${the} data-tu="${o.tu}" data-den="${o.den}" aria-label="Bảng, hàng ${i + 1}, cột ${j + 1}"${cs > 1 ? ` colspan="${cs}"` : ''}${rs > 1 ? ` rowspan="${rs}"` : ''}${!th && j === 0 && o.chu.length <= 5 ? ' class="giua"' : so ? ' class="so"' : ''}${sua}>${danhDau(o.chu, dd)}</${the}>`;
+      }
+      s += '</tr>';
+    }
+    return s + (H.length ? '</tbody>' : '') + '</table>';
+  }
+  function veHinh(b, dd, sua, anh) {
+    const a = anh && (anh.get ? anh.get(b.ma) : anh[b.ma]); const url = a && (a.url || a);
+    const hinh = url && /^data:image\/(png|jpeg);base64,/.test(url) ? `<img src="${ESC(url)}" alt="${ESC(b.mo_ta)}">` : `<div class="thieu">Chưa có tệp ảnh trong phiên này · chèn lại hình "${ESC(b.mo_ta) || 'không chú thích'}"</div>`;
+    return `<figure class="hinh">${hinh}<figcaption data-tu="${b.tu_mt}" data-den="${b.den_mt}" aria-label="Chú thích hình"${sua}>${danhDau(b.mo_ta, dd)}</figcaption></figure>`;
+  }
+  const plNgang = cay => cay.phuLuc.some(b => b.vai === 'bang' && soCot(b) >= 7);   // phụ lục có bảng từ 7 cột: trình bày khổ ngang (NĐ 30, Phụ lục I)
+
   function ve(cay, dd, o) {
     o = o || {}; const sua = o.sua ? ' contenteditable="plaintext-only" spellcheck="false"' : '';
     const O = (x, lop, nhan, them) => x ? `<div class="${lop}" data-tu="${x.tu}" data-den="${x.den}" aria-label="${nhan}"${sua}${them || ''}>${danhDau(x.chu, dd)}</div>` : '';
@@ -250,7 +309,9 @@
       } else if (b.vai === 'kinh_gui') {
         if (b.mot || !b.muc.length) h += `<div class="kg mot">${O(b, 'kg-dong', 'Kính gửi')}</div>`;
         else h += `<div class="kg"><div class="kg-khoi"><div class="kg-nhan">Kính gửi:</div><div class="kg-ds">${b.muc.map((x, j) => O(x, 'kg-muc', 'Nơi gửi ' + (j + 1))).join('')}</div></div></div>`;   // NĐ 30: nhãn một dòng; các gạch thẳng hàng ngay sau dấu hai chấm; cả khối canh giữa vùng chữ
-      } else if (b.vai === 'dien') h += `<div class="dien">${O({chu: b.chu, tu: b.tu, den: b.muc.length ? b.muc[0].tu - 1 : b.den}, 'dien-dong', 'Dòng điện')}${b.muc.length ? `<div class="kg-ds dien-ds">${b.muc.map((x, j) => O(x, 'kg-muc', 'Nơi nhận điện ' + (j + 1))).join('')}</div>` : ''}</div>`;
+      } else if (b.vai === 'bang') h += veBang(b, dd, sua);
+      else if (b.vai === 'hinh') h += veHinh(b, dd, sua, o.anh);
+      else if (b.vai === 'dien') h += `<div class="dien">${O({chu: b.chu, tu: b.tu, den: b.muc.length ? b.muc[0].tu - 1 : b.den}, 'dien-dong', 'Dòng điện')}${b.muc.length ? `<div class="kg-ds dien-ds">${b.muc.map((x, j) => O(x, 'kg-muc', 'Nơi nhận điện ' + (j + 1))).join('')}</div>` : ''}</div>`;
       else h += O(b, 'p', 'Đoạn');
     }
     if (tyMo) h += '</div>';
@@ -259,11 +320,16 @@
       h += `<div class="vb-cuoi"><div class="o-nn">${c.nn.map((x, j) => O(x, x.vai === 'nn_tieu' ? 'nn-tieu' : x.vai === 'nn_o12' ? 'nn o12' : 'nn', x.vai === 'nn_tieu' ? 'Nơi nhận' : 'Nơi nhận ' + j)).join('')}</div>`
         + `<div class="o-ky">${c.ky.map((x, j) => O(x, 'ky', 'Quyền hạn, chức vụ người ký ' + (j + 1))).join('')}<div class="khoang-ky" aria-hidden="true"></div>${c.hoTen ? O(c.hoTen, 'ho-ten' + (/^\[/.test(c.hoTen.chu) ? ' trong' : ''), 'Họ tên người ký') : (o && o.nguyen_van ? '' : '<div class="ho-ten trong" aria-label="Họ tên người ký (trống)">[Họ và tên]</div>')}</div></div>`;   // nguyen_van: tờ xem trước văn bản dán, không chèn chữ không có trong nguồn (QĐ-51)
     }
-    if (cay.phuLuc.length) h += `<div class="ngat-pl"></div>` + cay.phuLuc.map(b => O(b, b.vai === 'pl_tieu' ? 'pl-tieu' : 'p', 'Phụ lục')).join('');
+    if (cay.phuLuc.length) {
+      const pl = cay.phuLuc.map(b => b.vai === 'hinh' ? veHinh(b, dd, sua, o.anh) : b.vai === 'bang' ? veBang(b, dd, sua) : O(b, b.vai === 'pl_tieu' ? 'pl-tieu' : 'p', 'Phụ lục')).join('');
+      h += plNgang(cay) ? `<div class="phu-luc ngang">${pl}</div>` : `<div class="ngat-pl"></div>` + pl;   // khổ ngang: trang in tự sang trang mới theo tên trang
+    }
     return h;
   }
 
   // ---------- 6. Khối gửi máy chủ dựng .docx (cùng vai trò với màn hình)
+  const oHinh = b => ({vai: 'hinh', ma: b.ma, mo_ta: NFC(b.mo_ta), chu: NFC(`![${b.mo_ta}](${b.ma})`)});   // chu: đúng dòng nguồn, để đối chiếu không mất chữ
+  const oBang = (b, ngang) => ({vai: 'bang', so_dau: b.so_dau || 0, ngang: !!ngang, hang: b.hang.map(h => h.map(o => NFC(o.chu)))});
   function khoiDocx(cay) {
     const X = []; const d = cay.dau;
     if (d) X.push({vai: 'dau', cq: d.cq.map(x => ({chu: NFC(x.chu), dam: x.dam})), so: NFC(d.so.chu), qh: d.qh ? NFC(d.qh.chu) : '', tn: d.tn ? NFC(d.tn.chu) : '', dd: d.dd ? NFC(d.dd.chu) : '', vv: cay.vv ? NFC(cay.vv.chu) : '', khan: cay.khan ? NFC(cay.khan.chu) : ''});
@@ -272,10 +338,13 @@
       if (b.vai === 'kinh_gui') X.push({vai: 'kinh_gui', chu: NFC(b.chu), mot: NFC(b.mot), muc: b.muc.map(x => NFC(x.chu))});
       else if (b.vai === 'dien') X.push({vai: 'dien', chu: NFC(b.chu), muc: b.muc.map(x => NFC(x.chu))});
       else if (b.vai === 'dieu') X.push({vai: 'dieu', nhan: NFC(b.nhan), chu: NFC(b.chu)});
+      else if (b.vai === 'bang') X.push(oBang(b, false));
+      else if (b.vai === 'hinh') X.push(oHinh(b));
       else X.push({vai: b.vai, chu: NFC(b.chu)});
     }
     if (cay.cuoi) X.push({vai: 'cuoi', nn: cay.cuoi.nn.map(x => ({vai: x.vai, chu: NFC(x.chu)})), ky: cay.cuoi.ky.map(x => NFC(x.chu)), ho_ten: cay.cuoi.hoTen ? NFC(cay.cuoi.hoTen.chu) : ''});
-    for (const b of cay.phuLuc) X.push({vai: b.vai, chu: NFC(b.chu)});
+    const ngang = plNgang(cay);
+    for (const b of cay.phuLuc) X.push(b.vai === 'hinh' ? oHinh(b) : b.vai === 'bang' ? oBang(b, ngang) : {vai: b.vai, chu: NFC(b.chu)});
     return X;
   }
 
@@ -284,12 +353,78 @@
     const t = [];
     if (cay.dau) { const d = cay.dau; d.cq.forEach(x => t.push(x.chu)); for (const k of ['qh', 'tn', 'so', 'dd']) if (d[k]) t.push(d[k].chu); }
     if (cay.vv) t.push(cay.vv.chu); if (cay.khan) t.push(cay.khan.chu);
-    for (const b of cay.khoi) { if (b.vai === 'kinh_gui' && b.muc.length && !b.mot) { t.push(b.chu); b.muc.forEach(x => t.push(x.chu)); } else if (b.vai === 'dien') { t.push(b.chu); b.muc.forEach(x => t.push(x.chu)); } else t.push(b.chu); }
+    for (const b of cay.khoi) { if (b.vai === 'kinh_gui' && b.muc.length && !b.mot) { t.push(b.chu); b.muc.forEach(x => t.push(x.chu)); } else if (b.vai === 'dien') { t.push(b.chu); b.muc.forEach(x => t.push(x.chu)); } else t.push(b.chu); }   // bảng: chu là chữ các ô
     if (cay.cuoi) { cay.cuoi.nn.forEach(x => t.push(x.chu)); cay.cuoi.ky.forEach(x => t.push(x.chu)); if (cay.cuoi.hoTen) t.push(cay.cuoi.hoTen.chu); }
     cay.phuLuc.forEach(b => t.push(b.chu));
     return t.join(' ');
   }
 
-  const VB = {dung, ve, khoiDocx, chuTrongCay, danhDau, NFC, ESC, tachDau};
+  // ---------- 8. Chữ dán từ Word, Excel, trang web (QĐ-56). Bảng số liệu → bảng kẻ (giữ ô gộp, đầu bảng là các hàng đầu toàn chữ đậm);
+  // bảng ẩn viền dùng để dàn phần đầu, phần cuối (có Quốc hiệu, "Nơi nhận", "KT./TM.") → các dòng chữ hai cột cách nhau bằng dấu cách như chữ bóc từ PDF.
+  // Trả null khi không có bảng số liệu nào: trang để trình duyệt dán chữ thường như cũ.
+  const KHOI_HTML = 'P,DIV,TABLE,H1,H2,H3,H4,H5,H6,LI,UL,OL,SECTION,ARTICLE,BLOCKQUOTE,PRE,TR';
+  const gonH = s => (s || '').replace(/[\s\u00a0]+/g, ' ').trim();
+  function chuNut(el) {   // chữ của một khối, <br> là xuống dòng
+    let t = ''; const di = n => { for (const c of n.childNodes) { if (c.nodeType === 3) t += c.nodeValue; else if (c.nodeType === 1) { if (c.tagName === 'BR') t += '\n'; else di(c); } } }; di(el);
+    return t.split('\n').map(gonH);
+  }
+  function chuTuHtml(html) {
+    if (typeof DOMParser === 'undefined' || !/<table/i.test(html || '')) return null;
+    const doc = new DOMParser().parseFromString(html, 'text/html'); const L = []; let coBang = false;
+    const dam = el => {   // mọi chữ trong ô đều đậm
+      if (el.tagName === 'TH' || el.closest('thead')) return true;
+      const tw = doc.createTreeWalker(el, 4); let n;
+      while ((n = tw.nextNode())) {
+        if (!n.nodeValue.trim()) continue; let p = n.parentElement, d = false;
+        while (p && p !== el.parentElement) { if (/^(B|STRONG|TH)$/.test(p.tagName) || /font-weight\s*:\s*(bold|[6-9]00)/i.test(p.getAttribute('style') || '')) { d = true; break; } p = p.parentElement; }
+        if (!d) return false;
+      }
+      return true;
+    };
+    const doanO = c => { const k = c.querySelectorAll('p,div,h1,h2,h3,h4,h5,h6,li'); const x = k.length ? [...k].filter(e => !e.querySelector('p,div,li')).flatMap(chuNut) : chuNut(c); return x; };
+    const bang = tb => {
+      const R = [...tb.rows].filter(r => r.closest('table') === tb), txt = gonH(tb.textContent);
+      if (RE_QH.test(txt) || RE_TN.test(txt) || /N[ơo]i\s+nh[ậa]n\s*:/.test(txt) || (/(^|\s)(KT|TM|TL|TUQ)\.\s/.test(txt) && R.length <= 3)) {   // bảng dàn trang: chữ hai cột
+        for (const r of R) {
+          const C = [...r.cells].map(doanO); const m = Math.max(0, ...C.map(x => x.length));
+          for (let k = 0; k < m; k++) { let d = ''; C.forEach((x, j) => { const v = x[k] || ''; if (!v) return; d = j === 0 ? v : d + ' '.repeat(d ? 6 : 40) + v; }); L.push(d); }
+        }
+        return;
+      }
+      coBang = true; const Gr = [];
+      R.forEach((r, i) => { Gr[i] = Gr[i] || []; let j = 0;
+        for (const c of r.cells) {
+          while (Gr[i][j] !== undefined) j++;
+          const cs = Math.max(1, Math.min(c.colSpan || 1, 50)), rs = Math.max(1, Math.min(c.rowSpan || 1, 500));
+          for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) { Gr[i + a] = Gr[i + a] || []; Gr[i + a][j + b] = a === 0 && b === 0 ? {chu: gonH(c.textContent).replace(/\|/g, '/'), dam: dam(c)} : {chu: b > 0 ? '<' : '^'}; }
+          j += cs;
+        } });
+      const n = Gr.length, m = Math.max(0, ...Gr.map(h => h.length)); if (!n || !m) return;
+      for (const h of Gr) for (let j = 0; j < m; j++) if (!h[j]) h[j] = {chu: ''};
+      const laDau = i => Gr[i].some(o => o.dam !== undefined && o.chu) && Gr[i].every(o => o.dam === undefined || !o.chu || o.dam);
+      let sd = 0; while (sd < n - 1 && laDau(sd)) sd++;
+      L.push(''); Gr.forEach((h, i) => { if (sd && i === sd) L.push('| ' + h.map(() => '---').join(' | ') + ' |'); L.push('| ' + h.map(o => o.chu || ' ').join(' | ') + ' |'); }); L.push('');
+    };
+    const di = node => {
+      for (const c of node.childNodes) {
+        if (c.nodeType === 3) { const t = gonH(c.nodeValue); if (t) L.push(t); continue; }
+        if (c.nodeType !== 1 || /^(SCRIPT|STYLE|HEAD|META|TITLE|LINK)$/.test(c.tagName)) continue;
+        if (c.tagName === 'TABLE') { bang(c); continue; }
+        if (c.tagName === 'BR') { L.push(''); continue; }
+        if (!c.querySelector(KHOI_HTML)) { const x = chuNut(c); if (x.some(Boolean) || /^(P|DIV|LI|H\d)$/.test(c.tagName)) L.push(...x); continue; }
+        di(c);
+      }
+    };
+    di(doc.body);
+    return coBang ? L.join('\n').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\n+$/g, '') + '\n' : null;
+  }
+  function chuTuTab(text) {   // vùng ô chép từ bảng tính (chữ cách bằng Tab): bảng kẻ không có đầu bảng
+    const D = (text || '').replace(/\r\n?/g, '\n').replace(/\n+$/, '').split('\n'); if (D.length < 2) return null;
+    const C = D.map(d => d.split('\t')); const n = C[0].length;
+    if (n < 2 || !C.every(c => c.length === n)) return null;
+    return C.map(c => '| ' + c.map(x => gonH(x).replace(/\|/g, '/') || ' ').join(' | ') + ' |').join('\n') + '\n';
+  }
+
+  const VB = {dung, ve, khoiDocx, chuTrongCay, danhDau, NFC, ESC, tachDau, chuTuHtml, chuTuTab, RE_HINH};
   if (typeof module !== 'undefined' && module.exports) module.exports = VB; else goc.VB = VB;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -182,6 +182,18 @@ main{max-width:1560px;margin:0 auto;padding:24px 24px 80px}
 .trang .ho-ten{font-weight:700}
 .trang .pl-tieu{text-align:center;font-weight:700;margin:6pt 0}
 .trang .ngat-pl{border-top:1px dashed #bbb;margin:16pt -15mm 16pt -30mm;position:relative}
+.trang table.bang{width:100%;border-collapse:separate;border-spacing:0;border-top:.75pt solid #000;border-left:.75pt solid #000;margin:3pt 0 9pt;font-size:12pt;line-height:1.2;text-indent:0;text-align:left}   /* QĐ-56: bảng số liệu. Viền tách (không gộp): Chromium bỏ sót viền gộp của ô có position */
+.trang table.bang th,.trang table.bang td{border:0;border-right:.75pt solid #000;border-bottom:.75pt solid #000;padding:2pt 4pt;vertical-align:middle}
+.trang table.bang th{font-weight:700;text-align:center}
+.trang table.bang td.so{text-align:right}.trang table.bang td.giua{text-align:center}
+.trang table.bang tr{break-inside:avoid}.trang table.bang thead{display:table-header-group}
+.trang table.bang .khoi-sua{min-width:3em}
+.trang figure.hinh{margin:6pt 0 9pt;text-align:center;break-inside:avoid;text-indent:0}   /* QĐ-56: hình */
+.trang figure.hinh img{max-width:100%;max-height:180mm;display:block;margin:0 auto}
+.trang figure.hinh figcaption{font-style:italic;font-size:12pt;margin-top:3pt;min-height:1em}
+.trang figure.hinh .thieu{border:1px dashed #999;padding:14pt;color:#777;font:12px var(--ui)}
+.trang .phu-luc.ngang{border-top:1px dashed #bbb;margin:16pt -15mm 0 -30mm;padding:16pt 15mm 0 30mm;position:relative}
+.trang .phu-luc.ngang::before{content:"Phụ lục · trang khổ ngang khi in";position:absolute;right:15mm;top:-9px;font:11px var(--ui);color:#777;background:#fff;padding:0 6px}
 .trang .ngat-pl::after{content:"Phụ lục · trang mới khi in";position:absolute;right:15mm;top:-9px;font:11px var(--ui);color:#777;background:#fff;padding:0 6px}
 .trang .trong{outline:1.5px dotted #8a5300;outline-offset:1px;background:#FFF5DB;border-radius:2px}
 .trang mark{background:none;color:inherit;border-radius:2px}
@@ -195,7 +207,9 @@ main{max-width:1560px;margin:0 auto;padding:24px 24px 80px}
 .trang mark.nhay{animation:nhay .6s ease-in-out 2}
 @keyframes nhay{50%{box-shadow:0 0 0 3px #1F4E79}}
 .trang [data-tu]{position:relative;border-radius:2px;cursor:text}
-.trang [data-tu]::before{content:"";position:absolute;left:-7mm;top:1pt;bottom:1pt;width:2px;border-radius:1px;background:transparent}
+.trang [data-tu]::before{content:"";position:absolute;left:-7mm;top:1pt;bottom:1pt;width:2px;border-radius:1px;background:transparent;pointer-events:none}
+.trang table.bang,.trang table.bang [data-tu]{border-radius:0}.trang table.bang{display:table;overflow:visible;box-shadow:none;background:#fff;border-right:0;border-bottom:0}
+.trang table.bang [data-tu]::before{left:0;top:0;bottom:0}   /* QĐ-56: vạch chọn nằm trong ô, không đè sang ô bên trái */
 .trang.sua-duoc [data-tu]:hover::before{background:#c8c3ba}
 .trang [data-tu].dang-chon::before{background:#1F4E79;width:3px}
 .trang .khoi-sua{display:block;width:100%;font:inherit;line-height:inherit;color:#000;background:#F3F7FB;border:0;outline:1.5px solid #1F4E79;border-radius:2px;padding:0;margin:0;resize:none;overflow:hidden;text-align:left;text-indent:0;font-style:normal;font-weight:inherit}
@@ -428,7 +442,7 @@ main>section{height:100%}
 .thanh-to #nut_hoan{order:5}.thanh-to #nut_lam{order:6}.thanh-to #nut_toan{order:7}.thanh-to .them{order:8}
 .thanh-to .viec-moi{order:9;margin-left:auto}
 .thanh-to .mo-soat{order:10}
-.thanh-to #nut_chep{order:11}.thanh-to #nut_in{order:12}.thanh-to #nut_docx{order:13}
+.thanh-to #nut_chep{order:11}.thanh-to #nut_in{order:12}.thanh-to #nut_pdf{order:12}.thanh-to #nut_docx{order:13}
 .thanh-to .nut-i{color:var(--phu)}
 .them{position:relative}
 .them>summary{list-style:none}.them>summary::-webkit-details-marker{display:none}
@@ -514,6 +528,7 @@ details.nhom>summary{padding:13px 6px}
 /* ---------- in: chỉ tờ văn bản, đúng khổ A4 */
 @page{size:A4;margin:20mm 15mm 20mm 30mm;@top-center{content:counter(page);font:13pt 'Times New Roman',serif}}
 @page:first{@top-center{content:none}}
+@page ngang{size:A4 landscape}   /* QĐ-56: phụ lục bảng rộng */
 @media print{
   html,body,main,main>section,.ban,.cot-to,.khung-giay{height:auto!important;overflow:visible!important;display:block!important;background:#fff!important;padding:0!important}
   .thanh-to,.tien,.nhac,.goi-y,.cot-vao,.bao,.khung-dan{display:none!important}
@@ -526,6 +541,7 @@ details.nhom>summary{padding:13px 6px}
   .trang .trong{outline:none;background:none}
   .trang [data-tu]::before{display:none!important}
   .trang .ngat-pl{border:0;break-before:page;margin:0}.trang .ngat-pl::after{display:none}
+  .trang .phu-luc.ngang{page:ngang;border:0;margin:0;padding:0}.trang .phu-luc.ngang::before{display:none}
   .trang .khan{color:#000}
 }
 :is(button,a,summary,.lk,.vd-the,[role=button]):focus-visible{outline:2px solid var(--muc);outline-offset:2px}   /* all:unset xoá viền tiêu điểm: trả lại */
@@ -633,6 +649,8 @@ details.nhom>summary{padding:13px 6px}
      <button class="nut-i" id="nut_hoan" type="button" title="Hoàn tác (Ctrl+Z)"><svg class="i"><use href="#i-hoan"/></svg><span class="an">Hoàn tác</span></button>
      <button class="nut-i" id="nut_lam" type="button" title="Làm lại (Ctrl+Shift+Z)"><svg class="i"><use href="#i-lam"/></svg><span class="an">Làm lại</span></button>
      <button class="nut nhe" id="nut_toan" type="button" aria-pressed="false"><span>Sửa cả bài</span></button>
+     <button class="nut nhe" id="nut_hinh" type="button" title="Chèn sơ đồ, ảnh (PNG, JPEG) sau đoạn đang chọn trên tờ. Cũng dán được ảnh chụp bằng Ctrl+V.">Chèn hình</button>
+     <input type="file" id="tep_hinh" accept="image/png,image/jpeg,image/*" multiple hidden>
      <details class="them" id="them">
       <summary class="nut-i" title="Thêm"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span class="an">Thêm</span></summary>
       <div class="menu" role="menu">
@@ -646,6 +664,7 @@ details.nhom>summary{padding:13px 6px}
     <div class="duoi-to" id="duoi_to" hidden>
      <button class="nut" id="nut_chep" type="button">Chép chữ</button>
      <button class="nut" id="nut_in" type="button">In</button>
+     <button class="nut" id="nut_pdf" type="button" title="Tệp PDF khổ A4 dựng từ chính tệp Word (cần LibreOffice trên máy; không có thì mở hộp in để lưu PDF)">Tải PDF</button>
      <button class="nut chinh" id="nut_docx" type="button">Tải về Word <span class="phim">Ctrl S</span></button>
     </div>
    </div>
@@ -989,7 +1008,7 @@ function taoXem(o) {
     if (goc && !X.dangGoc && X.tho) requestAnimationFrame(() => { o.ta.scrollTop = 0; o.ta.setSelectionRange(0, 0); });   // vừa dán: con trỏ ở cuối, đưa về phần đầu
     X.dangGoc = goc;
     if (!xem) return;
-    o.trang.innerHTML = VB.ve(cay, [], {nguyen_van: true}); o.trang.classList.add('sua-duoc');
+    o.trang.innerHTML = VB.ve(cay, [], {nguyen_van: true, anh: HINH}); o.trang.classList.add('sua-duoc');
     o.trang.querySelectorAll('[data-tu="-1"]').forEach(x => x.removeAttribute('data-tu'));
     thuPhongXem(o);
   };
@@ -998,14 +1017,15 @@ function taoXem(o) {
   o.nut.onclick = () => (X.sua ? X.xem() : X.goc());
   // sửa một đoạn ngay trên tờ: chữ gốc của đoạn đó mở tại chỗ; Ctrl+Enter hoặc bấm ra ngoài thì ghép lại và dựng lại tờ; Esc thì bỏ
   const dong = giu => { const d = X.dang; X.dang = null; if (!d) return;
-    if (giu && d.ta.value !== o.ta.value.slice(d.tu, d.den)) { o.ta.value = o.ta.value.slice(0, d.tu) + d.ta.value + o.ta.value.slice(d.den); }
+    const v = d.o_bang ? motO(d.ta.value) : d.ta.value;
+    if (giu && v !== o.ta.value.slice(d.tu, d.den)) { o.ta.value = o.ta.value.slice(0, d.tu) + v + o.ta.value.slice(d.den); }
     o.capNhat(); const k = [...o.trang.querySelectorAll('[data-tu]')].find(x => +x.dataset.tu === d.tu); if (k) { k.tabIndex = -1; k.focus({preventScroll: true}); } };
   o.trang.addEventListener('dblclick', e => {
     if (X.dang || e.target.closest('textarea')) return; const k = e.target.closest('[data-tu]'); if (!k) return;
     const tu = +k.dataset.tu, den = +k.dataset.den; if (!(den >= tu) || tu < 0) return;
     const cs = getComputedStyle(k), ta = document.createElement('textarea'); ta.className = 'khoi-sua'; ta.value = o.ta.value.slice(tu, den);
     ta.setAttribute('aria-label', 'Sửa: ' + (k.getAttribute('aria-label') || 'đoạn')); ta.style.fontWeight = cs.fontWeight; ta.style.fontSize = cs.fontSize; ta.style.textAlign = cs.textAlign === 'justify' ? 'left' : cs.textAlign;
-    k.replaceChildren(ta); X.dang = {tu, den, ta};
+    k.replaceChildren(ta); X.dang = {tu, den, ta, o_bang: /^(TD|TH)$/.test(k.tagName)};
     const cao = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }; cao(); ta.addEventListener('input', cao);
     ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
     ta.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); dong(false); } if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ev.stopPropagation(); dong(true); } });   // không để Ctrl+Enter lan ra phím tắt chung của trang
@@ -1020,6 +1040,67 @@ function taoXem(o) {
   new ResizeObserver(() => { if (!o.xem.hidden) thuPhongXem(o); }).observe(o.xem);
   return X;
 }
+// ---------- QĐ-56: hình (sơ đồ, ảnh chụp). Ảnh giữ trong phiên làm việc của trang; chữ văn bản chỉ có dòng ![chú thích](hinh:mã)
+const HINH = new Map();
+const docUrl = f => new Promise((ok, hong) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = hong; r.readAsDataURL(f); });
+async function nhanAnh(f) {   // PNG, JPEG giữ nguyên tệp; ảnh rộng quá 1800 điểm hoặc kiểu khác thì vẽ lại cho gọn
+  let url = await docUrl(f); const im = new Image(); im.src = url; await im.decode();
+  if (!/^data:image\/(png|jpeg);base64,/.test(url) || im.naturalWidth > 1800) {
+    const k = Math.min(1, 1800 / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); url = f.type === 'image/jpeg' ? c.toDataURL('image/jpeg', 0.9) : c.toDataURL('image/png');
+  }
+  const ma = 'hinh:' + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, '0')).join('');
+  HINH.set(ma, {url}); const ten = (f.name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[\[\]\n|]/g, ' ').trim();
+  return {ma, mo_ta: !ten || /^image$/i.test(ten) ? 'Hình ' + HINH.size : ten};
+}
+const dongHinh = h => `![${h.mo_ta}](${h.ma})`;
+let CHON = null;   // cuối khối bấm chọn gần nhất trên tờ: bấm nút Chèn hình làm mất tiêu điểm của khối nên phải nhớ riêng
+$('trang').addEventListener('click', e => { const k = e.target.closest('[data-den]'); if (k) CHON = +k.dataset.den; });
+$('trang').addEventListener('focusin', e => { const k = e.target.closest('[data-den]'); if (k) CHON = +k.dataset.den; });
+function viTriChen() {   // cuối khối đang chọn trên tờ (đang ở trong bảng thì sau cả bảng); không chọn gì thì trước "Nơi nhận"
+  const k = document.activeElement && document.activeElement.closest ? document.activeElement.closest('#trang [data-den]') : null; let p;
+  const den = k ? +k.dataset.den : (CHON != null && CHON <= S.src.length ? CHON : null);
+  if (den != null) {
+    p = S.src.indexOf('\n', den); if (p < 0) p = S.src.length;
+    while (p < S.src.length) { const q = S.src.indexOf('\n', p + 1), d = S.src.slice(p + 1, q < 0 ? S.src.length : q); if (!/^[ \t]*\|/.test(d)) break; p = q < 0 ? S.src.length : q; }
+  } else { const m = /^[ \t]*N[ơo]i\s+nh[ậa]n\s*:/m.exec(S.src); p = m && m.index > 0 ? m.index - 1 : S.src.length; }
+  return p;
+}
+async function chenHinh(tep) {
+  if (!S || S.trang_thai !== 'xong') return; if (dangSua) dongSua(true);
+  const ds = [...tep].filter(f => /^image\//.test(f.type)); if (!ds.length) return;
+  let p = viTriChen(), n = 0;
+  for (const f of ds) { try { const h = await nhanAnh(f), t = '\n\n' + dongHinh(h) + '\n'; ghep(p, p, t); p += t.length; n++; } catch (e) { thongBao('Không đọc được ảnh ' + (f.name || '')); } }
+  veTo(); veSoat(); if (n) thongBao(n > 1 ? `Đã chèn ${n} hình · bấm đúp chú thích để sửa` : 'Đã chèn hình · bấm đúp chú thích để sửa');
+}
+$('nut_hinh').onclick = () => $('tep_hinh').click();
+$('tep_hinh').onchange = e => { chenHinh(e.target.files); e.target.value = ''; };
+document.addEventListener('paste', e => {   // dán ảnh chụp lên tờ đang xem
+  if (e.target.closest && e.target.closest('textarea,input,select')) return;
+  if (!S || S.trang_thai !== 'xong' || cheDoToan) return;
+  const f = [...((e.clipboardData && e.clipboardData.files) || [])].filter(x => /^image\//.test(x.type)); if (!f.length) return;
+  e.preventDefault(); chenHinh(f);
+});
+const anhCua = cay => { const o = {}; for (const b of cay.khoi.concat(cay.phuLuc)) if (b.vai === 'hinh' && HINH.has(b.ma)) o[b.ma] = HINH.get(b.ma).url; return o; };
+// QĐ-56: chữ một ô bảng nằm trên một dòng và không chứa ký hiệu kẻ bảng
+function motO(v) { return v.replace(/\s*\r?\n\s*/g, ' ').replace(/\|/g, '/'); }
+// QĐ-56: dán từ Word, Excel, trang web: bảng số liệu giữ thành bảng kẻ (ô gộp, đầu bảng); vùng ô chép từ bảng tính dạng chữ cách bằng Tab cũng thành bảng.
+// Có HTML mà không có bảng số liệu thì để trình duyệt dán chữ thường như cũ.
+function chuDan(h, t) { return h ? VB.chuTuHtml(h) : VB.chuTuTab(t); }
+for (const id of ['c_vb', 'van_ban', 'toan_van']) $(id).addEventListener('paste', e => {
+  const cd = e.clipboardData; if (!cd) return;
+  const anh = [...(cd.files || [])].filter(x => /^image\//.test(x.type));
+  if (anh.length) {   // ảnh chụp dán vào ô chữ: thành dòng hình trên dòng riêng
+    e.preventDefault(); const ta = e.target, a = ta.selectionStart, b = ta.selectionEnd;
+    Promise.all(anh.map(nhanAnh)).then(H => { const truoc = ta.value.slice(0, a); ta.setRangeText((truoc && !truoc.endsWith('\n') ? '\n' : '') + H.map(dongHinh).join('\n') + '\n', a, b, 'end');
+      ta.dispatchEvent(new InputEvent('input', {inputType: 'insertFromPaste', bubbles: true})); }).catch(() => thongBao('Không đọc được ảnh đã dán'));
+    return;
+  }
+  const c = chuDan(cd.getData('text/html'), cd.getData('text/plain')); if (!c) return;
+  e.preventDefault(); const ta = e.target, a = ta.selectionStart, b = ta.selectionEnd, truoc = ta.value.slice(0, a);
+  ta.setRangeText((truoc && !truoc.endsWith('\n') ? '\n' : '') + c.normalize('NFC'), a, b, 'end');
+  ta.dispatchEvent(new InputEvent('input', {inputType: 'insertFromPaste', bubbles: true}));
+});
 const XEM_CU = taoXem({ta: $('c_vb'), than: $('than_cu'), xem: $('xem_cu'), trang: $('trang_cu'), nut: $('nut_sua_cu'), goc: $('goc_cu'), loai: () => $('c_loai').value, capNhat: () => capNhatDan()});
 const XEM_DEN = taoXem({ta: $('van_ban'), than: $('than_den'), xem: $('xem_den'), trang: $('trang_den'), nut: $('nut_sua_den'), goc: $('goc_den'), loai: () => '', capNhat: () => capNhatDen()});
 function capNhatDan() { const v = $('c_vb').value; $('dem_vb').textContent = v.length.toLocaleString('vi-VN') + ' ký tự'; $('kd_rong').hidden = !!v.trim(); XEM_CU.ve(); }
@@ -1033,7 +1114,9 @@ function goiYSo(so, kh, ghi) {
 }
 for (const [a, b, g] of [['c_so', 'c_kh', 'c_so_ghi'], ['so', 'kh', 'so_ghi']]) { for (const id of [a, b]) $(id).addEventListener('input', () => goiYSo(a, b, g)); goiYSo(a, b, g); }
 $('nut_dan').onclick = async () => {
-  try { const t = await navigator.clipboard.readText(); if (t && t.trim()) { $('c_vb').value = t; XEM_CU.sua = false; capNhatDan(); return; } } catch (e) {}
+  try { if (navigator.clipboard.read) for (const it of await navigator.clipboard.read()) if (it.types.includes('text/html')) {   // QĐ-56: nút Dán cũng giữ bảng
+    const c = VB.chuTuHtml(await (await it.getType('text/html')).text()); if (c) { $('c_vb').value = c.normalize('NFC'); XEM_CU.sua = false; capNhatDan(); return; } } } catch (e) {}
+  try { const t = await navigator.clipboard.readText(); if (t && t.trim()) { $('c_vb').value = VB.chuTuTab(t) || t; XEM_CU.sua = false; capNhatDan(); return; } } catch (e) {}
   $('c_vb').focus(); thongBao('Bấm Ctrl+V (Mac: ⌘V) để dán vào ô văn bản cũ.');
 };
 const MAU_CU = {loai: 'Công văn', kh: 'UBND-KT', ty: 'V/v đôn đốc thực hiện các nhiệm vụ phòng, chống thiên tai cuối năm 2026',
@@ -1135,7 +1218,7 @@ function veTo() {
   CAY = VB.dung(S.src, S.dau_vao.loai);
   if (S.khan && !CAY.khan) CAY.khan = {chu: S.khan, tu: -1, den: -1};
   const dd = viet ? [] : dauTrenTo();
-  t.innerHTML = VB.ve(CAY, dd, {}); t.classList.toggle('dang-viet', viet); t.classList.toggle('sua-duoc', !viet);
+  t.innerHTML = VB.ve(CAY, dd, {anh: HINH}); t.classList.toggle('dang-viet', viet); t.classList.toggle('sua-duoc', !viet);
   t.querySelectorAll('[data-tu="-1"]').forEach(x => x.removeAttribute('data-tu'));
   if (!viet) {   // vạch lề cho khối có chỗ phải sửa / nên xem lại
     for (const m of t.querySelectorAll('mark.t-do,mark.t-ho')) { if (m.closest('.vb-dau,.vb-cuoi')) continue; const k = m.closest('[data-tu]'); if (k) { k.classList.add('co-o'); if (m.classList.contains('t-ho') && !k.querySelector('mark.t-do')) k.classList.add('ho'); } }
@@ -1288,7 +1371,7 @@ function dienCho(j) {
 }
 
 // ---------- ghép chuỗi nguồn (một lối duy nhất để sửa), hoàn tác, làm lại
-function ghep(tu, den, chu) { S.lich_su.push(S.src); if (S.lich_su.length > 200) S.lich_su.shift(); S.lam_lai = []; S.src = S.src.slice(0, tu) + chu + S.src.slice(den); S.da_tai = false; }
+function ghep(tu, den, chu) { CHON = null; S.lich_su.push(S.src); if (S.lich_su.length > 200) S.lich_su.shift(); S.lam_lai = []; S.src = S.src.slice(0, tu) + chu + S.src.slice(den); S.da_tai = false; }
 function datSrc(moi) { if (moi === S.src) return; S.lich_su.push(S.src); S.lam_lai = []; S.src = moi; S.da_tai = false; }
 function hoanTac() { if (!S || !S.lich_su.length) return; S.lam_lai.push(S.src); S.src = S.lich_su.pop(); veTo(); veSoat(); }
 function lamLai() { if (!S || !S.lam_lai.length) return; S.lich_su.push(S.src); S.src = S.lam_lai.pop(); veTo(); veSoat(); }
@@ -1314,7 +1397,7 @@ function moSua(k) {
   const tu = +k.dataset.tu, den = +k.dataset.den; if (!(den >= tu) || tu < 0) return;
   const cs = getComputedStyle(k); const ta = document.createElement('textarea'); ta.className = 'khoi-sua'; ta.value = S.src.slice(tu, den); ta.setAttribute('aria-label', 'Sửa: ' + (k.getAttribute('aria-label') || 'đoạn'));
   ta.style.fontWeight = cs.fontWeight; ta.style.fontSize = cs.fontSize; ta.style.textAlign = cs.textAlign === 'justify' ? 'left' : cs.textAlign;
-  k.replaceChildren(ta); dangSua = {k, tu, den, ta};
+  k.replaceChildren(ta); dangSua = {k, tu, den, ta, o_bang: /^(TD|TH)$/.test(k.tagName)};
   const co = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }; co(); ta.addEventListener('input', co);
   ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   ta.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dongSua(false); } if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); dongSua(true); } });
@@ -1322,7 +1405,8 @@ function moSua(k) {
 }
 function dongSua(giu) {
   const d = dangSua; dangSua = null; if (!d) return;
-  if (giu && d.ta.value !== S.src.slice(d.tu, d.den)) ghep(d.tu, d.den, d.ta.value);
+  const v = d.o_bang ? motO(d.ta.value) : d.ta.value;
+  if (giu && v !== S.src.slice(d.tu, d.den)) ghep(d.tu, d.den, v);
   veTo(); veSoat(); const k = [...$('trang').querySelectorAll('[data-tu]')].find(x => +x.dataset.tu === d.tu); if (k) { k.tabIndex = -1; k.focus({preventScroll: true}); }
 }
 $('trang').addEventListener('dblclick', e => { const k = e.target.closest('[data-tu]'); if (k && !e.target.closest('textarea')) moSua(k); });
@@ -1370,26 +1454,37 @@ async function chot(cach) {
   try { const {ma, d} = await goi('/api/chot', {id: S.id, ban_chot: S.src}); S.da_tai = true; veChonViec(); thongBao(`${cach}${TT.nhat_ky.bat ? ' · đã ghi nhật ký · mức sửa ' + pt(d.muc_sua) : ''}`); }
   catch (x) { thongBao(cach); S.da_tai = true; }
 }
-async function taiDocx(boQuaNhac) {
+async function taiDocx(boQuaNhac, kieu) {
+  kieu = kieu === 'pdf' ? 'pdf' : 'docx';
   if (!S || S.trang_thai !== 'xong') return;
   if (dangSua) dongSua(true);
-  if (!boQuaNhac && veNhacTai(true)) { $('nut_van_tai').onclick = () => { $('nhac_tai').hidden = true; taiDocx(true); }; $('nut_quay_lai').onclick = () => { $('nhac_tai').hidden = true; $('soat_than').querySelector('details.nhom').open = true; sangCo(0); }; return; }
+  if (!boQuaNhac && veNhacTai(true)) { $('nut_van_tai').onclick = () => { $('nhac_tai').hidden = true; taiDocx(true, kieu); }; $('nut_quay_lai').onclick = () => { $('nhac_tai').hidden = true; $('soat_than').querySelector('details.nhom').open = true; sangCo(0); }; return; }
   const cay = VB.dung(S.src, S.dau_vao.loai); if (S.khan && !cay.khan) cay.khan = {chu: S.khan, tu: -1, den: -1};
   const ten = (S.so_tam ? 'du_thao_' : S.dau_vao.so_ky_hieu.split('/')[0] + '_') + S.kh;
-  const nut = $('nut_docx'); nut.disabled = true;
+  const nut = $(kieu === 'pdf' ? 'nut_pdf' : 'nut_docx'); nut.disabled = true; const tenTep = ten.replace(/[\/\\:*?"<>|]+/g, '_');
   try {
-    const r = await fetch('/api/docx', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({van_ban: S.src, loai: S.dau_vao.loai, ten, khoi: VB.khoiDocx(cay)})});
-    if (r.status !== 200) { let l = ''; try { l = (await r.json()).tu_choi; } catch (z) {} throw new LoiGoi('Chưa tạo được tệp Word', l || 'máy chủ trả mã ' + r.status, ''); }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = ten.replace(/[\/\\:*?"<>|]+/g, '_') + '.docx'; document.body.appendChild(a); a.click(); a.remove();
-    await chot('Đã tải tệp Word');
-  } catch (x) { hienLoi($('tc_ban'), x.viec || 'Chưa tạo được tệp Word', x.vi_sao || 'không liên lạc được với máy chủ', [['tai', 'Tải lại trang']], x.ky_thuat); }
+    const thieu = cay.khoi.concat(cay.phuLuc).filter(b => b.vai === 'hinh' && !HINH.has(b.ma)).length;
+    if (thieu) thongBao(`${thieu} hình chưa có tệp ảnh trong phiên này: tệp chỉ có chú thích, chèn lại hình nếu cần`);
+    const r = await fetch('/api/' + kieu, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({van_ban: S.src, loai: S.dau_vao.loai, ten, khoi: VB.khoiDocx(cay), anh: anhCua(cay)})});
+    if (kieu === 'pdf' && (r.status === 501 || r.status === 404)) {   // QĐ-56: máy không có LibreOffice (hoặc bản thử trên web): in ra PDF bằng trình duyệt, tên tệp điền sẵn
+      const cu = document.title; document.title = tenTep; window.print(); document.title = cu;
+      thongBao('Trong hộp in, chọn "Lưu thành PDF" (Save as PDF)'); await chot('Đã mở hộp in PDF'); return;
+    }
+    if (r.status !== 200) { let l = ''; try { l = (await r.json()).tu_choi; } catch (z) {} throw new LoiGoi(kieu === 'pdf' ? 'Chưa tạo được tệp PDF' : 'Chưa tạo được tệp Word', l || 'máy chủ trả mã ' + r.status, ''); }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = tenTep + '.' + kieu; document.body.appendChild(a); a.click(); a.remove();
+    await chot(kieu === 'pdf' ? 'Đã tải tệp PDF' : 'Đã tải tệp Word');
+  } catch (x) { hienLoi($('tc_ban'), x.viec || (kieu === 'pdf' ? 'Chưa tạo được tệp PDF' : 'Chưa tạo được tệp Word'), x.vi_sao || 'không liên lạc được với máy chủ', [['tai', 'Tải lại trang']], x.ky_thuat); }
   finally { nut.disabled = false; }
 }
 $('nut_docx').onclick = () => taiDocx(false);
+$('nut_pdf').onclick = () => taiDocx(false, 'pdf');
 // bản chép: chữ thuần + HTML có kiểu theo vai trò (dán sang Word giữ được đậm, nghiêng, canh giữa; khổ giấy và lề thì chỉ tệp Word có)
 function banHtml() {
   const t = $('trang').cloneNode(true); t.querySelectorAll('.ngat-trang').forEach(x => x.remove());
   t.querySelectorAll('mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  t.querySelectorAll('table.bang').forEach(b => { b.removeAttribute('class'); b.setAttribute('style', 'border-collapse:collapse;width:100%;font-size:12pt'); });   // QĐ-56: dán sang Word vẫn là bảng có viền
+  t.querySelectorAll('td,th').forEach(c => { const so = c.classList.contains('so'), giua = c.classList.contains('giua') || c.tagName === 'TH'; c.removeAttribute('class');
+    c.setAttribute('style', 'border:.75pt solid #000;padding:2pt 4pt;vertical-align:middle;' + (so ? 'text-align:right;' : giua ? 'text-align:center;' : '') + (c.tagName === 'TH' ? 'font-weight:bold;' : '')); });
   const kieu = 'font-family:"Times New Roman",serif;';
   return `<div style="${kieu}font-size:14pt">${t.innerHTML.replace(/class="([^"]*)"/g, (m, c) => {
     const s = c.split(' '); let st = '';
