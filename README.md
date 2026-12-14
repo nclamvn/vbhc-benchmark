@@ -33,6 +33,8 @@ Bộ tinh chỉnh v6 (mô hình VBHC v1 8B) công bố trong kho từ 06/12/2026
 
 Từ 08/12/2026: tra cứu căn cứ bằng chỉ mục mở rộng (thêm văn bản quy phạm trung ương từ vbpl.vn, căn cứ đúng chỗ 52,6% → 71,1% trên 41 đề, QĐ-22); chữ hiện dần khi mô hình viết; tải tệp Word đúng thể thức; ô **Từ văn bản cũ** (dán văn bản cũ cùng loại, máy thay số, ngày, trích yếu và gắn cờ chỗ hay quên sửa, không dùng mô hình; từ 10/12 nhận thêm Kế hoạch, Báo cáo); sổ nhật ký **tắt mặc định**, bật bằng `--nhat-ky`.
 
+Từ 14/12/2026 (QĐ-56): **bảng** trong thân văn bản và phụ lục (dán thẳng từ Word, Excel, giữ ô gộp và hàng đầu bảng; sửa từng ô ngay trên tờ; tệp Word có bảng viền thật, đầu bảng lặp lại khi sang trang); **phụ lục bảng rộng từ 7 cột tự sang khổ ngang**; **chèn hình** (sơ đồ, ảnh chụp: nút Chèn hình hoặc dán Ctrl+V; tệp Word nhúng ảnh, có chú thích); nút **Tải PDF** (PDF dựng từ chính tệp Word bằng LibreOffice nếu máy có, không có thì mở hộp in). Không tái tạo con dấu, chữ ký: vị trí đó để trống cho bước ký số.
+
 ![Sửa từ văn bản cũ: công văn năm 2024 thành văn bản tháng 12/2026, máy gắn cờ tên bộ, sở, cấp huyện đã đổi và gợi ý tên mới](docs/hinh/tu_van_ban_cu.jpg)
 
 | | |
@@ -120,6 +122,6 @@ Qwen3-8B tinh chỉnh QLoRA bản v6, giao thức 2.1: tổng hợp 75,9 (Qwen3-
 
 - Bảng xếp hạng là [BANG_XEP_HANG.md](BANG_XEP_HANG.md), tính lại bằng `python3 scripts/bang_xep_hang.py`. Bảng công bố chấm bằng bộ kiểm trung thực trước ngày 08/12. Bộ kiểm hiện hành đã sửa một lỗi chấm nhầm (QĐ-22), nên chạy lại sẽ ra khác ở ba dòng giao thức 2.0 của Qwen3-8B gốc, Qwen3-14B gốc và v4: bài sạch lần lượt 41,5%, 70,7%, 80,5% thay cho 36,6%, 63,4%, 78,0%. Các dòng của v6 không đổi.
 - Phụ thuộc Python nằm ở `requirements.txt`, chia theo việc. Bàn soạn thảo và các phép kiểm không cần mô hình chỉ dùng thư viện chuẩn.
-- Kiểm nhanh mọi thứ không cần mô hình bằng `bash scripts/kiem_nhanh.sh`: cú pháp, lỗi tĩnh, răng của bộ dựng, tệp .docx, K1, K2 với mô hình giả, nghiệm thu tờ xem trước. Mất khoảng 2 phút, in ĐẠT hoặc HỎNG từng mục.
+- Kiểm nhanh mọi thứ không cần mô hình bằng `bash scripts/kiem_nhanh.sh`: cú pháp, lỗi tĩnh, răng của bộ dựng, tệp .docx, K1, K2 với mô hình giả, nghiệm thu tờ xem trước, bảng, PDF, hình (QĐ-56, cần LibreOffice). Mất khoảng 5 phút, in ĐẠT hoặc HỎNG từng mục.
 - Kiểm tái lập từ bản clone sạch bằng `bash scripts/kiem_tai_lap.sh`. Thêm `VBHC_TOAN_VAN=<toan_van_v4.jsonl>` để dựng lại cả bộ đo và tập huấn luyện. Kết quả kiểm ngày 27/11/2026: khớp từng byte ở cả 9 bước, gồm kho v7 và tập v7c.
 - Nhật ký quyết định nằm ở [DECISIONS.md](DECISIONS.md), từ QĐ-01 đến QĐ-49. Phương án hiện hành: [docs/phuong_an_qd20.md](docs/phuong_an_qd20.md).

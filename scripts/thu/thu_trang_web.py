@@ -3,7 +3,9 @@
   python3 scripts/thu/thu_trang_web.py [http://127.0.0.1:8800/]
 W1 lõi nạp được · W2 văn bản cũ ra cờ · W3 tải Word (nhắc còn chỗ phải sửa trước) · W4 đủ 16 đề có sẵn
 W5 phát lại đề có sẵn ra cờ · W6 đề tự do bị từ chối có lời giải thích · W7 lấy thông tin vào sổ · W8 không lỗi trang
-W9 nhãn bản thử không che nút chính ở cả 4 bề rộng màn hình. Kết quả: ket_qua/qd53/nghiem_thu.json."""
+W9 nhãn bản thử không che nút chính ở cả 4 bề rộng màn hình. Kết quả: ket_qua/qd53/nghiem_thu.json.
+QĐ-56 thêm: W10 văn bản cũ có bảng (mẫu cv4869) → tệp Word có đúng một bảng có viền · W11 chèn hình → tệp Word có một ảnh
+W12 nút Tải PDF trên bản web (không có LibreOffice) mở hộp in, tên tài liệu là tên tệp."""
 import asyncio, glob, json, lzma, os, sys
 from playwright.async_api import async_playwright
 G = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -49,6 +51,30 @@ async def main():
                 trung = await pg.evaluate("s => { const r = document.querySelector(s).getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && !!e.closest(s); }", nut)
                 if not trung: che.append(f'{w}:{nut}')
         ghi('W9', not che, che or 'không nút nào bị che')
+        # QĐ-56: bảng, hình, PDF trên bản web
+        import docx as _docx, io as _io
+        MB = open(os.path.join(G, 'scripts', 'thu', 'mau_bang', 'cv4869.txt'), encoding='utf-8').read()
+        await pg.set_viewport_size({'width': 1728, 'height': 1117}); await pg.reload(); await pg.wait_for_selector('#web_nhan.xong', timeout=120000)
+        await pg.click('#tab_cu'); await pg.fill('#c_so', '5120'); await pg.fill('#c_kh', 'UBND-NNMT'); await pg.fill('#c_ngay', '15/12/2026'); await pg.fill('#c_ty', 'V/v tổ chức thu phí bảo vệ môi trường đối với khí thải năm 2027')
+        await pg.evaluate('t => navigator.clipboard.writeText(t)', MB); await pg.focus('#c_vb'); await pg.keyboard.press('Control+V'); await pg.wait_for_timeout(400)
+        await pg.click('#nut_cu'); await pg.wait_for_selector('#khung_to:not([hidden])', timeout=60000); await pg.wait_for_timeout(800)
+        async def tai():
+            async with pg.expect_download() as dl:
+                await pg.click('#nut_docx')
+                if await pg.locator('#nut_van_tai').count(): await pg.click('#nut_van_tai')
+            return _docx.Document(_io.BytesIO(open(await (await dl.value).path(), 'rb').read()))
+        d = await tai(); W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+        vien = [t for t in d.tables if (lambda v: v is not None and any(e.get(f'{W}val') == 'single' for e in v))(t._tbl.find(f'{W}tblPr/{W}tblBorders'))]
+        ghi('W10', len(vien) == 1 and len(vien[0].rows) == 3, f'{len(vien)} bảng có viền, {len(vien[0].rows) if vien else 0} hàng')
+        await pg.locator('#trang table.bang td').first.click()
+        async with pg.expect_file_chooser() as fc: await pg.click('#nut_hinh')
+        await (await fc.value).set_files(os.path.join(G, 'scripts', 'thu', 'mau_bang', 'so_do.png')); await pg.wait_for_timeout(800)
+        d = await tai(); ghi('W11', len(d.inline_shapes) == 1, f'{len(d.inline_shapes)} ảnh trong tệp Word')
+        await pg.evaluate("() => { window.__in = []; window.print = () => window.__in.push(document.title); }")
+        await pg.click('#nut_pdf')
+        if await pg.locator('#nut_van_tai').count(): await pg.click('#nut_van_tai')
+        await pg.wait_for_timeout(1500); da_in = await pg.evaluate('window.__in'); ghi('W12', da_in == ['5120_UBND-NNMT'], da_in)
+        ghi('W8b', not loi, loi[:3])
         await b.close()
     os.makedirs(os.path.join(G, 'ket_qua', 'qd53'), exist_ok=True)
     json.dump({'url': U, 'ket_qua': KQ}, open(os.path.join(G, 'ket_qua', 'qd53', 'nghiem_thu.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

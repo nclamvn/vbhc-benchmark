@@ -1,0 +1,35 @@
+{
+ "I1": {
+  "dat": false,
+  "chi_tiet": {
+   "hinh": [],
+   "bang": 1
+  }
+ },
+ "I2": {
+  "dat": false,
+  "chi_tiet": {
+   "co_nut": false
+  }
+ },
+ "I3": {
+  "dat": false,
+  "chi_tiet": {}
+ },
+ "I4": {
+  "dat": false,
+  "chi_tiet": {}
+ },
+ "I5": {
+  "dat": false,
+  "chi_tiet": {}
+ },
+ "I6": {
+  "dat": false,
+  "chi_tiet": 200
+ },
+ "loi_trang": {
+  "dat": true,
+  "chi_tiet": []
+ }
+}

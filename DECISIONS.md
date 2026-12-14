@@ -1051,3 +1051,53 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
   - Cả 6 cấu hình tải được bằng `load_dataset` từ Hub.
 - **Space tĩnh** [`nclam/vbhc-ban-soan-thao`](https://huggingface.co/spaces/nclam/vbhc-ban-soan-thao): cùng bản dựng `_site` với GitHub Pages. Nghiệm thu W1–W9 trên `nclam-vbhc-ban-soan-thao.static.hf.space`: đạt cả 9.
 - Token ghi do chủ kho cấp chỉ dùng qua biến môi trường trong lúc đẩy, không ghi vào tệp hay git. Khuyến nghị chủ kho thu hồi sau khi đẩy xong.
+
+## QĐ-56 · Bảng, phụ lục khổ ngang, chèn hình và PDF: bớt thao tác tay khi văn bản có bảng biểu
+
+- **Ngày:** 14/12/2026. **Đầu mối:** "Chúng ta làm tối đa để tạo ra một sản phẩm thực sự hữu ích, giúp tiết kiệm tối đa được những thao tác thủ công của người sử dụng. Tất nhiên, chúng ta không tái tạo những thứ vi phạm pháp luật, ví dụ con dấu."
+- **Nhu cầu đo trên kho v4 (6.294 văn bản, ước theo dấu hiệu tiêu đề cột và dòng chia cột):**
+  - 8,5% văn bản có bảng: giấy phép 94%, kế hoạch 31%, quyết định cá biệt 23%, nghị quyết cá biệt 10%; công văn, công điện, chỉ thị khoảng 1%.
+  - 4,9% có phụ lục hoặc biểu mẫu.
+  - Bóc lại bảng có cấu trúc từ PDF gốc có lớp chữ bằng pdfplumber: 42/60 văn bản (hạt giống 20261214). Bản quét (86% kho) chưa đo.
+- **Không làm:** con dấu, hình chữ ký. Đây là dấu hiệu xác thực, vị trí đó để trống cho bước ký số. Màu chữ giữ đen theo NĐ 30.
+- **Quy ước trong chữ văn bản (một nguồn cho màn hình, bản in, Word, PDF):**
+  - Bảng: mỗi hàng một dòng `| ô | ô |`; dòng `| --- |` ngăn đầu bảng; ô `<` gộp trái, ô `^` gộp trên.
+  - Hình: một dòng `![chú thích](hinh:mã)`. Ảnh giữ trong phiên làm việc của trang.
+- **Làm:**
+  - Bộ dựng `vb.js` nhận khối bảng và khối hình. Mỗi ô và chú thích sửa tại chỗ được; chữ ô không chứa xuống dòng, không chứa `|`.
+  - Dán từ Word, Excel, trang web:
+    - bảng số liệu thành bảng kẻ (giữ ô gộp; hàng đầu bảng là các hàng đầu toàn chữ đậm);
+    - bảng ẩn viền dùng dàn phần đầu, phần cuối thành chữ hai cột để vẫn nhận ra phần đầu và người ký;
+    - chữ cách bằng Tab thành bảng;
+    - ảnh dán vào thành dòng hình.
+  - Tệp Word:
+    - bảng viền đơn, đầu bảng lặp lại khi sang trang, hàng không tách trang, ô gộp bằng gridSpan và vMerge, cột rộng theo chữ;
+    - phụ lục có bảng từ 7 cột là phần khổ ngang riêng;
+    - ảnh nhúng PNG, JPEG co theo vùng chữ, có chú thích nghiêng cỡ 12.
+  - Bản in: trang ngang cho phụ lục rộng (`@page ngang`). Số trang từ trang 2 có sẵn từ trước.
+  - Nút Tải PDF: máy chủ dựng PDF từ chính tệp Word bằng LibreOffice; không có LibreOffice (kể cả bản web) thì mở hộp in với tên tệp điền sẵn.
+  - Nút Chép chữ: bảng chép sang Word vẫn có viền.
+  - Cửa máy chủ chỉ nhận ảnh PNG, JPEG thật (kiểm chữ ký đầu tệp), tối đa 8 MB mỗi ảnh, 30 ảnh. Yêu cầu Word, PDF tối đa 40 MB.
+- **Mẫu kiểm** (`scripts/thu/dung_mau_bang.py` → `scripts/thu/mau_bang/`): văn bản công khai kho v4 cùng bảng bóc từ PDF gốc.
+  - QĐ 2032/QĐ-UBND tỉnh Thái Nguyên: phụ lục 19×6.
+  - QĐ 2274/QĐ-UBND: phụ lục 25×8, đầu bảng ba tầng, 14 ô gộp, khổ ngang.
+  - Công văn 4869/UBND-NNTNMT chèn bảng của Thông báo 124/TB-SYT: mẫu ghép, để kiểm bảng giữa thân văn bản.
+- **Cổng đặt trước khi sửa, đo nền trên mã cũ** (`ket_qua/qd56/nen_truoc_khi_sua.json`, `nen_hinh_truoc_khi_sua.json`):
+  - Nền: B1, B3, B4, B6, B7, B8 hỏng. B8 hỏng vì tờ bắt 7 cờ vào ký hiệu kẻ bảng của mẫu cv4869. I1–I6 hỏng; I6 nền: máy chủ nhận cả "ảnh" giả mạo.
+  - Sau khi làm, `scripts/thu/nghiem_thu_bang.py`: B1–B11 đạt.
+    - B2: 300 văn bản kho v4 không có bảng cho cây khối và tệp Word trùng từng byte với bản trước QĐ-56. Răng của B2: đổi một vai khối thì lệch 7 văn bản.
+    - B3: LibreOffice dựng tệp Word ra PDF bóc lại được bảng đúng số cột.
+    - B10: PDF tải về gồm 3 trang dọc và 2 trang ngang.
+  - `scripts/thu/nghiem_thu_hinh.py`: I1–I6 đạt. Ảnh trong tệp Word trùng từng byte với ảnh chèn; ảnh giả bị trả 422.
+  - Bản web: `thu_trang_web.py` W1–W12 đạt; W10–W12 là bảng, hình, PDF trên Pyodide.
+  - `kiem_nhanh.sh` thêm hai mục QĐ-56 (cần LibreOffice): toàn bộ ĐẠT.
+- **Lỗi tìm thấy khi xem bằng mắt, đã sửa:**
+  - Chromium bỏ sót viền gộp của ô có `position`: đổi sang viền tách.
+  - Vạch chọn khối lề trái (−7 mm) đè sang ô bên cạnh và cướp cú bấm: đặt trong ô, không nhận chuột.
+  - Kiểu bảng chung của giao diện (bo góc, viền xám) lọt vào bảng văn bản.
+  - Bấm nút Chèn hình làm mất khối đang chọn: trang nhớ khối bấm gần nhất.
+- **Chưa làm, ghi lại:**
+  - Mô hình VBHC v1 8B chưa được huấn luyện viết bảng; chưa đo nó viết bảng thế nào. Cần chạy trên Mac (MLX).
+  - Bóc cấu trúc bảng từ bản quét chưa đo.
+  - Mẫu đóng khung cố định (giấy phép, biểu mẫu) chưa làm.
+  - Ảnh chỉ sống trong phiên làm việc của trang. Tải lại trang thì dòng hình còn, ảnh phải chèn lại; tờ và tệp đều báo rõ.

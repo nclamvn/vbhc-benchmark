@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kiểm nhanh mọi thứ không cần mô hình: cú pháp, lỗi tĩnh, răng của bộ dựng, .docx, K1, K2 (mô hình giả), nghiệm thu tờ xem trước.
+# Kiểm nhanh mọi thứ không cần mô hình: cú pháp, lỗi tĩnh, răng của bộ dựng, .docx, K1, K2 (mô hình giả), nghiệm thu tờ xem trước, bảng, PDF, hình.
 # Chạy từ gốc kho:  bash scripts/kiem_nhanh.sh      → in ĐẠT/HỎNG từng mục, mã thoát 0 khi tất cả đạt.
 # Phép kiểm cần MLX (Mac) hoặc kho v7 riêng thì ghi "BỎ QUA" kèm lý do, không tính là hỏng.
 set -u
@@ -30,6 +30,10 @@ if python3 -c "import playwright" 2>/dev/null; then
   python3 ban_soan_thao/may_chu.py --gia --cong "$CONG" > /tmp/vbhc_may_chu.log 2>&1 & PID=$!
   for _ in $(seq 30); do curl -s "http://127.0.0.1:$CONG/" >/dev/null 2>&1 && break; sleep 0.3; done
   muc "nghiệm thu tờ xem trước (QĐ-51)" python3 scripts/thu/nghiem_thu_xem_truoc.py "$CONG"
+  if command -v soffice >/dev/null || command -v libreoffice >/dev/null; then
+    muc "nghiệm thu bảng, PDF, phụ lục ngang (QĐ-56)" python3 scripts/thu/nghiem_thu_bang.py "$CONG"
+    muc "nghiệm thu chèn hình (QĐ-56)" python3 scripts/thu/nghiem_thu_hinh.py "$CONG"
+  else bo "nghiệm thu bảng và hình (QĐ-56)" "cần LibreOffice để dựng PDF từ tệp Word"; fi
   kill "$PID" 2>/dev/null
 else bo "K2 và nghiệm thu giao diện" "chưa cài playwright"; fi
 if python3 -c "import mlx" 2>/dev/null; then muc "răng chỉ mục mở rộng (cần MLX)" python3 scripts/thu/thu_rang_mo_rong.py

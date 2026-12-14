@@ -175,8 +175,78 @@ def _bang2(hang, rong, can_split=True):
             f'<w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr>'
             f'<w:tblGrid>{"".join(f"<w:gridCol w:w={chr(34)}{w}{chr(34)}/>" for w in rong)}</w:tblGrid>{tr}</w:tbl>')
 
-def tao_khoi(khoi, loai=''):
-    W = 11906 - 1701 - 851; L = int(W * 0.40); R = W - L; X = []; S = lambda x: str(x or '')
+CO_BANG = 12   # cỡ chữ trong bảng (NĐ 30 không quy định riêng; 12 là cỡ thường dùng cho bảng, biểu kèm văn bản)
+def _bang_so(b, W):
+    """Bảng số liệu (QĐ-56): viền đơn, hàng đầu bảng in đậm canh giữa và lặp lại khi sang trang, hàng không tách trang, ô gộp bằng gridSpan và vMerge.
+    Bề rộng cột theo chữ dài nhất của cột (không hẹp hơn từ dài nhất), co giãn cho vừa bề ngang vùng chữ W."""
+    H = [list(map(str, h)) for h in b.get('hang') or []]; n = max([len(h) for h in H] + [1]); H = [h + [''] * (n - len(h)) for h in H]; sd = min(int(b.get('so_dau') or 0), len(H))
+    def can_cot(j):
+        o = [h[j] for h in H if h[j] not in ('<', '^') and not (j + 1 < n and h[j + 1] == '<')]
+        tu = max([_rong(x, CO_BANG) for c in o for x in c.split()] + [300]); dai = max([_rong(c, CO_BANG) for c in o] + [300])
+        return max(tu, min(dai, 3600)) + 200
+    w = [can_cot(j) for j in range(n)]; k = W / sum(w); w = [max(int(x * k), 300) for x in w]; w[-1] += W - sum(w)
+    tr = []
+    for i, h in enumerate(H):
+        tc, j = [], 0
+        while j < n:
+            c = h[j]
+            if c == '<': j += 1; continue   # đã gộp vào ô bên trái
+            sp = 1
+            while j + sp < n and h[j + sp] == '<': sp += 1
+            vm = '<w:vMerge/>' if c == '^' else ('<w:vMerge w:val="restart"/>' if i + 1 < len(H) and H[i + 1][j] == '^' else '')
+            dau = i < sd; chu = '' if c == '^' else c
+            so = not dau and re.search(r'\d', chu) and re.fullmatch(r'[\d.,%\s()+\-–/]+', chu)
+            can = 'center' if dau or (j == 0 and len(chu) <= 5) else ('right' if so else 'left')
+            tc.append(f'<w:tc><w:tcPr><w:tcW w:w="{sum(w[j:j + sp])}" w:type="dxa"/>' + (f'<w:gridSpan w:val="{sp}"/>' if sp > 1 else '') + vm + '<w:vAlign w:val="center"/></w:tcPr>'
+                      + _p2([_r(chu, CO_BANG, dam=dau)] if chu else [], can, sau=0, dong=240) + '</w:tc>')
+            j += sp
+        tr.append('<w:tr><w:trPr><w:cantSplit/>' + ('<w:tblHeader/>' if i < sd else '') + '</w:trPr>' + ''.join(tc) + '</w:tr>')
+    vien = ''.join(f'<w:{x} w:val="single" w:sz="4" w:space="0" w:color="000000"/>' for x in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'))
+    return (f'<w:tbl><w:tblPr><w:tblW w:w="{W}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>{vien}</w:tblBorders><w:tblLayout w:type="fixed"/>'
+            '<w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>'
+            f'<w:tblGrid>{"".join(f"<w:gridCol w:w={chr(34)}{x}{chr(34)}/>" for x in w)}</w:tblGrid>' + ''.join(tr) + '</w:tbl>' + _p2([], sau=6, dong=240))
+
+def doc_anh(anh, toi_da=30, mb=8):
+    """QĐ-56: ảnh gửi kèm (mã → data URL). Chỉ nhận PNG, JPEG thật (kiểm chữ ký đầu tệp, không tin phần khai báo), ≤ 8 MB mỗi ảnh, ≤ 30 ảnh.
+    Trả {mã: (bytes, 'png'|'jpeg', rộng, cao)}; ảnh hỏng thì ValueError."""
+    import base64, struct
+    out = {}
+    if not anh: return out
+    if not isinstance(anh, dict) or len(anh) > toi_da: raise ValueError('Quá nhiều ảnh.')
+    for ma, url in anh.items():
+        if not isinstance(ma, str) or not re.fullmatch(r'hinh:[a-z0-9]{4,32}', ma) or not isinstance(url, str): raise ValueError('Ảnh không hợp lệ.')
+        m = re.match(r'data:image/(png|jpeg);base64,', url)
+        if not m: raise ValueError('Ảnh không phải PNG hoặc JPEG.')
+        b = base64.b64decode(url[m.end():], validate=True)
+        if len(b) > mb * 1_000_000: raise ValueError('Ảnh quá lớn.')
+        if b[:8] == b'\x89PNG\r\n\x1a\n' and b[12:16] == b'IHDR': w, h = struct.unpack('>II', b[16:24]); k = 'png'
+        elif b[:3] == b'\xff\xd8\xff':
+            i, w, h, k = 2, 0, 0, 'jpeg'
+            while i + 9 < len(b):
+                if b[i] != 0xFF: i += 1; continue
+                mk = b[i + 1]
+                if 0xC0 <= mk <= 0xCF and mk not in (0xC4, 0xC8, 0xCC): h, w = struct.unpack('>HH', b[i + 5:i + 9]); break
+                i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0]
+        else: raise ValueError('Tệp ảnh không đúng định dạng PNG hoặc JPEG.')
+        if not (0 < w <= 20000 and 0 < h <= 20000): raise ValueError('Kích thước ảnh không hợp lệ.')
+        out[ma] = (b, k, w, h)
+    return out
+
+def _hinh(n, rid, cx, cy, mo_ta):
+    """Ảnh nằm trên dòng riêng, canh giữa, đi cùng chú thích bên dưới. Không gian tên khai tại chỗ: văn bản không có ảnh thì tệp không đổi."""
+    mt = escape(mo_ta, {'"': '&quot;'})
+    return ('<w:p><w:pPr><w:keepNext/><w:jc w:val="center"/><w:spacing w:before="120" w:after="60"/></w:pPr><w:r><w:drawing>'
+            f'<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
+            f'<wp:docPr id="{n}" name="Hình {n}" descr="{mt}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+            f'<pic:nvPicPr><pic:cNvPr id="{n}" name="hinh{n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+            '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>')
+
+_LE = '<w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/>'
+def tao_khoi(khoi, loai='', anh=None):
+    W = 11906 - 1701 - 851; WN = 16838 - 1701 - 851; L = int(W * 0.40); R = W - L; X = []; S = lambda x: str(x or ''); ngang = False
+    anh = anh or {}; media = []   # (tên tệp trong gói, bytes, kiểu, rId)
     def ds_dong(nhan, muc, co=14):
         """Khối 'Kính gửi:' (hoặc '… điện:') nhiều nơi: gạch đầu dòng thẳng hàng dưới dấu hai chấm, cả khối canh giữa trang."""
         wn = _rong(nhan + ' ', co); wm = max([_rong(m, co) for m in muc] + [0]); khoi_w = min(wn + wm, W - 567); le = max((W - khoi_w) // 2, 567)   # cả khối canh giữa, cách lề trái ít nhất 1 cm
@@ -227,11 +297,23 @@ def tao_khoi(khoi, loai=''):
             if X: X[-1] = X[-1].replace('<w:pPr>', '<w:pPr><w:keepNext/>', 1)   # đoạn thân cuối đi cùng khối ký
             X.append(_p2([], sau=0, giu=True)); X.append(_bang2([[trai, phai]], [int(W * .45), W - int(W * .45)], can_split=False))
         elif v == 'pl_dau': X.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
+        elif v == 'bang': X.append(_bang_so(b, WN if ngang and b.get('ngang') else W))
+        elif v == 'hinh':   # QĐ-56: ảnh co theo bề ngang vùng chữ (96 dpi), cao không quá 60% vùng chữ; chú thích nghiêng cỡ 12 bên dưới
+            a = anh.get(S(b.get('ma')))
+            if a:
+                bb, k, pw, ph = a; n = len(media) + 1; rid = f'rIdH{n}'; media.append((f'media/hinh{n}.{"png" if k == "png" else "jpeg"}', bb, k, rid))
+                cx, cy = pw * 9525, ph * 9525; tmax = (WN if ngang else W) * 635; hmax = int((16838 - 2268) * 635 * .6) if not ngang else int((11906 - 2268) * 635 * .6)
+                z = min(1, tmax / cx, hmax / cy); X.append(_hinh(n, rid, int(cx * z), int(cy * z), S(b.get('mo_ta'))))
+            if S(b.get('mo_ta')): X.append(_p2([_r(S(b.get('mo_ta')), 12, nghieng=True)], 'center', sau=6))
         else: X.append(_p2([_r(S(b.get('chu')), 14)], 'both', thut=CM, sau=6))
-        if v == 'cuoi' and any(k.get('vai') in ('pl_tieu',) for k in khoi[khoi.index(b) + 1:]): X.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
+        if v == 'cuoi' and any(k.get('vai') in ('pl_tieu',) for k in khoi[khoi.index(b) + 1:]):
+            if any(k.get('vai') == 'bang' and k.get('ngang') for k in khoi[khoi.index(b) + 1:]):   # phụ lục bảng rộng: hết phần dọc, phụ lục là phần khổ ngang (sang trang mới)
+                X.append('<w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/>' + _LE + '<w:titlePg/></w:sectPr></w:pPr></w:p>'); ngang = True
+            else: X.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
     dong_ty()
     sect = ('<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/>'
-            '<w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr>')
+            '<w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr>') if not ngang else \
+           ('<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:type w:val="nextPage"/><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' + _LE + '</w:sectPr>')
     NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
     doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {NS}><w:body>' + ''.join(X) + sect + '</w:body></w:document>'
     hdr = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {NS}><w:p><w:pPr><w:jc w:val="center"/></w:pPr>'   # số trang: giữa lề trên, cỡ 13, không hiện ở trang đầu
@@ -245,23 +327,39 @@ def tao_khoi(khoi, loai=''):
           '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
           '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
           '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
-          '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>')
+          + ''.join(f'<Default Extension="{e}" ContentType="image/{e}"/>' for e in sorted({k for _, _, k, _ in media}))
+          + '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>')
     rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
             '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
     drels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
              '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
-             '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/></Relationships>')
+             '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>'
+             + ''.join(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="{ten}"/>' for ten, _, _, rid in media) + '</Relationships>')
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as z:
-        for ten, nd in (('[Content_Types].xml', ct), ('_rels/.rels', rels), ('word/document.xml', doc), ('word/styles.xml', styles), ('word/header1.xml', hdr), ('word/_rels/document.xml.rels', drels)):
+        for ten, nd in (('[Content_Types].xml', ct), ('_rels/.rels', rels), ('word/document.xml', doc), ('word/styles.xml', styles), ('word/header1.xml', hdr), ('word/_rels/document.xml.rels', drels)) + tuple(('word/' + t, bb) for t, bb, _, _ in media):
             zi = zipfile.ZipInfo(ten, (2026, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; z.writestr(zi, nd)
     return b.getvalue()
+
+def sang_pdf(docx_b, het_gio=120):
+    """QĐ-56: PDF dựng từ chính tệp Word bằng LibreOffice chạy ẩn (cùng bố cục với tệp Word). Trả None khi máy không có LibreOffice hoặc dựng hỏng."""
+    import os, shutil, subprocess, tempfile
+    so = shutil.which('soffice') or shutil.which('libreoffice') or next((p for p in ('/Applications/LibreOffice.app/Contents/MacOS/soffice',) if os.path.exists(p)), None)
+    if not so: return None
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 'ban.docx'); open(p, 'wb').write(docx_b)
+        try: subprocess.run([so, '--headless', f'-env:UserInstallation=file://{td}/hs', '--convert-to', 'pdf', '--outdir', td, p], capture_output=True, timeout=het_gio)
+        except (subprocess.TimeoutExpired, OSError): return None
+        q = os.path.join(td, 'ban.pdf'); return open(q, 'rb').read() if os.path.exists(q) else None
 
 def kiem_khoi(khoi):
     """Chặn cây khối hỏng hoặc quá lớn trước khi dựng (đầu vào đến từ trình duyệt)."""
     if not isinstance(khoi, list) or not khoi or len(khoi) > 3000: return False
-    VAI = {'dau', 'doan_trai', 'ten_loai', 'trich_yeu', 'chu_the', 'menh_lenh', 'muc', 'pl_tieu', 'can_cu', 'dieu', 'kinh_gui', 'dien', 'cuoi', 'doan', 'pl_dau', 'muc_la_ma'}
-    return all(isinstance(b, dict) and b.get('vai') in VAI for b in khoi)
+    VAI = {'dau', 'doan_trai', 'ten_loai', 'trich_yeu', 'chu_the', 'menh_lenh', 'muc', 'pl_tieu', 'can_cu', 'dieu', 'kinh_gui', 'dien', 'cuoi', 'doan', 'pl_dau', 'muc_la_ma', 'bang', 'hinh'}
+    hop_bang = lambda b: b.get('vai') != 'bang' or (isinstance(b.get('hang'), list) and 0 < len(b['hang']) <= 2000
+                                                      and all(isinstance(h, list) and 0 < len(h) <= 60 and all(isinstance(c, str) and len(c) <= 4000 for c in h) for h in b['hang']))
+    hop_hinh = lambda b: b.get('vai') != 'hinh' or (isinstance(b.get('ma'), str) and re.fullmatch(r'hinh:[a-z0-9]{4,32}', b['ma']) is not None and isinstance(b.get('mo_ta', ''), str) and len(b.get('mo_ta', '')) <= 500)
+    return all(isinstance(b, dict) and b.get('vai') in VAI and hop_bang(b) and hop_hinh(b) for b in khoi)
 
 def chu_cua_khoi(khoi):
     """Toàn bộ chữ trong cây khối (để đối chiếu với văn bản nguồn)."""
@@ -274,11 +372,12 @@ def chu_cua_khoi(khoi):
         for x in b.get('muc') or []: t.append(str(x))
         for x in b.get('nn') or []: t.append(str(x.get('chu', '')))
         for x in b.get('ky') or []: t.append(str(x))
+        if b.get('vai') == 'bang': t += [str(c) for h in b.get('hang') or [] for c in h]   # kể cả ô gộp '<', '^': chúng có trong chữ nguồn
     return ' '.join(t)
 def khop_nguon(khoi, van_ban, them=''):
     """Bất biến chữ (N2): tệp Word không được mất hay thêm chữ so với văn bản người dùng thấy. Bỏ khoảng trắng và vạch kẻ; cho phép chữ của ô độ khẩn người dùng chọn."""
     import collections, unicodedata
-    bo = set(' -–—_―\t\n\r')
+    bo = set(' -–—_―\t\n\r|')   # '|': ký hiệu kẻ bảng (QĐ-56)
     dem = lambda x: collections.Counter(c for c in unicodedata.normalize('NFC', x) if c not in bo and not c.isspace())
     a, b = dem(van_ban), dem(chu_cua_khoi(khoi)); kh = dem(them)
     return sum((a - b).values()) <= 8 and sum(((b - a) - kh).values()) <= 8

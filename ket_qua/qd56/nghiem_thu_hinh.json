@@ -1,0 +1,57 @@
+{
+ "I1": {
+  "dat": true,
+  "chi_tiet": {
+   "hinh": [
+    [
+     "Sơ đồ phân công thu phí",
+     "hinh:ab12cd34"
+    ]
+   ],
+   "bang": 1
+  }
+ },
+ "I2": {
+  "dat": true,
+  "chi_tiet": {
+   "co_nut": true,
+   "so_dong_hinh": 1,
+   "anh_rong": [
+    640
+   ],
+   "chu_thich": "so_do",
+   "chu_thich_moi": true
+  }
+ },
+ "I3": {
+  "dat": true,
+  "chi_tiet": {
+   "so_anh": 1,
+   "trung_byte": true,
+   "chu_thich": true,
+   "anh_trong_pdf_lo": 1
+  }
+ },
+ "I4": {
+  "dat": true,
+  "chi_tiet": {
+   "anh": 1,
+   "trang": 2
+  }
+ },
+ "I5": {
+  "dat": true,
+  "chi_tiet": {
+   "so_dong_hinh": 2,
+   "anh_tren_to": 2
+  }
+ },
+ "I6": {
+  "dat": true,
+  "chi_tiet": 422
+ },
+ "loi_trang": {
+  "dat": true,
+  "chi_tiet": []
+ }
+}

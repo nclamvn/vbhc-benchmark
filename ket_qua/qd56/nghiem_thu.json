@@ -1,0 +1,386 @@
+{
+ "B1": {
+  "dat": true,
+  "chi_tiet": {
+   "qd2032": {
+    "bang": [
+     {
+      "hang": 19,
+      "cot": 6,
+      "so_dau": 1,
+      "gop": 2
+     }
+    ],
+    "mong": {
+     "hang": 19,
+     "cot": 6,
+     "so_dau": 1,
+     "gop": 2
+    },
+    "dau": true,
+    "ky": true
+   },
+   "qd2274": {
+    "bang": [
+     {
+      "hang": 25,
+      "cot": 8,
+      "so_dau": 3,
+      "gop": 14
+     }
+    ],
+    "mong": {
+     "hang": 25,
+     "cot": 8,
+     "so_dau": 3,
+     "gop": 14
+    },
+    "dau": true,
+    "ky": true
+   },
+   "cv4869": {
+    "bang": [
+     {
+      "hang": 3,
+      "cot": 6,
+      "so_dau": 2,
+      "gop": 5
+     }
+    ],
+    "mong": {
+     "hang": 3,
+     "cot": 6,
+     "so_dau": 2,
+     "gop": 5
+    },
+    "dau": true,
+    "ky": true
+   }
+  }
+ },
+ "B3": {
+  "dat": true,
+  "chi_tiet": {
+   "qd2032": {
+    "bang": [
+     {
+      "hang": 19,
+      "cot": 6,
+      "so_dau": 1,
+      "gop": 2
+     }
+    ],
+    "khop_nguon": true,
+    "lo_pdf": true,
+    "cot_lo": [
+     6
+    ]
+   },
+   "qd2274": {
+    "bang": [
+     {
+      "hang": 25,
+      "cot": 8,
+      "so_dau": 3,
+      "gop": 14
+     }
+    ],
+    "khop_nguon": true,
+    "lo_pdf": true,
+    "cot_lo": [
+     8,
+     8
+    ]
+   },
+   "cv4869": {
+    "bang": [
+     {
+      "hang": 3,
+      "cot": 6,
+      "so_dau": 2,
+      "gop": 5
+     }
+    ],
+    "khop_nguon": true,
+    "lo_pdf": true,
+    "cot_lo": [
+     6
+    ]
+   }
+  }
+ },
+ "B2": {
+  "dat": true,
+  "chi_tiet": {
+   "so_van_ban": 300,
+   "lech_cay": [],
+   "so_lech_cay": 0,
+   "lech_docx": [],
+   "so_lech_docx": 0
+  }
+ },
+ "B4": {
+  "dat": true,
+  "chi_tiet": {
+   "co_ham": true,
+   "word": {
+    "dau": true,
+    "so": "Số: 12/UBND-KT",
+    "bang": [
+     {
+      "hang": 3,
+      "cot": 3,
+      "so_dau": 2,
+      "gop": 2
+     }
+    ]
+   },
+   "excel": {
+    "dau": false,
+    "so": null,
+    "bang": [
+     {
+      "hang": 2,
+      "cot": 2,
+      "so_dau": 0,
+      "gop": 0
+     }
+    ]
+   },
+   "tab": {
+    "dau": false,
+    "so": null,
+    "bang": [
+     {
+      "hang": 3,
+      "cot": 2,
+      "so_dau": 0,
+      "gop": 0
+     }
+    ]
+   },
+   "khong_tab": null
+  }
+ },
+ "B5": {
+  "dat": true,
+  "chi_tiet": {
+   "qd2032": {
+    "trang": [
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ]
+    ],
+    "dau_trang": [
+     "ỦY BAN NHÂN ",
+     "2",
+     "3"
+    ],
+    "cot_pdf": [
+     1,
+     6
+    ]
+   },
+   "qd2274": {
+    "trang": [
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ],
+     [
+      842,
+      595
+     ],
+     [
+      842,
+      595
+     ]
+    ],
+    "dau_trang": [
+     "ỦY BAN NHÂN ",
+     "2",
+     "3"
+    ],
+    "cot_pdf": [
+     1,
+     9,
+     8
+    ]
+   },
+   "cv4869": {
+    "trang": [
+     [
+      595,
+      842
+     ],
+     [
+      595,
+      842
+     ]
+    ],
+    "dau_trang": [
+     "ỦY BAN NHÂN ",
+     "2"
+    ],
+    "cot_pdf": [
+     6,
+     1
+    ]
+   }
+  }
+ },
+ "B6": {
+  "dat": true,
+  "chi_tiet": {
+   "word": {
+    "qd2032": {
+     "ngang": [
+      false
+     ]
+    },
+    "qd2274": {
+     "ngang": [
+      false,
+      true
+     ]
+    },
+    "cv4869": {
+     "ngang": [
+      false
+     ]
+    }
+   },
+   "in_qd2274": [
+    [
+     595,
+     842
+    ],
+    [
+     595,
+     842
+    ],
+    [
+     595,
+     842
+    ],
+    [
+     842,
+     595
+    ],
+    [
+     842,
+     595
+    ]
+   ]
+  }
+ },
+ "B7": {
+  "dat": true,
+  "chi_tiet": {
+   "cu": "I*LK16B",
+   "co_moi": true,
+   "mat_cu": true,
+   "so_dong_bang": [
+    20,
+    20
+   ],
+   "hinh_sau": [
+    19,
+    6
+   ]
+  }
+ },
+ "B8": {
+  "dat": true,
+  "chi_tiet": {
+   "qd2032": [
+    0,
+    112
+   ],
+   "qd2274": [
+    0,
+    186
+   ],
+   "cv4869": [
+    0,
+    13
+   ]
+  }
+ },
+ "B9": {
+  "dat": true,
+  "chi_tiet": {
+   "qd2032": true,
+   "qd2274": true,
+   "cv4869": true
+  }
+ },
+ "B10": {
+  "dat": true,
+  "chi_tiet": {
+   "ten": "2274_QĐ-UBND.pdf",
+   "trang": [
+    [
+     595,
+     842
+    ],
+    [
+     595,
+     842
+    ],
+    [
+     595,
+     842
+    ],
+    [
+     842,
+     595
+    ],
+    [
+     842,
+     595
+    ]
+   ],
+   "cot": [
+    8,
+    8
+   ]
+  }
+ },
+ "B11": {
+  "dat": true,
+  "chi_tiet": {
+   "bang": 1,
+   "o_vien": 186
+  }
+ },
+ "loi_trang": {
+  "dat": true,
+  "chi_tiet": []
+ }
+}

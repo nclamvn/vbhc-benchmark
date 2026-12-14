@@ -150,7 +150,7 @@ def tao_xu_ly(ban, cong):
             if not self._host(): return
             if not (self.headers.get('Content-Type') or '').startswith('application/json'): return self._gui(415, {'loi': 'Chỉ nhận JSON.'})
             n = int(self.headers.get('Content-Length') or 0)
-            if n > 1_000_000: return self._gui(413, {'loi': 'Yêu cầu quá lớn.'})
+            if n > (40_000_000 if self.path in ('/api/docx', '/api/pdf') else 1_000_000): return self._gui(413, {'loi': 'Yêu cầu quá lớn.'})   # QĐ-56: tệp Word, PDF có thể kèm ảnh
             try: d = json.loads(self.rfile.read(n) or b'{}')
             except Exception: return self._gui(400, {'loi': 'JSON không hợp lệ.'})
             try:
@@ -171,6 +171,17 @@ def tao_xu_ly(ban, cong):
                     return self._gui(200, {'ghi': ban.nk.bat})
                 if self.path == '/api/chot': return self._gui(200, {'muc_sua': ban.chot(d.get('id', ''), d.get('ban_chot'))})
                 if self.path == '/api/cu': return self._gui(200, ban.tu_cu(d))
+                if self.path == '/api/pdf':   # QĐ-56: PDF dựng từ chính tệp Word bằng LibreOffice (nếu máy có); không có thì 501 để trang mở hộp in
+                    vb = d.get('van_ban') or ''
+                    if not vb.strip(): raise loi.TuChoi('Văn bản rỗng.')
+                    if not xuat_docx.kiem_khoi(d.get('khoi')): raise loi.TuChoi('Cây khối không hợp lệ.')
+                    if not xuat_docx.khop_nguon(d['khoi'], vb, ''.join(str(b.get('khan', '')) for b in d['khoi'] if isinstance(b, dict))): raise loi.TuChoi('Cây khối lệch chữ so với văn bản: không dựng tệp để tránh mất chữ.')
+                    ten = re.sub(r'[^\w.-]+', '_', (d.get('ten') or 'ban_nhap').strip())[:60] or 'ban_nhap'
+                    try: anh = xuat_docx.doc_anh(d.get('anh'))
+                    except (ValueError, TypeError) as e: raise loi.TuChoi(str(e) or 'Ảnh không hợp lệ.')
+                    pdf = xuat_docx.sang_pdf(xuat_docx.tao_khoi(d['khoi'], d.get('loai', ''), anh))
+                    if pdf is None: return self._gui(501, {'loi': 'Máy chưa có LibreOffice để dựng PDF.'})
+                    return self._gui(200, pdf, 'application/pdf', ten + '.pdf')
                 if self.path == '/api/docx':
                     vb = d.get('van_ban') or ''
                     if not vb.strip(): raise loi.TuChoi('Văn bản rỗng.')
@@ -178,7 +189,9 @@ def tao_xu_ly(ban, cong):
                     if d.get('khoi') is not None:   # bản 2: trang gửi cây khối đã dựng (vb.js), tệp Word trùng vai trò từng khối với màn hình
                         if not xuat_docx.kiem_khoi(d['khoi']): raise loi.TuChoi('Cây khối không hợp lệ.')
                         if not xuat_docx.khop_nguon(d['khoi'], vb, ''.join(str(b.get('khan', '')) for b in d['khoi'] if isinstance(b, dict))): raise loi.TuChoi('Cây khối lệch chữ so với văn bản: không dựng tệp để tránh mất chữ.')
-                        return self._gui(200, xuat_docx.tao_khoi(d['khoi'], d.get('loai', '')), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ten + '.docx')
+                        try: anh = xuat_docx.doc_anh(d.get('anh'))
+                        except (ValueError, TypeError) as e: raise loi.TuChoi(str(e) or 'Ảnh không hợp lệ.')
+                        return self._gui(200, xuat_docx.tao_khoi(d['khoi'], d.get('loai', ''), anh), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ten + '.docx')
                     return self._gui(200, xuat_docx.tao(vb, loi.tach_phan_dau(vb), d.get('loai', '')), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ten + '.docx')
             except loi.TuChoi as e:
                 if self.path in ('/api/soan', '/api/trich', '/api/cu'):      # ghi lần bị từ chối ở cửa: chỉ loại và lý do, không ghi nội dung. Đây là số đo nhu cầu ngoài phạm vi bản 1.

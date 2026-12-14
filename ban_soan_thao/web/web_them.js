@@ -22,7 +22,7 @@
   const cd = document.querySelector('#nut_den .chu-den'); if (cd) cd.textContent = 'Chạy trong trình duyệt · không gửi ra ngoài';
   const d = document.createElement('div'); d.className = 'web-dai'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Về bản thử trên web'); d.hidden = true;
   d.innerHTML = `<p><b>Bản thử trên web</b></p>
-    <p>Sửa từ văn bản cũ, soát thể thức, sửa trên tờ và xuất Word chạy thật trong trình duyệt của bạn. Văn bản không gửi đi đâu.</p>
+    <p>Sửa từ văn bản cũ, soát thể thức, sửa trên tờ, bảng (dán từ Word, Excel), chèn hình và xuất Word chạy thật trong trình duyệt của bạn. PDF: qua hộp in của trình duyệt. Văn bản không gửi đi đâu.</p>
     <p>Máy soạn bản nháp: phát lại đầu ra thật của VBHC v1 8B cho các đề có sẵn, bộ kiểm chạy thật trên đầu ra đó. Lấy thông tin vào sổ: bộ luật, không dùng mô hình.</p>
     <p>Bản đầy đủ chạy mô hình trong máy Mac: <a href="https://github.com/nclamvn/vbhc-benchmark" target="_blank" rel="noopener">kho GitHub</a>.</p>
     <p class="nap" id="web_nap">Đang chuẩn bị…</p>`;

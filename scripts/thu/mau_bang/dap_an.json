@@ -1,0 +1,29 @@
+{
+ "qd2032": {
+  "nguon": "tn-82972",
+  "vi_tri": "phu_luc",
+  "hang": 19,
+  "cot": 6,
+  "so_dau": 1,
+  "gop": 2,
+  "ngang": false
+ },
+ "qd2274": {
+  "nguon": "tn-83674",
+  "vi_tri": "phu_luc",
+  "hang": 25,
+  "cot": 8,
+  "so_dau": 3,
+  "gop": 14,
+  "ngang": true
+ },
+ "cv4869": {
+  "nguon": "hy-4869_UBND_NNTNM-12122024 + bảng của hy-124_TB_SYT-28072022",
+  "vi_tri": "than",
+  "hang": 3,
+  "cot": 6,
+  "so_dau": 2,
+  "gop": 5,
+  "ngang": false
+ }
+}

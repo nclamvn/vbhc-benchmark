@@ -92,7 +92,9 @@ def goi(phuong_thuc, duong, than):
             if d.get('khoi') is not None:
                 if not xuat_docx.kiem_khoi(d['khoi']): raise loi.TuChoi('Cây khối không hợp lệ.')
                 if not xuat_docx.khop_nguon(d['khoi'], vb, ''.join(str(b.get('khan', '')) for b in d['khoi'] if isinstance(b, dict))): raise loi.TuChoi('Cây khối lệch chữ so với văn bản: không dựng tệp để tránh mất chữ.')
-                b = xuat_docx.tao_khoi(d['khoi'], d.get('loai', ''))
+                try: anh = xuat_docx.doc_anh(d.get('anh'))
+                except (ValueError, TypeError) as e: raise loi.TuChoi(str(e) or 'Ảnh không hợp lệ.')
+                b = xuat_docx.tao_khoi(d['khoi'], d.get('loai', ''), anh)
             else: b = xuat_docx.tao(vb, loi.tach_phan_dau(vb), d.get('loai', ''))
             return json.dumps({'ma': 200, 'kieu': 'docx', 'than': base64.b64encode(b).decode('ascii'), 'ten': ten + '.docx'})
         return ra(404, {'loi': 'Không có trang này.'})
