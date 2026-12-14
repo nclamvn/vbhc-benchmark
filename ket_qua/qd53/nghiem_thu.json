@@ -1,5 +1,5 @@
 {
- "url": "https://nclamvn.github.io/vbhc-benchmark/",
+ "url": "https://nclam-vbhc-ban-soan-thao.static.hf.space/index.html",
  "ket_qua": {
   "W1": {
    "dat": true,
@@ -36,6 +36,24 @@
   "W9": {
    "dat": true,
    "chi_tiet": "không nút nào bị che"
+  },
+  "W10": {
+   "dat": true,
+   "chi_tiet": "1 bảng có viền, 3 hàng"
+  },
+  "W11": {
+   "dat": true,
+   "chi_tiet": "1 ảnh trong tệp Word"
+  },
+  "W12": {
+   "dat": true,
+   "chi_tiet": [
+    "5120_UBND-NNMT"
+   ]
+  },
+  "W8b": {
+   "dat": true,
+   "chi_tiet": []
   }
  }
 }
