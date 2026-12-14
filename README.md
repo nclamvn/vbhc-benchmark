@@ -42,7 +42,7 @@ Từ 14/12/2026 (QĐ-56): **bảng** trong thân văn bản và phụ lục (dá
 | ![Soạn nháp một quyết định: cờ viện dẫn sai ngày, ngày máy tự thêm, chỗ trống để điền](docs/hinh/soan_nhap_quyet_dinh.jpg) | ![Soạn nháp một công điện: cờ tên bộ đã đổi kèm nút thay](docs/hinh/soan_nhap_cong_dien.jpg) |
 | ![Lấy bốn trường vào sổ từ một văn bản quét](docs/hinh/trich_thong_tin.jpg) | Ảnh chụp giao diện ngày 10/12/2026 ở độ phân giải MacBook Pro 16 inch. Văn bản cũ lấy từ kho v4 công khai (4869/UBND-NNTNMT). Bản nháp và kết quả trích là đầu ra đã công bố của VBHC v1 8B cho các đề T1-0024, T1-0025, T3-0003, phát lại với đúng thời gian đo trên M1 Max. Kịch bản chụp: `ban_soan_thao/quay_phim/chup_anh_mac16.py`. |
 
-**Xem giao diện, không cần mô hình** (đã thử với Python 3.11 và 3.13, không cần cài gói nào; `python3` có sẵn của macOS là bản 3.9, chưa thử):
+**Xem giao diện, không cần mô hình** (đã thử với Python 3.9, 3.11, 3.13, không cần cài gói nào; Python 3.9 là bản có sẵn của macOS):
 
 ```bash
 git clone https://github.com/nclamvn/vbhc-benchmark && cd vbhc-benchmark
@@ -61,7 +61,14 @@ bash scripts/mo_ban_soan_thao.sh               # tải mô hình gốc nếu ch�
 
 Mới đo trên M1 Max 32 GB với Python 3.14. Chi tiết và cách chạy bằng dòng lệnh ở `docs/chay_offline_v6.md`; thẻ mô hình ở `mo_hinh/vbhc_v1_8b/README.md`.
 
-**Tự kiểm**, không cần mô hình: `python3 ban_soan_thao/kiem_k1.py may_chua`, `python3 ban_soan_thao/kiem_k2.py gia`, `python3 ban_soan_thao/kiem_k3.py`.
+**Tự kiểm**, không cần mô hình, một lệnh (khoảng 5 phút, in ĐẠT, HỎNG hoặc BỎ QUA kèm lý do từng mục):
+
+```bash
+pip install -r requirements.txt && python3 -m playwright install chromium
+bash scripts/kiem_nhanh.sh
+```
+
+Nút **Tải PDF** và phép kiểm PDF cần LibreOffice (macOS: `brew install --cask libreoffice`); không có thì nút mở hộp in để lưu PDF, phép kiểm ghi BỎ QUA. Kiểm mô hình thật trên Mac: `python3 ban_soan_thao/kiem_k1.py mac` (đầu ra phải trùng từng ký tự với tệp đã công bố).
 
 Giới hạn của bản 1: soạn bốn loại (công văn, thông báo, quyết định cá biệt, công điện); căn cứ pháp lý mô hình dẫn đúng chỗ mới khoảng một nửa; chưa nhận PDF hay ảnh quét; chưa có người dùng thật và chưa có người thật chấm nội dung.
 

@@ -1101,3 +1101,33 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
   - Bóc cấu trúc bảng từ bản quét chưa đo.
   - Mẫu đóng khung cố định (giấy phép, biểu mẫu) chưa làm.
   - Ảnh chỉ sống trong phiên làm việc của trang. Tải lại trang thì dòng hình còn, ảnh phải chèn lại; tờ và tệp đều báo rõ.
+
+## QĐ-57 · Rà soát trước khi chuyển giao cho khách
+
+- **Ngày:** 14/12/2026. **Đầu mối:** "Để chuyển giao cho khách, bạn rà soát sâu thêm vào trong toàn bộ dự án, bao gồm cả mô hình chúng ta đã huấn luyện và trang cũng như mã nguồn gửi đã ổn định chưa."
+- **Kho sạch từ GitHub:** clone mới (4 commit, 128 MB), cài `requirements.txt` trong môi trường ảo trống, chạy `kiem_nhanh.sh`.
+  - Lần đầu hỏng 3 mục do thiếu `python-docx` và trình duyệt Playwright.
+  - Đã sửa: thêm `python-docx` vào `requirements.txt`. `kiem_nhanh.sh` nay ghi BỎ QUA kèm lệnh cần chạy khi thiếu trình duyệt, `python-docx` hay LibreOffice, thay vì báo lỗi khó hiểu.
+  - Sau khi sửa, chạy hai lần liên tiếp (Chromium 160 mới nhất): ĐẠT cả hai. BỎ QUA đúng hai mục cần MLX và kho v7.
+- **Python 3.9 có sẵn của macOS:** K1, máy chủ, đường văn bản cũ, tải Word, tải PDF chạy được.
+- **Bí mật, thông tin cá nhân:**
+  - 0 token hay khóa trong tệp theo dõi, 0 thông tin liên hệ riêng của chủ kho.
+  - Kho v4 công bố: 0 số di động, 0 thư điện tử cá nhân. Một dãy 12 chữ số là số giấy chứng nhận đầu tư của doanh nghiệp.
+  - Ba kho Hugging Face công khai, không có tệp lạ.
+  - Bộ quét `quet_cong_bo.py` đã có mẫu `hf_`.
+- **Bảo mật máy chủ (thử tấn công thật):** Host giả 403; đọc tệp ngoài 404; yêu cầu CORS 501; biểu mẫu 415; JSON hỏng 400; quá lớn 413; Content-Length âm 400. Chữ `<script>` vào tệp Word được thoát ký tự.
+- **Bảo mật trang:** mã `<img onerror>` trong thân văn bản, ô bảng, chú thích hình và HTML dán vào hiện ra như chữ, không chạy.
+- **Trang web trên nhiều trình duyệt** (`thu_trang_web.py` thêm `TRINH_DUYET`): Chromium, Firefox, WebKit (nhân Safari) đều đạt W1–W12.
+  - WebKit chạy trên GitHub Pages thật.
+  - Firefox chạy trên bản cục bộ trùng từng byte với bản đã đăng: Firefox trong máy kiểm không tin chứng chỉ của proxy mạng.
+  - Lỗi của bộ kiểm, đã sửa: Firefox tự điền lại chữ cũ vào ô sau khi tải lại trang, nên hàm dán của bộ kiểm làm trống ô trước khi dán.
+- **Điện thoại** (iPhone 13 qua WebKit, Pixel 7 qua Chromium, bản cục bộ): không tràn ngang; nút Tải Word, Tải PDF, Chèn hình đều thấy; bảng vừa tờ; 0 lỗi trang.
+- **Mô hình:**
+  - `adapters.safetensors` khớp `SHA256SUMS`; GitHub trùng Hugging Face.
+  - 224 tensor, LoRA hạng 16 trên 16 lớp cuối (20–35), 7 mô-đun, đúng `adapter_config.json`; 0 giá trị NaN hay Inf.
+  - Số trên thẻ mô hình khớp `BANG_XEP_HANG.md` (75,9; gốc 60,5; trích 99,5; tìm lỗi thể thức 31,9).
+  - Sửa thẻ mô hình (GitHub và Hugging Face): ghi đủ chuỗi huấn luyện v4 `m6b` → v5 `m7` → v6 `m7b`, cả ba tập đều có trong kho. Trước đó thẻ chỉ ghi `m7b`.
+  - Chưa chạy lại mô hình trong lượt này (cần MLX trên Mac). Lần kiểm trùng khớp gần nhất: 07/12, 5/5 bản nháp và 5/5 lần trích trùng từng ký tự.
+- **Tài liệu:**
+  - Mọi tệp README nhắc tới đều có; 6 đường dẫn công khai trả 200.
+  - README thêm phần tự kiểm một lệnh, ghi chú LibreOffice cho Tải PDF, lệnh kiểm mô hình trên Mac.

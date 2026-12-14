@@ -7,7 +7,7 @@ Bộ tinh chỉnh LoRA cho văn bản hành chính tiếng Việt theo Nghị đ
 | Mô hình gốc | Qwen3-8B của Alibaba Cloud, 8,2 tỷ tham số, giấy phép Apache 2.0. Dùng bản nén 4-bit `mlx-community/Qwen3-8B-4bit` (4,62 GB), tải riêng từ Hugging Face |
 | Tệp ở đây | `adapters.safetensors`, 77,6 MB, 19.398.656 tham số (khoảng 0,24% mô hình gốc), cùng `adapter_config.json` |
 | Cách huấn luyện | QLoRA bằng `mlx-lm`: hạng 16, hệ số 20, dropout 0,05, 16 lớp cuối, 800 vòng, tốc độ học 1e-5 giảm theo cosine, tiếp từ bộ tinh chỉnh v5 của dự án |
-| Dữ liệu huấn luyện | `m7b/train.jsonl.xz` trong kho này (văn bản công khai của cơ quan nhà nước, đã che thông tin cá nhân của người dân bằng máy) |
+| Dữ liệu huấn luyện | Ba chặng, mỗi chặng tiếp từ chặng trước: v4 trên `m6b/train.jsonl.xz` (2.124 bài), v5 trên `m7/train.jsonl.xz` (1.537 bài), v6 trên `m7b/train.jsonl.xz` (1.137 bài); cấu hình từng chặng ở `m6b/`, `m7/`, `m7b/` trong kho. Văn bản công khai của cơ quan nhà nước (kho v4), đã che thông tin cá nhân của người dân bằng máy; không dùng kho v7 riêng |
 | Giấy phép | Apache 2.0, như mô hình gốc. Thay đổi so với mô hình gốc: thêm bộ tinh chỉnh này |
 | Kiểm tệp | `shasum -a 256 -c SHA256SUMS` |
 

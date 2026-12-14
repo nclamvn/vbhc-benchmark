@@ -25,12 +25,18 @@ muc "răng kiểm nội dung" python3 scripts/thu/thu_rang_kiem_noi_dung.py
 muc "răng K3 (QĐ-32)" python3 scripts/thu/thu_rang_k3mp.py
 muc "răng v8" python3 scripts/thu/thu_rang_v8.py
 muc "K1 phần máy chứa" python3 ban_soan_thao/kiem_k1.py may_chua
+CO_TRINH_DUYET=0
 if python3 -c "import playwright" 2>/dev/null; then
+  python3 -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" >/dev/null 2>&1 && CO_TRINH_DUYET=1
+fi
+if [ "$CO_TRINH_DUYET" = 0 ] && python3 -c "import playwright" 2>/dev/null; then bo "K2 và nghiệm thu giao diện" "Playwright chưa có trình duyệt: chạy python3 -m playwright install chromium"
+elif python3 -c "import playwright" 2>/dev/null; then
   muc "K2 với mô hình giả" python3 ban_soan_thao/kiem_k2.py gia
   python3 ban_soan_thao/may_chu.py --gia --cong "$CONG" > /tmp/vbhc_may_chu.log 2>&1 & PID=$!
   for _ in $(seq 30); do curl -s "http://127.0.0.1:$CONG/" >/dev/null 2>&1 && break; sleep 0.3; done
   muc "nghiệm thu tờ xem trước (QĐ-51)" python3 scripts/thu/nghiem_thu_xem_truoc.py "$CONG"
-  if command -v soffice >/dev/null || command -v libreoffice >/dev/null; then
+  if ! python3 -c "import docx" 2>/dev/null; then bo "nghiệm thu bảng và hình (QĐ-56)" "chưa cài python-docx (pip install -r requirements.txt)"
+  elif command -v soffice >/dev/null || command -v libreoffice >/dev/null; then
     muc "nghiệm thu bảng, PDF, phụ lục ngang (QĐ-56)" python3 scripts/thu/nghiem_thu_bang.py "$CONG"
     muc "nghiệm thu chèn hình (QĐ-56)" python3 scripts/thu/nghiem_thu_hinh.py "$CONG"
   else bo "nghiệm thu bảng và hình (QĐ-56)" "cần LibreOffice để dựng PDF từ tệp Word"; fi

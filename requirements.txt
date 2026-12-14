@@ -6,8 +6,9 @@ mlx==0.32.4 ; sys_platform == "darwin"
 mlx-lm==0.32.2 ; sys_platform == "darwin"
 huggingface_hub>=0.24 ; sys_platform == "darwin"
 
-# --- Phép kiểm giao diện (K2, nghiệm thu tờ xem trước, chụp ảnh): sau khi cài chạy `playwright install chromium`
+# --- Phép kiểm giao diện (K2, nghiệm thu tờ xem trước, bảng, hình, chụp ảnh): sau khi cài chạy `python -m playwright install chromium`
 playwright>=1.45
+python-docx>=1.1      # nghiệm thu bảng, hình (QĐ-56): đọc lại tệp Word đã xuất. Dựng PDF và kiểm PDF cần thêm LibreOffice (không qua pip)
 
 # --- Đường dữ liệu: cào, bóc PDF, khử trùng, kho engine
 requests>=2.31
