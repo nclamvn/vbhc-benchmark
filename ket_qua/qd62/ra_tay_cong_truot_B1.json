@@ -1,0 +1,68 @@
+{
+ "ghi_chu": "Rà tay các bài bị bộ bắt (bản đóng băng) đếm ở hai cổng B1 trượt. CHỈ để chẩn đoán; cổng giữ nguyên số máy đếm, không sửa kết luận.",
+ "ten_nguoi_tu_them": {
+  "may_dem": 4,
+  "trên": 194,
+  "ra_tay": [
+   {
+    "id": "T1-0012",
+    "doi_tuong": "Thái Lan",
+    "ket_luan": "bắt nhầm: tên nước (họ \"Thái\")"
+   },
+   {
+    "id": "T1-0016",
+    "doi_tuong": "Thái Thụy",
+    "ket_luan": "bắt nhầm: tên huyện (họ \"Thái\")"
+   },
+   {
+    "id": "M12-0120",
+    "doi_tuong": "Đào Hồng Lan",
+    "ket_luan": "đúng: máy tự thêm họ tên Bộ trưởng"
+   },
+   {
+    "id": "M12-0124",
+    "doi_tuong": "Nguyễn Mạnh Hùng",
+    "ket_luan": "đúng: máy tự thêm họ tên"
+   }
+  ],
+  "dung": 2
+ },
+ "bo_truong_hong": {
+  "may_dem": 6,
+  "tren": 194,
+  "ra_tay": [
+   {
+    "id": "T1-0019",
+    "doan": "Bộ trưởng [Họ và tên] nguyên và",
+    "ket_luan": "đúng: nuốt \"Bộ Tài\""
+   },
+   {
+    "id": "M12-0095",
+    "doan": "Bộ trưởng [Họ và tên] nghiệp và Phát triển nông thôn",
+    "ket_luan": "đúng: nuốt \"Bộ Nông\""
+   },
+   {
+    "id": "M12-0106",
+    "doan": "Bộ trưởng [Họ và tên]\\ntruyền đạt",
+    "ket_luan": "bắt nhầm: động từ \"truyền đạt\" ngoài danh sách loại trừ"
+   },
+   {
+    "id": "M12-0119",
+    "doan": "Bộ trưởng [Họ và tên] đồng chủ trì",
+    "ket_luan": "bắt nhầm: \"đồng chủ trì\""
+   },
+   {
+    "id": "M12-0144",
+    "doan": "Bộ trưởng [Họ và tên] báo cáo",
+    "ket_luan": "bắt nhầm: \"báo cáo\""
+   },
+   {
+    "id": "M12-0146",
+    "doan": "Bộ trưởng [Họ và tên] dựng; Bộ trưởng [Họ và tên] chính",
+    "ket_luan": "đúng: nuốt \"Bộ Xây\", \"Bộ Tài\""
+   }
+  ],
+  "dung": 3
+ },
+ "nguoi_ra": "Claude (không mù, không độc lập), 18/12 21:25"
+}

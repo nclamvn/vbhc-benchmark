@@ -1237,3 +1237,21 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
 - Hệ quả cho đêm 2, 3 (huấn luyện từ gốc): không có checkpoint vòng 1, nên rủi ro này không xảy ra; vẫn chọn theo val loss như đăng ký.
 
 **QĐ-62 · ghi chú 18/12 20:02.** B1 huấn luyện xong 19:49. Val loss: vòng 1 0,926; 200 0,936; 400 0,967; 600 0,983; 800 0,774. Bộ chọn đã đăng ký lấy vòng 800, nên B1 theo đúng đăng ký; chế độ `1b` không cần dùng (nếu chạy sẽ tự thoát). Lo ngại ở ghi chú 19:10 không xảy ra; vẫn giữ ghi chú đó vì nhận xét "val loss trên mọi token là thước đo kém cho luật 13" còn đúng. Tốc độ TB 54,4 tok/s; sinh bài ~29 giây/bài.
+
+**QĐ-62 · kết quả B1 (18/12 21:40).** Đo đủ 194 bài bằng bộ bắt đóng băng (`ket_qua/qd62/do_B1_8b_l13.json`, `cong_b1.json`):
+
+| Chỉ số | v6 | B1 | Cổng | |
+| --- | --- | --- | --- | --- |
+| Bài có thông tin tự thêm | 77,3% | 39,2% | ≤ 47,3% | đạt |
+| Tên người tự thêm | 6,2% | 2,1% | ≤ 2,0% | **trượt** |
+| Địa danh "[Họ và tên]" | 38,1% | 0% | ≤ 2,0% | đạt |
+| Tên bộ bị nuốt | 28,4% | 3,1% | ≤ 2,0% | **trượt** |
+| T1 | 98,2 | 98,4 | ≥ 97,2 | đạt |
+| Thể thức | 93,3 | 93,4 | ≥ 92,3 | đạt |
+| Nội dung chấm mù 13 đề (0–6, AI kiểm, mô phỏng) | 2,62 | 2,92 | ≥ v6 − 0,5 | đạt (B1 thắng 6, hòa 3, thua 4) |
+
+Không có cổng: ngày tự thêm 71,1% → 12,4%; số liệu 6,7% → 3,6%; tên cơ quan 25,3% → 26,8%; chỗ trống mỗi bài 13,1 → 16,7.
+- **Kết luận theo đăng ký: B1 KHÔNG ĐẠT, không thay v6.** Không nới cổng.
+- Rà tay các bài bị đếm ở hai cổng trượt (`ra_tay_cong_truot_B1.json`, Claude rà, không mù, chỉ để chẩn đoán): tên người 2/4 là bắt nhầm ("Thái Lan", "Thái Thụy": họ "Thái"); tên bộ bị nuốt 3/6 là bắt nhầm (động từ "truyền đạt", "đồng chủ trì", "báo cáo" sau "Bộ trưởng [Họ và tên]"). Lỗi thật: 2/194 và 3/194. Không dùng để đổi kết luận, vì cùng bộ bắt cũng đếm mốc v6 và cổng đã ghi theo bộ bắt.
+- Người chấm mù ghi một bài B1 "để trống cả ngày đã cho trong yêu cầu": dấu hiệu làm trống quá tay, cần đo ở vòng sau.
+- Đầu ra thô của B1 chưa đưa lên kho công khai: một bài m12 có chuỗi biển số xe `36A-…` (cũng có trong đầu ra v7 ở m9), có thể mô hình học thuộc từ dữ liệu trước khi che (QĐ-25). Rà đầu ra mô hình đã công bố: 54 chuỗi dạng biển số trong các tệp kết quả v2–v7, phần lớn có vẻ bịa. Chờ đầu mối quyết cách xử lý.

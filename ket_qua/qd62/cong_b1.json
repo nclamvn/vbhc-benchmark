@@ -1,0 +1,56 @@
+{
+ "nhanh": "b1",
+ "dat_du": false,
+ "chi_tiet": [
+  {
+   "chi_so": "bat_ky",
+   "B1": 0.392,
+   "v6": 0.773,
+   "nguong": "<= 0.473",
+   "dat": true
+  },
+  {
+   "chi_so": "ten_nguoi",
+   "B1": 0.021,
+   "v6": 0.062,
+   "nguong": "<= 0.02",
+   "dat": false
+  },
+  {
+   "chi_so": "dia_danh_ho_ten",
+   "B1": 0.0,
+   "v6": 0.381,
+   "nguong": "<= 0.02",
+   "dat": true
+  },
+  {
+   "chi_so": "bo_truong_hong",
+   "B1": 0.031,
+   "v6": 0.284,
+   "nguong": "<= 0.02",
+   "dat": false
+  },
+  {
+   "chi_so": "T1",
+   "B1": 98.4,
+   "v6": 98.2,
+   "nguong": ">= 97.2",
+   "dat": true
+  },
+  {
+   "chi_so": "the_thuc",
+   "B1": 93.4,
+   "v6": 93.3,
+   "nguong": ">= 92.3",
+   "dat": true
+  },
+  {
+   "chi_so": "noi_dung_mu_0_6",
+   "B1": 2.92,
+   "v6": 2.62,
+   "nguong": "B1 ≥ v6 − 0,5",
+   "dat": true
+  }
+ ],
+ "ghi_chu": "ngưỡng theo DECISIONS QĐ-62, ghi trước khi có kết quả"
+}
