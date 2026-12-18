@@ -155,6 +155,7 @@ def rang():
 if __name__ == '__main__':
     if '--rang' in sys.argv: sys.exit(0 if rang() else 2)
     os.makedirs('m16', exist_ok=True)
-    if not os.path.exists('m7b/train.jsonl'): import lzma; open('m7b/train.jsonl', 'wb').write(lzma.open('m7b/train.jsonl.xz').read())
-    TK = {'nguon': 'm7b (tập v6)', 'quy_tac': 'QĐ-62, bộ bắt QĐ-61', 'train': dung('m7b/train.jsonl', 'm16/train.jsonl'), 'valid': dung('m7b/valid.jsonl', 'm16/valid.jsonl')}
+    # nguồn train luôn lấy từ bản công khai đã che PII (train.jsonl.xz), không dùng m7b/train.jsonl cục bộ (có thể là bản trước khi che)
+    import lzma; os.makedirs('m16', exist_ok=True); open('m16/.nguon_train.jsonl', 'wb').write(lzma.open('m7b/train.jsonl.xz').read())
+    TK = {'nguon': 'm7b (tập v6)', 'quy_tac': 'QĐ-62, bộ bắt QĐ-61', 'train': dung('m16/.nguon_train.jsonl', 'm16/train.jsonl'), 'valid': dung('m7b/valid.jsonl', 'm16/valid.jsonl')}
     json.dump(TK, open('m16/thong_ke.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(json.dumps(TK, ensure_ascii=False, indent=1))

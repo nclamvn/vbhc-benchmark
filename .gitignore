@@ -49,3 +49,4 @@ m8_6000/train.jsonl*
 _site/
 m16/train.jsonl
 m16/valid.jsonl
+m16/.nguon_train.jsonl
