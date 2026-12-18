@@ -5,7 +5,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_qd62_mac.sh | bash -s 3     (đêm 3, ~5–6 giờ)
 # Đêm 1: A0 đo bộ nhớ, tốc độ 14B (do_14b_mac.sh) + B1 8B-L13 (tiếp từ v6) + sinh 194 bài.
 # Đêm 2: B2 14B-L13 (từ gốc) + sinh 194 bài; chỉ chạy khi A0 đạt cổng (đỉnh T1 ≤ 20 GB, không hết bộ nhớ).
-# Đêm 3: B3 8B-L13 từ gốc (đối chứng công bằng với B2) + sinh 194 bài.
+# Đêm 3: B3 8B-L13 từ gốc (đối chứng công bằng với B2) + sinh 194 bài. (19/12: đầu mối bỏ B3.)
+# Đêm 4 (QĐ-64): B4 14B tiếp từ B2 trên m17 + sinh 194 bài, ~7 giờ:  … | bash -s 4
 # Chạy lại cùng lệnh sẽ tiếp tục: bước đã xong bỏ qua; sinh bài tiếp từ đề còn thiếu; huấn luyện bị ngắt thì chạy lại từ đầu nhánh đó.
 # Cắm sạc, mở nắp, tắt ứng dụng nặng. Không đụng mô hình v6 đang dùng; mọi kết quả ở ~/Documents/vbhc-ketqua/qd62/.
 # Xong mỗi đêm, báo Claude: "qd62 đêm <n> xong" (Claude đọc kết quả qua thư mục Documents, anh không cần gửi tệp).
@@ -31,17 +32,17 @@ V6="$GOC/mo_hinh/vbhc_v1_8b"; ( cd "$V6" && shasum -a 256 -c SHA256SUMS > /dev/n
 Q8="mlx-community/Qwen3-8B-4bit"; Q14="mlx-community/Qwen3-14B-4bit"
 P="--nhiem-vu T1 --phat-lap 1.1 --cua-so-lap 64 --chan-lap-khoi --tra-cuu"
 
-huan_luyen () {  # $1 tên nhánh, $2 mô hình, $3 adapter tiếp từ (rỗng = từ gốc)
-  local TEN=$1 MH=$2 TU=$3 AD="$KQ/ad_$1"
+huan_luyen () {  # $1 tên nhánh, $2 mô hình, $3 adapter tiếp từ (rỗng = từ gốc), $4 thư mục dữ liệu (mặc định m16), $5 "bo_vong_1" = không chọn điểm xuất phát
+  local TEN=$1 MH=$2 TU=$3 AD="$KQ/ad_$1" DL="${4:-m16}" TU_CHON="$3"; [ "${5:-}" = "bo_vong_1" ] && TU_CHON=""
   if grep -q "=== $TEN HUẤN LUYỆN XONG" "$KQ/nhat_ky.txt"; then echo "--- $TEN đã huấn luyện xong, bỏ qua"; else
     echo "=== $TEN HUẤN LUYỆN BẮT ĐẦU $(date '+%T') ($MH${TU:+, tiếp từ $TU})"
-    caffeinate -ims mlx_lm.lora --model "$MH" --train --data m16 -c m7b/qlora_qwen3_v6.yaml ${TU:+--resume-adapter-file "$TU/adapters.safetensors"} \
+    caffeinate -ims mlx_lm.lora --model "$MH" --train --data "$DL" -c m7b/qlora_qwen3_v6.yaml ${TU:+--resume-adapter-file "$TU/adapters.safetensors"} \
       --iters 800 --batch-size 1 --num-layers 16 --max-seq-length 3072 --grad-checkpoint --mask-prompt \
       --steps-per-report 50 --steps-per-eval 200 --val-batches 60 --save-every 200 --adapter-path "$AD" \
     || { echo "LỖI khi huấn luyện $TEN (xem nhật ký: hết bộ nhớ?)"; return 1; }
     echo "=== $TEN HUẤN LUYỆN XONG $(date '+%T')"
   fi
-  python3 - "$KQ" "$TEN" "$TU" <<'PY'
+  python3 - "$KQ" "$TEN" "$TU_CHON" <<'PY'
 import re, sys, shutil, os, json, math
 kq, ten, tu = sys.argv[1:4]; ad = f'{kq}/ad_{ten}'
 log = re.sub(r'\x1b\[[0-9;]*m', '', open(f'{kq}/nhat_ky.txt', encoding='utf-8', errors='ignore').read().replace('\r', '\n'))
@@ -118,6 +119,14 @@ case "$DEM" in
     T="B1v800_8b_l13"; mkdir -p "$KQ/tot_nhat_$T"
     cp "$KQ/ad_B1_8b_l13/0000800_adapters.safetensors" "$KQ/tot_nhat_$T/adapters.safetensors" && cp "$KQ/ad_B1_8b_l13/adapter_config.json" "$KQ/tot_nhat_$T/" || { echo "LỖI: thiếu checkpoint vòng 800"; exit 1; }
     echo "=== $T: checkpoint vòng 800 của B1"; sinh "$T" "$Q8" ;;
-  *) echo "Dùng: bash -s 1 | 1b | 2 | 3"; exit 1 ;;
+  4)
+    # QĐ-64 (19/12): đầu mối bỏ B3, dồn vào nâng 14B. B4 = 14B tiếp từ B2 trên m17 (m16 bỏ 294 bài T1 còn tên cơ quan ngoài đầu vào,
+    # nhân đôi 377 bài T1 sạch). Cấu hình như v6. Chọn checkpoint theo val loss trong các vòng 200–800 (không chọn vòng 1 = chính B2).
+    python3 scripts/m17_du_lieu.py > "$KQ/thong_ke_m17.json" || { echo "LỖI: dựng m17"; exit 1; }
+    H=$(shasum -a 256 m17/train.jsonl | cut -c1-16); echo "m17/train.jsonl: $H"
+    [ "$H" = "fc17c787e401762a" ] || { echo "LỖI: dữ liệu m17 khác bản đã kiểm (fc17c787e401762a)"; exit 1; }
+    [ -f "$KQ/tot_nhat_B2_14b_l13/adapters.safetensors" ] || { echo "LỖI: thiếu B2"; exit 1; }
+    huan_luyen B4_14b_m17 "$Q14" "$KQ/tot_nhat_B2_14b_l13" m17 bo_vong_1 && sinh B4_14b_m17 "$Q14" ;;
+  *) echo "Dùng: bash -s 1 | 1b | 2 | 3 | 4"; exit 1 ;;
 esac
 echo "=== QĐ-62 đêm $DEM XONG $(date '+%F %T'). Báo Claude: \"qd62 đêm $DEM xong\"."

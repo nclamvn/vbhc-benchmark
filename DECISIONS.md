@@ -1282,3 +1282,14 @@ Không có cổng: ngày tự thêm 71,1% → 12,4%; số liệu 6,7% → 3,6%; 
 | Thể thức | 93,3 | 93,4 | 94,6 |
 
 B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 tiếp từ v6), nên bảng này không trả lời câu hỏi 14B có hơn 8B không. Câu đó chờ B3 (8B từ gốc, cùng dữ liệu, cùng cấu hình) và cổng `qd62_cong.py b2b3` đã ghi trước.
+
+## QĐ-64 · Bỏ B3; nâng 14B: B4 = 14B tiếp từ B2 trên m17
+- **Ngày:** 19/12/2026 06:35–07:30. **Người quyết:** đầu mối ("Tại sao phải quay về 8B chỉ để so sánh, tôi cần thực tế hơn là làm sao tăng khả năng của mô hình 14B").
+- **B3 hủy.** Câu "14B có hơn 8B cùng điều kiện không" của QĐ-62 để ngỏ; cổng `qd62_cong.py b2b3` không dùng.
+- **Lỗi còn lại của B2, rà tay trên 194 bài:** tên cơ quan tự thêm 27,8% (74 cờ: chủ yếu "Ủy ban nhân dân tỉnh X" với X không có trong đề, tên bộ; một bài ghép nhầm địa danh "Hà Thái Nguyên"); tên mẫu kiểu "Ông Nguyễn Văn A, Bà Trần Thị B" ở 4 bài (thói quen của 14B gốc: không bài m16 nào có kiểu này) và một số điện thoại bịa.
+- **Nguyên nhân dữ liệu:** `m16/thong_ke.json` ghi 294/671 bài T1 mẫu vẫn còn tên cơ quan không có trong đầu vào (ngoài từ điển sổ bộ máy, nhiều tên lỗi nhận dạng chữ: "Bộ Giao thông vậu tải", "Bộ Siêu chí 4 uốc gia"). Tức gần nửa bài mẫu dạy viết tên cơ quan ngoài đầu vào.
+- **m17** (`scripts/m17_du_lieu.py`, tất định, sha256 train `fc17c787e401762a`): m16 bỏ 294 bài T1 đó (luật đầu mối "không có dữ liệu chuẩn đủ tin cậy thì loại bỏ"), nhân đôi 377 bài T1 còn lại; 400 bài T2–T4 giữ; 1.154 dòng. Không thêm chữ mới, chỉ lọc và lặp bài m16 đã qua AI kiểm, nên không cần vòng AI kiểm mới. Valid = m16/valid.
+- **B4** (`chay_qd62_mac.sh` chế độ `4`): Qwen3-14B-4bit tiếp từ B2 (`tot_nhat_B2_14b_l13`), cấu hình v6 (16 lớp, hạng 16, 3.072 token, 800 vòng, cosine 1e-5→1e-6), chọn checkpoint theo val loss trên m16/valid trong các vòng 200–800 (không chọn vòng 1 = chính B2). Sinh 194 bài như B2.
+- **Chỉ số thêm** (`scripts/do_qd64.py`, ghi trước): `ten_mau` (bài có họ tên kết bằng một chữ cái in hoa sau Ông/Bà/đồng chí), `sdt_bia` (số điện thoại không có trong lời yêu cầu), `giay_tv` (giây sinh trung vị). Mốc: v6 0%/0%/23,0 s; v1.1 0%/0%/22,8 s; B2 2,1%/0,5%/36,2 s.
+- **Cổng để B4 thay v1.1 trong sản phẩm** (`scripts/qd64_cong.py`, ghi trước khi chạy): tên cơ quan tự thêm ≤ 17,8% (giảm ≥ 10 điểm % so với B2); tên người ≤ 2,1%; tên mẫu ≤ 1%; số điện thoại bịa = 0; bài có thông tin tự thêm ≤ 30,9%; địa danh "[Họ và tên]" ≤ 2%; tên bộ bị nuốt ≤ 2%; T1 ≥ 97,4; thể thức ≥ 93,4; sinh trung vị ≤ 60 giây/bài trên M1 Max; nội dung chấm mù 13 đề ≥ v1.1 − 0,5. Bộ bắt QĐ-61 giữ đóng băng (bắt nhầm đã biết vẫn tính).
+- **Bước sau nếu B4 còn sót:** huấn luyện theo cặp (DPO/ORPO) với bài sai của chính 14B làm mẫu "không nên" và bản đã để trống làm mẫu "nên".
