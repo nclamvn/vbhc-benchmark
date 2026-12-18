@@ -1280,13 +1280,15 @@ function phanTang() {
   return {ds};
 }
 // QĐ-60 (luật 13 kho dữ liệu: thiếu thì để trống, không điền sẵn): chỗ máy tự thêm → chỗ trống giữ khung, để người soạn điền từ hồ sơ
-function khungTrong(s) {
+function khungTrong(s, ma) {
+  if (ma === 'ten_nguoi_tu_them') return '[Họ và tên]';   // QĐ-61
+  if (ma === 'don_vi_tu_them') return '…';
   if (/^[Nn]gày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}$/.test(s)) return s.replace(/\d+/g, '…');
   if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) return '…/…/…';
   return /^\d[\d.,]*/.test(s) ? s.replace(/^\d[\d.,]*/, '…') : '…';
 }
 const deTrongDuoc = x => x.c.nhom === 'khong_co_trong_dau_vao' && x.tang === 'do' && !x.xong && x.c.doi_tuong && S.src.includes(x.c.doi_tuong);
-function deTrong(ds) { let moi = S.src, n = 0; for (const x of ds) { const t = x.c.doi_tuong; n += moi.split(t).length - 1; moi = moi.split(t).join(khungTrong(t)); S.xu_ly[x.khoa] = 'Đã để trống'; } datSrc(moi); veSoat(); veTo(); return n; }
+function deTrong(ds) { let moi = S.src, n = 0; for (const x of ds) { const t = x.c.doi_tuong; n += moi.split(t).length - 1; moi = moi.split(t).join(khungTrong(t, x.c.ma)); S.xu_ly[x.khoa] = 'Đã để trống'; } datSrc(moi); veSoat(); veTo(); return n; }
 function demPhaiSua() { return phanTang().ds.filter(x => x.tang === 'do' && !x.xong).length; }
 // chỗ trống: "[…]", "…", "..." trong chuỗi nguồn
 function choTrong() {   // QĐ-58: chú thích dòng hình `![…](hinh:mã)` không phải chỗ trống
@@ -1330,12 +1332,12 @@ function veSoat() {
     const coThay = c.thay && S.src.includes(c.thay.tu);
     return `<div class="the ${x.tang}" data-khoa="${x.khoa}" data-toi="${ESC(c.doi_tuong && !/^\[|^…/.test(c.doi_tuong) ? String(c.doi_tuong).split(/,\s*/)[0] : '')}" tabindex="0"><div class="h"><span class="so-co">${x.so}</span><span class="loai">${ESC(x.tang === 'tt' ? 'Thể thức' : (NHOM_TEN[c.nhom] || 'Cần xem'))}</span></div>`
       + `<b${x.tang !== 'tt' && c.doi_tuong && !/^\[|^…/.test(c.doi_tuong) ? ' class="trich"' : ''}>${ESC(ten)}</b><p>${ESC(ly)}</p>${c.goi_y ? `<p class="goi">${ESC(c.goi_y)}</p>` : ''}${x.tang === 'tt' && c.can_cu ? `<p class="goi">${ESC(c.can_cu)}</p>` : ''}`
-      + `<div class="viec">${deTrongDuoc(x) ? `<button class="nut chinh" data-de-trong="${x.khoa}" title="Thay bằng ${ESC(khungTrong(String(c.doi_tuong)))} để điền từ hồ sơ">Để trống</button>` : ''}${coThay ? `<button class="nut chinh" data-xem-thay="${x.khoa}">Thay bằng ${ESC(c.thay.bang)}</button>` : ''}<button class="nut" data-da-sua="${x.khoa}">Đã sửa</button>${x.tang !== 'tt' ? `<button class="lk" data-khong-loi="${x.khoa}">Không phải lỗi</button>` : ''}</div></div>`;
+      + `<div class="viec">${deTrongDuoc(x) ? `<button class="nut chinh" data-de-trong="${x.khoa}" title="Thay bằng ${ESC(khungTrong(String(c.doi_tuong), c.ma))} để điền từ hồ sơ">Để trống</button>` : ''}${coThay ? `<button class="nut chinh" data-xem-thay="${x.khoa}">Thay bằng ${ESC(c.thay.bang)}</button>` : ''}<button class="nut" data-da-sua="${x.khoa}">Đã sửa</button>${x.tang !== 'tt' ? `<button class="lk" data-khong-loi="${x.khoa}">Không phải lỗi</button>` : ''}</div></div>`;
   };
   const nhom = (ten, lop, ds2, mo, rong) => `<details class="nhom" ${mo ? 'open' : ''}><summary><span class="dau-tang ${lop}"></span>${ten}<span class="so">${ds2.length}</span></summary><div class="ds">${ds2.length ? ds2.join('') : rong}</div></details>`;
   const D = ds.filter(x => x.tang === 'do'), H = ds.filter(x => x.tang === 'ho'), T = ds.filter(x => x.tang === 'tt');
   const DT = D.filter(deTrongDuoc);
-  h += nhom('Phải sửa', 'do', (DT.length ? [`<div class="hang-nut de-trong-het"><button class="nut" data-de-trong-het title="Thay mọi ngày tháng, số liệu máy tự thêm bằng chỗ trống để điền từ hồ sơ">Để trống tất cả chỗ máy tự thêm (${DT.length})</button></div>`] : []).concat(D.map(the)), true, `<div class="het-co">Không còn chỗ phải sửa. Máy chưa kiểm: nội dung việc, nơi nhận, người ký.</div>`);
+  h += nhom('Phải sửa', 'do', (DT.length ? [`<div class="hang-nut de-trong-het"><button class="nut" data-de-trong-het title="Thay mọi ngày tháng, số liệu, họ tên, tên cơ quan máy tự thêm bằng chỗ trống để điền từ hồ sơ">Để trống tất cả chỗ máy tự thêm (${DT.length})</button></div>`] : []).concat(D.map(the)), true, `<div class="het-co">Không còn chỗ phải sửa. Máy chưa kiểm: nội dung việc, nơi nhận, người ký.</div>`);
   h += nhom('Điền chỗ trống', 'trong', ct.slice(0, 40).map((x, j) => `<div class="o-dien"><div class="ngu">…${ESC(x.truoc.slice(-40))}<mark>${ESC(x.chu)}</mark>${ESC(x.sau)}…</div><div class="hang-dien"><input data-dien="${j}" aria-label="Điền vào chỗ trống ${j + 1}" placeholder="Điền vào đây"><button class="nut" data-dien-nut="${j}">Điền</button><button class="nut nhe" data-toi-tu="${x.tu}">Xem</button></div></div>`), true, `<div class="het-co">Không còn chỗ trống.</div>`);
   h += nhom('Nên xem lại', 'ho', H.map(the), false, `<div class="het-co">Không có.</div>`);
   h += nhom('Thể thức', 'tt', T.map(the), false, `<div class="het-co">Không có cờ thể thức theo 15 luật máy kiểm. Các phần khác của thể thức người vẫn soát.</div>`);
@@ -1354,7 +1356,7 @@ $('soat_than').addEventListener('click', async e => {
   const t = e.target;
   const ds = t.closest('[data-da-sua]'), kl = t.closest('[data-khong-loi]'), xt = t.closest('[data-xem-thay]'), bx = t.closest('[data-bo-xong]'), dn = t.closest('[data-dien-nut]'), tt = t.closest('[data-toi-tu]'), cc = t.closest('[data-chep-cc]');
   if (ds) { S.xu_ly[ds.dataset.daSua] = 'Đã sửa'; veSoat(); veTo(); return; }
-  if (t.closest('[data-de-trong]')) { const x = phanTang().ds.find(y => y.khoa === t.closest('[data-de-trong]').dataset.deTrong); if (x && deTrongDuoc(x)) { deTrong([x]); toiChuoi(khungTrong(x.c.doi_tuong)); } return; }
+  if (t.closest('[data-de-trong]')) { const x = phanTang().ds.find(y => y.khoa === t.closest('[data-de-trong]').dataset.deTrong); if (x && deTrongDuoc(x)) { deTrong([x]); toiChuoi(khungTrong(x.c.doi_tuong, x.c.ma)); } return; }
   if (t.closest('[data-de-trong-het]')) { deTrong(phanTang().ds.filter(deTrongDuoc)); return; }
   if (kl) { const x = phanTang().ds.find(y => y.khoa === kl.dataset.khongLoi); S.xu_ly[x.khoa] = 'Không phải lỗi'; try { await goi('/api/phan_hoi', {id: S.id, loai: 'bao_nham', nhom: x.c.nhom, ma: x.c.ma}); } catch (z) {} veSoat(); veTo(); return; }
   if (bx) { delete S.xu_ly[bx.dataset.boXong]; veSoat(); veTo(); return; }
