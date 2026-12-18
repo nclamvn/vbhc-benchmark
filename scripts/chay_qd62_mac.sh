@@ -107,6 +107,17 @@ case "$DEM" in
     huan_luyen B2_14b_l13 "$Q14" "" && sinh B2_14b_l13 "$Q14" ;;
   3)
     huan_luyen B3_8b_l13_goc "$Q8" "" && sinh B3_8b_l13_goc "$Q8" ;;
-  *) echo "Dùng: bash -s 1 | 2 | 3"; exit 1 ;;
+  1b)
+    # QĐ-62 ghi chú 18/12 19:10: chỉ dùng khi bộ chọn theo val loss của đêm 1 lấy vòng 1 (= chính v6). Khi đó B1 cố định là
+    # checkpoint vòng 800 (hết lịch cosine, đúng "800 vòng như v6"), quyết định trước khi có bất kỳ số đo nào trên bộ đề; cổng giữ nguyên.
+    until grep -q "=== QĐ-62 đêm 1 XONG" "$KQ/nhat_ky.txt" 2>/dev/null; do
+      grep -q "LỖI" <(tail -n 3 "$KQ/nhat_ky.txt") && { echo "đêm 1 báo lỗi, dừng 1b"; exit 1; }
+      echo "chờ đêm 1 xong… $(date '+%T')"; sleep 600; done
+    CV=$(python3 -c "import json;print(json.load(open('$KQ/chon_B1_8b_l13.json'))['chon_vong'])")
+    [ "$CV" = "1" ] || { echo "=== bộ chọn đêm 1 lấy vòng $CV (không phải v6): không cần 1b"; exit 0; }
+    T="B1v800_8b_l13"; mkdir -p "$KQ/tot_nhat_$T"
+    cp "$KQ/ad_B1_8b_l13/0000800_adapters.safetensors" "$KQ/tot_nhat_$T/adapters.safetensors" && cp "$KQ/ad_B1_8b_l13/adapter_config.json" "$KQ/tot_nhat_$T/" || { echo "LỖI: thiếu checkpoint vòng 800"; exit 1; }
+    echo "=== $T: checkpoint vòng 800 của B1"; sinh "$T" "$Q8" ;;
+  *) echo "Dùng: bash -s 1 | 1b | 2 | 3"; exit 1 ;;
 esac
 echo "=== QĐ-62 đêm $DEM XONG $(date '+%F %T'). Báo Claude: \"qd62 đêm $DEM xong\"."
