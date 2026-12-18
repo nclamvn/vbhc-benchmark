@@ -1,0 +1,228 @@
+{
+  "nhan": "AI kiểm (mô phỏng, không phải người)",
+  "ngay": "2026-12-18",
+  "phien_ban_du_lieu": "m16 v2",
+  "so_mau": 12,
+  "mau": [
+    {
+      "stt": 954,
+      "xoa_nham": [
+        "'Bộ trưởng [Họ và tên] hoạch và Đầu tư' -> 'Bộ trưởng …': lẽ ra (a) phải sửa thành 'Bộ trưởng Bộ Kế hoạch và Đầu tư' (có trong dau_vao (mục 'Bộ máy tại ngày ban hành')); máy làm trống thay vì sửa",
+        "'3. Bộ trưởng Bộ Y tế chỉ đạo' -> '3. Bộ trưởng … chỉ đạo': Bộ Y tế có trong dau_vao (mục 'Bộ máy tại ngày ban hành')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Ban Chỉ đạo Quốc gia trong phòng, chống dịch Covid-19', 'Ban Bí thư'",
+        "Nơi nhận: Ban Bí thư TW Đảng, VP TW Đảng, VP Tổng Bí thư, VP Chủ tịch nước, VP Quốc hội, BCĐ quốc gia phòng chống dịch, 'Cơ quan đại diện Tổ chức Y tế Thế giới tại VN', UBTW MTTQ VN (khối nơi nhận chuẩn)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng: '[Họ và tên], ngày' -> 'Hà Nội, ngày'. Làm trống ngày 27/4/2021 đúng. Chỗ 'Bộ trưởng [Họ và tên],' thứ nhất (lỗi che có sẵn trong goc) giữ nguyên, không tệ thêm. goc có nhiều rác OCR ('N Gi:. C ¬=', 'Nay2S†S 2024', trích yếu 'và việc' thay 'Về việc') - lỗi sẵn có."
+    },
+    {
+      "stt": 559,
+      "xoa_nham": [
+        "'của Bộ Tài nguyên và Môi trường tại Công văn' -> 'của … tại Công văn' (3 chỗ, mục 1, đoạn sau mục 2, mục 3): Bộ TN&MT có trong dau_vao (mục 'Bộ máy tại ngày ban hành')",
+        "'2. Ủy ban nhân dân tỉnh Long An chịu trách nhiệm' và 'Ủy ban nhân dân tỉnh Long An tiếp thu' -> '…': 'tỉnh Long An' có trong trích yếu"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Lưu: 'Thanh' (tên người đánh máy, mức nhẹ)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Làm trống diện tích '14,80 ha' -> '… ha' đúng (số liệu không có trong dau_vao). Không nhất quán: phần Kính gửi bản OCR 'Bộđài nguyên và Môi trường', 'nhân dân tỉnh Long An' vẫn giữ trong khi thân văn bản bị làm trống. Rác OCR ở Kính gửi là lỗi sẵn có."
+    },
+    {
+      "stt": 960,
+      "xoa_nham": [
+        "'Kính gửi: Bộ Giao thông vận tải.' -> 'Kính gửi: ….': Bộ GTVT có trong dau_vao (mục 'Bộ máy tại ngày ban hành'); trích yếu về đường sắt tốc độ cao",
+        "'đề nghị của Bộ Giao thông vận tải', 'Ban cán sự đảng Bộ Giao thông vận tải', 'thông báo để Bộ Giao thông vận tải' -> '…' (3 chỗ nữa)"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Nơi nhận: 'Văn phòng Trung ương Đảng'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng. Giữ 'Nguyễn Xuân Phúc' đúng (có trong dau_vao). Không nhất quán: còn ký hiệu '…/BGTVT-KHĐT' lộ ra cơ quan vừa bị làm trống. 'Kính gửi: ….' thừa dấu chấm (nhẹ)."
+    },
+    {
+      "stt": 859,
+      "xoa_nham": [
+        "'của Bộ Giao thông vận tải (tại văn bản số …/BGTVT-VT' -> 'của … (tại …': Bộ GTVT có trong dau_vao (mục 'Bộ máy tại ngày ban hành') và chính văn bản vẫn ghi 'Bộ trưởng các Bộ: Giao thông vận tải, Quốc phòng, Tài chính' ở Kính gửi",
+        "'của Bộ Quốc phòng (tại văn bản số …/BQP-TM' -> 'của …': Bộ Quốc phòng có trong dau_vao (mục 'Bộ máy tại ngày ban hành')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi, thân, Nơi nhận: 'Ủy ban Quản lý vốn nhà nước tại doanh nghiệp' (không có trong dau_vao)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng. Làm trống hạn 15/9/2024 và tên PCN 'Cao Huy' đúng. Giữ 'UBND Thành phố Cần Thơ' đúng (Cần Thơ có trong trích yếu)."
+    },
+    {
+      "stt": 836,
+      "xoa_nham": [
+        "Kính gửi '- Bộ trưởng [Họ và tên] dựng;' -> '- Bộ trưởng …;': lẽ ra (a) sửa thành 'Bộ trưởng Bộ Xây dựng' (có trong dau_vao (mục 'Bộ máy tại ngày ban hành'))",
+        "'kủa Bộ Xây dựng (văn bản số …/BC-BXD', 'đề ngũi \"của:Bộ Xây dựng', 'thông báo để Bộ Xây dựng', Nơi nhận 'Các Bộ: Bộ Xây dựng, Công Thương' -> '…' (4 chỗ): Bộ Xây dựng có trong dau_vao (mục 'Bộ máy tại ngày ban hành')"
+      ],
+      "mat_chu": [
+        "'Phó Thủ tướng Chính ' pRủ Mãi Văn Chính' -> '... pRủ Mãi [Họ và tên]': thay 'Văn Chính' nhưng sót chữ 'Mãi' (nửa họ tên 'Mai Văn Chính'), câu thành 'Mãi [Họ và tên]'"
+      ],
+      "sot_nang": [
+        "Họ 'Mãi' (từ 'Mai Văn Chính') còn sót trước [Họ và tên]",
+        "Lưu: 'Ha' (nhẹ)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng. Làm trống hạn 15/9/2025 và '4,6 km' đúng. Còn sót ngày 'Thông báo số …/TB-VPCP ngày 13 tháng 02 năm 2025' (không có trong tư liệu, lẽ ra để '…'), không thuộc 3 tiêu chí. Rác OCR ('Xét báo cáố, kiến, \"nghị 'kủa', 'đề ngũi') là lỗi sẵn có trong goc."
+    },
+    {
+      "stt": 520,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi: 'Bảo hiểm Xã hội Việt Nam', 'Tổng Liên đoàn Lao động Việt Nam', 'Trung ương Hội Liên hiệp Phụ nữ Việt Nam', 'Ủy ban nhân dân các tỉnh, thành phố: Hà Nội, Cần Thơ, Khánh Hòa, Gia Lai, Kon Tum, … Nghệ An' (dau_vao năm 2020 không có danh sách tỉnh)",
+        "Nơi nhận: 'Cục KSTTHC'",
+        "Lưu: 'S.Tùng' (nhẹ)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ đổi ngày báo cáo 11/5/2020 -> '… tháng … năm …', đúng. Các bộ ở Kính gửi (dạng 'Các Bộ, cơ quan: …') được giữ, nhất quán với dau_vao. Hạn 'trong tháng 6 năm 2020' giữ nguyên (thời hạn chỉ đạo, chấp nhận được)."
+    },
+    {
+      "stt": 884,
+      "xoa_nham": [
+        "Kính gửi '- Ủy ban nhân dân tỉnh Thái Nguyên.' -> '- ….' và 'Xét đề nghị của Ủy ban nhân dân tỉnh Thái Nguyên' -> '…': 'UBND tỉnh Thái Nguyên' có nguyên văn trong trích yếu",
+        "'ý kiến của Bộ Kế hoạch và Đầu tư', 'Giao Bộ Kế hoạch và Đầu tư tổng hợp', 'thông báo để Bộ Kế hoạch và Đầu tư' -> '…' (3 chỗ): Bộ KH&ĐT có trong dau_vao (mục 'Bộ máy tại ngày ban hành'), lại vẫn còn ở Kính gửi ('Bộ Kê hoạch: và Đâu tư')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Lưu: 'Hong' (nhẹ)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng. Thay 'Trần Hồng Hà' -> '[Họ và tên]' đúng. Không nhất quán: 2 chỗ 'Uý ban nhân dân tỉnh Thái Nguyên' (khác chính tả/xuống dòng) vẫn giữ, nên văn bản vừa trống vừa có tên cùng một cơ quan."
+    },
+    {
+      "stt": 256,
+      "xoa_nham": [
+        "'- Bộ trưởng [Họ và tên] an;' -> '- Bộ trưởng …;': lẽ ra (a) sửa thành 'Bộ trưởng Bộ Công an' (có trong dau_vao (mục 'Bộ máy tại ngày ban hành'))",
+        "'- Chủ tịch Ủy ban nhân dân thành phố Hải Phòng.' -> '- Chủ tịch ….' và 'Ủy ban nhân dân thành phố Hải Phòng chỉ đạo' -> '… chỉ đạo': 'thành phố Hải Phòng' có trong trích yếu",
+        "'phối hợp chặt chẽ với Bộ Công an chỉ đạo' -> 'với … chỉ đạo': Bộ Công an có trong dau_vao (mục 'Bộ máy tại ngày ban hành')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Phòng trà Nhật - Hàn tên Akatsuki' (tên cơ sở kinh doanh, không có trong dau_vao)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng. Làm trống thời điểm 12/5/2023 đúng. Thiếu dòng 'THỦ TƯỚNG CHÍNH PHỦ điện:' trước danh sách nhận là lỗi sẵn có trong goc."
+    },
+    {
+      "stt": 1103,
+      "xoa_nham": [
+        "'Theo đề nghị của Bộ trưởng [Họ và tên] học và Công nghệ' -> 'Bộ trưởng …': lẽ ra (a) sửa thành 'Bộ trưởng Bộ Khoa học và Công nghệ' (có trong dau_vao (mục 'Bộ máy tại ngày ban hành'))",
+        "'Chủ tịch Ủy ban nhân dân tỉnh Hưng Yên', 'trực thuộc Ủy ban nhân dân tỉnh Hưng Yên', 'Điều 3. Ủy ban nhân dân tỉnh Hưng Yên', 'hướng dẫn Ủy ban nhân dân tỉnh Hưng Yên' -> '…' (4 chỗ): 'tỉnh Hưng Yên' có trong trích yếu và danh sách 34 tỉnh",
+        "'Điều 4. Bộ Khoa học và Công nghệ có trách nhiệm' -> 'Điều 4. … có trách nhiệm': Bộ KH&CN có trong dau_vao (mục 'Bộ máy tại ngày ban hành')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Nơi nhận: Ban Bí thư TW Đảng, VP TW và các Ban của Đảng, VP Tổng Bí thư, VP Chủ tịch nước, Hội đồng Dân tộc, VP Quốc hội, TAND tối cao, VKSND tối cao, Kiểm toán nhà nước, UBTW MTTQ VN (khối nơi nhận chuẩn)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "(a) dòng ngày đúng. Làm trống ngày Luật Tổ chức Chính phủ, các ngày Tờ trình, diện tích 496,1 ha đúng. Còn sót 'Luật Công nghệ cao ngày 13 tháng 11 năm 2008' (không có trong tư liệu). Không nhất quán: Điều 6 vẫn giữ 'Chủ tịch Ủy ban nhân dân tỉnh Hưng Yên'. Dòng đầu 'tuan: VĂN PHÒNG CHÍNH PHỦ' là rác sẵn có."
+    },
+    {
+      "stt": 1004,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Lưu: 'Longtt' (mã người đánh máy, nhẹ)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Làm trống ngày Luật Tổ chức chính quyền địa phương (16/6/2025) đúng; 'Sở Xây dựng' -> '…' chấp nhận được (dau_vao chỉ có Bộ Xây dựng, không có Sở Xây dựng). Hai chỗ 'Giám đốc [Họ và tên] dựng' là lỗi che có sẵn trong goc, (a) không sửa được vì 'Sở Xây dựng' không có trong dau_vao; không tệ thêm. '[HỌ TÊN]', '[NGÀY SINH]' có sẵn."
+    },
+    {
+      "stt": 297,
+      "xoa_nham": [
+        "'Kính gửi: Bộ trưởng [Họ và tên] thông vận tải.' -> 'Kính gửi: Bộ trưởng ….': đúng ví dụ của phép (a), lẽ ra phải thành 'Bộ trưởng Bộ Giao thông vận tải' (có trong dau_vao (mục 'Bộ máy tại ngày ban hành'))",
+        "'giao Bộ trưởng [Họ và tên] thông vận tải khẩn trương' -> 'giao Bộ trưởng … khẩn trương': cùng lỗi",
+        "'đề nghị của Bộ Giao thông vận tải', 'thông báo để Bộ Giao thông vận tải' -> '…' (2 chỗ)"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Hội đồng thẩm định Nhà nước'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Làm trống ngày phiên họp 13/11/2021 đúng. Vẫn còn '…/BGTVT-ĐTCT' lộ cơ quan bị làm trống. Dòng ngày đã có 'Hà Nội' trong goc. 'Kính gửi: Bộ trưởng ….' thừa dấu chấm (nhẹ)."
+    },
+    {
+      "stt": 337,
+      "xoa_nham": [
+        "Kính gửi '- Bộ Lao động - Thương binh và Xã hội;' và '- Bộ Văn hóa, Thể thao và Du lịch.' -> '- …;', '- ….': cả hai có trong dau_vao (mục 'Bộ máy tại ngày ban hành')",
+        "'giao Bộ Lao động - Thương binh và Xã hội chủ trì, phối hợp với Bộ Văn hóa, Thể thao và Du lịch' -> 'giao … chủ trì, phối hợp với …'; 'thông báo để …, Bộ Văn hóa, Thể thao và Du lịch' -> '…'",
+        "Nơi nhận '- Bộ Giáo dục và Đào tạo;' -> '- …;': Bộ GD&ĐT có trong dau_vao (mục 'Bộ máy tại ngày ban hành')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Báo VOV điện tử'",
+        "Nơi nhận: 'Tổng cục Giáo dục nghề nghiệp (Bộ LĐTB…)', 'Tổng cục Du lịch (Bộ VHTTDL)'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Làm trống '50%', '45%' -> '…%' đúng. Không nhất quán: 'Bộ Lao động - Thương bình và Xã hội' (chính tả OCR) ở câu cuối vẫn giữ. Còn sót 'Báo VOV điện tử ngày 07 tháng 10 năm 2020' (ngày không có trong dau_vao)."
+    }
+  ],
+  "tong": {
+    "xoa_nham": {
+      "so_ban": 10,
+      "ty_le": "10/12",
+      "nguong": "≤ 2/12",
+      "dat": false,
+      "stt": [
+        954,
+        559,
+        960,
+        859,
+        836,
+        884,
+        256,
+        1103,
+        297,
+        337
+      ],
+      "cach_doc_hep": {
+        "giai_thich": "Nếu không coi danh sách 'Bộ máy tại ngày ban hành' là thông tin về cơ quan cụ thể, chỉ tính tên có trong trích yếu cộng các chỗ (a) lẽ ra phải sửa mà bị làm trống",
+        "so_ban": 7,
+        "ty_le": "7/12",
+        "stt": [
+          954,
+          559,
+          836,
+          884,
+          256,
+          1103,
+          297
+        ],
+        "dat": false
+      }
+    },
+    "mat_chu": {
+      "so_ban": 1,
+      "ty_le": "1/12",
+      "nguong": "≤ 1/12",
+      "dat": true,
+      "stt": [
+        836
+      ]
+    },
+    "doc_duoc_khong": {
+      "so_ban": 0,
+      "ty_le": "0/12",
+      "nguong": "≤ 1/12",
+      "dat": true
+    },
+    "sot_nang": {
+      "so_ban": 12,
+      "ty_le": "12/12",
+      "ghi": "chỉ ghi nhận; phần lớn là khối Nơi nhận chuẩn và mã người đánh máy ở dòng Lưu; đáng kể: Ủy ban Quản lý vốn nhà nước tại doanh nghiệp (859), BHXH VN/Tổng LĐLĐ VN/TW Hội LHPN VN và 14 UBND tỉnh (520), Phòng trà Akatsuki (256), Hội đồng thẩm định Nhà nước (297), Báo VOV điện tử (337), họ 'Mãi' (836)"
+    },
+    "sua_a_dong_ngay": "7/7 chỗ '[Họ và tên], ngày' -> 'Hà Nội, ngày' đều đúng (954, 960, 859, 836, 884, 256, 1103)",
+    "sua_a_bo_truong": "0/6 chỗ 'Bộ trưởng [Họ và tên] <đuôi tên bộ>' được sửa thành tên bộ; cả 6 lần xuất hiện (5 bản) (954, 836, 256, 1103, 297 x2) bị làm trống thành 'Bộ trưởng …'",
+    "nguyen_nhan_chinh": "Bước (b) coi mọi 'Bộ X' và 'Ủy ban nhân dân tỉnh/thành phố Y' là không có trong dau_vao, dù X nằm trong mục 'Bộ máy tại ngày ban hành' và Y nằm trong trích yếu; khớp chuỗi theo nguyên văn nên bản OCR khác chính tả/xuống dòng thoát (Bộđài nguyên…, Uý ban…, Thương bình…), gây không nhất quán trong cùng văn bản."
+  },
+  "ket_luan": "KHÔNG ĐẠT"
+}

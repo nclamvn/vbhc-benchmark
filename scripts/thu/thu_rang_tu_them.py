@@ -27,6 +27,9 @@ CA = [  # (tên ca, thân bài, chuỗi, phải bắt?)
     ('các sở viết thường', 'Các sở, ban, ngành, địa phương tiếp tục thực hiện.', 'sở, ban, ngành', False),
     ('họ tên không nuốt chữ thường có dấu phía sau', 'Đồng chí Nguyễn Xuân Phúc đã chỉ đạo quyết liệt.', 'Phúc đã', False),
     ('họ cuối dòng không nối sang dòng sau', 'Phối hợp với xã Hương Giang\nKính gửi các đơn vị liên quan.', 'Giang\nKính', False),
+    ('tên cơ quan không nuốt chữ "biết"', 'Văn phòng Chính phủ thông báo để Bộ Giao thông vận tải biết, thực hiện.', 'tải biết', False),
+    ('tên có "Phát triển"', 'Giao Bộ Kế hoạch và Đầu tư, Bộ Nông nghiệp và Phát triển nông thôn hướng dẫn.', 'Bộ Nông nghiệp và Phát triển nông thôn', True),
+    ('tên cơ quan xuống dòng giữa chừng', 'Đề nghị Bộ Nông nghiệp và Phát\ntriển nông thôn hướng dẫn.', 'Bộ Nông nghiệp và Phát\ntriển nông thôn', True),
     ('địa danh trong đầu vào', 'Tình hình kinh tế tỉnh Thái Bình tuần 43 ổn định.', 'Thái Bình', False),
 ]
 loi = []

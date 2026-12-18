@@ -1,0 +1,100 @@
+#!/bin/bash
+# QĐ-62 · dữ liệu "làm trống" (luật 13) + thí nghiệm 8B, 14B trên MacBook M1 Max 32 GB. Ba đêm, mỗi đêm một lệnh:
+#   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_qd62_mac.sh | bash -s 1     (đêm 1, ~6–7 giờ)
+#   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_qd62_mac.sh | bash -s 2     (đêm 2, ~9–11 giờ)
+#   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_qd62_mac.sh | bash -s 3     (đêm 3, ~5–6 giờ)
+# Đêm 1: A0 đo bộ nhớ, tốc độ 14B (do_14b_mac.sh) + B1 8B-L13 (tiếp từ v6) + sinh 194 bài.
+# Đêm 2: B2 14B-L13 (từ gốc) + sinh 194 bài; chỉ chạy khi A0 đạt cổng (đỉnh T1 ≤ 20 GB, không hết bộ nhớ).
+# Đêm 3: B3 8B-L13 từ gốc (đối chứng công bằng với B2) + sinh 194 bài.
+# Chạy lại cùng lệnh sẽ tiếp tục: bước đã xong bỏ qua; sinh bài tiếp từ đề còn thiếu; huấn luyện bị ngắt thì chạy lại từ đầu nhánh đó.
+# Cắm sạc, mở nắp, tắt ứng dụng nặng. Không đụng mô hình v6 đang dùng; mọi kết quả ở ~/Documents/vbhc-ketqua/qd62/.
+# Xong mỗi đêm, báo Claude: "qd62 đêm <n> xong" (Claude đọc kết quả qua thư mục Documents, anh không cần gửi tệp).
+set -u
+DEM="${1:-1}"
+GOC="$HOME/Documents/vbhc-benchmark"; R="$HOME/Documents/vbhc-ketqua"; KQ="$R/qd62"; mkdir -p "$KQ"
+exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
+echo "=== QĐ-62 đêm $DEM bắt đầu $(date '+%F %T')"
+cd "$GOC" || { echo "LỖI: không thấy $GOC"; exit 1; }
+git pull -q --ff-only || { echo "LỖI: git pull không được (có tệp sửa dở trong repo?). Chạy: cd $GOC && git status"; exit 1; }
+source .venv/bin/activate || { echo "LỖI: thiếu .venv"; exit 1; }
+python3 -c "import mlx.core as mx, importlib.metadata as m; print('mlx', mx.__version__, '| mlx-lm', m.version('mlx-lm'))"
+DF=$(df -g "$HOME" | awk 'NR==2{print $4}'); echo "ổ đĩa còn trống: ${DF} GB"
+[ "$DF" -ge 12 ] || { echo "LỖI: ổ đĩa còn dưới 12 GB, dọn bớt rồi chạy lại"; exit 1; }
+
+# dữ liệu m16 (tất định; mã băm phải trùng bản dựng trên máy chứa)
+python3 scripts/m16_du_lieu_l13.py --rang > /dev/null || { echo "LỖI: răng dữ liệu m16 không cắn"; exit 1; }
+python3 scripts/m16_du_lieu_l13.py > "$KQ/thong_ke_m16.json" || { echo "LỖI: dựng m16"; exit 1; }
+H=$(shasum -a 256 m16/train.jsonl | cut -c1-16); echo "m16/train.jsonl: $H"
+[ "$H" = "fd6802f82613ae08" ] || { echo "LỖI: dữ liệu m16 khác bản đã kiểm (fd6802f82613ae08)"; exit 1; }
+
+V6="$GOC/mo_hinh/vbhc_v1_8b"; ( cd "$V6" && shasum -a 256 -c SHA256SUMS > /dev/null ) || { echo "LỖI: bộ tinh chỉnh v6 không khớp mã băm"; exit 1; }
+Q8="mlx-community/Qwen3-8B-4bit"; Q14="mlx-community/Qwen3-14B-4bit"
+P="--nhiem-vu T1 --phat-lap 1.1 --cua-so-lap 64 --chan-lap-khoi --tra-cuu"
+
+huan_luyen () {  # $1 tên nhánh, $2 mô hình, $3 adapter tiếp từ (rỗng = từ gốc)
+  local TEN=$1 MH=$2 TU=$3 AD="$KQ/ad_$1"
+  if grep -q "=== $TEN HUẤN LUYỆN XONG" "$KQ/nhat_ky.txt"; then echo "--- $TEN đã huấn luyện xong, bỏ qua"; else
+    echo "=== $TEN HUẤN LUYỆN BẮT ĐẦU $(date '+%T') ($MH${TU:+, tiếp từ $TU})"
+    caffeinate -ims mlx_lm.lora --model "$MH" --train --data m16 -c m7b/qlora_qwen3_v6.yaml ${TU:+--resume-adapter-file "$TU/adapters.safetensors"} \
+      --iters 800 --batch-size 1 --num-layers 16 --max-seq-length 3072 --grad-checkpoint --mask-prompt \
+      --steps-per-report 50 --steps-per-eval 200 --val-batches 60 --save-every 200 --adapter-path "$AD" \
+    || { echo "LỖI khi huấn luyện $TEN (xem nhật ký: hết bộ nhớ?)"; return 1; }
+    echo "=== $TEN HUẤN LUYỆN XONG $(date '+%T')"
+  fi
+  python3 - "$KQ" "$TEN" "$TU" <<'PY'
+import re, sys, shutil, os, json, math
+kq, ten, tu = sys.argv[1:4]; ad = f'{kq}/ad_{ten}'
+log = re.sub(r'\x1b\[[0-9;]*m', '', open(f'{kq}/nhat_ky.txt', encoding='utf-8', errors='ignore').read().replace('\r', '\n'))
+log = log[log.rindex(f'=== {ten} HUẤN LUYỆN BẮT ĐẦU'):log.index(f'=== {ten} HUẤN LUYỆN XONG', log.rindex(f'=== {ten} HUẤN LUYỆN BẮT ĐẦU'))]
+v = {int(i): float(x) for i, x in re.findall(r'^\s*(?:Iter\s+)?(\d+)[:\s]+[Vv]al\s+loss\s+([\d.]+|nan)', log, re.M)}
+v.update({int(i): float(x) for i, x in re.findall(r'^\s*(\d+)\s+val\s+([\d.]+|nan)', log, re.M)})
+tep = {i: (f'{tu}/adapters.safetensors' if i == 1 and tu else f'{ad}/{i:07d}_adapters.safetensors') for i in v}
+co = {i: x for i, x in v.items() if not math.isnan(x) and os.path.exists(tep[i])}
+if not co: sys.exit('LỖI: không có checkpoint hữu hạn')
+best = min(co, key=co.get); os.makedirs(f'{kq}/tot_nhat_{ten}', exist_ok=True)
+shutil.copy(tep[best], f'{kq}/tot_nhat_{ten}/adapters.safetensors'); shutil.copy(f'{ad}/adapter_config.json', f'{kq}/tot_nhat_{ten}/adapter_config.json')
+tps = [float(m.group(1)) for m in re.finditer(r'^\s*\d+\s+[\d.]+\s*[▲▼]?\s+([\d.]+)\s+[\d.]+k?\s*$', log, re.M)] or [float(x) for x in re.findall(r'Tokens/sec\s+([\d.]+)', log)]; pk = re.findall(r'Peak mem\s+([\d.]+)\s*GB', log)
+json.dump({'val_loss': v, 'chon_vong': best, 'tok_s_tb': round(sum(tps) / len(tps), 1) if tps else None, 'dinh_GB': max(map(float, pk)) if pk else None},
+          open(f'{kq}/chon_{ten}.json', 'w'), indent=1)
+print(f'{ten}: val loss {v} → chọn vòng {best}; tốc độ TB {round(sum(tps)/len(tps),1) if tps else "?"} tok/s; đỉnh {max(map(float, pk)) if pk else "?"} GB')
+PY
+}
+sinh () {  # $1 tên nhánh, $2 mô hình
+  local TEN=$1 MH=$2 AD="$KQ/tot_nhat_$1"
+  [ -f "$AD/adapters.safetensors" ] || { echo "LỖI: thiếu $AD"; return 1; }
+  for B in m3:m3/test_de.jsonl:41 m12:m12/de.jsonl:153; do
+    IFS=: read -r BO DE N <<< "$B"; RA="$KQ/p20_${TEN}_${BO}.jsonl"
+    if [ -s "$RA" ] && [ "$(wc -l < "$RA")" -ge "$N" ]; then echo "--- $TEN $BO đã sinh đủ $N bài"; continue; fi
+    echo "--- $TEN sinh bài $BO ($N đề) $(date '+%T')"
+    caffeinate -ims env -u MLX_MAX_OPS_PER_BUFFER -u MLX_MAX_MB_PER_BUFFER VBHC_SOT_BAN=v1.1 VBHC_TRA_CUU=m11 \
+      python3 scripts/chay_mlx.py --model "$MH" --adapter "$AD" --de "$DE" --ra "$RA" $P || { echo "LỖI khi sinh $TEN $BO"; return 1; }
+  done
+  echo "=== $TEN SINH BÀI XONG $(date '+%T')"
+}
+cong_14b () {  # cổng A0: T1 (14B, cấu hình v6) đỉnh ≤ 20 GB, không hết bộ nhớ, mã thoát 0
+  python3 - "$R/do_14b/tong.txt" <<'PY'
+import re, sys
+try: d = open(sys.argv[1]).read()
+except OSError: sys.exit('A0 chưa chạy')
+m = re.search(r'^KQ T1_14b_v6 (.*)$', d, re.M)
+if not m: sys.exit('A0 chưa có kết quả T1')
+g = lambda k: (re.search(k + r'=(\S+)', m.group(1)) or [None, None])[1]
+ok = g('ma_thoat') == '0' and g('het_bo_nho') == 'False' and g('dinh_GB') not in (None, '?') and float(g('dinh_GB')) <= 20
+print('cổng A0 (14B cấu hình v6):', 'ĐẠT' if ok else 'KHÔNG ĐẠT', m.group(1)); sys.exit(0 if ok else 3)
+PY
+}
+
+case "$DEM" in
+  1)
+    echo "--- A0: đo bộ nhớ, tốc độ 14B (~1 giờ)"
+    grep -q "^KQ T2_14b_40l " "$R/do_14b/tong.txt" 2>/dev/null || bash "$R/do_14b/do_14b_mac.sh"
+    cong_14b || echo "(A0 không đạt: đêm 2 sẽ bỏ nhánh 14B)"
+    huan_luyen B1_8b_l13 "$Q8" "$V6" && sinh B1_8b_l13 "$Q8" ;;
+  2)
+    cong_14b || { echo "=== Bỏ nhánh 14B vì A0 không đạt cổng. Báo Claude để chọn cấu hình nhỏ hơn."; exit 3; }
+    huan_luyen B2_14b_l13 "$Q14" "" && sinh B2_14b_l13 "$Q14" ;;
+  3)
+    huan_luyen B3_8b_l13_goc "$Q8" "" && sinh B3_8b_l13_goc "$Q8" ;;
+  *) echo "Dùng: bash -s 1 | 2 | 3"; exit 1 ;;
+esac
+echo "=== QĐ-62 đêm $DEM XONG $(date '+%F %T'). Báo Claude: \"qd62 đêm $DEM xong\"."

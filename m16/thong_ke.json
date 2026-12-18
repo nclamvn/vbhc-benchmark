@@ -1,0 +1,30 @@
+{
+ "nguon": "m7b (tập v6)",
+ "quy_tac": "QĐ-62, bộ bắt QĐ-61",
+ "train": {
+  "bai_T1": 737,
+  "bai_T1_co_lam_trong": 593,
+  "cho_thay_theo_loai": {
+   "sua_loi_v6": 660,
+   "don_vi": 216,
+   "ngay": 722,
+   "bo_bai_hong": 66,
+   "so_lieu": 100,
+   "ten_nguoi": 382
+  },
+  "bai_bo_cat_rong_con_co_ten_nguoi_hoac_don_vi_ngoai_tu_dien": 294
+ },
+ "valid": {
+  "bai_T1": 34,
+  "bai_T1_co_lam_trong": 28,
+  "cho_thay_theo_loai": {
+   "sua_loi_v6": 31,
+   "ngay": 33,
+   "ten_nguoi": 18,
+   "so_lieu": 2,
+   "don_vi": 24,
+   "bo_bai_hong": 3
+  },
+  "bai_bo_cat_rong_con_co_ten_nguoi_hoac_don_vi_ngoai_tu_dien": 13
+ }
+}

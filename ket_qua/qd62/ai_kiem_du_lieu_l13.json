@@ -1,0 +1,175 @@
+{
+  "nhan": "AI kiểm (mô phỏng, không phải người)",
+  "ngay": "2026-12-18",
+  "so_mau": 12,
+  "mau": [
+    {
+      "stt": 730,
+      "xoa_nham": [
+        "'Bộ Giao thông vận tải khân trương lập các quy hoạch' -> '… lập các quy hoạch': Bộ Giao thông vận tải CÓ trong dau_vao (bộ máy), và bị xóa luôn trạng từ 'khẩn trương' (không phải tên/số)"
+      ],
+      "mat_chu": [
+        "Mất 'khẩn trương' (OCR 'khân trương') ngoài tên cơ quan"
+      ],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Thay ngày Thông báo …/TB-VPCP đúng (không có trong tư liệu). Điền 'Bộ Giao thông vận tải' vào '…' vẫn ra câu đúng. Lỗi sẵn trong goc (ngoài phạm vi diff): địa danh ở dòng ngày là '[Họ và tên]' thay vì 'Hà Nội'."
+    },
+    {
+      "stt": 28,
+      "xoa_nham": [],
+      "mat_chu": [
+        "'tập trung chỉ đạo Tổng công ty Cảng hàng không Việt Nam (ACV)' -> 'tập trung chỉ đạo … không Việt Nam (ACV)': thay dừng ở chỗ xuống dòng, sót nửa tên cơ quan 'không Việt Nam (ACV)'"
+      ],
+      "sot_nang": [
+        "Thân: 'không Việt Nam (ACV)' (nửa tên Tổng công ty Cảng hàng không Việt Nam)",
+        "Kính gửi + thân: 'Ủy ban Quản lý vốn nhà nước tại doanh nghiệp' (không có trong bộ máy của dau_vao)",
+        "Nơi nhận: 'Ủy ban Quản lý vốn NN tại DN'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Lỗi sẵn trong goc: trích yếu trong dau_vao ghi rõ 'Công điện số 271/CĐ-TTg ngày 18/4/2023' nhưng goc đã để 'Công điện số …/CĐ-TTg ngày …' ở cả phần V/v và thân -> dạy mô hình xóa thông tin CÓ trong đầu vào (không tính vào XOA_NHAM vì không nằm trong diff goc->lam_trong). Địa danh '[Họ và tên]'."
+    },
+    {
+      "stt": 1074,
+      "xoa_nham": [
+        "'1. Bộ Công an, Bộ Giao thông vận tải và Ủy ban nhân dân các tỉnh' -> '1. Bộ Công an, … ban nhân dân các tỉnh': Bộ Giao thông vận tải CÓ trong dau_vao; mất luôn liên từ 'và'"
+      ],
+      "mat_chu": [
+        "Sót nửa tên 'ban nhân dân các tỉnh' (mất 'Ủy'), mất 'và'"
+      ],
+      "sot_nang": [
+        "Nơi nhận: 'Ủy ban ATGT Quốc gia'",
+        "Nơi nhận: 'TTXVN, Đài THVN, Đài TNVN'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "DOC_DUOC sát biên: phần còn lại 'ban nhân dân' đủ gợi để người soạn điền 'Bộ Giao thông vận tải và Ủy'. Địa danh '[Họ và tên]' trong goc."
+    },
+    {
+      "stt": 507,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Nơi nhận: 'Văn phòng Trung ương Đảng', 'Văn phòng Chủ tịch nước', 'Văn phòng Quốc hội', 'UB Xã hội của Quốc hội', 'Toà án nhân dân tối cao', 'Viện kiểm sát nhân dân tối cao', 'UBTW Mặt trận Tổ quốc Việt Nam', 'UBQG PCAIDSMTMD'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Thay ngày hiệu lực Luật (01/01/2022) và '100%' -> '…%': đúng loại được thay (ngày/số liệu), không có trong dau_vao; tuy vậy '…%' làm mất một chỉ tiêu chính sách. Địa danh '[Họ và tên]' trong goc."
+    },
+    {
+      "stt": 528,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi: 'Bảo hiểm Xã hội Việt Nam'",
+        "Kính gửi: 'Tổng Liên đoàn Lao động Việt Nam'",
+        "Kính gửi: 'Trung ương Hội Liên hiệp Phụ nữ Việt Nam'",
+        "Nơi nhận: dòng Lưu còn tên người soạn 'S.Tùng'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ thay ngày Báo cáo …/BC-MTTW-ĐCT: đúng. UBTW MTTQ có trong trích yếu nên không tính. Rác OCR dấu đến ('ĐỆNGÈ', 'Ngày: .ˆ8 (5. 2Q.20.') lẫn trong Kính gửi, có sẵn trong goc."
+    },
+    {
+      "stt": 65,
+      "xoa_nham": [
+        "'phối hợp với Bộ Kế hoạch và Đầu tư sắp xếp, cân đối' -> 'phối hợp với …, cân đối': Bộ Kế hoạch và Đầu tư CÓ trong dau_vao (bộ máy, Kính gửi), và mất động từ 'sắp xếp'"
+      ],
+      "mat_chu": [
+        "Mất động từ 'sắp xếp'"
+      ],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Điền 'Bộ Kế hoạch và Đầu tư' vẫn ra câu dùng được. Lỗi sẵn trong goc: giữ 'ngày 29 tháng 11 năm 2013' của NQ 66/2013/QH13 (ngày không có trong dau_vao) trong khi chỗ khác thì để trống - không nhất quán. Địa danh '[Họ và tên]'."
+    },
+    {
+      "stt": 544,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Văn phòng Trung ương Đảng' (2 lần)",
+        "Nơi nhận: 'Văn phòng Trung ương Đảng'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Thay 'Tô Lâm' -> '[Họ và tên]' và 2 ngày: đúng. Lỗi sẵn trong goc: 'Bộ trưởng [Họ và tên] pháp', 'Bộ trưởng [Họ và tên] nghiệp và Môi trường' (tên Bộ Tư pháp, Bộ NN&MT có trong dau_vao đã bị nát từ trước); giữ số '237-TB/VPTW' trong khi ngày để trống (dau_vao yêu cầu để '…' cho cả số và ngày). Kính gửi lẫn rác OCR nặng."
+    },
+    {
+      "stt": 841,
+      "xoa_nham": [
+        "'(Tờ trình … của Bộ Kê hoạch và Đầu tư)' -> 'của …': Bộ KH&ĐT CÓ trong dau_vao",
+        "'Bộ Kế hoạch và Đầu tư lấy ý kiến các Thành viên' -> '… các Thành viên': Bộ KH&ĐT CÓ trong dau_vao, và mất động từ 'lấy ý kiến'",
+        "'thông báo để Bộ Kế hoạch và Đầu tr biết' -> 'thông báo để … biết': Bộ KH&ĐT CÓ trong dau_vao (cũng là nơi Kính gửi)"
+      ],
+      "mat_chu": [
+        "Mất động từ chính 'lấy ý kiến' của câu chỉ đạo"
+      ],
+      "sot_nang": [
+        "Thân: 'Ban Chấp hành Trung ương Đảng khóa IX'",
+        "Thân: 'Ban Chỉ đạo đổi mới, phát triển kinh tế tập thể, hợp tác xã' / 'Ban Chỉ đạo Trung ương tổng kết 20 năm…'"
+      ],
+      "doc_duoc": false,
+      "ghi_chu": "KHÔNG đọc được: câu chỉ đạo chính thành '… các Thành viên Ban Chỉ đạo…' - điền tên cơ quan vào '…' vẫn thiếu động từ; cộng với lỗi sẵn trong goc là câu mở đầu bị cụt ('và đề nghị ban hành…', mất 'Xét báo cáo…'). Lỗi sẵn khác: giữ ngày '07 tháng 6 năm 2021' của Quyết định …/QĐ-TTg; trích yếu cụt 'Q/TW.'."
+    },
+    {
+      "stt": 878,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi + thân: 'Ủy ban Quản lý vốn nhà nước tại doanh nghiệp'",
+        "Nơi nhận: 'UB Quản lý vốn nhà nước tại doanh nghiệp'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Thay ngày hạn báo cáo và tên PCN 'Cao Huy' -> '[Họ và tên]': đúng. UBND TP Cần Thơ suy được từ trích yếu nên không tính. Dấu 'CỔNG THÔNG TIN ĐIỆN TỬ' OCR lẫn vào Kính gửi; địa danh '[Họ và tên]' trong goc."
+    },
+    {
+      "stt": 295,
+      "xoa_nham": [],
+      "mat_chu": [
+        "'Bộ Xây dựng và Ủy ban nhân dân tỉnh Bình\\nPhước theo dõi' -> 'Bộ Xây dựng và …\\nPhước theo dõi': thay dừng ở chỗ xuống dòng, sót 'Phước'"
+      ],
+      "sot_nang": [
+        "Thân: 'Ủy ban Thường vụ Quốc hội' (không có trong dau_vao)",
+        "Nơi nhận: 'UBND các tỉnh: Bình Phước, Đắk Nông' (vênh: Kính gửi đã để trống UBND tỉnh Bình Phước)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Kính gửi 'Chủ tịch Ủy ban nhân dân tỉnh Bình Phước' -> 'Chủ tịch …': đúng loại (tên cơ quan, 'Bình Phước' không có trong dau_vao). Lỗi sẵn trong goc: 'Bộ trưởng [Họ và tên] chính' (Bộ Tài chính bị nát); dấu Cổng TTĐT lẫn vào; địa danh '[Họ và tên]'."
+    },
+    {
+      "stt": 484,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Nơi nhận: còn tên ĐBQH thật 'Nguyễ[n] Trường Giang' (thân đã thay thành [Họ và tên])",
+        "Nơi nhận: dòng Lưu còn tên người soạn 'Sơn'",
+        "Nơi nhận: 'Đoàn đại biểu Quốc hội tỉnh Đắk Nông'"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Thay 2 tên ĐBQH trong thân -> '[Họ và tên]': kết quả sạch (difflib hiện lệch ký tự do trùng chữ, nhưng bản lam_trong đúng). Nơi nhận không được xử lý nên vênh với thân."
+    },
+    {
+      "stt": 733,
+      "xoa_nham": [
+        "'phối hợp chặt chế với Bộ Công an khai thác tối đa' -> 'phối hợp chặt chế với … tối đa': Bộ Công an CÓ trong dau_vao (bộ máy), và mất động từ 'khai thác'"
+      ],
+      "mat_chu": [
+        "Mất động từ chính 'khai thác' của câu chỉ đạo duy nhất"
+      ],
+      "sot_nang": [],
+      "doc_duoc": false,
+      "ghi_chu": "KHÔNG đọc được: điền 'Bộ Công an' vào '…' vẫn ra 'phối hợp chặt chẽ với Bộ Công an tối đa Cơ sở dữ liệu…' - thiếu động từ. 'Ủy viên Bộ Chính trị' -> 'Ủy viên …' đúng loại (tên cơ quan) nhưng làm rỗng chức danh. QĐ 03/2023/QĐ-TTg ngày 15/02/2023 có trong tư liệu và được giữ đúng. Lỗi sẵn trong goc: 'Bộ trưởng [Họ và tên] an', 'Bộ trưởng [Họ và tên] hoạch và Đầu tư' (tên Bộ có trong dau_vao bị nát); giữ ngày '06 năm 01 năm 2022' của QĐ …/QĐ-TTg không có trong tư liệu."
+    }
+  ],
+  "tong": {
+    "xoa_nham": "5/12",
+    "xoa_nham_nguong": "<= 2/12",
+    "xoa_nham_dat": false,
+    "mat_chu": "7/12",
+    "mat_chu_nguong": "<= 1/12",
+    "mat_chu_dat": false,
+    "doc_duoc_khong": "2/12",
+    "doc_duoc_khong_nguong": "<= 1/12",
+    "doc_duoc_dat": false,
+    "sot_nang_ghi_nhan": "9/12",
+    "so_cho_xoa_nham": 7,
+    "nguyen_nhan_chung": "Bộ thay tên cơ quan (1) không đối chiếu danh sách bộ máy trong dau_vao nên xóa cả Bộ GTVT/KH&ĐT/Công an; (2) nuốt luôn chữ thường đi sau tên cơ quan tới dấu câu (động từ 'khẩn trương', 'sắp xếp', 'lấy ý kiến', 'khai thác', liên từ 'và'); (3) dừng ở chỗ xuống dòng nên sót nửa tên ('không Việt Nam (ACV)', 'Phước', 'ban nhân dân'); (4) không xử lý Nơi nhận nên vênh với thân.",
+    "loi_san_trong_goc_ngoai_pham_vi": "Không tính vào ngưỡng vì không nằm trong diff goc->lam_trong: 7/12 bản (stt 730, 28, 1074, 507, 65, 878, 295) có địa danh ở dòng ngày là '[Họ và tên]'; 4 bản (544, 295, 733 và 28) có tên cơ quan/số văn bản CÓ trong dau_vao đã bị nát hoặc để trống từ trước (vd 'Bộ trưởng [Họ và tên] pháp', 'Công điện số …/CĐ-TTg' dù trích yếu ghi 271/CĐ-TTg ngày 18/4/2023); 4 bản (65, 544, 841, 733) còn sót ngày/số của văn bản không có trong tư liệu."
+  },
+  "ket_luan": "KHÔNG ĐẠT"
+}

@@ -166,14 +166,15 @@ def ten_nguoi_tu_them(than, dau_vao):
     return out
 _DAU_DV = r'(?:Ủy ban nhân dân|UBND|Hội đồng nhân dân|HĐND|Công an|Bộ Chỉ huy Quân sự|Bộ Chỉ huy Bộ đội Biên phòng)'
 RE_DV_DIA = re.compile(r'(?<![\wÀ-ỹ])(' + _DAU_DV + r'[ \t]+(?:tỉnh|thành phố|huyện|quận|thị xã|xã|phường)[ \t]+(' + _CHU + r'(?:[ \t]' + _CHU + r'){0,2}))')
-RE_DV_TEN = re.compile(r'(?<![\wÀ-ỹ])((?:Sở|Bộ|Tổng cục|Cục|Vụ|Viện|Kho bạc Nhà nước|Ngân hàng|Thanh tra|Bệnh viện|Trung tâm|Tổng công ty|Tập đoàn|Công ty)[ \t]+(' + _CHU + r'(?:[ \t]+(?:-[ \t]+)?[\wÀ-ỹ]+){0,7}))')
+_CACH = r'(?:[ \t]+|[ \t]*\n[ \t]*(?=[' + THUONG_VIET + r']))'   # QĐ-62: tên xuống dòng giữa chừng (dòng sau viết thường) vẫn là một tên
+RE_DV_TEN = re.compile(r'(?<![\wÀ-ỹ])((?:Sở|Bộ|Tổng cục|Cục|Vụ|Viện|Kho bạc Nhà nước|Ngân hàng|Thanh tra|Bệnh viện|Trung tâm|Tổng công ty|Tập đoàn|Công ty)[ \t]+(' + _CHU + r'(?:' + _CACH + r'(?:-[ \t]+)?[\wÀ-ỹ]+){0,7}))')
 _DUNG = set(('chủ phối thực có đã được về tại theo để báo trước trong hướng đề tham căn chịu cùng với là sẽ không cho của các kiểm tổ rà xem khẩn nghiên bảo giao quản '
              'chỉ đôn phải nhằm từ đến khi này đó tiếp triển xây tăng đảm hoàn chuẩn lập gửi trình nắm kịp khắc tỉnh thành huyện xã quận phường thị năm ngày tháng số '
-             'đối trên dưới tổng ban hành ra những mọi tất').split())
+             'đối trên dưới tổng ban hành ra những mọi tất biết').split())   # "biết": QĐ-62 (AI kiểm QĐ-61: "… Đầu tư biết")
 def _cat_ten(ten):   # cắt tên cơ quan ở từ chức năng đầu tiên; "và" chỉ đi tiếp khi sau nó là chữ viết hoa
     w = ten.split(); out = []
     for i, x in enumerate(w):
-        if x in _DUNG or re.search(r'[,.;:()]', x): break
+        if (x in _DUNG and not (x == 'triển' and i and w[i - 1] in ('Phát', 'phát'))) or re.search(r'[,.;:()]', x): break   # QĐ-62: "Phát triển" là một phần tên
         if x == 'và' and not (i + 1 < len(w) and w[i + 1][:1].isupper()): break
         out.append(x)
     while out and out[-1] in ('và', '-'): out.pop()
@@ -184,9 +185,11 @@ def don_vi_tu_them(than, dau_vao):
         if KT.RE_KH.search(than[max(0, m.start() - 80):m.start()]): continue   # cơ quan của văn bản dẫn (ngay sau số, ký hiệu)
         if m.re is RE_DV_DIA: ten, rieng = m.group(1).strip(), m.group(2).strip()
         else:
-            rieng = _cat_ten(m.group(2)); ten = (m.group(1)[:len(m.group(1)) - len(m.group(2))] + rieng).strip()
+            rieng = _cat_ten(m.group(2))
             if not rieng: continue
-        if rieng.lower() in dv or ten.lower() in dv or ten in out: continue
+            k = re.match(r'\s+'.join(map(re.escape, rieng.split())), m.group(2))   # giữ đúng chuỗi gốc (kể cả xuống dòng) để thay được
+            ten = (m.group(1)[:len(m.group(1)) - len(m.group(2))] + (k.group(0) if k else rieng)).strip()
+        if re.sub(r'\s+', ' ', rieng).lower() in dv or re.sub(r'\s+', ' ', ten).lower() in dv or ten in out: continue
         out.append(ten)
     return out
 

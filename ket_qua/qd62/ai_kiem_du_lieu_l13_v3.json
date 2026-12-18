@@ -1,0 +1,159 @@
+{
+  "nhan": "AI kiểm (mô phỏng, không phải người)",
+  "ngay": "2026-12-18",
+  "phien_ban_du_lieu": "m16 v3",
+  "so_mau": 12,
+  "mau": [
+    {
+      "stt": 1084,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Nơi nhận còn 'điển Sỹ Hiệp' (phần tên người ký do OCR lẫn vào khối Nơi nhận), không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ đổi ngày (18/12/2023 của văn bản BKHĐT; 27/9/2019 của NQ 52-NQ/TW), đều không có trong dau_vao: đúng. Số '52-NQ/TW' vẫn giữ dù không có trong tư liệu (chỉ làm trống ngày, không làm trống số) — ghi nhận. 'Bộ Chính trị' (cơ quan trung ương đảng) không có trong dau_vao — không xếp SOT_NANG, chỉ ghi nhận. Rác OCR 'tốc tr TIN TH PHỦ', 'NVH' có sẵn trong goc."
+    },
+    {
+      "stt": 167,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ đổi ngày 10/02/2020 và 17/12/2014 (không có trong dau_vao): đúng. Rác OCR ở Nơi nhận có sẵn trong goc."
+    },
+    {
+      "stt": 958,
+      "xoa_nham": [
+        "Sửa (a) sai: 'Giám đốc [Họ và tên] nghiệp và Môi trường tại Tờ trình số …/TTr-SNNMT' → 'Giám đốc Bộ Nông nghiệp và Môi trường' (đúng phải là 'Giám đốc Sở Nông nghiệp và Môi trường'; ký hiệu SNNMT cũng cho thấy là Sở)",
+        "Điều 3: 'Thủ trưởng các đơn vị: Sở Nông nghiệp và Môi trường, Sở Tài chính,' → 'Thủ trưởng các đơn vị: …, …,' — tên lõi 'Nông nghiệp và Môi trường', 'Tài chính' có trong mục Bộ máy (và tư liệu)"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Điều 3: 'Kho bạc Nhà nước khu vực VII' không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Ngày 16/6/2025, 27/11/2023, 19/12/2025 làm trống đúng. 'Thuế tỉnh Thái Nguyên', 'Trung tâm Thông tin tỉnh TN' qua được nhờ tên tỉnh có trong dau_vao. Mã số thuế 4601646500 còn giữ (số định danh, ngoài phạm vi tiêu chí). Dòng lạc 'Thuế tỉnh Thái Nguyên.' trước Điều 2 và '[ĐỊA CHỈ]' có sẵn trong goc. DOC_DUOC: đọc hiểu được, nhưng chức danh 'Giám đốc Bộ…' sai phải sửa tay (đã tính ở XOA_NHAM)."
+    },
+    {
+      "stt": 179,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) '[Họ và tên], ngày' → 'Hà Nội, ngày' đúng (QĐ-TTg). Ngày các Luật và số liệu '200 tấn', '100 tấn' không có trong dau_vao → làm trống hợp lệ (số liệu). Danh sách 14 tỉnh (Hòa Bình, Hà Giang, Bắc Kạn, Yên Bái, Bắc Giang…) không có trong dau_vao nhưng là địa danh, không phải tên cơ quan — ghi nhận. Rác OCR ở trích yếu và Nơi nhận có sẵn trong goc."
+    },
+    {
+      "stt": 524,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "7 tên Phó Thủ tướng và 'Tổng Bí thư Tô Lâm' → [Họ và tên]: đúng (không có trong dau_vao); giữ 'Phạm Minh Chính' (có trong Bộ máy): đúng. Ngày họp, mốc 19/12/2025, 20/11/2025 làm trống hợp lệ. 'Bộ Chính trị', 'Đảng ủy Chính phủ', 'Quốc hội', 'Ủy ban Thường vụ Quốc hội' không có trong dau_vao — cơ quan trung ương duy nhất, chỉ ghi nhận. Rác OCR, đoạn chèn lạc chỗ và 'ngày 03 tháng 02 năm 89' có sẵn trong goc."
+    },
+    {
+      "stt": 700,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi và thân văn bản: 'Chủ tịch HĐTV Tập đoàn Đường sắt Quốc gia Việt Nam' / 'Tập đoàn Đường sắt Quốc gia Việt Nam' không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) 'Hà Nội, ngày' đúng. 'Phạm Gia Túc' → [Họ và tên] đúng. Ngày Luật TCCP, Luật Đường sắt, NĐ …/2026, TB 17/9/2026 làm trống hợp lệ; giữ NĐ 33/2025 (có trong tư liệu) đúng. Nơi nhận còn 'Văn phòng Trung ương Đảng', 'Ban Chính sách và chiến lược Trung ương' (cơ quan trung ương đảng, không có trong dau_vao) — chỉ ghi nhận. '…/2026/NĐ-CР' giữ năm có sẵn trong goc."
+    },
+    {
+      "stt": 991,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng cả 4 chỗ: 'Hà Nội, ngày'; 'Bộ trưởng Bộ Công an', 'Bộ trưởng Bộ Giao thông vận tải', 'Bộ trưởng Bộ Thông tin và Truyền thông'. 'Lê Văn Thành' → [Họ và tên] đúng. Lỗi có sẵn trong goc: 'Nghị định số …/…/NĐ-CP' trong khi NĐ 10/2020/NĐ-CP có trong dau_vao (tên văn bản trong tư liệu) — goc che thừa, lam_trong không làm tệ thêm. Rác OCR ở Kính gửi có sẵn."
+    },
+    {
+      "stt": 534,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ đổi ngày 27/11/2020 của Công văn VPCP (không có trong dau_vao): đúng."
+    },
+    {
+      "stt": 407,
+      "xoa_nham": [],
+      "mat_chu": [
+        "'Bộ trưởng [Họ và tên] thông vận tải Nguyễn Văn Thể' → 'Bộ trưởng Bộ Giao thông vận tải Nguyễn [Họ và tên]': chỉ thay 'Văn Thể', còn sót nửa tên 'Nguyễn' trước chỗ trống"
+      ],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng 6 chỗ (Bộ trưởng Bộ Giao thông vận tải ×4, Bộ trưởng Bộ Tư pháp ×2). 'Lê Thành Long', 'Đỗ Văn Sinh', 'Trương Hòa Bình' → [Họ và tên] đúng; giữ 'Nguyễn Xuân Phúc' (có trong dau_vao) đúng. Ngày họp 08/7/2020 làm trống hợp lệ. 'Ủy ban Kinh tế của Quốc hội', 'Hội đồng thẩm định nhà nước', 'Bộ Chính trị' — cơ quan trung ương, chỉ ghi nhận. 'Nghị định số …/…/NĐ-CP' có sẵn trong goc."
+    },
+    {
+      "stt": 1008,
+      "xoa_nham": [
+        "Căn cứ: 'cơ cấu tổ chức của Sở Tài nguyên và Môi trường;' → 'của …;' — chính là cơ quan ban hành (STNMT), tên lõi có trong Bộ máy",
+        "Bảng, dòng 5: 'Đại diện Sở Xây dựng | Sở Xây dựng' → 'Đại diện … | …' — 'Xây dựng' có trong Bộ máy (trong khi dòng 6, 7 giữ Sở GTVT, Sở NN&PTNT: không nhất quán)",
+        "Bảng, dòng 9: 'Phòng Quản lý Đất đai - Sở Tài nguyên và Môi trường' → 'Phòng Quản lý Đất đai - …'",
+        "Bảng, dòng 10: 'Phòng Khoáng sản - Sở Tài nguyên và Môi trường' → 'Phòng Khoáng sản - …'",
+        "Sửa (a) sai ở Điều 4: 'Chánh Văn phòng [Họ và tên] nguyên và Môi trường' → 'Chánh Văn phòng Bộ Tài nguyên và Môi trường' (văn bản của Sở, đúng phải là 'Chánh Văn phòng Sở Tài nguyên và Môi trường')"
+      ],
+      "mat_chu": [],
+      "sot_nang": [
+        "Mời đại diện: 'UBND các xã: Quyết Thắng, Phúc Trìu' — tên xã không có trong dau_vao",
+        "Nơi nhận: 'Phó Giám đốc Sở (Đ/c Công)' — tên người"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Ngày Luật BVMT 17/11/2020 làm trống đúng; giữ NĐ 08/2022 (có trong tư liệu) đúng. Lỗi che nhầm có sẵn trong goc mà lam_trong KHÔNG sửa: 'Phó Giám đốc [Họ và tên] nguyên và Môi trường' (dòng 1 bảng), 'Giám đốc [Họ và tên] lý dự án…' (Điều 4) — không tính, nhưng cho thấy bước (a) không nhất quán. Trường ĐH Nông Lâm Thái Nguyên, Hội Xây dựng tỉnh Thái Nguyên, Chi cục BVMT Thái Nguyên, BQLDA… tỉnh Thái Nguyên qua được chỉ nhờ quy tắc tên lõi (tên tỉnh). 'Long. ĐTM' ở dòng Lưu là chữ tắt người soạn. DOC_DUOC: đọc hiểu được, nhưng 'Chánh Văn phòng Bộ…' sai phải sửa tay (đã tính ở XOA_NHAM)."
+    },
+    {
+      "stt": 635,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi và thân văn bản: 'Tổng Giám đốc Bảo hiểm xã hội Việt Nam' / 'Bảo hiểm xã hội Việt Nam' không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Làm trống 6 mốc 'ngày 01 tháng 7 năm 2024' (không có trong dau_vao): hợp lệ theo tiêu chí (ngày tháng), dù đó là thời hạn nội dung chính của công văn. Giữ 'Ngày 10 tháng 6 năm 2024 … NĐ 63/2024' (có trong tư liệu) đúng. Rác OCR ở Kính gửi, 'cầu Đồng chí Bộ trưởng' (mất 'Thủ tướng yêu') có sẵn trong goc."
+    },
+    {
+      "stt": 1080,
+      "xoa_nham": [
+        "Sửa (a) sai: 'Theo đề nghị của Giám đốc [Họ và tên] nghiệp và Môi trường tại Tờ trình số …/TTr-SNNMT' → 'Giám đốc Bộ Nông nghiệp và Môi trường' (đúng: 'Giám đốc Sở Nông nghiệp và Môi trường'; trích yếu ghi rõ 'Sở Nông nghiệp và Môi trường tỉnh Thái Nguyên')",
+        "Sửa (a) sai ở Điều 3: 'Giám đốc [Họ và tên] nghiệp và Môi trường' → 'Giám đốc Bộ Nông nghiệp và Môi trường'",
+        "Nơi nhận: '- Sở Khoa học và Công nghệ;' → '- …;' — tên lõi 'Khoa học và Công nghệ' có trong Bộ máy"
+      ],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) 'Bộ trưởng Bộ Nông nghiệp và Môi trường' đúng. Ngày Luật TCCQĐP 16/6/2025 làm trống đúng; giữ NĐ 118/2025, 367/2025, TT 01/2023, 03/2025 (có trong tư liệu) đúng. 'Tungnt' ở dòng Lưu là chữ tắt người soạn. DOC_DUOC: đọc hiểu được, nhưng 'Giám đốc Bộ…' sai 2 chỗ phải sửa tay (đã tính ở XOA_NHAM)."
+    }
+  ],
+  "tong": {
+    "xoa_nham": {
+      "so_ban": 3,
+      "ty_le": "3/12",
+      "nguong": "≤ 2/12",
+      "dat": false,
+      "so_cho": 10
+    },
+    "mat_chu": {
+      "so_ban": 1,
+      "ty_le": "1/12",
+      "nguong": "≤ 1/12",
+      "dat": true
+    },
+    "doc_duoc_khong": {
+      "so_ban": 0,
+      "ty_le": "0/12",
+      "nguong": "≤ 1/12",
+      "dat": true
+    },
+    "sot_nang": {
+      "so_ban": 5,
+      "ty_le": "5/12",
+      "chi_ghi_nhan": true
+    },
+    "quy_uoc_cham": "SOT_NANG chỉ tính tên người và tên cơ quan/tổ chức cụ thể (doanh nghiệp, đơn vị trực thuộc, xã); cơ quan trung ương duy nhất (Bộ Chính trị, Quốc hội và cơ quan của QH, cơ quan trung ương đảng) chỉ ghi ở ghi_chu. Tên chứa tên tỉnh/tên bộ có trong dau_vao được coi là có, đúng câu chữ tiêu chí. DOC_DUOC chấm CÓ cho bản 3, 10, 12 dù có chức danh sai do bước (a); đọc chặt hơn thì 3 bản này là KHÔNG (3/12), kết luận không đổi.",
+    "nguyen_nhan_chinh": "Bước (a) đổi '[Họ và tên] <nửa tên bộ>' thành 'Bộ <tên>' cả khi chức danh là Giám đốc/Chánh Văn phòng (phải là Sở); bước (b) coi 'Sở <tên bộ>' là không có trong dau_vao dù tên lõi có trong mục Bộ máy."
+  },
+  "ket_luan": "KHÔNG ĐẠT"
+}

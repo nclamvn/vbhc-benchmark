@@ -1,0 +1,141 @@
+{
+  "nhan": "AI kiểm (mô phỏng, không phải người)",
+  "ngay": "2026-12-18",
+  "phien_ban_du_lieu": "m16 v4",
+  "so_mau": 12,
+  "mau": [
+    {
+      "stt": 96,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi/Nơi nhận: Tổng công ty Quản lý bay Việt Nam (VATM), Tổng công ty Cảng hàng không Việt Nam (ACV), Tổng công ty Hàng không Việt Nam (VNA) — không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ có sửa (a): '[Họ và tên], ngày' → 'Hà Nội, ngày' — đúng. Không làm trống chỗ nào."
+    },
+    {
+      "stt": 144,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân + Nơi nhận: 'Tổng công ty đường sắt Việt Nam' (doanh nghiệp nhà nước cụ thể, không có trong dau_vao)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng: 'Bộ trưởng [Họ và tên] dựng Trần Hồng Minh' → 'Bộ trưởng Bộ Xây dựng [Họ và tên]'; hai chỗ 'Bộ trưởng [Họ và tên] dựng' → 'Bộ trưởng Bộ Xây dựng'. Làm trống đúng: ngày họp 27/7/2026, hạn 05/8/2026 (không có trong dau_vao). Giữ đúng 'Phạm Gia Túc' (có trong trích yếu). Lỗi có sẵn trong goc, lam_trong không sửa: 'Nghị định số …/…/NĐ-CP' (Quy chế làm việc của Chính phủ = NĐ 39/2022/NĐ-CP CÓ trong tư liệu, goc đã che sẵn); còn sót số và ngày 'Nghị quyết số 172/2024/QH15 ngày 30 tháng 11 năm 2024', 'Nghị quyết số 187/2025/QH15 ngày 19 tháng 02 năm 2025' (không có trong tư liệu) — ngoài ba tiêu chí, chỉ ghi nhận."
+    },
+    {
+      "stt": 836,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Bảo hiểm xã hội Việt Nam' (không có trong dau_vao)",
+        "Thân: 'Bộ Chính trị' (trong trích dẫn Nghị quyết 22-NQ/TW; không có trong dau_vao)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng: 'Bộ trưởng [Họ và tên] động - Thương binh và Xã hội Đào Ngọc Dung' → 'Bộ trưởng Bộ Lao động - Thương binh và Xã hội [Họ và tên]'. Làm trống đúng: hạn 08/9/2023, ngày NQ 22-NQ/TW 10/4/2013. Giữ đúng ngày họp 14/7/2023 (có trong trích yếu). Lỗi có sẵn trong goc: 'Phó Thủ tướng Chính phủ [Họ và tên], Trưởng Ban' — tên Trần Hồng Hà CÓ trong trích yếu nhưng goc đã che sẵn; số '22-NQ/TW' còn giữ trong khi ngày đã để trống (văn bản ngoài tư liệu). OCR bẩn có sẵn ('Ngh1. quyết', 'hPHÓ CHỦ NHIÊM')."
+    },
+    {
+      "stt": 1036,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Khối ký: 'đãi Thị Thu Vân' — họ tên người ký (OCR lỗi chữ đầu), không có trong dau_vao, chưa bị thay",
+        "Thân: 'Báo Thanh niên' (cơ quan báo chí, không có trong dau_vao)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ làm trống ngày đăng báo 24/5/2024 — đúng. Lỗi có sẵn: 'Phó Thủ tướng Chính phủ [Họ và tên]' (goc che sẵn, tên không có trong dau_vao nên không sai)."
+    },
+    {
+      "stt": 131,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi: 'Ủy ban nhân dân các tỉnh, thành phố: Hải Phòng, Thái Bình, Nam Định, Bình Phước, Đắk Nông, Lâm Đồng' — không tỉnh nào có trong dau_vao (dau_vao không có danh sách tỉnh)"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ có sửa (a) dòng ngày — đúng. Thân còn 'thành phố Hải Phòng, tỉnh Nam Định, tỉnh Thái Bình' và tên tuyến cao tốc (địa danh, cùng nhóm với SOT_NANG ở Kính gửi)."
+    },
+    {
+      "stt": 438,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi: 'Ủy ban nhân dân các tỉnh, thành phố: Thái Nguyên, Tuyên Quang, Đà Nẵng, Bình Dương, Tây Ninh, Long An, Kiên Giang, Bạc Liêu' — không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng: dòng ngày → 'Hà Nội'; 'Bộ trưởng [Họ và tên] thông vận tải' → 'Bộ trưởng Bộ Giao thông vận tải'. Làm trống đúng ngày Thông báo TTKQH 22/10/2024. 'Tổng Thư ký Quốc hội' không tính (lõi 'Quốc hội' có trong trích yếu). Thân còn địa danh 'thành phố Buôn Ma Thuột, tỉnh Đắk Lắk' (địa danh, không phải cơ quan)."
+    },
+    {
+      "stt": 442,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi + Nơi nhận: 'Chủ tịch Ủy ban nhân dân các tỉnh: Long An, Tiền Giang' / 'UBND các tỉnh: Long An, Tiền Giang' — không có trong dau_vao",
+        "Khối ký: 'N4 Ngiyên Sỹ Hiệp' — họ tên người ký (OCR lỗi), chưa bị thay"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng: 'Bộ trưởng [Họ và tên] thông vận tải' → 'Bộ trưởng Bộ Giao thông vận tải'; dòng ngày → 'Hà Nội'. Làm trống đúng hai hạn 31/12/2024 và 05/01/2025. Hồ Chí Minh có trong trích yếu nên giữ là đúng."
+    },
+    {
+      "stt": 248,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng: 'Bộ trưởng [Họ và tên] an' → 'Bộ trưởng Bộ Công an'; dòng ngày → 'Hà Nội'. Làm trống đúng ngày xảy ra cháy 12/5/2023 (giữ '14 giờ 00 phút' — giờ không thuộc diện phải thay, chấp nhận). 'Phòng trà Nhật - Hàn tên Akatsuki' là cơ sở kinh doanh, không tính là cơ quan. Lỗi có sẵn: thiếu chữ 'Kính gửi:' trước danh sách nơi gửi."
+    },
+    {
+      "stt": 107,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [],
+      "doc_duoc": true,
+      "ghi_chu": "Chỉ có sửa (a) dòng ngày — đúng. Thái Bình, Hải Phòng có trong trích yếu nên giữ là đúng."
+    },
+    {
+      "stt": 360,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân: 'Hội đồng bầu cử quốc gia', 'Văn phòng Hội đồng bầu cử quốc gia' — không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Làm trống đúng: ngày họp 10/5/2021, ngày bầu cử 23/5/2021, tên Trương Hòa Bình, Trần Văn Sơn (không có trong dau_vao). Lỗi có sẵn trong goc: 'Thủ tướng Chính phủ [Họ và tên] yêu cầu' — tên Phạm Minh Chính CÓ trong dau_vao nhưng goc đã che sẵn; câu 9 có chỗ mất dòng sẵn ('phương án phân / tập trung đông người')."
+    },
+    {
+      "stt": 499,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Thân + Nơi nhận: 'Quân khu 2', 'Binh đoàn 12' — đơn vị cụ thể, không có trong dau_vao"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) đúng: 'Bộ trưởng [Họ và tên] dựng' → 'Bộ trưởng Bộ Xây dựng'. Làm trống đúng: ngày họp 14/02/2026, tên Trần Hồng Hà, mốc 01/3/2026, ngày văn bản UBND 14/02/2026. Lỗi có sẵn trong goc: tiêu đề và câu mở đầu 'Thủ tướng Chính phủ [Họ và tên]' — Phạm Minh Chính CÓ trong trích yếu nhưng goc đã che sẵn; mục 1 bị OCR vỡ nặng sẵn ('để VINH, sal : phạm liên quan…', 'Việc ầũ CỤ t4 ử đúng') — lam_trong không làm tệ thêm nên không tính DOC_DUOC."
+    },
+    {
+      "stt": 927,
+      "xoa_nham": [],
+      "mat_chu": [],
+      "sot_nang": [
+        "Kính gửi: 'Ủy ban nhân đân tỉnh Cao Bằng' — sót vì OCR 'đân' (không có trong dau_vao), trong khi hai chỗ cùng tên ở thân đã bị làm trống"
+      ],
+      "doc_duoc": true,
+      "ghi_chu": "Sửa (a) dòng ngày đúng. Làm trống 2 chỗ 'Ủy ban nhân dân tỉnh Cao Bằng' ở thân: Cao Bằng KHÔNG có trong dau_vao (văn bản 2022, bộ máy ba cấp, không có danh sách tỉnh; chỉ có 'Trà Lĩnh') → đúng theo luật, không phải XOA_NHAM. Hệ quả: văn bản lệch — Kính gửi nêu Cao Bằng nhưng thân để '…'; vẫn đọc hiểu, người soạn điền được. Lỗi có sẵn: 'Phó Thủ tướng Chính phủ [Họ và tên]', 'PCN [Họ và tên]'."
+    }
+  ],
+  "tong": {
+    "xoa_nham": "0/12",
+    "nguong_xoa_nham": "≤ 2/12",
+    "mat_chu": "0/12",
+    "nguong_mat_chu": "≤ 1/12",
+    "doc_duoc_khong": "0/12",
+    "nguong_doc_duoc_khong": "≤ 1/12",
+    "sot_nang": "10/12 (chỉ ghi nhận)",
+    "sot_nang_ho_ten_nguoi": "2/12 (stt 1036, 442: tên người ký ở khối chữ ký, OCR lỗi)",
+    "sot_nang_ten_co_quan": "10/12 (chủ yếu danh sách tỉnh ở Kính gửi, tổng công ty, đơn vị quân đội)",
+    "sua_a_dung": "10/12 bản có sửa (a), tất cả đúng: 7 dòng ngày → 'Hà Nội', 8 chỗ 'Bộ trưởng [Họ và tên] …' → 'Bộ trưởng Bộ …'",
+    "ngoai_tieu_chi": "stt 144 còn sót số/ngày NQ 172/2024/QH15, 187/2025/QH15 (ngoài tư liệu); 4 bản goc che sẵn tên có trong dau_vao (stt 836, 360, 499) và số NĐ 39/2022 (stt 144) — có sẵn, lam_trong không sửa."
+  },
+  "ket_luan": "ĐẠT"
+}
