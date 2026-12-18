@@ -135,7 +135,58 @@ def kiem_noi_dung(bai, dau_vao='', ngay='', soan=True):
         so = [m.group(0) for m in RE_SO_LIEU.finditer(than) if m.group(1) not in dv]
         for x in (la[:2] + list(dict.fromkeys(so))[:2]):
             co.append({'nhom': 'khong_co_trong_dau_vao', 'ma': 'khong_co_trong_dau_vao', 'doi_tuong': x, 'giai_thich': 'máy tự đưa vào, đầu vào không có: kiểm với hồ sơ trước khi giữ'})
+        for x in ten_nguoi_tu_them(than, dv)[:3]:
+            co.append({'nhom': 'khong_co_trong_dau_vao', 'ma': 'ten_nguoi_tu_them', 'doi_tuong': x, 'giai_thich': 'máy tự viết họ tên người, đầu vào không có: để trống cho người soạn điền từ hồ sơ'})
+        for x in don_vi_tu_them(than, dv)[:3]:
+            co.append({'nhom': 'khong_co_trong_dau_vao', 'ma': 'don_vi_tu_them', 'doi_tuong': x, 'giai_thich': 'máy tự đưa tên cơ quan, đơn vị vào, đầu vào không có: kiểm với hồ sơ hoặc để trống'})
     return co
+
+# ---------- QĐ-61 (luật 13 kho dữ liệu: thiếu thì để trống, không điền sẵn): tên người, tên cơ quan/đơn vị máy tự thêm. Cờ là chỗ cần người đọc.
+HO_VIET = ('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đinh Trịnh Mai Lương Lưu Tô Hà Cao Đoàn Tạ Vương Trương '
+           'Châu Lâm Thái Quách Kiều Từ Chu Doãn Hứa Khúc Nghiêm Phùng Triệu Tăng Lại Mạc Đàm Văn Thân Âu Giang Khổng Kim Lục Tống Nông Quan Thạch').split()
+_CHU = r'[A-ZĐÀ-Ỹ][a-zà-ỹđ]+'
+RE_TEN_NGUOI = re.compile(r'(?<![\wÀ-ỹ])((?:' + '|'.join(HO_VIET) + r')(?:\s+' + _CHU + r'){1,3})(?![\wà-ỹ])')
+_TRUOC_DIA = re.compile(r'(?:tỉnh|thành phố|Thành phố|TP\.?|huyện|quận|xã|phường|thị xã|thị trấn|đường|phố|Đường|Phố|tư tưởng|phong cách|Trường|trường|Đại học|Bệnh viện|'
+                        r'Huân chương|Giải|Quỹ|Lăng|Bảo tàng|Công ty|Tập đoàn|Cảng|cảng|sân bay|Cảng hàng không|cầu|Cầu|sông|Sông|hồ|Hồ|núi|Núi|xứ|khu|Khu|Nhà máy|nhà máy)\s*$')
+_DIA_DANH = None
+def _dia_danh():
+    global _DIA_DANH
+    if _DIA_DANH is None:
+        b = json.load(open(os.path.join(GOC, 'sot', 'bo_may.json'), encoding='utf-8'))['ban_ghi']
+        _DIA_DANH = {x['ten'].replace('Thành phố ', '') for x in b if x.get('loai') in ('tinh_cu', 'tinh_34', 'thanh_pho_tw')} | {'Hồ Chí Minh', 'Bà Rịa - Vũng Tàu', 'Thừa Thiên Huế'}
+    return _DIA_DANH
+def ten_nguoi_tu_them(than, dau_vao):
+    dv = dau_vao.lower(); dd = _dia_danh(); out = []
+    for m in RE_TEN_NGUOI.finditer(than):
+        x = m.group(1); truoc = than[max(0, m.start() - 24):m.start()]
+        if x in dd or any(x.startswith(d) or d.startswith(x) for d in dd if len(d) > 3) or _TRUOC_DIA.search(truoc) or x.lower() in dv or x in out: continue
+        out.append(x)
+    return out
+_DAU_DV = r'(?:Ủy ban nhân dân|UBND|Hội đồng nhân dân|HĐND|Công an|Bộ Chỉ huy Quân sự|Bộ Chỉ huy Bộ đội Biên phòng)'
+RE_DV_DIA = re.compile(r'(?<![\wÀ-ỹ])(' + _DAU_DV + r'\s+(?:tỉnh|thành phố|huyện|quận|thị xã|xã|phường)\s+((?:' + _CHU + r'\s?){1,3}))')
+RE_DV_TEN = re.compile(r'(?<![\wÀ-ỹ])((?:Sở|Bộ|Tổng cục|Cục|Vụ|Viện|Kho bạc Nhà nước|Ngân hàng|Thanh tra|Bệnh viện|Trung tâm|Tổng công ty|Tập đoàn|Công ty)\s+(' + _CHU + r'(?:\s+(?:-\s+)?[\wÀ-ỹ]+){0,7}))')
+_DUNG = set(('chủ phối thực có đã được về tại theo để báo trước trong hướng đề tham căn chịu cùng với là sẽ không cho của các kiểm tổ rà xem khẩn nghiên bảo giao quản '
+             'chỉ đôn phải nhằm từ đến khi này đó tiếp triển xây tăng đảm hoàn chuẩn lập gửi trình nắm kịp khắc tỉnh thành huyện xã quận phường thị năm ngày tháng số '
+             'đối trên dưới tổng ban hành ra những mọi tất').split())
+def _cat_ten(ten):   # cắt tên cơ quan ở từ chức năng đầu tiên; "và" chỉ đi tiếp khi sau nó là chữ viết hoa
+    w = ten.split(); out = []
+    for i, x in enumerate(w):
+        if x in _DUNG or re.search(r'[,.;:()]', x): break
+        if x == 'và' and not (i + 1 < len(w) and w[i + 1][:1].isupper()): break
+        out.append(x)
+    while out and out[-1] in ('và', '-'): out.pop()
+    return ' '.join(out)
+def don_vi_tu_them(than, dau_vao):
+    dv = re.sub(r'\s+', ' ', dau_vao).lower(); out = []
+    for m in list(RE_DV_DIA.finditer(than)) + list(RE_DV_TEN.finditer(than)):
+        if KT.RE_KH.search(than[max(0, m.start() - 80):m.start()]): continue   # cơ quan của văn bản dẫn (ngay sau số, ký hiệu)
+        if m.re is RE_DV_DIA: ten, rieng = m.group(1).strip(), m.group(2).strip()
+        else:
+            rieng = _cat_ten(m.group(2)); ten = (m.group(1)[:len(m.group(1)) - len(m.group(2))] + rieng).strip()
+            if not rieng: continue
+        if rieng.lower() in dv or ten.lower() in dv or ten in out: continue
+        out.append(ten)
+    return out
 
 # ---------- bộ máy sau sắp xếp 2025 và luật đã có luật mới cùng tên (QĐ-28, vai N4 của K3 mô phỏng). Nhóm cờ riêng, không thuộc bộ kiểm trung thực.
 _SO25 = None; _LUAT = None

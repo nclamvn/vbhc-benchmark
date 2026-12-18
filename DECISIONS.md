@@ -1160,3 +1160,17 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
 - **Cổng** (`scripts/thu/nghiem_thu_de_trong.py`, đặt trước khi sửa): đề là đề T1 đầu tiên trong `m3/test_dap_an.jsonl` có đầu ra công bố mà bản nháp có cờ Máy tự thêm ở tầng Phải sửa (T1-0001), không chọn tay. Mã cũ HỎNG D1 (không có nút); mã mới ĐẠT D1–D6. `kiem_nhanh.sh` thêm mục; toàn bộ ĐẠT.
 - **Giới hạn đã biết:** đề T1-0001 chỉ có một cờ Máy tự thêm, nên D5 (để trống tất cả) mới thử trên một cờ.
 - **Lỗ hổng thấy khi nghiệm thu, chưa sửa:** bộ kiểm "Máy tự thêm" chỉ bắt ngày tháng và số liệu, không bắt tên người, tên đơn vị. Bản nháp thật T1-0001 có họ tên một Phó Chủ tịch tỉnh mà đầu vào không có; đếm thô trên 41 đầu ra công bố: ít nhất 5 bản có cụm chức danh và họ tên. Việc tiếp theo.
+
+## QĐ-61 · Bắt tên người, tên cơ quan máy tự thêm; đo VBHC v1 8B theo luật 13
+
+- **Ngày:** 18/12/2026. **Đầu mối:** chủ kho: "làm trọn vẹn cả 2 bước" (bước 1 bộ bắt, bước 2 đo mô hình).
+- **Bộ bắt (`loi.py`):** cờ "Máy tự thêm" có thêm hai mã, tầng Phải sửa:
+  - `ten_nguoi_tu_them`: cụm họ Việt (66 họ phổ biến) cùng 1–3 chữ viết hoa, không có trong đầu vào. Không tính địa danh (tỉnh, thành phố trong `sot/bo_may.json`), tên đường, trường, cầu, cảng, giải thưởng, "tư tưởng, phong cách Hồ Chí Minh".
+  - `don_vi_tu_them`: Sở, Bộ, Cục, Tổng cục, Vụ, Viện, Kho bạc, Ngân hàng, Thanh tra, Bệnh viện, Trung tâm, Công ty, Tập đoàn có tên riêng; UBND, HĐND, Công an, Bộ Chỉ huy có địa danh riêng. Không tính khi tên riêng có trong đầu vào, khi đứng ngay sau số, ký hiệu văn bản dẫn (cơ quan ban hành văn bản đó), hoặc viết thường chung chung ("các sở, ban, ngành").
+  - Răng `scripts/thu/thu_rang_tu_them.py` (viết trước khi sửa): 6 ca phải bắt, 9 ca không được bắt nhầm. `loi.py` cũ TRƯỢT 6 ca dương; mới ĐẠT 15/15.
+- **Cách đo, ghi TRƯỚC khi chạy:**
+  - Dữ liệu: đầu ra công bố của VBHC v1 8B, chạy thật trên Mac: `ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl` (41 đề soạn T1 của m3) và `ket_qua/m12/p20_v6_m11.jsonl` (153 đề m12), tổng 194 bản. Không chạy lại mô hình trong lượt này (cần MLX trên Mac); lần kiểm trùng khớp gần nhất 07/12: chạy lại cho cùng từng ký tự.
+  - Đầu vào đối chiếu: đúng chữ đề mô hình đã nhận (`de`: loại, cơ quan, số ký hiệu, ngày, trích yếu). Ngày ban hành của đề không tính là tự thêm.
+  - Chỉ số: tỷ lệ bản có ít nhất một cờ, theo bốn loại (ngày tháng, số liệu, tên người, tên cơ quan/đơn vị) và tổng.
+  - Độ chính xác của bộ bắt: lấy ngẫu nhiên (hạt giống 20261218) tối đa 25 cờ tên người và 25 cờ tên cơ quan; một tác tử độc lập ("AI kiểm", không phải người) đối chiếu với chữ đề, chấm đúng/nhầm. Ngưỡng: loại nào có độ chính xác dưới 80% thì hạ xuống tầng Nên xem lại thay vì Phải sửa.
+  - Mục tiêu của mô hình theo luật 13 (để biết khoảng cách, không phải để mô hình qua): bản có tên người tự thêm 0%; bản có bất kỳ thông tin tự thêm không quá 10%.
