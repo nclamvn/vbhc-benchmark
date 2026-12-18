@@ -1,0 +1,41 @@
+{
+ "C1": {
+  "dat": true,
+  "chi_tiet": {
+   "so_cho_trong": 9,
+   "so_dau": 10,
+   "thieu": {}
+  }
+ },
+ "C2": {
+  "dat": true,
+  "chi_tiet": {
+   "kieu": [
+    "underline"
+   ]
+  }
+ },
+ "C3": {
+  "dat": true,
+  "chi_tiet": {
+   "cho_trong_khi_in": [
+    "underline"
+   ],
+   "doan_thuong_khi_in": [
+    "none"
+   ]
+  }
+ },
+ "C4": {
+  "dat": true,
+  "chi_tiet": {
+   "do_dai": 484
+  }
+ },
+ "C5": {
+  "dat": true,
+  "chi_tiet": {
+   "loi_trang": []
+  }
+ }
+}

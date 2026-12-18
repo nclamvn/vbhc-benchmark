@@ -140,7 +140,9 @@ def main():
     sp = importlib.util.spec_from_file_location('xuat_docx_cu', cu_py); XC = importlib.util.module_from_spec(sp); sp.loader.exec_module(XC)
     I = [[r['text'], r['loai_van_ban']] for r in V4]; A, Bm = cay(I, cu_js), cay(I)
     lech_cay = [V4[i]['docid'] for i in range(len(I)) if json.dumps(A[i]['cay'], sort_keys=True) != json.dumps(Bm[i]['cay'], sort_keys=True)]
+    xuat_docx.GACH_CHO_TRONG = False   # QĐ-59 cố ý thêm gạch chân chỗ trống; B2 đối chiếu từng byte phần còn lại
     lech_docx = [V4[i]['docid'] for i in range(len(I)) if XC.tao_khoi(A[i]['khoi'], I[i][1]) != xuat_docx.tao_khoi(Bm[i]['khoi'], I[i][1])]
+    xuat_docx.GACH_CHO_TRONG = True
     ghi('B2', not lech_cay and not lech_docx, {'so_van_ban': len(I), 'lech_cay': lech_cay[:5], 'so_lech_cay': len(lech_cay), 'lech_docx': lech_docx[:5], 'so_lech_docx': len(lech_docx)})
     # giao diện
     U = asyncio.run(giao_dien())

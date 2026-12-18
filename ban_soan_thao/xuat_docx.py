@@ -11,9 +11,20 @@ from xml.sax.saxutils import escape
 TEN_LOAI = ('QUYẾT ĐỊNH', 'THÔNG BÁO', 'CÔNG ĐIỆN', 'CHỈ THỊ', 'KẾ HOẠCH', 'BÁO CÁO', 'TỜ TRÌNH', 'NGHỊ QUYẾT', 'QUY CHẾ', 'QUY ĐỊNH', 'HƯỚNG DẪN', 'CHƯƠNG TRÌNH', 'BIÊN BẢN', 'GIẤY MỜI')
 CM = 567   # 1 cm tính bằng twip
 
+# QĐ-59 (luật 13 kho dữ liệu: thiếu thì để trống, không điền sẵn): chỗ trống ("…", "[Tên …]", "....") gạch chân để người soạn điền.
+# Chỉ thêm định dạng, không đổi một ký tự (bất biến chữ N2). Cùng mẫu với choTrong() trên trang.
+GACH_CHO_TRONG = True   # tắt chỉ để phép kiểm B2 (không phá cũ, so từng byte với bản trước) đối chiếu phần còn lại
+RE_CHO_TRONG = re.compile(r'\[[^\]\n]{1,90}\]|…+(?:\s*/\s*…)*|\.{4,}')
 def _r(chu, co=14, dam=False, nghieng=False, gach=False):
-    p = f'<w:sz w:val="{co * 2}"/><w:szCs w:val="{co * 2}"/>' + ('<w:b/><w:bCs/>' if dam else '') + ('<w:i/><w:iCs/>' if nghieng else '') + ('<w:u w:val="single"/>' if gach else '')
-    return f'<w:r><w:rPr>{p}</w:rPr><w:t xml:space="preserve">{escape(chu)}</w:t></w:r>'
+    p = f'<w:sz w:val="{co * 2}"/><w:szCs w:val="{co * 2}"/>' + ('<w:b/><w:bCs/>' if dam else '') + ('<w:i/><w:iCs/>' if nghieng else '')
+    mot = lambda t, u: f'<w:r><w:rPr>{p}' + ('<w:u w:val="single"/>' if u else '') + f'</w:rPr><w:t xml:space="preserve">{escape(t)}</w:t></w:r>'
+    if gach or not GACH_CHO_TRONG or not RE_CHO_TRONG.search(chu or ''): return mot(chu, gach)
+    out, i = [], 0
+    for m in RE_CHO_TRONG.finditer(chu):
+        if m.start() > i: out.append(mot(chu[i:m.start()], False))
+        out.append(mot(m.group(0), True)); i = m.end()
+    if i < len(chu): out.append(mot(chu[i:], False))
+    return ''.join(out)
 
 def _p(runs, can='both', thut=0, sau=6, truoc=0, dong=None):
     pp = f'<w:jc w:val="{can}"/>' + f'<w:spacing w:before="{truoc * 20}" w:after="{sau * 20}"' + (f' w:line="{dong}" w:lineRule="auto"' if dong else '') + '/>' + (f'<w:ind w:firstLine="{thut}"/>' if thut else '')

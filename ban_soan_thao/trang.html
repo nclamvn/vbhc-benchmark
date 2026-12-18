@@ -199,7 +199,7 @@ main{max-width:1560px;margin:0 auto;padding:24px 24px 80px}
 .trang mark.t-do{background:#FDECEA;text-decoration:underline wavy #B42318;text-decoration-skip-ink:none;text-underline-offset:3px}
 .trang mark.t-ho{background:#FFF5DB;text-decoration:underline dashed #8A5300;text-underline-offset:3px}
 .trang mark.vd-khong{text-decoration:underline dashed #8b8680;text-underline-offset:3px}
-.trang mark.o-trong{background:#FFF5DB;outline:1.5px dotted #8A5300;outline-offset:0}
+.trang mark.o-trong{background:#FFF5DB;text-decoration:underline solid #8A5300;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:none;cursor:pointer}   /* QĐ-59: chỗ trống gạch chân */
 .trang mark.cu{background:#E8EFF6}
 .trang mark[data-co]::after{content:attr(data-co);display:inline-block;vertical-align:super;margin-left:1.5px;font:600 7.5pt/1 var(--ui);color:#B42318;text-indent:0;font-style:normal;text-decoration:none}
 .trang mark.t-ho[data-co]::after{color:#8A5300}
@@ -538,6 +538,7 @@ details.nhom>summary{padding:13px 6px}
   .trang mark{background:none!important;text-decoration:none!important;outline:none!important}
   .trang mark[data-co]::after{display:none}
   .trang .trong{outline:none;background:none}
+  .trang mark.o-trong,.trang .trong{text-decoration:underline solid #000!important;text-decoration-thickness:1px!important;text-underline-offset:3px!important}   /* QĐ-59: bản in giữ gạch chân ở chỗ trống để điền tay */
   .trang [data-tu]::before{display:none!important}
   .trang .ngat-pl{border:0;break-before:page;margin:0}.trang .ngat-pl::after{display:none}
   .trang .phu-luc.ngang{page:ngang;border:0;margin:0;padding:0}.trang .phu-luc.ngang::before{display:none}
@@ -1274,16 +1275,17 @@ function phanTang() {
 }
 function demPhaiSua() { return phanTang().ds.filter(x => x.tang === 'do' && !x.xong).length; }
 // chỗ trống: "[…]", "…", "..." trong chuỗi nguồn
-function choTrong() {
+function choTrong() {   // QĐ-58: chú thích dòng hình `![…](hinh:mã)` không phải chỗ trống
   const out = []; const re = /\[[^\]\n]{1,90}\]|…+(?:\s*\/\s*…)*|\.{4,}/g; let m;
-  while ((m = re.exec(S.src))) out.push({tu: m.index, den: m.index + m[0].length, chu: m[0], truoc: S.src.slice(Math.max(0, m.index - 46), m.index).replace(/\s+/g, ' '), sau: S.src.slice(m.index + m[0].length, m.index + m[0].length + 24).replace(/\s+/g, ' ')});
+  while ((m = re.exec(S.src))) if (!(S.src[m.index - 1] === '!' && S.src.startsWith('(hinh:', m.index + m[0].length))) out.push({tu: m.index, den: m.index + m[0].length, chu: m[0], truoc: S.src.slice(Math.max(0, m.index - 46), m.index).replace(/\s+/g, ' '), sau: S.src.slice(m.index + m[0].length, m.index + m[0].length + 24).replace(/\s+/g, ' ')});
   return out;
 }
 function dauTrenTo() {
   const dd = []; const {ds} = phanTang();
   for (const x of ds) if (!x.xong && x.c.doi_tuong && x.tang !== 'tt') for (const s of String(x.c.doi_tuong).split(/,\s*/).filter(s => s.length > 1 && !/^\[|^…/.test(s))) dd.push({chuoi: s, lop: 't-' + x.tang, so: x.so, tieu_de: (NHAN_TANG[x.tang] + ': ' + (x.c.giai_thich || ''))});
   for (const v of (S.kq && S.kq.vien_dan_nguoi_soat) || []) dd.push({chuoi: v, lop: 'vd-khong', tieu_de: 'Không tra thấy văn bản này: người tự soát'});
-  dd.push({chuoi: '[Họ và tên]', lop: 'o-trong', tieu_de: 'Chỗ trống: điền ở mục Điền chỗ trống'});
+  // QĐ-59 (luật 13 kho dữ liệu: thiếu thì để trống, không điền sẵn): MỌI chỗ trống đều gạch chân trên tờ, không chỉ [Họ và tên]; dài trước để "[…]" không bị "…" cắt
+  for (const c of [...new Set(['[Họ và tên]', ...choTrong().map(x => x.chu)])].sort((a, b) => b.length - a.length)) dd.push({chuoi: c, lop: 'o-trong', tieu_de: 'Chỗ trống: thông tin chưa có nguồn, người soạn điền (mục Điền chỗ trống)'});
   if (chkNguon.checked) for (const s of doanCu()) dd.push({chuoi: s, lop: 'cu', tieu_de: S.duong === 'cu' ? 'Còn nguyên của văn bản cũ' : 'Máy viết, chưa ai sửa'});
   return dd;
 }

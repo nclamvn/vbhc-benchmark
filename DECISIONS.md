@@ -1131,3 +1131,20 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
 - **Tài liệu:**
   - Mọi tệp README nhắc tới đều có; 6 đường dẫn công khai trả 200.
   - README thêm phần tự kiểm một lệnh, ghi chú LibreOffice cho Tải PDF, lệnh kiểm mô hình trên Mac.
+
+## QĐ-59 · Chỗ trống gạch chân: thiếu thì để trống, không điền sẵn
+
+- **Ngày:** 18/12/2026. **Đầu mối:** chủ kho quyết: "nếu thông tin chưa chính xác hoặc chưa chắc chắn, nó sẽ để trống, có render việc gạch chân để người ta bổ sung vào. Vì văn bản hành chính trong cơ quan nhà nước, việc bổ sung cái thiếu dễ dàng và an toàn hơn nhiều so với việc điền sẵn những thứ không chính xác." Cùng nguyên tắc với luật 13 của kho dữ liệu `bhc-kho-du-lieu`.
+- **Trước khi sửa** (đo trên mã cũ bằng `scripts/thu/nghiem_thu_cho_trong.py`, văn bản mẫu 9 chỗ trống):
+  - Màn hình: 2/9 chỗ trống có dấu trên tờ; chỗ còn lại chỉ nằm trong danh sách "Điền chỗ trống".
+  - Bản in và tệp Word: "…" in thành chữ trơn, không có chỗ gạch để điền.
+- **Sửa:**
+  - Trang (`trang.html`): mọi chỗ trống mà `choTrong()` liệt kê đều được đánh dấu trên tờ, gạch chân. Khi in vẫn giữ gạch chân màu đen; chữ thường không gạch.
+  - Bộ dựng (`vb.js` `danhDau`): dấu chỗ trống là lớp riêng, lồng được bên trong dấu cờ, nên chỗ trống nằm trong câu có cờ vẫn gạch chân.
+  - Tệp Word (`xuat_docx.py` `_r`): chỗ trống thành đoạn chạy riêng có gạch chân; PDF dựng từ tệp Word nên cũng có. Chỉ thêm định dạng, không đổi ký tự nào (bất biến chữ N2).
+- **Cổng** (đặt trước khi sửa, có răng):
+  - `nghiem_thu_cho_trong.py` C1–C5: mã cũ HỎNG C1, C2, C3; mã mới ĐẠT cả 5.
+  - `thu_rang_docx.py` thêm phép thử chỗ trống: bản cũ TRƯỢT 3 lỗi, bản mới ĐẠT.
+  - B2 (không phá cũ, so từng byte với bản trước QĐ-56) giữ nguyên tác dụng: tắt riêng phần gạch chân khi so (`GACH_CHO_TRONG = False`).
+  - `scripts/kiem_nhanh.sh` thêm mục QĐ-59; toàn bộ ĐẠT.
+- **Kèm theo:** sửa QĐ-58 còn treo (chú thích dòng hình `![…](hinh:mã)` không bị tính là chỗ trống).

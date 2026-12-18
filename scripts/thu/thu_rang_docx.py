@@ -42,4 +42,20 @@ for ten, t, than in (('công điện', CD, ['Trong những ngày qua', '1. Yêu 
     if tui(t) - tui(X.chu_trong_docx(b)): loi.append(f'{ten}: mất chữ')
 x = zipfile.ZipFile(io.BytesIO(X.tao(TB))).read('word/document.xml').decode()
 if 'w:type="page"' not in x: loi.append('thông báo: phụ lục không sang trang riêng')
+# QĐ-59: chỗ trống ("…", "[Tên …]") gạch chân để người soạn điền; chữ thường không gạch; không mất chữ
+CT = """THÔNG BÁO
+Về việc rà soát hồ sơ
+Giao … chủ trì, phối hợp với [Tên cơ quan] hoàn thành trước ngày … tháng … năm 2026.
+Nơi nhận:
+- Như trên;
+- Lưu: VT, ….
+CHỦ TỊCH
+[Họ và tên]"""
+b = X.tao(CT); x = zipfile.ZipFile(io.BytesIO(b)).read('word/document.xml').decode()
+runs = re.findall(r'<w:r>(?:(?!</w:r>).)*?<w:t[^>]*>([^<]*)</w:t></w:r>', x, re.S); gach = re.findall(r'<w:u w:val="single"/></w:rPr><w:t[^>]*>([^<]*)</w:t>', x)
+for c in ('[Tên cơ quan]', '[Họ và tên]', '…'):
+    if c not in gach: loi.append(f'chỗ trống "{c}" không gạch chân')
+if any(re.search(r'chủ trì|rà soát|Như trên', g) for g in gach): loi.append('chữ thường bị gạch chân')
+tui = lambda z: collections.Counter(re.sub(r'\s', '', z))
+if tui(CT) - tui(X.chu_trong_docx(b)): loi.append('văn bản có chỗ trống: mất chữ')
 print('ĐẠT' if not loi else 'TRƯỢT:\n  ' + '\n  '.join(loi)); sys.exit(1 if loi else 0)
