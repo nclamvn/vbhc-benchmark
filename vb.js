@@ -245,14 +245,20 @@
   const ESC = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   function danhDau(chu, dd) {
     chu = NFC(chu); if (!dd || !dd.length) return ESC(chu);
-    const vung = [];   // [a, b, dấu]
-    for (const d of dd) {
-      if (!d.chuoi) continue; const c = NFC(d.chuoi); let i = chu.indexOf(c);
-      while (i >= 0) { if (!vung.some(v => i < v[1] && i + c.length > v[0])) vung.push([i, i + c.length, d]); i = chu.indexOf(c, i + c.length); }
-    }
-    vung.sort((x, y) => x[0] - y[0]); let o = '', p = 0;
-    for (const [a, b, d] of vung) { o += ESC(chu.slice(p, a)) + `<mark class="${d.lop}"${d.so ? ` data-co="${d.so}"` : ''}${d.tieu_de ? ` title="${ESC(d.tieu_de)}"` : ''}>${ESC(chu.slice(a, b))}</mark>`; p = b; }
-    return o + ESC(chu.slice(p));
+    // QĐ-59: dấu chỗ trống (o-trong) là lớp riêng, lồng được bên trong dấu cờ, để chỗ trống nằm trong câu có cờ vẫn gạch chân
+    const trong = dd.filter(d => d.lop === 'o-trong'), khac = dd.filter(d => d.lop !== 'o-trong');
+    const lop = (chu, ds, trongMark) => {
+      const vung = [];   // [a, b, dấu]
+      for (const d of ds) {
+        if (!d.chuoi) continue; const c = NFC(d.chuoi); let i = chu.indexOf(c);
+        while (i >= 0) { if (!vung.some(v => i < v[1] && i + c.length > v[0])) vung.push([i, i + c.length, d]); i = chu.indexOf(c, i + c.length); }
+      }
+      vung.sort((x, y) => x[0] - y[0]); let o = '', p = 0;
+      for (const [a, b, d] of vung) { o += trongMark(chu.slice(p, a)) + `<mark class="${d.lop}"${d.so ? ` data-co="${d.so}"` : ''}${d.tieu_de ? ` title="${ESC(d.tieu_de)}"` : ''}>${trongMark(chu.slice(a, b))}</mark>`; p = b; }
+      return o + trongMark(chu.slice(p));
+    };
+    const moTrong = s => trong.length ? lop(s, trong, ESC) : ESC(s);
+    return lop(chu, khac, moTrong);
   }
   // bảng: đầu bảng là <thead> (in ra thì tự lặp lại ở đầu mỗi trang), ô gộp thành colspan/rowspan; mỗi ô sửa tại chỗ được
   function veBang(b, dd, sua) {
