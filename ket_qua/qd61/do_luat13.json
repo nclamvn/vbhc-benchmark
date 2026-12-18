@@ -1,0 +1,131 @@
+{
+ "m3 T1": {
+  "so_ban": 41,
+  "ngay": {
+   "so_ban": 30,
+   "ty_le": 0.732
+  },
+  "so_lieu": {
+   "so_ban": 5,
+   "ty_le": 0.122
+  },
+  "ten_nguoi": {
+   "so_ban": 5,
+   "ty_le": 0.122
+  },
+  "don_vi": {
+   "so_ban": 34,
+   "ty_le": 0.829
+  },
+  "bat_ky": {
+   "so_ban": 39,
+   "ty_le": 0.951
+  },
+  "vi_du": {
+   "ngay": [
+    "Ngày 28 tháng 10 năm 2024",
+    "ngày 10 tháng 12 năm 2024",
+    "ngày 15 tháng 02 năm 2025",
+    "ngày 16\ntháng 6 năm 2025"
+   ],
+   "don_vi": [
+    "UBND tỉnh Đào Mạnh Cường",
+    "Sở Kế hoạch và Đầu tư",
+    "Bộ Kế hoạch và Đầu tư",
+    "Ủy ban nhân dân tỉnh Bắc Ninh"
+   ],
+   "ten_nguoi": [
+    "Đào Mạnh Hùng",
+    "Nguyễn Xuân Phúc",
+    "Nông Cao",
+    "Đoàn Đại"
+   ],
+   "so_lieu": [
+    "100%",
+    "9,87 ha",
+    "4,87 ha",
+    "03 người"
+   ]
+  }
+ },
+ "m12": {
+  "so_ban": 153,
+  "ngay": {
+   "so_ban": 110,
+   "ty_le": 0.719
+  },
+  "so_lieu": {
+   "so_ban": 10,
+   "ty_le": 0.065
+  },
+  "ten_nguoi": {
+   "so_ban": 11,
+   "ty_le": 0.072
+  },
+  "don_vi": {
+   "so_ban": 133,
+   "ty_le": 0.869
+  },
+  "bat_ky": {
+   "so_ban": 146,
+   "ty_le": 0.954
+  },
+  "vi_du": {
+   "don_vi": [
+    "Bộ Tài nguyên và Môi trường",
+    "Bộ Kế hoạch và Đầu tư",
+    "Bộ Kế hoạch và Đầu tư biết",
+    "Ủy ban nhân dân tỉnh Đồng Nai"
+   ],
+   "ngay": [
+    "ngày 13 tháng 5 năm 2020",
+    "ngày 18 tháng 5 năm 2020",
+    "ngày 12 tháng 6 năm 2020",
+    "ngày 15 tháng 7 năm 2020"
+   ],
+   "ten_nguoi": [
+    "Châu Đốc",
+    "Phạm Minh Chính",
+    "Phạm Minh Chính",
+    "Phạm Minh Chính"
+   ],
+   "so_lieu": [
+    "34%",
+    "50.000 tấn",
+    "03 người",
+    "1.357 ca mắc"
+   ]
+  }
+ },
+ "tong": {
+  "so_ban": 194,
+  "ngay": {
+   "so_ban": 140,
+   "ty_le": 0.722
+  },
+  "so_lieu": {
+   "so_ban": 15,
+   "ty_le": 0.077
+  },
+  "ten_nguoi": {
+   "so_ban": 16,
+   "ty_le": 0.082
+  },
+  "don_vi": {
+   "so_ban": 167,
+   "ty_le": 0.861
+  },
+  "bat_ky": {
+   "so_ban": 185,
+   "ty_le": 0.954
+  }
+ },
+ "so_co_trong_mau_kiem": {
+  "ten_nguoi": 23,
+  "don_vi": 25
+ },
+ "so_co_toan_bo": {
+  "ten_nguoi": 23,
+  "don_vi": 337
+ }
+}

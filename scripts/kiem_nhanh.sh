@@ -22,6 +22,7 @@ else bo "lỗi tĩnh Python" "chưa cài ruff (pip install ruff)"; fi
 muc "răng bộ dựng thể thức vb.js" python3 scripts/thu/thu_rang_vb.py
 muc "răng tệp .docx" python3 scripts/thu/thu_rang_docx.py
 muc "răng kiểm nội dung" python3 scripts/thu/thu_rang_kiem_noi_dung.py
+muc "răng bắt tên người, tên cơ quan máy tự thêm (QĐ-61)" python3 scripts/thu/thu_rang_tu_them.py
 muc "răng K3 (QĐ-32)" python3 scripts/thu/thu_rang_k3mp.py
 muc "răng v8" python3 scripts/thu/thu_rang_v8.py
 muc "K1 phần máy chứa" python3 ban_soan_thao/kiem_k1.py may_chua

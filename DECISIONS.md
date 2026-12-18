@@ -1174,3 +1174,24 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
   - Chỉ số: tỷ lệ bản có ít nhất một cờ, theo bốn loại (ngày tháng, số liệu, tên người, tên cơ quan/đơn vị) và tổng.
   - Độ chính xác của bộ bắt: lấy ngẫu nhiên (hạt giống 20261218) tối đa 25 cờ tên người và 25 cờ tên cơ quan; một tác tử độc lập ("AI kiểm", không phải người) đối chiếu với chữ đề, chấm đúng/nhầm. Ngưỡng: loại nào có độ chính xác dưới 80% thì hạ xuống tầng Nên xem lại thay vì Phải sửa.
   - Mục tiêu của mô hình theo luật 13 (để biết khoảng cách, không phải để mô hình qua): bản có tên người tự thêm 0%; bản có bất kỳ thông tin tự thêm không quá 10%.
+- **Kết quả đo** (`scripts/do_luat13.py` → `ket_qua/qd61/do_luat13.json`; 194 bản: 41 m3 T1, 153 m12):
+
+  | Loại thông tin máy tự thêm | Số bản | Tỷ lệ |
+  |---|---|---|
+  | Ngày tháng | 140 | 72,2% |
+  | Số liệu | 15 | 7,7% |
+  | Tên người | 16 | 8,2% |
+  | Tên cơ quan, đơn vị | 167 | 86,1% |
+  | Bất kỳ loại nào | 185 | 95,4% |
+
+  - m3 T1 và m12 gần nhau (bất kỳ: 95,1% và 95,4%; tên người: 12,2% và 7,2%).
+  - So với mục tiêu ghi trước: tên người 8,2% (mục tiêu 0%), bất kỳ 95,4% (mục tiêu ≤ 10%). Mô hình hiện tại xa luật 13.
+- **Hai lần sửa bộ bắt sau khi chạy, đều là lỗi lập trình, không phải chỉnh ngưỡng**; kết quả từng lần giữ nguyên trong `ket_qua/qd61/`:
+  - Lần 1: `\s` nối họ ở cuối dòng với chữ đầu dòng sau ("Giang⏎Kính"). Tên người 18,6%. Sửa: chỉ nối trong một dòng; thêm răng.
+  - Lần 2: dải `À-Ỹ` của Unicode lẫn cả chữ thường có dấu, nên "Nguyễn Xuân Phúc đã" nuốt chữ "đã". Tên người 15,5%. Sửa: liệt kê chữ hoa tiếng Việt tường minh; thêm răng. Lần 3 (bảng trên): 8,2%.
+- **Độ chính xác bộ bắt** (AI kiểm độc lập, mô phỏng, không phải người; `ket_qua/qd61/ai_kiem_do_chinh_xac.json`): tên người 20/23 = 87%, tên cơ quan 22/25 = 88%. Cả hai ≥ 80% nên giữ tầng Phải sửa.
+  - Nhầm tên người: địa danh không phải tỉnh ("Nông Cao" là phường, "Châu Đốc"), mảnh tên tổ chức ("Đoàn Đại" của "Đoàn Đại biểu Quốc hội").
+  - Nhầm tên cơ quan: cả 3 do tên bị cắt ở chỗ xuống dòng ("Bộ Giao thông⏎vận tải"). Lệch biên một chữ ở 3 cờ khác ("… Đầu tư biết", "Bộ Quốc").
+  - Hệ quả cho nút Để trống: cờ bị cắt biên sẽ để lại chữ thừa ("…⏎vận tải"); người bấm thấy ngay và hoàn tác được. Sửa ở lượt sau, kèm đo lại.
+- **Nút Để trống** (QĐ-60) mở rộng: tên người → "[Họ và tên]", tên cơ quan → "…". `nghiem_thu_de_trong.py` cập nhật khung theo mã cờ; đề T1-0001 nay có nhiều cờ nên D5 thử trên nhiều cờ.
+- **Ghi thêm:** `sot/bo_may.json` có bản ghi tỉnh cũ "Bà Rịa" (đúng là "Bà Rịa - Vũng Tàu", bị cắt ở dấu gạch), cùng lỗi đã thấy bên kho dữ liệu; bộ bắt đã thêm tên đầy đủ vào danh mục loại trừ. Sửa sổ theo quy trình SOT ở lượt sau.

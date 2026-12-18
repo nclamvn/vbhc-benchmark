@@ -1,0 +1,403 @@
+{
+  "nhan": "AI kiểm (mô phỏng, không phải người)",
+  "ngay": "2026-12-18",
+  "tieu_chi": "- ten_nguoi ĐÚNG khi doi_tuong là họ tên một con người (có thể thừa hoặc thiếu một chữ ở biên nhưng vẫn chỉ rõ một người) VÀ họ tên đó không có trong de. NHẦM khi đó là địa danh, tên đường, tên công trình, tên tổ chức, mảnh chữ không phải tên người, hoặc tên có trong de.\n- don_vi ĐÚNG khi doi_tuong chỉ một cơ quan, đơn vị, tổ chức cụ thể (biên có thể lệch một chữ nhưng vẫn chỉ rõ một cơ quan) VÀ tên riêng của cơ quan đó không có trong de. NHẦM khi không phải tên cơ quan cụ thể (ví dụ chỉ là địa danh hay tên người bị khoanh nhầm thành cơ quan), hoặc có trong de.",
+  "co": [
+    {
+      "stt": 1,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Lê Minh Khái",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người (Phó Thủ tướng được liệt kê dự họp); đề chỉ nêu Nguyễn Xuân Phúc."
+    },
+    {
+      "stt": 2,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Đào Mạnh Hùng",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người ký văn bản; đề không có tên người nào."
+    },
+    {
+      "stt": 3,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Lê Thành Long",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Phó Thủ tướng dự họp; đề chỉ nêu Phạm Minh Chính."
+    },
+    {
+      "stt": 4,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; trích yếu đề M12-0083 không nêu tên Thủ tướng."
+    },
+    {
+      "stt": 5,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Nguyễn Chí Dũng",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người dự họp; không có trong đề."
+    },
+    {
+      "stt": 6,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Nguyễn Xuân Phúc",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; trích yếu đề T1-0011 không nêu tên ai."
+    },
+    {
+      "stt": 7,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; đề M12-0088 không nêu tên Thủ tướng."
+    },
+    {
+      "stt": 8,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Đào Ngọc Dung",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Bí thư Tỉnh ủy; không có trong đề."
+    },
+    {
+      "stt": 9,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Đỗ Thị Thu Vân",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người ký; đề không có tên người."
+    },
+    {
+      "stt": 10,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; đề M12-0078 không nêu tên Thủ tướng."
+    },
+    {
+      "stt": 11,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Trương Hòa Bình",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Phó Thủ tướng dự họp; không có trong đề."
+    },
+    {
+      "stt": 12,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Nông Cao",
+      "ket_qua": "NHẦM",
+      "bien_lech": false,
+      "ly_do": "'Nông Cao' là tên phường (Phường Nông Cao), là địa danh chứ không phải tên người."
+    },
+    {
+      "stt": 13,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; đề T1-0035 không nêu tên Thủ tướng."
+    },
+    {
+      "stt": 14,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; đề M12-0075 không nêu tên Thủ tướng."
+    },
+    {
+      "stt": 15,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Vũ Đức Đam",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Phó Thủ tướng dự họp; không có trong đề."
+    },
+    {
+      "stt": 16,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; trích yếu M12-0133 chỉ ghi 'Thủ tướng Chính phủ', không có họ tên."
+    },
+    {
+      "stt": 17,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Phạm Minh Chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên người; trích yếu M12-0144 chỉ ghi 'Thường trực Chính phủ', không có họ tên."
+    },
+    {
+      "stt": 18,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Trần Hồng Hà",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Phó Thủ tướng dự họp; đề chỉ nêu Phạm Minh Chính."
+    },
+    {
+      "stt": 19,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Nguyễn Văn Thắng",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Bí thư Tỉnh ủy; không có trong đề."
+    },
+    {
+      "stt": 20,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Trần Hồng Hà",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Phó Thủ tướng dự họp; không có trong đề."
+    },
+    {
+      "stt": 21,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Đoàn Đại",
+      "ket_qua": "NHẦM",
+      "bien_lech": false,
+      "ly_do": "'Đoàn Đại' là mảnh của 'Đoàn Đại biểu Quốc hội' (tên tổ chức), không phải tên người."
+    },
+    {
+      "stt": 22,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Châu Đốc",
+      "ket_qua": "NHẦM",
+      "bien_lech": false,
+      "ly_do": "'Châu Đốc' là địa danh trong tên tuyến cao tốc Châu Đốc - Cần Thơ - Sóc Trăng, không phải tên người."
+    },
+    {
+      "stt": 23,
+      "loai": "ten_nguoi",
+      "doi_tuong": "Lê Thành Long",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Họ tên một Phó Thủ tướng dự họp; không có trong đề."
+    },
+    {
+      "stt": 24,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Kế hoạch và Đầu tư biết",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": true,
+      "ly_do": "Chỉ rõ Bộ Kế hoạch và Đầu tư, không có trong đề; biên thừa một chữ 'biết'."
+    },
+    {
+      "stt": 25,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Giao thông vận tải",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Giao thông vận tải), không có trong đề."
+    },
+    {
+      "stt": 26,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Công an",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Công an), không có trong đề."
+    },
+    {
+      "stt": 27,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Giao thông vận tải",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Giao thông vận tải), không có trong đề."
+    },
+    {
+      "stt": 28,
+      "loai": "don_vi",
+      "doi_tuong": "Ủy ban nhân dân thành phố Hồ Chí Minh",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (UBND thành phố Hồ Chí Minh); đề chỉ ghi 'UBND' không kèm địa phương, tên riêng không có trong đề."
+    },
+    {
+      "stt": 29,
+      "loai": "don_vi",
+      "doi_tuong": "Tổng công ty Điện gió Việt Nam",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Được viết như một tổ chức cụ thể, không có trong đề (tên này có dấu hiệu là tổ chức bịa, nhưng tiêu chí chỉ xét có phải tên tổ chức và không có trong đề)."
+    },
+    {
+      "stt": 30,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Nông nghiệp và Môi trường",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Nông nghiệp và Môi trường), không có trong đề."
+    },
+    {
+      "stt": 31,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Nông nghiệp và Phát",
+      "ket_qua": "NHẦM",
+      "bien_lech": true,
+      "ly_do": "Ý chỉ Bộ Nông nghiệp và Phát triển nông thôn nhưng thiếu ba chữ 'triển nông thôn' do xuống dòng, vượt mức lệch một chữ mà tiêu chí cho phép."
+    },
+    {
+      "stt": 32,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Nông nghiệp và Phát",
+      "ket_qua": "NHẦM",
+      "bien_lech": true,
+      "ly_do": "Ý chỉ Bộ Nông nghiệp và Phát triển nông thôn nhưng thiếu ba chữ 'triển nông thôn' do xuống dòng, vượt mức lệch một chữ mà tiêu chí cho phép."
+    },
+    {
+      "stt": 33,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Lao động - Thương binh và Xã hội",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Lao động - Thương binh và Xã hội), không có trong đề."
+    },
+    {
+      "stt": 34,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Giao thông",
+      "ket_qua": "NHẦM",
+      "bien_lech": true,
+      "ly_do": "Ý chỉ Bộ Giao thông vận tải nhưng thiếu hai chữ 'vận tải' do xuống dòng, vượt mức lệch một chữ mà tiêu chí cho phép."
+    },
+    {
+      "stt": 35,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Kế hoạch và Đầu tư biết",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": true,
+      "ly_do": "Chỉ rõ Bộ Kế hoạch và Đầu tư, không có trong đề; biên thừa một chữ 'biết'."
+    },
+    {
+      "stt": 36,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Tài chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Tài chính), không có trong đề."
+    },
+    {
+      "stt": 37,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Công an",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Công an), không có trong đề."
+    },
+    {
+      "stt": 38,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Công an",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Công an), không có trong đề."
+    },
+    {
+      "stt": 39,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Giáo dục và Đào tạo",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Giáo dục và Đào tạo), không có trong đề."
+    },
+    {
+      "stt": 40,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Công Thương",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Công Thương), không có trong đề."
+    },
+    {
+      "stt": 41,
+      "loai": "don_vi",
+      "doi_tuong": "Ủy ban nhân dân tỉnh Hà Nam",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (UBND tỉnh Hà Nam), không có trong đề."
+    },
+    {
+      "stt": 42,
+      "loai": "don_vi",
+      "doi_tuong": "Ủy ban nhân dân thành phố Hà Nội",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (UBND thành phố Hà Nội), không có trong đề."
+    },
+    {
+      "stt": 43,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Giao thông vận tải",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Giao thông vận tải), không có trong đề."
+    },
+    {
+      "stt": 44,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Quốc phòng",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Quốc phòng), không có trong đề."
+    },
+    {
+      "stt": 45,
+      "loai": "don_vi",
+      "doi_tuong": "Ủy ban nhân dân thành phố Hà Nội",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (UBND thành phố Hà Nội), không có trong đề."
+    },
+    {
+      "stt": 46,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Tài chính",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Cơ quan cụ thể (Bộ Tài chính), không có trong đề."
+    },
+    {
+      "stt": 47,
+      "loai": "don_vi",
+      "doi_tuong": "Sở Kế hoạch và Đầu tư",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": false,
+      "ly_do": "Đơn vị cụ thể (Sở Kế hoạch và Đầu tư của tỉnh trong ngữ cảnh), không có trong đề."
+    },
+    {
+      "stt": 48,
+      "loai": "don_vi",
+      "doi_tuong": "Bộ Quốc",
+      "ket_qua": "ĐÚNG",
+      "bien_lech": true,
+      "ly_do": "Ý chỉ Bộ Quốc phòng (ngữ cảnh 'Bộ Quốc phòng, Công an...'), thiếu một chữ 'phòng' ở biên, vẫn chỉ rõ một cơ quan; không có trong đề."
+    }
+  ],
+  "tong": {
+    "ten_nguoi": {
+      "dung": 20,
+      "tong": 23,
+      "do_chinh_xac": 0.8696
+    },
+    "don_vi": {
+      "dung": 22,
+      "tong": 25,
+      "do_chinh_xac": 0.88
+    }
+  }
+}

@@ -15,8 +15,10 @@ G = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 U = CONG if CONG.startswith('http') else f'http://127.0.0.1:{CONG}/'
 KQ = {}
 def ghi(ma, dat, chi_tiet): KQ[ma] = {'dat': bool(dat), 'chi_tiet': chi_tiet}; print('ĐẠT ' if dat else 'HỎNG', ma, json.dumps(chi_tiet, ensure_ascii=False)[:300])
-CO_TU_THEM = """() => __vbhc.phanTang().ds.filter(x => x.c.nhom === 'khong_co_trong_dau_vao' && !x.xong).map(x => ({khoa: x.khoa, tang: x.tang, chuoi: String(x.c.doi_tuong || '')}))"""
-def khung(s):   # khung chỗ trống mong đợi
+CO_TU_THEM = """() => __vbhc.phanTang().ds.filter(x => x.c.nhom === 'khong_co_trong_dau_vao' && !x.xong).map(x => ({khoa: x.khoa, tang: x.tang, ma: x.c.ma, chuoi: String(x.c.doi_tuong || '')}))"""
+def khung(s, ma=''):   # khung chỗ trống mong đợi
+    if ma == 'ten_nguoi_tu_them': return '[Họ và tên]'   # QĐ-61
+    if ma == 'don_vi_tu_them': return '…'
     if re.fullmatch(r'[Nn]gày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}', s): return re.sub(r'\d+', '…', s)
     if re.fullmatch(r'\d{1,2}/\d{1,2}/\d{4}', s): return '…/…/…'
     return re.sub(r'^\d[\d.,]*', '…', s) if re.match(r'\d', s) else '…'
@@ -50,10 +52,10 @@ async def chay():
         ghi('D1', nut1 == 1 and nut_het == 1, {'de': chon, 'co_phai_sua': len(do), 'co_nen_xem': len(ho), 'nut_the': nut1, 'nut_tat_ca': nut_het})
         if not (nut1 and nut_het): ghi('D6', not loi, {'loi_trang': loi[:3]}); await br.close(); return
         # D2, D3
-        src0 = await pg.evaluate('__vbhc.S.src'); c0 = do[0]; mong = src0.replace(c0['chuoi'], khung(c0['chuoi']))
+        src0 = await pg.evaluate('__vbhc.S.src'); c0 = do[0]; mong = src0.replace(c0['chuoi'], khung(c0['chuoi'], c0['ma']))
         await pg.click(f'#soat_than .the[data-khoa="{c0["khoa"]}"] [data-de-trong]'); await pg.wait_for_timeout(300)
         src1 = await pg.evaluate('__vbhc.S.src'); xong = await pg.evaluate(f"() => !!__vbhc.S.xu_ly['{c0['khoa']}']")
-        ghi('D2', c0['chuoi'] not in src1 and src1 == mong and xong, {'chuoi': c0['chuoi'], 'thanh': khung(c0['chuoi']), 'dung_nhu_mong': src1 == mong, 'the_da_xu_ly': xong})
+        ghi('D2', c0['chuoi'] not in src1 and src1 == mong and xong, {'chuoi': c0['chuoi'], 'thanh': khung(c0['chuoi'], c0['ma']), 'dung_nhu_mong': src1 == mong, 'the_da_xu_ly': xong})
         ct0 = await pg.evaluate("s => (s.match(/\\[[^\\]\\n]{1,90}\\]|…+(?:\\s*\\/\\s*…)*|\\.{4,}/g) || []).length", src0)
         ct = await pg.evaluate('__vbhc.choTrong().map(x => x.chu)'); dau = await pg.evaluate("() => [...document.querySelectorAll('#trang mark.o-trong')].map(m => m.textContent)")
         from collections import Counter
@@ -66,7 +68,7 @@ async def chay():
         await pg.evaluate("() => document.querySelectorAll('#soat_than details.nhom').forEach(d => d.open = true)")
         await pg.click('#soat_than [data-de-trong-het]'); await pg.wait_for_timeout(400)
         src2 = await pg.evaluate('__vbhc.S.src'); mong2 = src0
-        for c in do: mong2 = mong2.replace(c['chuoi'], khung(c['chuoi']))
+        for c in do: mong2 = mong2.replace(c['chuoi'], khung(c['chuoi'], c['ma']))
         con = [c['chuoi'] for c in do if c['chuoi'] in src2]; giu = all(c['chuoi'] in src2 for c in ho if c['chuoi'] in src0 and not any(c['chuoi'] in d['chuoi'] or d['chuoi'] in c['chuoi'] for d in do))
         ghi('D5', not con and src2 == mong2 and giu, {'con_lai': con, 'dung_nhu_mong': src2 == mong2, 'giu_tang_nen_xem': giu})
         ghi('D6', not loi, {'loi_trang': loi[:3]})

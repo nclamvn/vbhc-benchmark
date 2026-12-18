@@ -25,6 +25,8 @@ CA = [  # (tên ca, thân bài, chuỗi, phải bắt?)
     ('cơ quan ban hành chung chung', 'Ủy ban nhân dân tỉnh yêu cầu các sở, ban, ngành thực hiện.', 'Ủy ban nhân dân tỉnh', False),
     ('cơ quan sau số ký hiệu văn bản dẫn', 'Thực hiện Tờ trình số 3/TTr-BGTVT ngày 17 tháng 01 năm 2025 của Bộ Giao thông vận tải về đề án.', 'Bộ Giao thông vận tải', False),
     ('các sở viết thường', 'Các sở, ban, ngành, địa phương tiếp tục thực hiện.', 'sở, ban, ngành', False),
+    ('họ tên không nuốt chữ thường có dấu phía sau', 'Đồng chí Nguyễn Xuân Phúc đã chỉ đạo quyết liệt.', 'Phúc đã', False),
+    ('họ cuối dòng không nối sang dòng sau', 'Phối hợp với xã Hương Giang\nKính gửi các đơn vị liên quan.', 'Giang\nKính', False),
     ('địa danh trong đầu vào', 'Tình hình kinh tế tỉnh Thái Bình tuần 43 ổn định.', 'Thái Bình', False),
 ]
 loi = []

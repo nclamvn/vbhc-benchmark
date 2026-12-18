@@ -144,8 +144,10 @@ def kiem_noi_dung(bai, dau_vao='', ngay='', soan=True):
 # ---------- QĐ-61 (luật 13 kho dữ liệu: thiếu thì để trống, không điền sẵn): tên người, tên cơ quan/đơn vị máy tự thêm. Cờ là chỗ cần người đọc.
 HO_VIET = ('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đinh Trịnh Mai Lương Lưu Tô Hà Cao Đoàn Tạ Vương Trương '
            'Châu Lâm Thái Quách Kiều Từ Chu Doãn Hứa Khúc Nghiêm Phùng Triệu Tăng Lại Mạc Đàm Văn Thân Âu Giang Khổng Kim Lục Tống Nông Quan Thạch').split()
-_CHU = r'[A-ZĐÀ-Ỹ][a-zà-ỹđ]+'
-RE_TEN_NGUOI = re.compile(r'(?<![\wÀ-ỹ])((?:' + '|'.join(HO_VIET) + r')(?:\s+' + _CHU + r'){1,3})(?![\wà-ỹ])')
+HOA_VIET = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'   # dải À-Ỹ của Unicode lẫn cả chữ thường (lần đo 2): liệt kê tường minh
+THUONG_VIET = 'a-zđàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ'
+_CHU = '[' + HOA_VIET + '][' + THUONG_VIET + ']+'
+RE_TEN_NGUOI = re.compile(r'(?<![\wÀ-ỹ])((?:' + '|'.join(HO_VIET) + r')(?:[ \t]+' + _CHU + r'){1,3})(?![\wà-ỹ])')   # không nối qua xuống dòng (lần đo 1)
 _TRUOC_DIA = re.compile(r'(?:tỉnh|thành phố|Thành phố|TP\.?|huyện|quận|xã|phường|thị xã|thị trấn|đường|phố|Đường|Phố|tư tưởng|phong cách|Trường|trường|Đại học|Bệnh viện|'
                         r'Huân chương|Giải|Quỹ|Lăng|Bảo tàng|Công ty|Tập đoàn|Cảng|cảng|sân bay|Cảng hàng không|cầu|Cầu|sông|Sông|hồ|Hồ|núi|Núi|xứ|khu|Khu|Nhà máy|nhà máy)\s*$')
 _DIA_DANH = None
@@ -163,8 +165,8 @@ def ten_nguoi_tu_them(than, dau_vao):
         out.append(x)
     return out
 _DAU_DV = r'(?:Ủy ban nhân dân|UBND|Hội đồng nhân dân|HĐND|Công an|Bộ Chỉ huy Quân sự|Bộ Chỉ huy Bộ đội Biên phòng)'
-RE_DV_DIA = re.compile(r'(?<![\wÀ-ỹ])(' + _DAU_DV + r'\s+(?:tỉnh|thành phố|huyện|quận|thị xã|xã|phường)\s+((?:' + _CHU + r'\s?){1,3}))')
-RE_DV_TEN = re.compile(r'(?<![\wÀ-ỹ])((?:Sở|Bộ|Tổng cục|Cục|Vụ|Viện|Kho bạc Nhà nước|Ngân hàng|Thanh tra|Bệnh viện|Trung tâm|Tổng công ty|Tập đoàn|Công ty)\s+(' + _CHU + r'(?:\s+(?:-\s+)?[\wÀ-ỹ]+){0,7}))')
+RE_DV_DIA = re.compile(r'(?<![\wÀ-ỹ])(' + _DAU_DV + r'[ \t]+(?:tỉnh|thành phố|huyện|quận|thị xã|xã|phường)[ \t]+(' + _CHU + r'(?:[ \t]' + _CHU + r'){0,2}))')
+RE_DV_TEN = re.compile(r'(?<![\wÀ-ỹ])((?:Sở|Bộ|Tổng cục|Cục|Vụ|Viện|Kho bạc Nhà nước|Ngân hàng|Thanh tra|Bệnh viện|Trung tâm|Tổng công ty|Tập đoàn|Công ty)[ \t]+(' + _CHU + r'(?:[ \t]+(?:-[ \t]+)?[\wÀ-ỹ]+){0,7}))')
 _DUNG = set(('chủ phối thực có đã được về tại theo để báo trước trong hướng đề tham căn chịu cùng với là sẽ không cho của các kiểm tổ rà xem khẩn nghiên bảo giao quản '
              'chỉ đôn phải nhằm từ đến khi này đó tiếp triển xây tăng đảm hoàn chuẩn lập gửi trình nắm kịp khắc tỉnh thành huyện xã quận phường thị năm ngày tháng số '
              'đối trên dưới tổng ban hành ra những mọi tất').split())
