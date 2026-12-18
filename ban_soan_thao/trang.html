@@ -199,6 +199,7 @@ main{max-width:1560px;margin:0 auto;padding:24px 24px 80px}
 .trang mark.t-do{background:#FDECEA;text-decoration:underline wavy #B42318;text-decoration-skip-ink:none;text-underline-offset:3px}
 .trang mark.t-ho{background:#FFF5DB;text-decoration:underline dashed #8A5300;text-underline-offset:3px}
 .trang mark.vd-khong{text-decoration:underline dashed #8b8680;text-underline-offset:3px}
+.de-trong-het{padding:6px 20px 8px}
 .trang mark.o-trong{background:#FFF5DB;text-decoration:underline solid #8A5300;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:none;cursor:pointer}   /* QĐ-59: chỗ trống gạch chân */
 .trang mark.cu{background:#E8EFF6}
 .trang mark[data-co]::after{content:attr(data-co);display:inline-block;vertical-align:super;margin-left:1.5px;font:600 7.5pt/1 var(--ui);color:#B42318;text-indent:0;font-style:normal;text-decoration:none}
@@ -1270,9 +1271,19 @@ function phanTang() {
   if (CAY && CAY.ghi.includes('khoi_ky_dai')) cac.push({i: -5, c: {nhom: 'phan_dau', ma: 'khoi_ky_dai', giai_thich: 'khối người ký có hơn bốn dòng: có thể chữ của nơi nhận hoặc phụ lục bị lẫn vào, hãy xem lại phần cuối'}, tang: 'ho', khoa: 'kyd'});
   if (CAY && !CAY.dau) cac.push({i: -1, c: {nhom: 'phan_dau', ma: 'khong_nhan_ra_phan_dau', giai_thich: 'máy chưa nhận ra Quốc hiệu, số, địa danh ở phần đầu, nên hiện như chữ thường; tệp Word cũng vậy'}, tang: 'ho', khoa: 'dau'});
   const thu = {do: 0, ho: 1, tt: 2}; const ds = cac.concat(tt).sort((a, b) => thu[a.tang] - thu[b.tang]);
-  let n = 0; for (const x of ds) { x.xong = !!S.xu_ly[x.khoa]; x.so = ++n; }
+  let n = 0; for (const x of ds) {
+    if (S.xu_ly[x.khoa] === 'Đã để trống' && x.c.doi_tuong && S.src.includes(x.c.doi_tuong)) delete S.xu_ly[x.khoa];   // QĐ-60: hoàn tác thì thẻ mở lại
+    x.xong = !!S.xu_ly[x.khoa]; x.so = ++n; }
   return {ds};
 }
+// QĐ-60 (luật 13 kho dữ liệu: thiếu thì để trống, không điền sẵn): chỗ máy tự thêm → chỗ trống giữ khung, để người soạn điền từ hồ sơ
+function khungTrong(s) {
+  if (/^[Nn]gày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}$/.test(s)) return s.replace(/\d+/g, '…');
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) return '…/…/…';
+  return /^\d[\d.,]*/.test(s) ? s.replace(/^\d[\d.,]*/, '…') : '…';
+}
+const deTrongDuoc = x => x.c.nhom === 'khong_co_trong_dau_vao' && x.tang === 'do' && !x.xong && x.c.doi_tuong && S.src.includes(x.c.doi_tuong);
+function deTrong(ds) { let moi = S.src, n = 0; for (const x of ds) { const t = x.c.doi_tuong; n += moi.split(t).length - 1; moi = moi.split(t).join(khungTrong(t)); S.xu_ly[x.khoa] = 'Đã để trống'; } datSrc(moi); veSoat(); veTo(); return n; }
 function demPhaiSua() { return phanTang().ds.filter(x => x.tang === 'do' && !x.xong).length; }
 // chỗ trống: "[…]", "…", "..." trong chuỗi nguồn
 function choTrong() {   // QĐ-58: chú thích dòng hình `![…](hinh:mã)` không phải chỗ trống
@@ -1316,11 +1327,12 @@ function veSoat() {
     const coThay = c.thay && S.src.includes(c.thay.tu);
     return `<div class="the ${x.tang}" data-khoa="${x.khoa}" data-toi="${ESC(c.doi_tuong && !/^\[|^…/.test(c.doi_tuong) ? String(c.doi_tuong).split(/,\s*/)[0] : '')}" tabindex="0"><div class="h"><span class="so-co">${x.so}</span><span class="loai">${ESC(x.tang === 'tt' ? 'Thể thức' : (NHOM_TEN[c.nhom] || 'Cần xem'))}</span></div>`
       + `<b${x.tang !== 'tt' && c.doi_tuong && !/^\[|^…/.test(c.doi_tuong) ? ' class="trich"' : ''}>${ESC(ten)}</b><p>${ESC(ly)}</p>${c.goi_y ? `<p class="goi">${ESC(c.goi_y)}</p>` : ''}${x.tang === 'tt' && c.can_cu ? `<p class="goi">${ESC(c.can_cu)}</p>` : ''}`
-      + `<div class="viec">${coThay ? `<button class="nut chinh" data-xem-thay="${x.khoa}">Thay bằng ${ESC(c.thay.bang)}</button>` : ''}<button class="nut" data-da-sua="${x.khoa}">Đã sửa</button>${x.tang !== 'tt' ? `<button class="lk" data-khong-loi="${x.khoa}">Không phải lỗi</button>` : ''}</div></div>`;
+      + `<div class="viec">${deTrongDuoc(x) ? `<button class="nut chinh" data-de-trong="${x.khoa}" title="Thay bằng ${ESC(khungTrong(String(c.doi_tuong)))} để điền từ hồ sơ">Để trống</button>` : ''}${coThay ? `<button class="nut chinh" data-xem-thay="${x.khoa}">Thay bằng ${ESC(c.thay.bang)}</button>` : ''}<button class="nut" data-da-sua="${x.khoa}">Đã sửa</button>${x.tang !== 'tt' ? `<button class="lk" data-khong-loi="${x.khoa}">Không phải lỗi</button>` : ''}</div></div>`;
   };
   const nhom = (ten, lop, ds2, mo, rong) => `<details class="nhom" ${mo ? 'open' : ''}><summary><span class="dau-tang ${lop}"></span>${ten}<span class="so">${ds2.length}</span></summary><div class="ds">${ds2.length ? ds2.join('') : rong}</div></details>`;
   const D = ds.filter(x => x.tang === 'do'), H = ds.filter(x => x.tang === 'ho'), T = ds.filter(x => x.tang === 'tt');
-  h += nhom('Phải sửa', 'do', D.map(the), true, `<div class="het-co">Không còn chỗ phải sửa. Máy chưa kiểm: nội dung việc, nơi nhận, người ký.</div>`);
+  const DT = D.filter(deTrongDuoc);
+  h += nhom('Phải sửa', 'do', (DT.length ? [`<div class="hang-nut de-trong-het"><button class="nut" data-de-trong-het title="Thay mọi ngày tháng, số liệu máy tự thêm bằng chỗ trống để điền từ hồ sơ">Để trống tất cả chỗ máy tự thêm (${DT.length})</button></div>`] : []).concat(D.map(the)), true, `<div class="het-co">Không còn chỗ phải sửa. Máy chưa kiểm: nội dung việc, nơi nhận, người ký.</div>`);
   h += nhom('Điền chỗ trống', 'trong', ct.slice(0, 40).map((x, j) => `<div class="o-dien"><div class="ngu">…${ESC(x.truoc.slice(-40))}<mark>${ESC(x.chu)}</mark>${ESC(x.sau)}…</div><div class="hang-dien"><input data-dien="${j}" aria-label="Điền vào chỗ trống ${j + 1}" placeholder="Điền vào đây"><button class="nut" data-dien-nut="${j}">Điền</button><button class="nut nhe" data-toi-tu="${x.tu}">Xem</button></div></div>`), true, `<div class="het-co">Không còn chỗ trống.</div>`);
   h += nhom('Nên xem lại', 'ho', H.map(the), false, `<div class="het-co">Không có.</div>`);
   h += nhom('Thể thức', 'tt', T.map(the), false, `<div class="het-co">Không có cờ thể thức theo 15 luật máy kiểm. Các phần khác của thể thức người vẫn soát.</div>`);
@@ -1339,6 +1351,8 @@ $('soat_than').addEventListener('click', async e => {
   const t = e.target;
   const ds = t.closest('[data-da-sua]'), kl = t.closest('[data-khong-loi]'), xt = t.closest('[data-xem-thay]'), bx = t.closest('[data-bo-xong]'), dn = t.closest('[data-dien-nut]'), tt = t.closest('[data-toi-tu]'), cc = t.closest('[data-chep-cc]');
   if (ds) { S.xu_ly[ds.dataset.daSua] = 'Đã sửa'; veSoat(); veTo(); return; }
+  if (t.closest('[data-de-trong]')) { const x = phanTang().ds.find(y => y.khoa === t.closest('[data-de-trong]').dataset.deTrong); if (x && deTrongDuoc(x)) { deTrong([x]); toiChuoi(khungTrong(x.c.doi_tuong)); } return; }
+  if (t.closest('[data-de-trong-het]')) { deTrong(phanTang().ds.filter(deTrongDuoc)); return; }
   if (kl) { const x = phanTang().ds.find(y => y.khoa === kl.dataset.khongLoi); S.xu_ly[x.khoa] = 'Không phải lỗi'; try { await goi('/api/phan_hoi', {id: S.id, loai: 'bao_nham', nhom: x.c.nhom, ma: x.c.ma}); } catch (z) {} veSoat(); veTo(); return; }
   if (bx) { delete S.xu_ly[bx.dataset.boXong]; veSoat(); veTo(); return; }
   if (xt) { xemThay(xt); return; }

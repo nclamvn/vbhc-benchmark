@@ -36,6 +36,7 @@ elif python3 -c "import playwright" 2>/dev/null; then
   for _ in $(seq 30); do curl -s "http://127.0.0.1:$CONG/" >/dev/null 2>&1 && break; sleep 0.3; done
   muc "nghiệm thu tờ xem trước (QĐ-51)" python3 scripts/thu/nghiem_thu_xem_truoc.py "$CONG"
   muc "nghiệm thu chỗ trống gạch chân (QĐ-59)" python3 scripts/thu/nghiem_thu_cho_trong.py "$CONG"
+  muc "nghiệm thu nút Để trống chỗ máy tự thêm (QĐ-60)" python3 scripts/thu/nghiem_thu_de_trong.py "$CONG"
   if ! python3 -c "import docx" 2>/dev/null; then bo "nghiệm thu bảng và hình (QĐ-56)" "chưa cài python-docx (pip install -r requirements.txt)"
   elif command -v soffice >/dev/null || command -v libreoffice >/dev/null; then
     muc "nghiệm thu bảng, PDF, phụ lục ngang (QĐ-56)" python3 scripts/thu/nghiem_thu_bang.py "$CONG"

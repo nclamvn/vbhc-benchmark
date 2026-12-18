@@ -1148,3 +1148,15 @@ Anh Lâm duyệt hai ảnh concept (màn nhập, màn kết quả). Áp vào `ba
   - B2 (không phá cũ, so từng byte với bản trước QĐ-56) giữ nguyên tác dụng: tắt riêng phần gạch chân khi so (`GACH_CHO_TRONG = False`).
   - `scripts/kiem_nhanh.sh` thêm mục QĐ-59; toàn bộ ĐẠT.
 - **Kèm theo:** sửa QĐ-58 còn treo (chú thích dòng hình `![…](hinh:mã)` không bị tính là chỗ trống).
+
+## QĐ-60 · Nút "Để trống" cho chỗ máy tự thêm
+
+- **Ngày:** 18/12/2026. **Đầu mối:** bước 2 đề xuất sau QĐ-59, chủ kho đồng ý ("có"). Cùng nguyên tắc luật 13: thà để trống cho người điền từ hồ sơ còn hơn giữ chỗ máy điền sẵn.
+- **Sửa (`trang.html`):**
+  - Thẻ cờ "Máy tự thêm" (ngày tháng, số liệu không có trong đầu vào) ở tầng Phải sửa có nút **Để trống**. Chỗ đó thành chỗ trống giữ khung: "ngày 15 tháng 3 năm 2026" → "ngày … tháng … năm …"; "15/3/2026" → "…/…/…"; "30 tỷ đồng" → "… tỷ đồng".
+  - Đầu nhóm Phải sửa có nút **Để trống tất cả chỗ máy tự thêm (n)**: một bước, hoàn tác một lần.
+  - Chỗ trống mới vào mục Điền chỗ trống và gạch chân như QĐ-59. Cờ ở tầng Nên xem lại (ngày đi sau văn bản dẫn đã tra thấy) không bị đụng.
+  - Hoàn tác trả lại chữ; thẻ tự mở lại vì trạng thái "Đã để trống" suy từ chữ văn bản.
+- **Cổng** (`scripts/thu/nghiem_thu_de_trong.py`, đặt trước khi sửa): đề là đề T1 đầu tiên trong `m3/test_dap_an.jsonl` có đầu ra công bố mà bản nháp có cờ Máy tự thêm ở tầng Phải sửa (T1-0001), không chọn tay. Mã cũ HỎNG D1 (không có nút); mã mới ĐẠT D1–D6. `kiem_nhanh.sh` thêm mục; toàn bộ ĐẠT.
+- **Giới hạn đã biết:** đề T1-0001 chỉ có một cờ Máy tự thêm, nên D5 (để trống tất cả) mới thử trên một cờ.
+- **Lỗ hổng thấy khi nghiệm thu, chưa sửa:** bộ kiểm "Máy tự thêm" chỉ bắt ngày tháng và số liệu, không bắt tên người, tên đơn vị. Bản nháp thật T1-0001 có họ tên một Phó Chủ tịch tỉnh mà đầu vào không có; đếm thô trên 41 đầu ra công bố: ít nhất 5 bản có cụm chức danh và họ tên. Việc tiếp theo.

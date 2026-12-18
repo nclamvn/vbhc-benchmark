@@ -1,0 +1,49 @@
+{
+ "D1": {
+  "dat": true,
+  "chi_tiet": {
+   "de": "T1-0001",
+   "co_phai_sua": 1,
+   "co_nen_xem": 0,
+   "nut_the": 1,
+   "nut_tat_ca": 1
+  }
+ },
+ "D2": {
+  "dat": true,
+  "chi_tiet": {
+   "chuoi": "Ngày 28 tháng 10 năm 2024",
+   "thanh": "Ngày … tháng … năm …",
+   "dung_nhu_mong": true,
+   "the_da_xu_ly": true
+  }
+ },
+ "D3": {
+  "dat": true,
+  "chi_tiet": {
+   "cho_trong_truoc": 26,
+   "cho_trong_sau": 29,
+   "thieu_gach": {}
+  }
+ },
+ "D4": {
+  "dat": true,
+  "chi_tiet": {
+   "tra_lai_dung": true
+  }
+ },
+ "D5": {
+  "dat": true,
+  "chi_tiet": {
+   "con_lai": [],
+   "dung_nhu_mong": true,
+   "giu_tang_nen_xem": true
+  }
+ },
+ "D6": {
+  "dat": true,
+  "chi_tiet": {
+   "loi_trang": []
+  }
+ }
+}
