@@ -11,7 +11,7 @@ MO_DUN = ['ban_soan_thao/loi.py', 'ban_soan_thao/van_ban_cu.py', 'ban_soan_thao/
           'ban_soan_thao/ho_so_the_thuc.json', 'ban_soan_thao/web/may_web.py',
           'scripts/cham_diem.py', 'scripts/chan_lap.py', 'scripts/dien_can_cu.py', 'scripts/kiem_trung_thuc.py', 'scripts/moc_khong_mo_hinh.py',
           'scripts/sot_bo_may.py', 'scripts/the_thuc_nd30.py', 'scripts/the_thuc_nd30_v2.py', 'scripts/tra_cuu.py']
-DU_LIEU = ['m11/chi_muc_mo_rong.csv.xz', 'm11/dong_vien_dan_mo_rong.json', 'm3/chi_muc_kiem_trung_thuc.csv.xz', 'm7/dong_vien_dan.json', 'sot/bo_may.json', 'sot/so_tinh_2025.json']
+DU_LIEU = ['m11/chi_muc_mo_rong.csv.xz', 'm11/dong_vien_dan_mo_rong.json', 'm3/chi_muc_kiem_trung_thuc.csv.xz', 'm7/dong_vien_dan.json', 'sot/bo_may.json', 'sot/so_tinh_2025.json', 'mo_hinh/mac_dinh.json']
 # Pyodide lõi không có lzma: dữ liệu .xz được giải nén sẵn, mô-đun lzma thay thế đọc thẳng tệp đã giải nén (mã nguồn không đổi)
 LZMA_THAY = '''"""lzma thay thế cho bản web: tệp .xz đã được giải nén sẵn ở cùng chỗ (bỏ đuôi .xz)."""
 import builtins
@@ -23,8 +23,9 @@ LOAI = ['Công văn', 'Thông báo', 'Quyết định (cá biệt)', 'Công đi�
 
 def de_co_san():
     U = []
-    for de_f, da_f, kq_f, nguon in (('m3/test_de.jsonl', 'm3/test_dap_an.jsonl', 'ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl', 'm3'),
-                                    ('m12/de.jsonl', 'm12/dap_an.jsonl', 'ket_qua/m12/p20_v6_m11.jsonl', 'm12')):
+    MD = json.load(open(os.path.join(G, 'mo_hinh', 'mac_dinh.json'), encoding='utf-8'))   # đầu ra công bố của mô hình mặc định
+    for de_f, da_f, kq_f, nguon in (('m3/test_de.jsonl', 'm3/test_dap_an.jsonl', MD['dau_ra_m3'], 'm3'),
+                                    ('m12/de.jsonl', 'm12/dap_an.jsonl', MD['dau_ra_m12'], 'm12')):
         DE = {json.loads(l)['id']: json.loads(l)['de'] for l in open(os.path.join(G, de_f), encoding='utf-8')}
         KQ = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open(os.path.join(G, kq_f), encoding='utf-8')}
         for l in open(os.path.join(G, da_f), encoding='utf-8'):

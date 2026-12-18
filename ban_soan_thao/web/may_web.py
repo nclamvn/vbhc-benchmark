@@ -12,7 +12,7 @@ os.chdir(GOC); os.environ['VBHC_TRA_CUU'] = 'm11'
 import loi, xuat_docx, may_chu   # noqa: E402
 loi.SOT_BAN = 'v1.1'   # đúng điều kiện đã đo ở M11 (QĐ-22), như máy chủ mặc định
 
-TU_CHOI_SOAN = ('Bản thử trên web chưa chạy được mô hình 8B, nên chỉ phát lại đầu ra thật của VBHC v1 8B cho các đề có sẵn: '
+TU_CHOI_SOAN = ('Bản thử trên web chưa chạy được mô hình 8B, nên chỉ phát lại đầu ra thật của ' + loi.MAC_DINH['ten'] + ' cho các đề có sẵn: '
                 'bấm một thẻ "đề có sẵn" ở cột phải. Muốn soạn tự do, cài Bàn soạn thảo chạy trong máy Mac theo hướng dẫn ở kho GitHub.')
 
 class MayWeb(may_chu.MayGia):
@@ -25,7 +25,7 @@ class MayWeb(may_chu.MayGia):
 
 class BanWeb(may_chu.Ban):
     def __init__(self):
-        super().__init__(MayWeb(), '/tmp/vbhc_web', 'web', 'VBHC v1 8B · phát lại trên web', '', nhat_ky_bat=False)
+        super().__init__(MayWeb(), '/tmp/vbhc_web', 'web', loi.MAC_DINH['ten'] + ' · phát lại trên web', '', nhat_ky_bat=False)
     def them(self, o, d):
         if o == 'soan':
             cb = self.may.chuan_bi_soan(d['loai'], d['co_quan'], d['so_ky_hieu'], d['ngay'], d['trich_yeu'], False, d.get('y_chi_dao', ''))

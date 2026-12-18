@@ -11,6 +11,11 @@ os.chdir(GOC)   # các mô-đun đường chấm đọc tệp theo đường d�
 sys.path.insert(0, os.path.join(GOC, 'scripts'))
 import tra_cuu, dien_can_cu, chan_lap, kiem_trung_thuc as KT, cham_diem, sot_bo_may
 import the_thuc_nd30 as v1, the_thuc_nd30_v2 as v2, moc_khong_mo_hinh as MOC
+# mô hình mặc định của sản phẩm (mo_hinh/mac_dinh.json); thiếu tệp (bản web) thì dùng v6
+MAC_DINH = {'ten': 'VBHC v1 8B', 'nguon_goc': 'Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0), nén 4-bit, chạy trong máy',
+            'mo_hinh_goc': 'mlx-community/Qwen3-8B-4bit', 'bo_tinh_chinh': 'mo_hinh/vbhc_v1_8b',
+            'dau_ra_m3': 'ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl', 'dau_ra_m12': 'ket_qua/m12/p20_v6_m11.jsonl'}
+if os.path.exists(os.path.join(GOC, 'mo_hinh', 'mac_dinh.json')): MAC_DINH.update(json.load(open(os.path.join(GOC, 'mo_hinh', 'mac_dinh.json'), encoding='utf-8')))
 
 HE = 'Bạn là trợ lý soạn thảo và rà soát văn bản hành chính Việt Nam theo Nghị định 30/2020/NĐ-CP.'
 LOAI_SOAN = ('Công văn', 'Thông báo', 'Quyết định (cá biệt)', 'Công điện')   # bốn loại v6 đã học (m7b/train.jsonl)
@@ -318,11 +323,11 @@ class Loi:
 
 # ---------- có mô hình (Mac)
 def tim_adapter():
-    """Bộ tinh chỉnh v6: lấy bản đi kèm kho (mo_hinh/vbhc_v1_8b), không có thì lấy chỗ cũ trong thư mục kết quả."""
-    p = os.path.join(GOC, 'mo_hinh', 'vbhc_v1_8b'); return p if os.path.exists(os.path.join(p, 'adapters.safetensors')) else os.path.expanduser('~/Documents/vbhc-ketqua/m7b/tot_nhat_v6')
+    """Bộ tinh chỉnh mặc định (mo_hinh/mac_dinh.json, hiện mo_hinh/vbhc_v1_8b = v6); không có thì lấy chỗ cũ của v6 trong thư mục kết quả."""
+    p = os.path.join(GOC, MAC_DINH['bo_tinh_chinh']); return p if os.path.exists(os.path.join(p, 'adapters.safetensors')) else os.path.expanduser('~/Documents/vbhc-ketqua/m7b/tot_nhat_v6')
 class May(Loi):
-    def __init__(self, model='mlx-community/Qwen3-8B-4bit', adapter=None):
-        super().__init__(); adapter = adapter or tim_adapter()
+    def __init__(self, model=None, adapter=None):
+        super().__init__(); adapter = adapter or tim_adapter(); model = model or MAC_DINH['mo_hinh_goc']
         from mlx_lm import load
         from mlx_lm.sample_utils import make_logits_processors
         self.model, self.tok = load(model, adapter_path=os.path.expanduser(adapter))

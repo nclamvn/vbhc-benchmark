@@ -1,0 +1,10 @@
+{
+ "ghi_chu": "Mô hình mặc định của Bàn soạn thảo. Đổi tệp này (cùng thư mục bộ tinh chỉnh) là đổi mô hình sản phẩm; mỗi lần đổi phải có QĐ ghi số đo và cổng đã qua.",
+ "ten": "VBHC v1 8B",
+ "nguon_goc": "Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0), nén 4-bit, chạy trong máy",
+ "mo_hinh_goc": "mlx-community/Qwen3-8B-4bit",
+ "bo_tinh_chinh": "mo_hinh/vbhc_v1_8b",
+ "dau_ra_m3": "ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl",
+ "dau_ra_m12": "ket_qua/m12/p20_v6_m11.jsonl",
+ "qd": "QĐ-53"
+}

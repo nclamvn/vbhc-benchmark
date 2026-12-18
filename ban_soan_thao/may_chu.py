@@ -16,16 +16,16 @@ socket.socket.connect = _chan
 os.environ['HF_HUB_OFFLINE'] = '1'; os.environ['TRANSFORMERS_OFFLINE'] = '1'
 import loi, nhat_ky, van_ban_cu, xuat_docx
 # Tên sản phẩm của mô hình. Nguồn gốc luôn đi kèm: hiện khi rê chuột vào chân trang, và ghi trong README.
-TEN_MO_HINH = 'VBHC v1 8B'; GOC_MO_HINH = 'Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0), nén 4-bit, chạy trong máy'
+TEN_MO_HINH = loi.MAC_DINH['ten']; GOC_MO_HINH = loi.MAC_DINH['nguon_goc']   # mo_hinh/mac_dinh.json
 
 class MayGia(loi.Loi):
     """Thay mô hình khi thử giao diện ở máy không có MLX. Trả bản 2.0 đã công bố nếu đầu vào trùng một đề, còn lại trả một bản mẫu cố định."""
     def __init__(self):
         super().__init__(); DA = [json.loads(l) for l in open('m3/test_dap_an.jsonl', encoding='utf-8')]
-        P = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open('ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl', encoding='utf-8')}
+        P = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open(loi.MAC_DINH['dau_ra_m3'], encoding='utf-8')}
         self.san = {(d['dap_an']['so_ky_hieu_chuan'], d['dap_an']['ngay_ban_hanh']): P[d['id']] for d in DA if d['id'] in P}
-        if os.path.exists('ket_qua/m12/p20_v6_m11.jsonl'):   # K3 mô phỏng: phát lại đầu ra thật của VBHC v1 8B trên bộ đề m12 (chạy trên Mac 08/12/2026)
-            P12 = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open('ket_qua/m12/p20_v6_m11.jsonl', encoding='utf-8')}
+        if os.path.exists(loi.MAC_DINH['dau_ra_m12']):   # K3 mô phỏng: phát lại đầu ra thật của mô hình mặc định trên bộ đề m12 (đã chạy trên Mac)
+            P12 = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open(loi.MAC_DINH['dau_ra_m12'], encoding='utf-8')}
             for l in open('m12/dap_an.jsonl', encoding='utf-8'):
                 d = json.loads(l)
                 if d['id'] in P12: self.san.setdefault((d['dap_an']['so_ky_hieu_chuan'], d['dap_an']['ngay_ban_hanh']), P12[d['id']])
