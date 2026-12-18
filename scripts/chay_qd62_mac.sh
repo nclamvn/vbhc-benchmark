@@ -71,15 +71,17 @@ sinh () {  # $1 tên nhánh, $2 mô hình
   done
   echo "=== $TEN SINH BÀI XONG $(date '+%T')"
 }
-cong_14b () {  # cổng A0: T1 (14B, cấu hình v6) đỉnh ≤ 20 GB, không hết bộ nhớ, mã thoát 0
-  python3 - "$R/do_14b/tong.txt" <<'PY'
+cong_14b () {  # cổng A0 (DECISIONS QĐ-62): T1 (14B, cấu hình v6) đỉnh ≤ 20 GB, swap không tăng, không hết bộ nhớ, mã thoát 0. $1 = tệp tong.txt
+  python3 - "${1:-$R/do_14b/tong.txt}" <<'PY'
 import re, sys
 try: d = open(sys.argv[1]).read()
 except OSError: sys.exit('A0 chưa chạy')
 m = re.search(r'^KQ T1_14b_v6 (.*)$', d, re.M)
 if not m: sys.exit('A0 chưa có kết quả T1')
 g = lambda k: (re.search(k + r'=(\S+)', m.group(1)) or [None, None])[1]
-ok = g('ma_thoat') == '0' and g('het_bo_nho') == 'False' and g('dinh_GB') not in (None, '?') and float(g('dinh_GB')) <= 20
+sw = re.search(r'swap_MB=([\d.]+)->([\d.]+)', m.group(1))
+ok = g('ma_thoat') == '0' and g('het_bo_nho') == 'False' and g('dinh_GB') not in (None, '?') and float(g('dinh_GB')) <= 20 \
+     and sw is not None and float(sw.group(2)) <= float(sw.group(1))
 print('cổng A0 (14B cấu hình v6):', 'ĐẠT' if ok else 'KHÔNG ĐẠT', m.group(1)); sys.exit(0 if ok else 3)
 PY
 }
@@ -91,7 +93,17 @@ case "$DEM" in
     cong_14b || echo "(A0 không đạt: đêm 2 sẽ bỏ nhánh 14B)"
     huan_luyen B1_8b_l13 "$Q8" "$V6" && sinh B1_8b_l13 "$Q8" ;;
   2)
-    cong_14b || { echo "=== Bỏ nhánh 14B vì A0 không đạt cổng. Báo Claude để chọn cấu hình nhỏ hơn."; exit 3; }
+    # QĐ-62 ghi chú 18/12 17:10: A0 lần 1 swap tăng (2744→3524 MB) nên không đạt cổng đã đăng ký. Đo lại ĐÚNG MỘT lần,
+    # chỉ T1, cùng cổng, mô hình đã có sẵn (không tải), trước khi huấn luyện. Lần đo lại quyết định; không đo lần thứ ba.
+    if ! cong_14b; then
+      L="$R/do_14b_lai"; mkdir -p "$L"
+      if ! grep -q "^KQ T1_14b_v6 " "$L/tong.txt" 2>/dev/null; then
+        echo "--- A0 đo lại một lần (chỉ T1). Hãy tắt trình duyệt và ứng dụng nặng khác trong ~15 phút này."
+        sed -e 's#vbhc-ketqua/do_14b"#vbhc-ketqua/do_14b_lai"#' -e '/^chay T2_14b_40l/d' "$R/do_14b/do_14b_mac.sh" > "$L/do_lai.sh"
+        BO_8B=1 bash "$L/do_lai.sh"
+      fi
+      cong_14b "$L/tong.txt" || { echo "=== Bỏ nhánh 14B vì A0 (cả lần đo lại) không đạt cổng. Báo Claude."; exit 3; }
+    fi
     huan_luyen B2_14b_l13 "$Q14" "" && sinh B2_14b_l13 "$Q14" ;;
   3)
     huan_luyen B3_8b_l13_goc "$Q8" "" && sinh B3_8b_l13_goc "$Q8" ;;
