@@ -1,6 +1,6 @@
 /* Bàn soạn thảo · bản thử trên web (QĐ-53): phần thêm chạy sau mã trang.
    1. Nhãn trên thanh đầu trang (bấm mở giải thích) ghi rõ đây là bản thử trên web, cái gì chạy thật, cái gì phát lại, và đường tới bản chạy trong máy.
-   2. Thẻ mẫu ở tab "Máy soạn bản nháp" thay bằng "đề có sẵn": đề thật đã có đầu ra công bố của VBHC v1 8B để phát lại. */
+   2. Thẻ mẫu ở tab "Máy soạn bản nháp" thay bằng "đề có sẵn": đề thật đã có đầu ra công bố của VBHC v1.1 8B để phát lại. */
 (function () {
   'use strict';
   // Nhãn nằm trên thanh đầu trang, không nổi đè lên vùng làm việc; bấm nhãn mở phần giải thích.
@@ -23,7 +23,7 @@
   const d = document.createElement('div'); d.className = 'web-dai'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Về bản thử trên web'); d.hidden = true;
   d.innerHTML = `<p><b>Bản thử trên web</b></p>
     <p>Sửa từ văn bản cũ, soát thể thức, sửa trên tờ, bảng (dán từ Word, Excel), chèn hình và xuất Word chạy thật trong trình duyệt của bạn. PDF: qua hộp in của trình duyệt. Văn bản không gửi đi đâu.</p>
-    <p>Máy soạn bản nháp: phát lại đầu ra thật của VBHC v1 8B cho các đề có sẵn, bộ kiểm chạy thật trên đầu ra đó. Lấy thông tin vào sổ: bộ luật, không dùng mô hình.</p>
+    <p>Máy soạn bản nháp: phát lại đầu ra thật của VBHC v1.1 8B cho các đề có sẵn, bộ kiểm chạy thật trên đầu ra đó. Lấy thông tin vào sổ: bộ luật, không dùng mô hình.</p>
     <p>Bản đầy đủ chạy mô hình trong máy Mac: <a href="https://github.com/nclamvn/vbhc-benchmark" target="_blank" rel="noopener">kho GitHub</a>.</p>
     <p class="nap" id="web_nap">Đang chuẩn bị…</p>`;
   document.body.appendChild(d);
@@ -44,7 +44,7 @@
     document.querySelectorAll('#vd_luoi .nhan-mau').forEach(n => { n.textContent = 'đề có sẵn'; });
     document.querySelectorAll('#vd_luoi [data-mau]').forEach(b => { const x = ds[+b.dataset.mau], s = b.querySelector(':scope > span'); if (x && s) s.textContent = x.co_quan + ' · bộ đề ' + x.nguon; });
     const dau = document.querySelector('#rong_soan .kd-dau');
-    if (dau) dau.innerHTML = '<b>Đề có sẵn</b><span>đề thật · phát lại đầu ra đã công bố của VBHC v1 8B, bộ kiểm chạy thật</span>';
+    if (dau) dau.innerHTML = '<b>Đề có sẵn</b><span>đề thật · phát lại đầu ra đã công bố của VBHC v1.1 8B, bộ kiểm chạy thật</span>';
     return true;
   }
   // sau khi trang đổ đề vào biểu mẫu: điền đúng số và ngày của đề để phát lại đúng đầu ra
