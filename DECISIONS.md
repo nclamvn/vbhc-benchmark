@@ -1266,3 +1266,19 @@ Không có cổng: ngày tự thêm 71,1% → 12,4%; số liệu 6,7% → 3,6%; 
 - **Quyết định 2 · biển số:** chọn "Che hết bằng [BIỂN SỐ]". `scripts/che_bien_so_dau_ra.py` (luật BIEN_SO của QĐ-25) che 32 chuỗi trong 13 tệp đầu ra mô hình (v2–v7, v6 m11, v1.1 m12); không đụng `ket_qua/thu_rang/` (câu cài giả để thử bộ che). Kiểm: điểm `cham_diem.py` của 13 tệp và số đo `do_qd62.py` của v6, v1.1 trước và sau khi che trùng từng ký tự. `kiem_k1.py mac` che đầu ra mới y như vậy trước khi so với tệp đã công bố. Ghi nhận thêm: `bang_xep_hang.py` dựng lại hôm nay lệch 6 số so với `bang_xep_hang.json` đã công bố ở các dòng giao thức 2.0, lệch này có từ trước và không do việc che (dựng lại trên tệp chưa che ra cùng kết quả); để kiểm riêng.
 
 **QĐ-62 · ghi chú 18/12 21:50 (A0 đo lại, đêm 2).** Đầu mối chạy `bash -s 2` lúc 21:35, sớm hơn kế hoạch một ngày (máy rảnh sau đêm 1). A0 đo lại đúng một lần như đã ghi: T1 14B cấu hình v6 chạy hết, đỉnh 13,04 GB, swap 3276→3276 MB (không tăng), 35,8 tok/s, 445 giây. **Cổng A0 ĐẠT.** B2 (14B từ gốc trên m16) bắt đầu huấn luyện 21:43.
+
+**QĐ-62 · kết quả B2 (19/12 05:25, mô tả, chưa kết luận 14B so với 8B).** B2 = Qwen3-14B-4bit học từ gốc trên m16, cấu hình v6, huấn luyện 21:43–02:33 (4 giờ 50 phút, 30,8 tok/s TB, không hết bộ nhớ), val loss vòng 1/200/400/600/800 = 1,666/1,030/1,021/1,017/0,812, chọn vòng 800; sinh 194 bài 02:33–04:41. Đo bằng bộ bắt đóng băng (`do_B2_14b_l13.json`; che biển số không đổi số đo, không có chuỗi nào cần che):
+
+| Chỉ số | v6 | v1.1 (B1) | B2 14B |
+| --- | --- | --- | --- |
+| Bài có thông tin tự thêm | 77,3% | 39,2% | 30,9% |
+| Tên người tự thêm | 6,2% | 2,1% | 3,6% |
+| Tên cơ quan tự thêm | 25,3% | 26,8% | 27,8% |
+| Ngày tự thêm | 71,1% | 12,4% | 3,1% |
+| Số liệu tự thêm | 6,7% | 3,6% | 0,5% |
+| Địa danh "[Họ và tên]" | 38,1% | 0% | 0% |
+| Tên bộ bị nuốt | 28,4% | 3,1% | 0% |
+| T1 | 98,2 | 98,4 | 98,6 |
+| Thể thức | 93,3 | 93,4 | 94,6 |
+
+B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 tiếp từ v6), nên bảng này không trả lời câu hỏi 14B có hơn 8B không. Câu đó chờ B3 (8B từ gốc, cùng dữ liệu, cùng cấu hình) và cổng `qd62_cong.py b2b3` đã ghi trước.
