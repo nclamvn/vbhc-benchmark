@@ -47,6 +47,7 @@ def bo_de():
     return T1, T3, DA
 
 def gia():
+    os.environ['VBHC_GIA_M3'] = 'ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl'   # đường ống 2.1 so với tệp v6 đã công bố, độc lập với mô hình mặc định
     tam = tempfile.mkdtemp(); M = May(cong_trong(), ['--gia', '--tra-cuu', 'cu', '--nhat-ky'], tam); K = {}; T1, T3, DA = bo_de(); p21 = nap('ket_qua/m7b/p21_qwen3_8b_tinh_chinh_v6.jsonl')
     try:
         ma, trang = M.goi('/')
@@ -99,10 +100,11 @@ def dien_m11(p20, ids):
 
 def gia_mac_dinh(T1, DA):
     """Máy chủ chạy với tham số mặc định (từ 08/12/2026): nhật ký tắt, chỉ mục mở rộng, chữ hiện dần, văn bản cũ, xuất .docx."""
+    os.environ.pop('VBHC_GIA_M3', None)   # phần này chạy với mô hình mặc định (mo_hinh/mac_dinh.json)
     import zipfile, io
     sys.path.insert(0, HERE); import xuat_docx
     tam = tempfile.mkdtemp(); M = May(cong_trong(), ['--gia', '--du-lieu', os.path.join(tam, 'nk')], tam); K = {}
-    p20 = nap('ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl'); ids = [d['id'] for d in T1[:2]]; mong = dien_m11(p20, ids)
+    p20 = nap(json.load(open('mo_hinh/mac_dinh.json', encoding='utf-8'))['dau_ra_m3']); ids = [d['id'] for d in T1[:2]]; mong = dien_m11(p20, ids)   # đầu ra của mô hình mặc định (máy giả phát lại đúng tệp này)
     try:
         _, tt = M.goi('/api/trang_thai')
         thay, KQ = [], []

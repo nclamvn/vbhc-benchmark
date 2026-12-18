@@ -22,7 +22,7 @@ class MayGia(loi.Loi):
     """Thay mô hình khi thử giao diện ở máy không có MLX. Trả bản 2.0 đã công bố nếu đầu vào trùng một đề, còn lại trả một bản mẫu cố định."""
     def __init__(self):
         super().__init__(); DA = [json.loads(l) for l in open('m3/test_dap_an.jsonl', encoding='utf-8')]
-        P = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open(loi.MAC_DINH['dau_ra_m3'], encoding='utf-8')}
+        P = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open(os.environ.get('VBHC_GIA_M3') or loi.MAC_DINH['dau_ra_m3'], encoding='utf-8')}   # VBHC_GIA_M3: phép kiểm K2 ghim tệp v6 để so đường ống 2.1
         self.san = {(d['dap_an']['so_ky_hieu_chuan'], d['dap_an']['ngay_ban_hanh']): P[d['id']] for d in DA if d['id'] in P}
         if os.path.exists(loi.MAC_DINH['dau_ra_m12']):   # K3 mô phỏng: phát lại đầu ra thật của mô hình mặc định trên bộ đề m12 (đã chạy trên Mac)
             P12 = {json.loads(l)['id']: json.loads(l)['tra_loi'] for l in open(loi.MAC_DINH['dau_ra_m12'], encoding='utf-8')}

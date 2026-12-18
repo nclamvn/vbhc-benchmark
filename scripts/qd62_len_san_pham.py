@@ -1,6 +1,7 @@
 """QĐ-62 · đưa B1 (8B-L13) thành mô hình mặc định của Bàn soạn thảo. CHỈ chạy khi ket_qua/qd62/cong_b1.json có dat_du = true.
 
-  python3 scripts/qd62_len_san_pham.py <thư mục tot_nhat_B1_8b_l13>      (đã chép từ ~/Documents/vbhc-ketqua/qd62/ về)
+  python3 scripts/qd62_len_san_pham.py <thư mục tot_nhat_B1_8b_l13> [--dau-moi-nhan "<ngày, lời quyết>"]
+--dau-moi-nhan: chỉ khi đầu mối (người nghiệm thu) quyết nhận B1 dù chưa qua đủ cổng; lời quyết được ghi vào README và mac_dinh.json.
 
 Làm: chép bộ tinh chỉnh vào mo_hinh/vbhc_v1_1_8b (kèm SHA256SUMS, README), đổi mo_hinh/mac_dinh.json sang bản mới (giữ bản cũ ở khóa
 "truoc_do"), đổi tên mô hình trong lớp nối web. v6 (mo_hinh/vbhc_v1_8b) giữ nguyên để lùi lại được: chép mac_dinh.json["truoc_do"] đè lên.
@@ -18,9 +19,11 @@ def sha(f):
     return h.hexdigest()
 
 
-def main(nguon):
+def main(nguon, nhan=None):
     cong = json.load(open(f'{KQ}/cong_b1.json', encoding='utf-8')) if os.path.exists(f'{KQ}/cong_b1.json') else {}
-    if cong.get('dat_du') is not True: sys.exit('DỪNG: B1 chưa qua đủ cổng (ket_qua/qd62/cong_b1.json). Không đưa lên sản phẩm.')
+    if not cong: sys.exit('DỪNG: chưa có ket_qua/qd62/cong_b1.json')
+    if cong.get('dat_du') is not True and not nhan: sys.exit('DỪNG: B1 chưa qua đủ cổng (ket_qua/qd62/cong_b1.json). Không đưa lên sản phẩm.')
+    truot = [x['chi_so'] for x in cong['chi_tiet'] if not x.get('dat', True)]
     for f in (M3, M12, f'{KQ}/do_B1_8b_l13.json', f'{nguon}/adapters.safetensors', f'{nguon}/adapter_config.json'):
         if not os.path.exists(f): sys.exit(f'THIẾU {f}')
     if os.path.exists(DICH): sys.exit(f'{DICH} đã có; xóa tay nếu muốn làm lại')
@@ -55,7 +58,7 @@ Bộ tinh chỉnh LoRA cho văn bản hành chính tiếng Việt. Khác v6 ở 
 | --- | --- | --- |
 """ + ''.join(f'| {ten} | {f(m[k])} | {f(d[k])} |\n' for ten, k, f in hang) + f"""| Nội dung, chấm mù 13 đề, 0–6 (AI kiểm, mô phỏng) | {so(nd.get('v6', '?'))} | {so(nd.get('B1', '?'))} |
 
-Đã qua mọi cổng ghi trước khi có kết quả (DECISIONS.md, QĐ-62). Còn giới hạn: bộ bắt tên cơ quan dựa trên sổ bộ máy nên sót tổ chức ngoài sổ;
+{('Đã qua mọi cổng ghi trước khi có kết quả (DECISIONS.md, QĐ-62).' if not truot else 'Theo cổng ghi trước (DECISIONS.md, QĐ-62) bản này **trượt ' + str(len(truot)) + ' cổng**: ' + ', '.join(truot) + '. Đầu mối nghiệm thu quyết nhận: ' + nhan + '. Bản này tốt hơn v6 ở các chỉ số trên trừ tên cơ quan tự thêm.')} Còn giới hạn: bộ bắt tên cơ quan dựa trên sổ bộ máy nên sót tổ chức ngoài sổ;
 số đo trên là do máy đếm, chưa có người thật chấm. Luôn có người đọc, điền chỗ trống, sửa và ký.
 
 Lùi về v6: chép khối `truoc_do` trong `mo_hinh/mac_dinh.json` đè lên khối chính.
@@ -63,7 +66,7 @@ Lùi về v6: chép khối `truoc_do` trong `mo_hinh/mac_dinh.json` đè lên kh
     md_f = 'mo_hinh/mac_dinh.json'; cu = json.load(open(md_f, encoding='utf-8')); cu.pop('truoc_do', None)
     moi = {'ghi_chu': cu['ghi_chu'], 'ten': TEN, 'nguon_goc': 'Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0) theo luật 13, nén 4-bit, chạy trong máy',
            'mo_hinh_goc': 'mlx-community/Qwen3-8B-4bit', 'bo_tinh_chinh': DICH, 'dau_ra_m3': M3, 'dau_ra_m12': M12, 'qd': 'QĐ-62',
-           'ngay': datetime.date.today().isoformat(), 'truoc_do': cu}
+           'ngay': datetime.date.today().isoformat(), 'cong_truot': truot, 'dau_moi_nhan': nhan, 'truoc_do': cu}
     json.dump(moi, open(md_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     w = 'ban_soan_thao/web/web_them.js'; s = open(w, encoding='utf-8').read(); n = s.count('VBHC v1 8B')
     open(w, 'w', encoding='utf-8').write(s.replace('VBHC v1 8B', TEN))
@@ -73,5 +76,7 @@ Lùi về v6: chép khối `truoc_do` trong `mo_hinh/mac_dinh.json` đè lên kh
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2: sys.exit(__doc__)
-    main(sys.argv[1])
+    a = sys.argv[1:]
+    if len(a) == 1: main(a[0])
+    elif len(a) == 3 and a[1] == '--dau-moi-nhan' and a[2].strip(): main(a[0], a[2].strip())
+    else: sys.exit(__doc__)

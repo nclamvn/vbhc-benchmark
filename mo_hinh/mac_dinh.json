@@ -1,10 +1,26 @@
 {
  "ghi_chu": "Mô hình mặc định của Bàn soạn thảo. Đổi tệp này (cùng thư mục bộ tinh chỉnh) là đổi mô hình sản phẩm; mỗi lần đổi phải có QĐ ghi số đo và cổng đã qua.",
- "ten": "VBHC v1 8B",
- "nguon_goc": "Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0), nén 4-bit, chạy trong máy",
+ "ten": "VBHC v1.1 8B",
+ "nguon_goc": "Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0) theo luật 13, nén 4-bit, chạy trong máy",
  "mo_hinh_goc": "mlx-community/Qwen3-8B-4bit",
- "bo_tinh_chinh": "mo_hinh/vbhc_v1_8b",
- "dau_ra_m3": "ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl",
- "dau_ra_m12": "ket_qua/m12/p20_v6_m11.jsonl",
- "qd": "QĐ-53"
+ "bo_tinh_chinh": "mo_hinh/vbhc_v1_1_8b",
+ "dau_ra_m3": "ket_qua/qd62/p20_B1_8b_l13_m3.jsonl",
+ "dau_ra_m12": "ket_qua/qd62/p20_B1_8b_l13_m12.jsonl",
+ "qd": "QĐ-62",
+ "ngay": "2026-12-18",
+ "cong_truot": [
+  "ten_nguoi",
+  "bo_truong_hong"
+ ],
+ "dau_moi_nhan": "18/12/2026, đầu mối Nguyễn Cảnh Lâm chọn \"Nhận B1 làm v1.1\" sau khi xem số đo, kèm vòng QĐ-63 sửa bộ đếm và dữ liệu",
+ "truoc_do": {
+  "ghi_chu": "Mô hình mặc định của Bàn soạn thảo. Đổi tệp này (cùng thư mục bộ tinh chỉnh) là đổi mô hình sản phẩm; mỗi lần đổi phải có QĐ ghi số đo và cổng đã qua.",
+  "ten": "VBHC v1 8B",
+  "nguon_goc": "Tinh chỉnh từ Qwen3-8B (Alibaba, giấy phép Apache 2.0), nén 4-bit, chạy trong máy",
+  "mo_hinh_goc": "mlx-community/Qwen3-8B-4bit",
+  "bo_tinh_chinh": "mo_hinh/vbhc_v1_8b",
+  "dau_ra_m3": "ket_qua/m7b/p20_qwen3_8b_tinh_chinh_v6.jsonl",
+  "dau_ra_m12": "ket_qua/m12/p20_v6_m11.jsonl",
+  "qd": "QĐ-53"
+ }
 }

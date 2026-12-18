@@ -86,7 +86,9 @@ def mac(ra, gioi_han, model):
     S = chay('soan', T1, lambda d: M.soan_nhap(*truong_T1(d, DA[d['id']]['dap_an']), ngoai_pham_vi=True))
     R = chay('trich', T3, lambda d: M.trich_thong_tin(d['de'].split('VĂN BẢN:\n', 1)[1]))
     p20, p21, v6 = nap(P20), nap(P21), nap(V6)
-    lech = lambda X, khoa, ref: [i for i in X if X[i][khoa] != ref[i]]
+    from che_bo_sung import BIEN_SO   # QĐ-63: tệp đã công bố được che biển số; che đầu ra mới y như vậy trước khi so
+    che = lambda t: BIEN_SO.sub(lambda m: (m.group(1) or '') + '[BIỂN SỐ]', t)
+    lech = lambda X, khoa, ref: [i for i in X if che(X[i][khoa]) != ref[i]]
     la, lb, lt = lech(S, 'ban_nhap_tho', p20), lech(S, 'ban_nhap', p21), lech(R, 'tho', v6)
     def cho_lech(a, b): k = next((j for j, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); return {'tu_ky_tu': k, 'san_pham': a[max(0, k - 30):k + 40], 'da_cong_bo': b[max(0, k - 30):k + 40]}
     B = {'A1 · bản nháp thô trùng tệp 2.0 đã công bố': f'{len(S) - len(la)}/{len(S)}', 'A2 · bản nháp sau điền trùng tệp 2.1 đã công bố': f'{len(S) - len(lb)}/{len(S)}',
