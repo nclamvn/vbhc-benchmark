@@ -38,7 +38,7 @@ huan_luyen () {  # $1 tên nhánh, $2 mô hình, $3 adapter tiếp từ (rỗng 
     echo "=== $TEN HUẤN LUYỆN BẮT ĐẦU $(date '+%T') ($MH${TU:+, tiếp từ $TU})"
     caffeinate -ims mlx_lm.lora --model "$MH" --train --data "$DL" -c m7b/qlora_qwen3_v6.yaml ${TU:+--resume-adapter-file "$TU/adapters.safetensors"} \
       --iters 800 --batch-size 1 --num-layers 16 --max-seq-length 3072 --grad-checkpoint --mask-prompt \
-      --steps-per-report 50 --steps-per-eval 200 --val-batches 60 --save-every 200 --adapter-path "$AD" \
+      --steps-per-report 50 --steps-per-eval 200 --val-batches ${VAL_BATCHES:-60} --save-every 200 --adapter-path "$AD" \
     || { echo "LỖI khi huấn luyện $TEN (xem nhật ký: hết bộ nhớ?)"; return 1; }
     echo "=== $TEN HUẤN LUYỆN XONG $(date '+%T')"
   fi
