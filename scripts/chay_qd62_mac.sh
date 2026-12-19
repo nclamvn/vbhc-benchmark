@@ -127,6 +127,15 @@ case "$DEM" in
     [ "$H" = "fc17c787e401762a" ] || { echo "LỖI: dữ liệu m17 khác bản đã kiểm (fc17c787e401762a)"; exit 1; }
     [ -f "$KQ/tot_nhat_B2_14b_l13/adapters.safetensors" ] || { echo "LỖI: thiếu B2"; exit 1; }
     huan_luyen B4_14b_m17 "$Q14" "$KQ/tot_nhat_B2_14b_l13" m17 bo_vong_1 && sinh B4_14b_m17 "$Q14" ;;
-  *) echo "Dùng: bash -s 1 | 1b | 2 | 3 | 4"; exit 1 ;;
+  4s)
+    # QĐ-64 ghi chú 19/12 12:15: huấn luyện B4 dừng ở vòng 700–750 vì macOS ngắt GPU (kIOGPUCommandBufferCallbackErrorImpactingInteractivity,
+    # máy đang được dùng). Checkpoint còn: 200, 400, 600 (val 0,979 / 1,025 / 0,894). Theo đúng quy tắc chọn đã ghi (val loss thấp nhất
+    # trong các vòng đã có, không chọn vòng 1), B4 = vòng 600. Không huấn luyện lại; chỉ sinh bài.
+    T="B4_14b_m17"; mkdir -p "$KQ/tot_nhat_$T"
+    cp "$KQ/ad_$T/0000600_adapters.safetensors" "$KQ/tot_nhat_$T/adapters.safetensors" && cp "$KQ/ad_$T/adapter_config.json" "$KQ/tot_nhat_$T/" || { echo "LỖI: thiếu checkpoint vòng 600"; exit 1; }
+    printf '{"val_loss": {"1": 0.993, "200": 0.979, "400": 1.025, "600": 0.894}, "chon_vong": 600, "ghi_chu": "huấn luyện dừng ở vòng 700-750 (macOS ngắt GPU); val loss là tập con ngẫu nhiên 60/111"}\n' > "$KQ/chon_$T.json"
+    sinh "$T" "$Q14" ;;
+  *) echo "Dùng: bash -s 1 | 1b | 2 | 3 | 4 | 4s"; exit 1 ;;
 esac
+RC=$?; [ "$RC" -eq 0 ] || { echo "=== QĐ-62 đêm $DEM DỪNG VÌ LỖI (mã $RC). Báo Claude."; exit "$RC"; }
 echo "=== QĐ-62 đêm $DEM XONG $(date '+%F %T'). Báo Claude: \"qd62 đêm $DEM xong\"."
