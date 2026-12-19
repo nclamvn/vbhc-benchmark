@@ -1,0 +1,30 @@
+{
+ "phien": "b4_v11",
+ "thang": "0–6 (A+B+C)",
+ "trung_binh": {
+  "p20_B4_14b_m17_m3": 3.15,
+  "p20_B1_8b_l13_m3": 3.08
+ },
+ "theo_tieu_chi": {
+  "p20_B4_14b_m17_m3": {
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.15
+  },
+  "p20_B1_8b_l13_m3": {
+   "A": 1.0,
+   "B": 0.92,
+   "C": 1.15
+  }
+ },
+ "ung_vien_thang_hoa_thua": [
+  4,
+  4,
+  5
+ ],
+ "ung_vien": "p20_B4_14b_m17_m3",
+ "moc": "p20_B1_8b_l13_m3",
+ "cong": "p20_B4_14b_m17_m3 ≥ p20_B1_8b_l13_m3 − 0,5",
+ "dat": true,
+ "ghi_chu": "AI kiểm (mô phỏng, không phải người), chấm mù, phiên tách rời"
+}

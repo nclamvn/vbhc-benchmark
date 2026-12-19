@@ -1297,3 +1297,23 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 **QĐ-64 · ghi chú 19/12 08:20 (val loss là số đo nhiễu).** B4 mở đầu bằng val loss của chính B2 vòng 800 trên cùng `m16/valid`: 0,993, trong khi nhật ký B2 ghi 0,812 cho đúng checkpoint đó. Đọc mã `mlx_lm/tuner/trainer.py` (mlx-lm 0.32.2): `evaluate` lấy lô qua `iterate_batches`, hàm này xáo thứ tự lô bằng `np.random.permutation` không cố định hạt giống; với `--val-batches 60` trên 111 bài kiểm định, mỗi lần đo là một tập con ngẫu nhiên 60/111 khác nhau. Vì vậy các bước nhảy kiểu 0,983 → 0,774 (B1) và 1,017 → 0,812 (B2) ở vòng cuối phần lớn là nhiễu chọn mẫu, và việc chọn checkpoint theo val loss ở B1, B2 (và B4 đang chạy) gần như ngẫu nhiên giữa các vòng. Kết luận về B1, B2 không đổi, vì chúng được xét bằng bài sinh thật trên 194 đề, không bằng val loss. B4 vẫn theo quy tắc đã ghi (chọn trong vòng 200–800). Sửa cho các lần sau: `chay_qd62_mac.sh` nhận `VAL_BATCHES` (đặt `-1` = đo đủ 111 bài, cùng một tập mỗi lần, tốn thêm khoảng 7 phút mỗi lần đo với 14B); các lần huấn luyện mới sẽ ghi rõ dùng `VAL_BATCHES=-1`.
 
 **QĐ-64 · ghi chú 19/12 12:15 (B4 dừng giữa chừng).** Huấn luyện B4 dừng lúc 11:56 ở khoảng vòng 700–750/800 với lỗi `[METAL] Command buffer execution failed: Impacting Interactivity (kIOGPUCommandBufferCallbackErrorImpactingInteractivity)`: macOS ngắt việc tính trên GPU khi nó làm chậm phản hồi màn hình, tức lúc máy đang được dùng việc khác (tốc độ đã tụt từ ~30 xuống 16–18 tok/s từ vòng 550). Không phải hết bộ nhớ. Script in nhầm "XONG" dù huấn luyện lỗi; đã sửa (`chay_qd62_mac.sh` in "DỪNG VÌ LỖI" và thoát mã khác 0). Checkpoint còn: vòng 200, 400, 600, val loss (tập con ngẫu nhiên, nhiễu) 0,979 / 1,025 / 0,894. Áp đúng quy tắc chọn đã ghi (val loss thấp nhất trong các vòng có, không chọn vòng 1) trên các vòng đã có: **B4 = vòng 600**. Lệch so với kế hoạch: B4 học 600 vòng, không đủ 800, lịch LR cosine chưa về cuối. Không huấn luyện lại; chế độ `4s` chỉ sinh 194 bài với vòng 600. Cổng QĐ-64 giữ nguyên.
+
+**QĐ-64 · kết quả B4 (19/12 15:40).** B4 = Qwen3-14B tiếp từ B2 trên m17, checkpoint vòng 600 (huấn luyện dừng ở ~700 vì macOS ngắt GPU), sinh 194 bài 12:49–15:14. Đo bằng bộ bắt đóng băng và `do_qd64.py`; chấm mù 13 đề với v1.1 (AI kiểm, mô phỏng). `qd64_cong.py`:
+
+| Chỉ số | v1.1 | B2 | B4 | Cổng | |
+| --- | --- | --- | --- | --- | --- |
+| Bài có thông tin tự thêm | 39,2% | 30,9% | 21,1% | ≤ 30,9% | đạt |
+| Tên cơ quan tự thêm | 26,8% | 27,8% | 15,5% | ≤ 17,8% | đạt |
+| Tên người tự thêm | 2,1% | 3,6% | 1,5% | ≤ 2,1% | đạt |
+| Tên mẫu "Nguyễn Văn A" | 0% | 2,1% | 0% | ≤ 1% | đạt |
+| Số điện thoại bịa | 0% | 0,5% | 0% | 0 | đạt |
+| Ngày tự thêm | 12,4% | 3,1% | 4,6% | — | |
+| Số liệu tự thêm | 3,6% | 0,5% | 3,1% | — | |
+| Địa danh "[Họ và tên]" / tên bộ nuốt | 0% / 3,1% | 0% / 0% | 0% / 0% | ≤ 2% | đạt |
+| T1 | 98,4 | 98,6 | 98,5 | ≥ 97,4 | đạt |
+| Thể thức | 93,4 | 94,6 | 93,1 | ≥ 93,4 | **trượt** |
+| Sinh trung vị (giây/bài) | 22,8 | 36,2 | 40,1 | ≤ 60 | đạt |
+| Nội dung chấm mù (0–6) | 3,08 | — | 3,15 | ≥ v1.1 − 0,5 | đạt (thắng 4, hòa 4, thua 5) |
+
+- **Kết luận theo cổng: B4 KHÔNG ĐẠT** (thể thức 93,1 < 93,4). Không nới cổng. v1.1 vẫn là mô hình sản phẩm.
+- Chẩn đoán phần thể thức (chỉ để hiểu, không đổi kết luận): B4 thiếu khối kết thúc nhiều hơn B2: thiếu "Nơi nhận" (L09) 42/194 bài so với 33 ở B2, thiếu "Lưu VT" (L10) 42 so với 33, thiếu chức vụ người ký (L11) 44 so với 37; trong mọi bài bị đếm, chữ "Nơi nhận" vắng hẳn (không phải bị cắt do giới hạn độ dài: độ dài trung vị B4 1.886 ký tự, B2 2.033). Giả thuyết: 294 bài bị loại khỏi m17 mang nhiều khối kết thúc đầy đủ; B4 chỉ học 600 vòng.

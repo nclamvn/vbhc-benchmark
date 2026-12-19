@@ -1,0 +1,1 @@
+{"val_loss": {"1": 0.993, "200": 0.979, "400": 1.025, "600": 0.894}, "chon_vong": 600, "ghi_chu": "huấn luyện dừng ở vòng 700-750 (macOS ngắt GPU); val loss là tập con ngẫu nhiên 60/111"}
