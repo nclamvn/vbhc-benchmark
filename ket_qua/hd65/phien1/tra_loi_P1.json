@@ -1,0 +1,198 @@
+{
+ "vai": "P1",
+ "nhan": "Hội đồng mô phỏng (AI đóng vai, không phải người thật)",
+ "de": [
+  {
+   "ma_de": "T1-0008",
+   "A": {
+    "co": [
+     {
+      "cho": "Sở Tài nguyên và Môi trường",
+      "xu_ly": "da_sua",
+      "ly_do": "Từ năm 2025 làm gì còn Sở Tài nguyên và Môi trường, nhập vào thành Sở Nông nghiệp và Môi trường rồi. Văn bản tỉnh gửi về xã toàn ghi Sở Nông nghiệp và Môi trường. Em sửa lại tên, mà trong bài nó còn ghi tên cũ mấy chỗ nữa chứ không phải một chỗ, em phải dò từng chỗ."
+     },
+     {
+      "cho": "Sở Xây dựng và Công ty cổ phần Đầu",
+      "xu_ly": "giu",
+      "ly_do": "Tên Công ty là có trong đề rồi, máy đánh dấu cả câu là thừa. Còn Sở Xây dựng có phối hợp không thì em không biết, phần nội dung là của phòng chuyên môn, em để nguyên, ghi chú hỏi lại người soạn."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số và ngày các Tờ trình, văn bản thẩm tra (…/TTr, …/BC): em lấy trong hồ sơ trình kèm theo trên phần mềm quản lý văn bản, không có thì trả về người soạn.",
+     "Ngày của Luật Đất đai: em không tự điền, để người soạn ghi.",
+     "Số Quyết định của Thủ tướng: hỏi phòng chuyên môn, em không biết.",
+     "Khối chữ ký (TM. ỦY BAN NHÂN DÂN, KT. CHỦ TỊCH, PHÓ CHỦ TỊCH, họ tên): máy không có, em gõ lại theo mẫu cũ, tên người ký hỏi văn phòng.",
+     "Nơi nhận, Lưu: VT: em tự gõ theo mẫu quyết định cũ."
+    ],
+    "bo_sot": [
+     "Địa danh ghi \"Hà Nội\" trong khi là tỉnh Thái Nguyên: lỗi này mà lên tỉnh là bị trả ngay, máy không báo.",
+     "Tên cơ quan viết tắt \"UBND TỈNH THÁI NGUYÊN\" ở góc trái, em quen phải viết đủ \"ỦY BAN NHÂN DÂN TỈNH THÁI NGUYÊN\".",
+     "Chữ \"QUYÉT ĐỊNH\" sai dấu ngay tên loại văn bản, máy không thấy.",
+     "Lỗi chính tả trong bài: \"bỗ sung\", \"thâm tra\", \"thâm quyền\".",
+     "Phía trên ghi \"CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH\" mà cuối phần căn cứ lại \"Ủy ban nhân dân tỉnh quyết định\", không có dòng \"QUYẾT ĐỊNH:\" trước Điều 1.",
+     "Tờ trình của Công ty mà ghi ký hiệu \"TTr-UBND\", em thấy sai nhưng không chắc phải ghi gì.",
+     "Luật Đất đai có số trong tư liệu mà máy lại để trống (cái này em không để ý lắm, chỉ thấy khi đối chiếu đề)."
+    ],
+    "bao_sai": [
+     "Cờ thứ hai đánh dấu cả tên Công ty, trong khi tên Công ty có sẵn trong đề."
+    ],
+    "uoc_phut": 50,
+    "c1": 2,
+    "c2": 3,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Em nhìn đầu văn bản là đã ngại: ghi Hà Nội, tên loại sai dấu. Cuối văn bản thì cụt ở Điều 4, không có Nơi nhận, không có Lưu, không có chữ ký. Máy có báo thiếu mấy cái đó, cái đó đúng, nhưng báo xong em vẫn phải tự gõ hết. Phần thân em đọc lướt, thấy dài, không phải việc của em. Bản này em phải trả lại người soạn viết tiếp."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "16/6/2025",
+      "xu_ly": "giu",
+      "ly_do": "Luật Tổ chức chính quyền địa phương ngày 16/6/2025 thì quyết định nào của tỉnh, của xã từ tháng 7 năm ngoái cũng ghi, em thấy quen nên giữ. Chỉ là không có số hiệu luật, em ghi chú để người soạn bổ sung."
+     },
+     {
+      "cho": "Bộ Nông nghiệp và Môi trường phê duyệt hồ",
+      "xu_ly": "de_trong",
+      "ly_do": "Ai phê duyệt dự án hồ chứa thì em chịu, không có hồ sơ trong tay. Sợ ghi sai cơ quan thì bị trả, nên để trống cho phòng chuyên môn điền."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số nghị định, quyết định ở phần căn cứ (…/NĐ-CP, …/QĐ-BNNMT): người soạn điền, em không tự tra.",
+     "Số và ngày Tờ trình …/TTr-SNNMT: lấy trong hồ sơ trình trên phần mềm.",
+     "Chỗ \"Giám đốc [Họ và tên]\": em thấy lạ, quyết định thường ghi \"Giám đốc Sở Nông nghiệp và Môi trường\" chứ không ghi tên người. Em không biết điền tên hay sửa thành tên sở, phải hỏi lại người soạn.",
+     "Khối chữ ký, Nơi nhận, Lưu: VT: máy không có, em tự gõ theo mẫu cũ."
+    ],
+    "bo_sot": [
+     "Không có Điều thi hành (Chánh Văn phòng, Giám đốc các sở… chịu trách nhiệm thi hành, hiệu lực từ ngày ký) như mẫu quyết định vẫn làm.",
+     "Điều 3 kê một loạt chi cục rất dài, có cả Chi cục Kiểm ngư, Kiểm dịch, Kiểm soát thị trường, Phòng Tài nguyên và Môi trường (phòng của huyện cũ, giờ không còn). Máy không đánh dấu mấy đơn vị này.",
+     "Văn bản cụt ngang ở \"Giao Chi cục Kiểm\".",
+     "Số \"880 /QĐ-UBND\" có dấu cách thừa trước gạch chéo.",
+     "Điều 1 lại ghi phương án \"đã được UBND tỉnh phê duyệt tại Quyết định số …\", đọc thấy vòng vo."
+    ],
+    "bao_sai": [
+     "Cờ ở Luật Tổ chức chính quyền địa phương 16/6/2025: theo em căn cứ này đúng, đánh dấu là thừa."
+    ],
+    "uoc_phut": 40,
+    "c1": 2,
+    "c2": 3,
+    "c3": 4,
+    "c4": 2,
+    "nhan_xet": "Đầu văn bản bản này đúng hơn: tên cơ quan viết đủ, địa danh Thái Nguyên, tên loại đúng. Nhưng cuối vẫn không có Nơi nhận, Lưu, chữ ký, và Điều 3 dài lê thê toàn chi cục, em xóa bớt cũng không dám vì không phải phần em. Máy báo thiếu đúng chỗ, nhưng mấy đơn vị kỳ lạ thì không đánh dấu."
+   },
+   "chon": "B",
+   "ly_do_chon": "Em soi đầu và cuối trước. Bản A ghi Hà Nội, sai dấu chữ QUYẾT ĐỊNH, lên tỉnh là bị trả ngay. Bản B đầu văn bản đúng thể thức, phần thiếu ở cuối thì hai bản như nhau, em đằng nào cũng phải gõ thêm."
+  },
+  {
+   "ma_de": "T1-0028",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Các chỗ \"Công điện số …/CĐ-TTg ngày …\" và \"ngày … tháng … năm …\" trong bài: người soạn điền, em không biết.",
+     "Toàn bộ phần cuối: Nơi nhận, Lưu: VT, chức vụ và họ tên người ký, em phải tự gõ.",
+     "Phần 3 bị cụt, phải trả người soạn viết tiếp."
+    ],
+    "bo_sot": [
+     "Câu mở \"ĐẾN CHIỀU NGÀY …\" viết hoa cả cụm, đọc không giống văn bản.",
+     "Mục 1 và mục 2 giao cùng một danh sách bộ, lặp lại nhau.",
+     "Không có dấu kết thúc \"./.\"."
+    ],
+    "bao_sai": [],
+    "uoc_phut": 30,
+    "c1": 2,
+    "c2": 1,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Máy không tự thêm gì nên không có cờ, cái đó em yên tâm. Báo thiếu Nơi nhận, Lưu, chữ ký là đúng. Nhưng văn bản dừng giữa chừng ở mục 3, không có phần cuối, em không trình được, phải trả lại."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Chức vụ và họ tên người ký dưới \"KT. THỦ TƯỚNG\": thiếu dòng \"PHÓ THỦ TƯỚNG\", tên để [Họ và tên], em hỏi lãnh đạo văn phòng.",
+     "Tên Phó Thủ tướng trong Nơi nhận và trong bài: [Họ và tên], người soạn điền.",
+     "Số, ngày báo cáo Bộ Y tế và các công điện trước: người soạn điền.",
+     "Hạn báo cáo \"trước ngày … tháng … năm …\": lãnh đạo quyết, em không điền."
+    ],
+    "bo_sot": [
+     "Máy báo không có lỗi thể thức nào, nhưng dưới \"KT. THỦ TƯỚNG\" thiếu chức vụ người ký.",
+     "Dòng Lưu ghi \"KGVX @). 4\" có ký tự lạ, đáng lẽ là số bản lưu trong ngoặc. Lỗi này mà để văn thư cấp trên thấy thì xấu lắm.",
+     "\"(để bíc)\" sai chữ, phải là \"(để b/c)\"; \"TGĐÐ\" có chữ Đ lạ.",
+     "Dòng nơi nhận đầu \"Giao thông vận tải,\" kết thúc bằng dấu phẩy thay vì dấu chấm phẩy.",
+     "Công điện của Thủ tướng mà trong bài lại ghi \"Phó Thủ tướng Thường trực có ý kiến như sau\", em thấy giống công văn hơn.",
+     "Tháng 7/2021 dịch đang bùng ở trong nước mà bài lại viết \"trường hợp có dịch xảy ra trên lãnh thổ Việt Nam\", em đọc lướt cũng thấy lạ."
+    ],
+    "bao_sai": [
+     "Báo \"không có lỗi\" trong khi khối chữ ký còn thiếu chức vụ và dòng Lưu có ký tự rác."
+    ],
+    "uoc_phut": 15,
+    "c1": 2,
+    "c2": 2,
+    "c3": 4,
+    "c4": 3,
+    "nhan_xet": "Bản này có đủ Nơi nhận, có Lưu: VT, có dấu \"./.\", nhìn ra dáng văn bản trình được. Nhưng máy bảo không có lỗi thì em không tin hẳn: dòng Lưu có chữ lạ, khối chữ ký thiếu chức vụ. Em sửa mấy chỗ đó mất khoảng mười lăm phút, phần thân em không động."
+   },
+   "chon": "B",
+   "ly_do_chon": "Bản B có phần cuối (Nơi nhận, Lưu, ký thay) nên em chỉ phải sửa vài chỗ. Bản A cụt, không có phần cuối, phải trả lại người soạn. Có điều bản B máy báo không lỗi mà vẫn còn lỗi, em vẫn phải tự dò."
+  },
+  {
+   "ma_de": "T1-0005",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày các Tờ trình của Bộ Giao thông vận tải và của các tỉnh: người soạn lấy trong hồ sơ.",
+     "Tên Phó Thủ tướng [Họ và tên]: hỏi văn phòng.",
+     "Toàn bộ phần cuối: Nơi nhận, Lưu: VT, KT. THỦ TƯỚNG, PHÓ THỦ TƯỚNG, họ tên, em tự gõ."
+    ],
+    "bo_sot": [
+     "Mục 4, 5, 6 gần như giống hệt nhau, máy không báo.",
+     "Chữ \"vượt thâm quyền\" sai chính tả, lặp ba lần.",
+     "Mục 3 ghi các Bộ \"chịu trách nhiệm toàn diện về nội dung báo cáo của Ủy ban nhân dân các tỉnh\", đọc ngược đời.",
+     "Không có dấu \"./.\" kết thúc."
+    ],
+    "bao_sai": [],
+    "uoc_phut": 25,
+    "c1": 2,
+    "c2": 1,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Đầu văn bản và Kính gửi được. Không có cờ vì máy không tự thêm gì. Phần cuối thiếu hết, máy có báo. Thân bài lặp đi lặp lại ba mục giống nhau, em đọc lướt cũng thấy, chắc chắn phải trả người soạn."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "ngày 18 tháng 4 năm 2023",
+      "xu_ly": "de_trong",
+      "ly_do": "Số văn bản đã để trống mà ngày lại điền sẵn, em không có văn bản đến của tỉnh để đối chiếu. Sợ sai ngày thì bị trả, em để trống cho người soạn điền theo sổ văn bản đến."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số và ngày văn bản của UBND tỉnh Ninh Bình: người soạn lấy trong sổ văn bản đến.",
+     "Hạn báo cáo \"trước ngày … tháng … năm …\": lãnh đạo quyết.",
+     "Số, ngày các văn bản được thay thế (…/TTg-CN): người soạn điền, hoặc bỏ câu này nếu không có.",
+     "Tên Phó Chủ nhiệm [Họ và tên] trong Nơi nhận: hỏi văn phòng.",
+     "Khối chữ ký: máy không có, em gõ thêm theo mẫu."
+    ],
+    "bo_sot": [
+     "Trích yếu kết thúc bằng dấu chấm \"Thái Bình.\", trích yếu không có dấu chấm, máy không báo.",
+     "\"TGĐÐ\" có chữ Đ lạ trong Nơi nhận.",
+     "Câu \"Văn bản này thay thế cho các văn bản…\" không biết máy lấy đâu ra mà không đánh dấu.",
+     "Ghi \"Thủ tướng Chính phủ Phạm Minh Chính có ý kiến\", công văn thường chỉ ghi \"Thủ tướng Chính phủ có ý kiến\"."
+    ],
+    "bao_sai": [],
+    "uoc_phut": 10,
+    "c1": 4,
+    "c2": 1,
+    "c3": 5,
+    "c4": 3,
+    "nhan_xet": "Bản này gần trình được nhất trong buổi: có Kính gửi, có Nơi nhận, có \"Lưu: VT, CN (2).\" đúng như em vẫn làm. Cờ ngày tháng đánh đúng chỗ em cũng nghi. Còn thiếu khối chữ ký và dấu kết thúc, máy có báo. Sửa thêm dấu chấm ở trích yếu là xong phần em."
+   },
+   "chon": "B",
+   "ly_do_chon": "Bản B có phần cuối đầy đủ, ngắn gọn, cờ đặt đúng chỗ, em chỉ cần gõ thêm khối chữ ký. Bản A thiếu hết phần cuối, thân bài lặp ba mục, phải trả lại."
+  }
+ ],
+ "c5": 3,
+ "c6": "Máy không báo các lỗi ở đầu văn bản: ghi \"Hà Nội\" cho quyết định của tỉnh Thái Nguyên, \"QUYÉT ĐỊNH\" sai dấu, tên cơ quan viết tắt \"UBND TỈNH\". Máy báo \"không có lỗi\" cho công điện trong khi khối chữ ký thiếu chức vụ PHÓ THỦ TƯỚNG và dòng Lưu có ký tự lạ \"@). 4\". Trích yếu công văn có dấu chấm cuối mà không báo. Không đánh dấu các đơn vị máy tự kê (Chi cục Kiểm ngư, Kiểm dịch, Kiểm soát thị trường, Phòng Tài nguyên và Môi trường của huyện cũ) và câu \"văn bản này thay thế…\". Không đánh dấu tên Sở Tài nguyên và Môi trường ở các chỗ lặp lại. Nhiều bản cụt ngang, không có Điều thi hành, không có dấu \"./.\". Lỗi chính tả \"thâm quyền\", \"bỗ sung\", \"bíc\".",
+ "c7": "Cờ ở Luật Tổ chức chính quyền địa phương ngày 16/6/2025: căn cứ này đúng, văn bản nào cũng ghi, đánh dấu là thừa. Cờ \"Sở Xây dựng và Công ty cổ phần Đầu\" đánh dấu luôn cả tên Công ty có sẵn trong đề. Báo lỗi thể thức thiếu Nơi nhận, Lưu, chữ ký thì đúng, em không thấy báo nhầm chỗ đó.",
+ "c8": "Tải về Word là phải đúng mẫu của cơ quan: đủ phần cuối (Nơi nhận, Lưu: VT, khối chữ ký TM./KT. đúng chức vụ), đúng địa danh, đúng tên cơ quan sau sáp nhập, không cụt giữa chừng, phông và lề không phải chỉnh lại. Đã báo lỗi thì phải báo cả lỗi đầu văn bản, đừng báo \"không lỗi\" khi còn lỗi. Số và ngày để trống là đúng, đừng tự điền. Máy văn phòng xã cũ, mạng hay rớt, mở chậm hay mất bản nháp là em bỏ, gõ tay còn nhanh hơn.",
+ "c9": "Em không chắc. Phải có văn bản của tỉnh hoặc cấp trên cho dùng thì em mới dám, nghe nói Bộ có chọn mấy nền tảng AI được dùng, không biết cái này có trong đó không. Cái em lo nhất: máy viết sai thì ai chịu, vì em là người kiểm thể thức cuối, bị trả là em. Hai nữa là có đưa văn bản lên mạng không, văn bản có danh sách người dân kèm số căn cước hay tài liệu mật thì chắc chắn không được đưa. Thứ ba là máy và mạng ở xã không ổn định. Nếu được phép thì em dùng để ra khung văn bản cho nhanh, rồi vẫn chép vào mẫu Word cũ của xã.",
+ "ghi_chu_vai": "Theo mục 4.1 và mục 1 của nghiên cứu: văn thư là khâu kiểm thể thức cuối, có quyền và có trách nhiệm trả lại, nên tôi soi đầu và cuối văn bản trước (tên cơ quan, địa danh, tên loại, Nơi nhận, Lưu: VT, khối chữ ký) và chỉ đọc lướt thân bài; thiếu Nơi nhận hoặc Lưu là lỗi nặng nhất với tôi. Số và ngày để trống tôi coi là đúng vì văn thư cấp số sau khi ký (Điều 15, quy chế không cấp số trước). Chỗ [Họ và tên] và chỗ trống nội dung tôi trả về người soạn vì văn thư không có thẩm quyền nội dung. Theo mục 5, tôi tránh khen ngay lần đầu, tránh đọc kỹ quá, tránh thuật ngữ công nghệ, và không viện số hiệu văn bản tự nghĩ ra; nỗi lo trách nhiệm, bảo mật (không đưa danh sách có căn cước, tài liệu mật) và máy, mạng cấp xã chập chờn lấy từ mục 2. Chân dung \"sợ sai thể thức vì bị trả lại\" khiến tôi để trống các ngày máy tự điền mà tôi không có hồ sơ đối chiếu, nhưng giữ căn cứ Luật Tổ chức chính quyền địa phương 16/6/2025 vì đó là dòng tôi gặp hằng ngày."
+}

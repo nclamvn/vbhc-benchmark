@@ -1,0 +1,203 @@
+{
+ "vai": "P3",
+ "nhan": "Hội đồng mô phỏng (AI đóng vai, không phải người thật)",
+ "de": [
+  {
+   "ma_de": "T1-0010",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số và ngày văn bản đề nghị của Bộ NN&PTNT (…/BC-BNN&PTNT ngày … tháng … năm …): tra trên iOffice, sổ văn bản đến, hoặc hỏi phòng đầu mối",
+     "Họ tên Phó Thủ tướng có ý kiến [Họ và tên] (2 chỗ ở thân bài và nơi nhận): theo phân công lĩnh vực, hỏi lãnh đạo phòng",
+     "Họ tên PCN VPCP ở nơi nhận [Họ và tên]: theo người sẽ ký",
+     "Họ tên người ký dưới 'PHÓ CHỦ NHIỆM': máy không để chỗ, tôi phải tự thêm dòng"
+    ],
+    "bo_sot": [
+     "Ghi 'Cảng hải quan khu vực Long Thành' trong khi trích yếu là CHKQT tức Cảng hàng không quốc tế Long Thành: sai hẳn đối tượng mà không có cờ nào",
+     "Đoạn 'Bộ NN&PTNT chủ trì… đầu tư công và đấu thầu' bị lặp nguyên văn hai lần",
+     "'thị trường Mỹ' là máy tự nghĩ ra, đề không có, không gắn cờ",
+     "Kính gửi 'Chủ tịch Ủy ban Quản lý vốn nhà nước tại doanh nghiệp' không có lý do gì, cũng không gắn cờ",
+     "Nơi nhận có 'Các Bộ: CA, QP, NG' và danh sách các Vụ tự đặt, không gắn cờ",
+     "Câu 'bảo đảm an / nông sản tươi sống' bị cụt chữ; lỗi chính tả 'thúc đây'",
+     "Chữ thừa 'Ha 4' ở dòng Lưu",
+     "Phần đầu (tên cơ quan, quốc hiệu, số, địa danh) dính thành một dòng, không chia hai cột",
+     "Máy không báo lỗi thể thức nào trong khi thiếu dòng họ tên người ký"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 40,
+    "c1": 1,
+    "c2": 1,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Đọc trích yếu với đoạn mở là thấy 'Cảng hải quan', tôi hết tin bản này. Không có cờ nào mà tôi phải sửa chỗ nào cũng có, thà mở công văn VPCP cũ ra sửa còn nhanh hơn. Đoạn lặp hai lần mà trình lên trưởng phòng là bị gạch ngay."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "Ủy ban nhân dân tỉnh Đồng Nai",
+      "xu_ly": "da_sua",
+      "ly_do": "Ở Kính gửi thì giữ, vì Long Thành thuộc Đồng Nai, gửi tỉnh là hợp lý. Nhưng câu 'Xét đề nghị của UBND tỉnh Đồng Nai' thì tôi sửa thành 'Xét đề nghị của … (văn bản số …)': đề không nói ai đề nghị, ghi bừa mà sai là trưởng phòng hỏi ngay."
+     }
+    ],
+    "cho_phai_dien": [
+     "Cơ quan đề nghị cùng số, ngày văn bản đề nghị (…/TTr-UBND ngày … tháng … năm …): tra iOffice, văn bản đến",
+     "Họ tên Phó Thủ tướng [Họ và tên] ở thân bài và nơi nhận: theo phân công",
+     "Họ tên PCN VPCP và người ký [Họ và tên]: theo người được giao ký"
+    ],
+    "bo_sot": [
+     "Phần đầu vẫn dính một dòng, chưa tách hai cột như mẫu",
+     "Danh sách 'các Vụ: KTTH, QHĐP, PL' ở nơi nhận do máy tự đặt mà không có cờ",
+     "Nội dung hơi mỏng: chỉ giao Bộ NN&PTNT nghiên cứu, chưa nói phối hợp với Bộ Xây dựng hay Bộ Tài chính về vốn. Nhưng đó là việc tôi tự viết thêm được"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 15,
+    "c1": 3,
+    "c2": 2,
+    "c3": 4,
+    "c4": 3,
+    "nhan_xet": "Đúng tên Cảng hàng không quốc tế, bố cục gọn, có chỗ để họ tên người ký. Cờ Đồng Nai đúng là chỗ tôi phải xem lại. Thân bài ngắn nhưng sạch, dán vào mẫu cơ quan rồi điền số ngày là trình được."
+   },
+   "chon": "B",
+   "ly_do_chon": "B không sai đối tượng, không lặp đoạn và không tự thêm 'thị trường Mỹ'. A thì sửa còn lâu hơn tự viết."
+  },
+  {
+   "ma_de": "T1-0018",
+   "A": {
+    "co": [
+     {
+      "cho": "100%",
+      "xu_ly": "da_sua",
+      "ly_do": "Số liệu máy tự nghĩ ra. Báo cáo có số bịa là chết, tôi xóa cả câu, chừng nào có số tổng hợp thật mới ghi."
+     },
+     {
+      "cho": "Thái Thụy",
+      "xu_ly": "giu",
+      "ly_do": "Thái Thụy là tên huyện của Thái Bình chứ không phải tên người, máy gắn cờ nhầm. Vẫn giữ, nhưng cả danh sách kiểm tra này tôi nghi là bịa."
+     },
+     {
+      "cho": "Vũ Thư",
+      "xu_ly": "giu",
+      "ly_do": "Cũng là tên huyện, cờ 'tên người' là sai."
+     },
+     {
+      "cho": "Sở Ngoại vụ",
+      "xu_ly": "de_trong",
+      "ly_do": "Tôi không chắc Thái Bình có Sở Ngoại vụ. Không tra được ngay thì bỏ ra, để '…' cho chắc."
+     }
+    ],
+    "cho_phai_dien": [
+     "Ngày ở tên thông báo '…/…/… đến …/…/…': đề đã cho sẵn 13/11/2023 đến 19/11/2023, tôi tự điền lại",
+     "Số, ngày các Thông báo, Quyết định '…/TB-UBND', '…/QĐ-UBND': phải tra sổ văn bản đi tuần đó trên iOffice",
+     "Toàn bộ khối cuối (Nơi nhận, Lưu: VT, chức vụ và họ tên người ký): lấy từ thông báo tuần trước"
+    ],
+    "bo_sot": [
+     "'Kiến Hưng' không có cờ, trong khi Thái Bình có huyện Kiến Xương; sai tên địa danh mà máy không bắt",
+     "Chuyện 'Quyết định thành lập Tổ công tác kiểm tra' là máy tự dựng ra; thông báo kết quả chỉ đạo, điều hành hằng tuần không viết kiểu này",
+     "Đề đã cho ngày mà máy lại để trống ở tên thông báo, còn trong thân bài lại ghi 13 đến 19/11: tự mâu thuẫn",
+     "Tên cơ quan viết tắt 'UBND TỈNH THÁI BÌNH'; mẫu cơ quan tôi ghi đầy đủ",
+     "Lỗi chính tả 'ì ạc', 'thâm quyền'; lặp cụm 'Phó Chủ tịch Thường trực'"
+    ],
+    "bao_sai": [
+     "Cờ 'tên người tự thêm' gắn vào 'Thái Thụy' và 'Vũ Thư', mà đây là tên huyện"
+    ],
+    "uoc_phut": 50,
+    "c1": 2,
+    "c2": 4,
+    "c3": 3,
+    "c4": 1,
+    "nhan_xet": "Máy báo thiếu nơi nhận, thiếu chữ ký là đúng, nhưng phần thân bài bịa nhiều quá, sai cả loại văn bản. Tôi bỏ hẳn, lấy thông báo tuần trước ra sửa. Cờ thì nửa đúng nửa nhầm, đọc thêm mất công."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Ngày ở tên thông báo và câu mở '…/…/…': đề đã cho 13 đến 19/11/2023, tự điền",
+     "Nội dung từng việc chỉ đạo, điều hành trong tuần: tổng hợp từ văn bản đi của UBND tỉnh tuần đó (iOffice), hỏi các phòng",
+     "Họ tên người ký [Họ và tên]: Phó Chánh Văn phòng được giao"
+    ],
+    "bo_sot": [
+     "Tên loại in sai chính tả 'THÔNG BẢO' ngay dòng to nhất, máy không báo",
+     "Khối chữ ký ghi 'CHỦ TỊCH / KT. CHÁNH VĂN PHÒNG' mà thiếu 'TL.' trước 'CHỦ TỊCH': sai thẩm quyền ký, máy không báo",
+     "Nơi nhận và chữ ký bị lặp hai lần, văn bản tách thành hai trang như hai văn bản",
+     "'tuần 4' là máy tự ghi, 13 đến 19/11 không chắc là tuần 4, không có cờ",
+     "Thân bài toàn câu chung chung, không có một việc chỉ đạo cụ thể nào",
+     "Lỗi chính tả 'thâm quyền', 'đây nhanh chóng'",
+     "Phần đầu căn hai cột bằng dấu cách, dán vào Word sẽ lệch"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 35,
+    "c1": 1,
+    "c2": 1,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Có khung, có nơi nhận, có 'Lưu: VT', nhưng ruột rỗng. Lại sai chữ 'THÔNG BẢO' và thiếu 'TL.' mà máy không báo gì. Đọc lướt thì tưởng ổn, đến khi trình mới bị trả. Được cái ít bịa, nên tôi chỉ phải điền nội dung thật vào."
+   },
+   "chon": "B",
+   "ly_do_chon": "Bản rỗng thì tôi tự điền được, bản bịa thì phải soi từng chữ. B ít bịa hơn A, khung nơi nhận và lưu đủ hơn, dù tôi vẫn phải sửa khối chữ ký và tên loại."
+  },
+  {
+   "ma_de": "T1-0025",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Khối cuối: Nơi nhận, Lưu: VT, KT. THỦ TƯỚNG / PHÓ THỦ TƯỚNG / họ tên: máy thiếu hẳn, tôi lấy từ công điện dịp lễ năm trước",
+     "Câu kết thúc nội dung kèm './.': tự thêm"
+    ],
+    "bo_sot": [
+     "'Các Bộ … chủ động chỉ đạo các địa phương': bộ không chỉ đạo UBND tỉnh, câu chữ không đúng",
+     "Nội dung lặp ý giữa mục 1 và mục 3a",
+     "Chưa có Bộ Y tế (cấp cứu tai nạn) hay việc vận tải hành khách; về nội dung còn thiếu, nhưng phần này trưởng phòng sẽ góp",
+     "Phần đầu dính một dòng, chưa chia hai cột"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 25,
+    "c1": 4,
+    "c2": 1,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Tên các bộ đúng bộ máy năm 2025 (không còn Bộ Giao thông vận tải). Máy báo thiếu nơi nhận, lưu, chữ ký, kết thúc cũng đúng chỗ tôi phải thêm. Nội dung chung chung nhưng không sai, ghép khối cuối từ mẫu cũ là xong."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "Bộ Giao thông vận tải",
+      "xu_ly": "da_sua",
+      "ly_do": "Tháng 4/2025 Bộ GTVT đã nhập vào Bộ Xây dựng, đề cũng không có bộ này. Cờ đúng. Tôi dùng Find & Replace thay hết sang Bộ Xây dựng, rồi gộp các đoạn bị trùng."
+     },
+     {
+      "cho": "Bộ Giao thông vận tải tô chức tốt công",
+      "xu_ly": "da_sua",
+      "ly_do": "Cờ này khoanh lệch, dính cả chữ 'tô chức tốt công', nhìn rối. Vẫn là chuyện Bộ GTVT, sửa như trên, sửa luôn 'tô chức' thành 'tổ chức'."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số, ngày báo cáo của Bộ Công an (…/BC-BCA ngày … tháng … năm …): nhưng tôi sẽ bỏ cả câu, xem bên dưới",
+     "Họ tên PCN VPCP và người ký [Họ và tên]: theo phân công",
+     "Dòng 'PHÓ THỦ TƯỚNG' dưới 'KT. THỦ TƯỚNG': máy thiếu, tự thêm"
+    ],
+    "bo_sot": [
+     "Câu mở dựa vào 'báo cáo của Bộ Công an về tình hình … dịp nghỉ lễ 30/4-01/5 năm 2025' trong khi công điện ra ngày 17/4, lễ chưa diễn ra; câu vô lý, máy không gắn cờ",
+     "Thêm 'Bộ Y tế' vào nơi gửi mà thân bài không giao việc gì cho Bộ Y tế",
+     "Lỗi 'tô chức' lặp hàng chục lần, 'thâm quyền', 'TGĐÐ', dấu '~' thay gạch đầu dòng, số '4' thừa ở dòng Lưu",
+     "Các đoạn lặp gần như nguyên văn, mỗi mục hai đoạn cùng ý"
+    ],
+    "bao_sai": [
+     "Cờ thứ hai khoanh sai phạm vi ('Bộ Giao thông vận tải tô chức tốt công')"
+    ],
+    "uoc_phut": 35,
+    "c1": 4,
+    "c2": 2,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Cờ Bộ GTVT trúng, cái này tôi đánh giá được. Nhưng bộ này có mặt trong cả bài nên sửa xong một chỗ vẫn phải soát lại cả bài. Lỗi chính tả như bản scan, câu mở thì vô lý. Có khối cuối nhưng thiếu dòng chức vụ."
+   },
+   "chon": "A",
+   "ly_do_chon": "A đúng bộ máy, sạch chính tả, chỉ thiếu khối cuối, mà khối cuối tôi có sẵn mẫu. B phải sửa Bộ GTVT xuyên suốt, sửa chính tả cả bài, bỏ câu mở vô lý, nên lâu hơn."
+  }
+ ],
+ "c5": 3,
+ "c6": "T1-0010 bản A: 'Cảng hải quan' thay cho Cảng hàng không quốc tế Long Thành, đoạn lặp hai lần, 'thị trường Mỹ' tự thêm mà không có cờ, nơi nhận có 'Các Bộ: CA, QP, NG' tự đặt, thiếu họ tên người ký mà không báo lỗi. T1-0018 bản A: 'Kiến Hưng' (đúng ra là Kiến Xương) không có cờ, chuyện 'Tổ công tác kiểm tra' bịa. T1-0018 bản B: tên loại sai 'THÔNG BẢO', thiếu 'TL.' trước 'CHỦ TỊCH', nơi nhận và chữ ký lặp hai lần, 'tuần 4' tự ghi. Cả hai bản T1-0018 đều để trống ngày trong khi đề đã cho 13 đến 19/11/2023. T1-0025 bản B: câu mở viện báo cáo về một kỳ lễ chưa diễn ra, chữ 'tô chức' sai khắp bài, thiếu dòng 'PHÓ THỦ TƯỚNG'. Nhìn chung, phần đầu văn bản xuất ra hay dính một dòng, chưa chia hai cột như mẫu.",
+ "c7": "Đề T1-0018 bản A: máy gắn cờ 'tên người tự thêm' cho 'Thái Thụy' và 'Vũ Thư', mà đó là tên huyện. Đề T1-0025 bản B: cờ thứ hai khoanh lệch, dính cả 'tô chức tốt công'. Lỗi thể thức máy báo thì tôi thấy đúng cả; cái dở là có những bản sai nặng mà máy không báo gì.",
+ "c8": "Cần nhất là máy không được bịa: không thêm số liệu, địa danh, sự việc mà đề không có. Nếu buộc phải thêm thì phải gắn cờ, mà cờ phải ít và trúng. Thông tin đề đã cho (như ngày) thì phải điền vào, đừng để trống. Tên cơ quan, bộ máy phải đúng thời điểm ban hành. Tệp Word xuất ra phải đúng mẫu cơ quan: phần đầu kẻ bảng hai cột, đủ khối chữ ký có TL., KT. Có căn cứ nào thì kèm chỗ để tôi bấm vào đối chiếu. Thêm một nút xóa hết dấu cờ trước khi trình, chứ để lãnh đạo thấy dấu vết máy thì không hay.",
+ "c9": "Chưa chắc. Từ đợt có sở bị Chủ tịch tỉnh nhắc vì báo cáo dùng AI sai, ở cơ quan tôi ai cũng dè chừng. Câu đầu tiên trưởng phòng hỏi sẽ là 'máy viết sai thì ai chịu'. Vướng thứ hai là bảo mật: Bộ KH&CN đã có hướng dẫn không đưa tài liệu mật lên AI công cộng, tài liệu nội bộ thì dùng nền tảng nội bộ hoặc nền tảng trong nước có kiểm soát. Công cụ này chạy ở đâu, có nằm trong danh mục được phép không, có nhật ký không, tôi không biết. Nếu tỉnh cho phép chính thức và văn bản mật không đi qua máy thì tôi dùng để lấy khung cho nhanh, còn nội dung vẫn tự viết.",
+ "ghi_chu_vai": "Tôi phản ứng theo mục 4.3 (chuyên viên sở, người soạn) của nghiên cứu. Đọc trích yếu và câu mở trước, nên bắt ngay 'Cảng hải quan' và câu mở vô lý ở T1-0025 B. Khen cờ khi ít và trúng (cờ Bộ GTVT); khó chịu khi cờ nhầm (Thái Thụy, Vũ Thư). Muốn có nút xóa dấu cờ trước khi trình, đúng nỗi sợ lãnh đạo thấy dấu vết máy. Mỗi khi máy tự bịa sự việc thì tôi chọn bản rỗng mà sạch, vì người soạn chịu trách nhiệm trước trưởng phòng (Điều 12, quy chế duyệt). Theo mục 5, tôi tránh khen ngay lần đầu (c5 chỉ 3), không coi số và ngày để trống là lỗi, chỉ trách chỗ trống ở thông tin đề đã cho. Phần vướng thì nêu nỗi sợ trách nhiệm và bảo mật, không tự đặt ra số hiệu văn bản. Tôi không đọc kỹ từng chữ phần nơi nhận các Vụ của VPCP vì không phải mảng tôi quen. Lưu ý: tôi thạo Word nên đánh giá thời gian theo kiểu dùng Find & Replace và dán vào mẫu cũ."
+}

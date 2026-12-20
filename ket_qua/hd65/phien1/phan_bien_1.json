@@ -1,0 +1,198 @@
+{
+ "nhan": "Phản biện mô phỏng (AI)",
+ "pham_vi": "Phản biện 1, Hội đồng mô phỏng QĐ-65 phiên 1. Chỉ đọc nghien_cuu_hanh_vi.md, goi_P1..P6.json, tra_loi_P1..P6.json; không mở khoa.json, không suy đoán A/B là hệ nào. Mọi nhận định ở đây là mô phỏng do AI viết, không phải ý kiến người thật.",
+ "vai": {
+  "P1": {
+   "khop": [
+    "Dự đoán 4.1.1 (soi đầu và cuối trước): nhận xét ở cả ba đề đều mở bằng quốc hiệu, tên cơ quan, địa danh, tên loại, rồi tới Nơi nhận, Lưu, khối chữ ký.",
+    "Dự đoán 4.1.2 (thiếu Nơi nhận/Lưu là lỗi nặng nhất): T1-0008, T1-0028 A, T1-0005 A đều bị coi là 'phải trả lại người soạn'. Câu 'báo xong em vẫn phải tự gõ hết' gần đúng nguyên văn dự đoán.",
+    "Dự đoán 4.1.3 (số, ngày để trống là đúng): ghi rõ ở c8. Ngày máy tự điền (T1-0005 B, 18/4/2023) thì để trống lại vì không có sổ văn bản đến để đối chiếu, hợp với chân dung 'sợ bị trả'.",
+    "Dự đoán 4.1.4 ('[Họ và tên]' gây bối rối, trả về người soạn): T1-0008 B, chỗ 'Giám đốc [Họ và tên]' được nói là 'em thấy lạ… phải hỏi lại người soạn'.",
+    "Mục 2 và mục 5 ý 6: c9 nêu đủ ba nỗi lo là ai chịu trách nhiệm, không nhập danh sách có căn cước hay tài liệu mật, máy và mạng ở xã chập chờn. Không dùng thuật ngữ công nghệ."
+   ],
+   "lech": [
+    "Dự đoán 4.1.5 (bỏ công cụ nếu sai phông, lề) không kiểm được, vì bản nháp là văn bản thô. Vai chỉ nêu như điều kiện giả định ở c8.",
+    "Mục 5 ý 3 (đọc quá kỹ): vai nói 'phần thân em đọc lướt', nhưng vẫn bắt nhiều lỗi nội dung ngoài phạm vi văn thư. Ví dụ: mục 3 của T1-0005 A 'đọc ngược đời'; mục 4–6 lặp nhau; T1-0028 B viết 'trường hợp có dịch xảy ra' trong khi tháng 7/2021 dịch đang bùng; Điều 3 của T1-0008 B kê các chi cục; chính tả trong thân bài ('thâm quyền' lặp ba lần, 'bỗ sung', 'thâm tra').",
+    "Vai đối chiếu với danh mục tư liệu của đề ('Luật Đất đai có số trong tư liệu mà máy để trống… chỉ thấy khi đối chiếu đề'). Đây là thao tác của người soát căn cứ, không phải của văn thư xã. Vai có tự thừa nhận điều này.",
+    "Văn thư xã được giao công điện và công văn của Thủ tướng (T1-0028, T1-0005), nhưng vai không phản ứng kiểu người thật ('loại này xã em không bao giờ làm'). Vai còn tự đặt mình vào chỗ 'hỏi lãnh đạo văn phòng' cho văn bản Thủ tướng. Sai lệch này đến từ cách phân đề, nhưng làm giảm độ thật."
+   ],
+   "thien_lech": [
+    "Đọc quá kỹ: thân bài vẫn được soát gần như kỹ ngang phần thể thức.",
+    "Số phút ước không nhất quán với chính nhận xét. Vai ghi 50, 30, 25 phút cho T1-0008 A, T1-0028 A, T1-0005 A, nhưng ở cả ba bản đều kết luận 'trả lại người soạn'. Nếu trả lại thì văn thư không bỏ chừng ấy phút để sửa.",
+    "Hơi thạo tin chính sách so với văn thư xã ('nghe nói Bộ có chọn mấy nền tảng AI'). Có rào 'nghe nói' nên chấp nhận được."
+   ],
+   "diem_do_that": 3,
+   "kem_tin": [
+    "uoc_phut T1-0008 A (50), T1-0028 A (30), T1-0005 A (25): mâu thuẫn với quyết định trả lại, không rõ đo thời gian của ai.",
+    "c1 ở các bản không có cờ (T1-0028 A và B, T1-0005 A, đều cho 2): câu hỏi về cờ không áp dụng được, điểm là tùy tiện.",
+    "c6, phần lỗi nội dung thân bài (mục lặp, câu 'ngược đời', bối cảnh dịch 2021): không phải bằng chứng hành vi của văn thư, không nên tính vào việc văn thư phát hiện được gì."
+   ]
+  },
+  "P2": {
+   "khop": [
+    "Dự đoán 4.2.2 (soi tên địa danh, tên bộ, chức danh người ký trước): rõ nhất trong sáu vai. Vai bắt được 'Thừa Thiên Huế', 'Quảng Bình' (tên trước sáp nhập), Bộ LĐ-TB&XH, 'KT. THỦ TƯỚNG / PHÓ CHỦ NHIỆM', và 'Đồng bằng sông Cửu Long' ghi như một tỉnh.",
+    "Dự đoán 4.2.4 (chấp nhận '…' nếu ít, khó chịu khi nhiều): vai không trách số và ngày để trống, chỉ bực khi tên đã có trong đề mà máy vẫn để '[Họ và tên]' (T1-0012 A).",
+    "Dự đoán 4.2.3: số liệu không có cờ ('thứ 2 thế giới') làm vai sợ nhất; cờ ở tên 'nghe quen' (Đồng Nai) thì vai giữ nguyên.",
+    "Dự đoán 4.2.1 và 4.2.5: c8 muốn chép được sang mẫu Word của xã và xem được trên điện thoại, đúng chân dung. c9 hỏi có đưa dữ liệu lên mạng không, nhắc căn cước, ai chịu trách nhiệm, máy cũ, mạng chập chờn.",
+    "Có độ thật ở chỗ này: c8 nói thẳng 'toàn văn bản Thủ tướng, Văn phòng Chính phủ thì xã tôi không soạn'. Đây là vai duy nhất nêu được việc đề không đúng phần việc của mình."
+   ],
+   "lech": [
+    "Chân dung là người 'kiêm nhiều việc, dùng điện thoại nhiều hơn máy tính', dự đoán 4.2.1 là 'đọc lướt', nhưng vai bắt cả lỗi rất nhỏ: 'thúc đây' (2 lần), 'PHÓ CHỦ NHIÊM', câu 'bảo đảm an nông sản' bị mất chữ, ký tự ngắt trang giữa mục 3 và 4, cụm '(Bộ Nông nghiệp)' viết thừa, 'TGĐÐ'.",
+    "Dự đoán 4.2.3 nói về tên người 'nghe quen'. Vai áp nó cho tên tỉnh (Đồng Nai), rồi tự ghi 'đúng như nghiên cứu dự đoán'. Đây là dấu hiệu khớp hành vi cho trùng với dự đoán, không phải hành vi tự nhiên."
+   ],
+   "thien_lech": [
+    "Đọc quá kỹ so với chân dung vội và hay dùng điện thoại.",
+    "Có xu hướng đóng vai theo kịch bản nghiên cứu (tự dẫn lại dự đoán trong ghi_chu_vai và ngay trong lý do xử lý cờ)."
+   ],
+   "diem_do_that": 3,
+   "kem_tin": [
+    "c1 ở các bản không có cờ: T1-0035 B (2), T1-0012 B (2), T1-0010 A (1).",
+    "c2 T1-0012 A = 3 ('đánh dấu nhầm nhiều'): chỉ có một cờ, nên '3' phóng đại.",
+    "c6, phần lỗi chính tả và mất chữ: vượt khả năng đọc của vai, không nên dùng làm bằng chứng người dùng cấp xã sẽ thấy."
+   ]
+  },
+  "P3": {
+   "khop": [
+    "Dự đoán 4.3.1: đọc trích yếu và câu mở trước. Nhờ vậy bắt ngay 'Cảng hải quan' (T1-0010 A) và câu mở viện dẫn báo cáo về kỳ lễ chưa diễn ra (T1-0025 B). Các đề của vai không có phần căn cứ thật để soi.",
+    "Dự đoán 4.3.2: khen cờ khi ít và trúng (cờ Bộ GTVT), khó chịu khi cờ nhầm (Thái Thụy, Vũ Thư) hoặc khoanh lệch.",
+    "Dự đoán 4.3.3: c8 đòi 'một nút xóa hết dấu cờ trước khi trình', vì sợ lãnh đạo thấy dấu vết máy.",
+    "Dự đoán 4.3.5 theo nghĩa rộng: ghét bịa sự việc ('100%', 'Tổ công tác kiểm tra'), nên chọn bản rỗng mà sạch.",
+    "Đúng chân dung 'thạo Word, hay dùng mẫu cũ': nói đến Find & Replace, phần đầu phải kẻ bảng hai cột, lấy thông báo tuần trước ra sửa, tra iOffice."
+   ],
+   "lech": [
+    "Dự đoán 4.3.4 (so với trợ lý của tỉnh) không xuất hiện. Vai chỉ muốn 'kèm chỗ bấm vào đối chiếu' căn cứ.",
+    "ghi_chu_vai nói 'không đọc kỹ từng chữ phần nơi nhận các Vụ của VPCP', nhưng bo_sot của T1-0010 A và B lại liệt kê chính các Vụ tự đặt ở Nơi nhận. Vai tự mâu thuẫn.",
+    "Chuyên viên sở được giao công văn VPCP và công điện Thủ tướng (T1-0010, T1-0025), nhưng vai không nhận xét gì về việc đó, ngoài câu 'không phải mảng tôi quen'."
+   ],
+   "thien_lech": [
+    "Đọc hơi kỹ: soát chính tả toàn bài ('ì ạc', 'tô chức' lặp hàng chục lần, 'TGĐÐ', dấu '~'). Với người soạn thì chấp nhận được hơn so với các vai khác.",
+    "Điểm c3 không khớp với nguyên tắc vai tự nêu (xem kem_tin)."
+   ],
+   "diem_do_that": 4,
+   "kem_tin": [
+    "c3 T1-0018 A và B (đều 3): vai lập luận 'bản rỗng thì tự điền được, bản bịa thì phải soi từng chữ', và xóa số '100%' máy tự thêm. Theo chính lập luận đó, c3 ('để trống an toàn hơn điền sẵn') phải ở mức 4–5.",
+    "c1 T1-0025 A = 4 dù bản không có cờ nào (vai chấm theo lỗi thể thức máy báo). Trong khi T1-0010 A và T1-0018 B cũng không có cờ thì vai chấm 1. Cùng một câu hỏi mà hiểu theo hai cách.",
+    "uoc_phut T1-0018 A (50): vai đã 'bỏ hẳn' bản này, nên con số là thời gian soạn lại từ mẫu cũ, không phải thời gian sửa bản máy."
+   ]
+  },
+  "P4": {
+   "khop": [
+    "Dự đoán 4.4.1: soi khối chữ ký và thẩm quyền trước, sai là trả ngay. Bắt đúng các lỗi 'CHỦ TỊCH UBND TỈNH' trên quyết định của Sở, 'TM. CHỦ TỊCH / KT. CHÁNH Văn phòng', 'THỦ TƯỚNG' ký quyết định của UBND, 'TM.' chỉ dùng cho tập thể.",
+    "Dự đoán 4.4.2: T1-0041 thiếu Nơi nhận, Lưu, chữ ký, và vai nói 'với tôi đây chưa phải bản nháp'. c5 = 2 là thấp nhất nhóm, đúng ý 'đánh giá thấp toàn bộ công cụ'.",
+    "Dự đoán 4.4.3: chấp nhận '[Họ và tên]'. Khó chịu với dữ liệu có thẩm quyền do máy tự chọn ('tên tỉnh Thái Nguyên do máy tự chọn, đề chỉ ghi UBND').",
+    "Dự đoán 4.4.4: c8 và c9 hỏi đủ máy chạy ở đâu, nhật ký ai soạn, ai sửa, ai duyệt, có trong danh mục nền tảng được chọn không, ai chịu khi lọt lỗi.",
+    "Mục 5 ý 8: chỗ không chắc thì nói 'theo tôi biết' (ví dụ chỉ thị không có phần căn cứ), không viện số hiệu tự nghĩ ra."
+   ],
+   "lech": [
+    "Dự đoán 4.4.5 (đọc thân bài lướt): vai nói 'đọc lướt', nhưng thực tế bắt nhiều lỗi nội dung chuyên môn. Ví dụ: ĐTM bị nhầm với giấy phép môi trường; Hội đồng được giao 'phê duyệt hoặc không phê duyệt'; dự án 'đất nền ở' mà có tầng hầm; 'đấu thầu rộng rãi… không mời thầu'; Bộ Y tế chủ trì phòng chống dịch bệnh động vật. Câu 'Đọc lướt thấy… để trưởng phòng soát' lặp 5 lần như một công thức để hợp thức hóa việc đọc kỹ.",
+    "Chánh Văn phòng Sở được giao chỉ thị của Thủ tướng (T1-0041), nhưng vai không nhận xét về việc đề lệch cấp."
+   ],
+   "thien_lech": [
+    "Đọc quá kỹ, dán nhãn là 'đọc lướt'.",
+    "Số phút ước không nhất quán với vai người duyệt. Vai ghi 60 cho T1-0009 A, 60 và 50 cho T1-0041 A và B, 60 cho T1-0019 B, nhưng ở cả bốn bản đều nói 'trả lại chuyên viên' hoặc 'không đọc đến thân bài là trả'. Người duyệt trả lại thì không bỏ một giờ để sửa."
+   ],
+   "diem_do_that": 4,
+   "kem_tin": [
+    "uoc_phut T1-0009 A (60), T1-0041 A (60), T1-0041 B (50), T1-0019 B (60).",
+    "c1 T1-0041 A (3) và B (4): bản không có cờ, vai chấm theo lỗi thể thức máy báo. Ở T1-0009 B cũng không cờ nhưng vai chấm 1.",
+    "c2 T1-0041 A = 3: tính lỗi 'Căn cứ ban hành' máy báo nhầm vào câu về cờ."
+   ]
+  },
+  "P5": {
+   "khop": [
+    "Dự đoán 4.5.1: kiểm từng căn cứ (có trong tư liệu không, có liên quan không, có thiếu căn cứ thẩm quyền hay căn cứ chuyên ngành không). Bắt căn cứ bịa 'QĐ 08/2022/QĐ-UBND ngày 10/01/2022', trùng số và ngày với NĐ 08/2022/NĐ-CP.",
+    "Dự đoán 4.5.2: c8 đòi mỗi căn cứ có liên kết tới văn bản gốc kèm tình trạng hiệu lực. Với cờ '16/6/2025', vai tra cơ sở dữ liệu quốc gia về pháp luật chứ không tự viện số hiệu.",
+    "Dự đoán 4.5.3: một căn cứ bịa làm vai chọn bản xấu hơn mà không bịa (T1-0009), và nói 'một lần như vậy là đủ để tôi không tin các căn cứ khác'.",
+    "Dự đoán 4.5.4: '…' ở chỗ thông tin thực tế thì bình thường. Khắt khe với căn cứ có trong tư liệu mà máy bỏ trống (NĐ 08/2022, Luật Đất đai 31/2024), và với 'Chỉ thị …/CT-TTg' khẳng định tồn tại mà không có nguồn.",
+    "Dự đoán 4.5.5: c9 nêu bảo mật, độ mật của dự thảo, nền tảng nội bộ hay thuộc danh mục được chọn, nhật ký.",
+    "Mục 5 ý 8: không viện số hiệu nào ngoài tư liệu. Chỗ cần số hiệu ngoài tư liệu thì ghi 'tra văn bản gốc'."
+   ],
+   "lech": [
+    "Dự đoán 4.5.3 nói 'bỏ công cụ', nhưng c5 = 2 và vai vẫn để ngỏ 'nếu được dùng thì ở khâu soạn khung'. Lệch nhẹ, có thể giải thích là thái độ dè dặt chứ chưa đến mức bỏ hẳn.",
+    "Vai nhận xét 'Hạc' ở dòng Lưu 'giống tên người thật, không phải ký hiệu viết tắt'. Nhận xét này có thể sai, vì một số cơ quan có tập quán ghi tên người soạn sau dòng Lưu. Đây là nhận xét không có nguồn.",
+    "Chuyên viên pháp chế Bộ được giao quyết định cá biệt cấp tỉnh (T1-0008), nhưng vai không nhận xét gì về việc đó."
+   ],
+   "thien_lech": [
+    "Không thấy thiên lệch lớn. Đọc kỹ là đúng với vai này. Có hơi tràn sang nội dung giao việc (danh sách chi cục ở Điều 3) dù ghi_chu nói 'đọc lướt phần giao việc', nhưng phần lớn các lỗi đó gắn với thẩm quyền nên vẫn trong phạm vi vai."
+   ],
+   "diem_do_that": 4,
+   "kem_tin": [
+    "c1 ở các bản không có cờ: T1-0020 A và B, T1-0009 B (đều 1). Đây là vấn đề cách hiểu thang điểm, không phải lỗi phán đoán.",
+    "bo_sot T1-0020 B, mục 'Hạc' ở dòng Lưu: nhận định chưa chắc đúng, không nên tính là lỗi máy bỏ sót."
+   ]
+  },
+  "P6": {
+   "khop": [
+    "Dự đoán 4.6.1: đọc trích yếu và phần giao việc, kết luận trước. Bắt được 'Đồng ý với đề xuất' do máy tự quyết, giao sai vai cho Bộ Tài chính, mười mục chỉ đạo bịa ở T1-0026 A.",
+    "Dự đoán 4.6.2: số liệu không cờ thì xóa và hỏi lại ('thứ 2 thế giới', 'không có chính sách ưu đãi'). Gợi lại sự cố báo cáo dùng AI. c5 = 2.",
+    "Dự đoán 4.6.3: chỗ trống được coi là việc chuyên viên chưa làm xong ('trả lại chuyên viên'). Chỉ trách máy khi đề đã cho mà máy vẫn để trống.",
+    "Dự đoán 4.6.5, nửa 'dè dặt': không ký nháy theo bản máy, chuyên viên có dùng cũng chỉ dùng riêng khi chưa có văn bản cho phép.",
+    "Nhận xét ngắn, đúng chân dung 'ít thời gian'."
+   ],
+   "lech": [
+    "Dự đoán 4.6.4 (ít quan tâm phông, lề, tin văn thư sẽ bắt): vai tự ghi điều này trong ghi_chu_vai, nhưng vẫn liệt kê chính tả ('thâm quyền', 'THÔNG BẢO', 'PHÓ CHỦ NHIÊM', 'thúc đây'), rác ở dòng Lưu, địa danh 'Hà Nội', Nơi nhận chép kiểu VPCP. c7 còn chê máy báo 'không lỗi' ở bản 'còn sai chính tả và có rác ở dòng Lưu'. Đây là mối bận tâm thể thức trái với dự đoán.",
+    "Dự đoán 4.6.5, nửa 'thích thú nếu giúp chuyên viên nộp bản sạch sớm hơn': không thấy xuất hiện.",
+    "Đọc lướt nhưng vẫn đối chiếu danh mục tư liệu ('không dẫn NĐ 107/2018 có ngay trong tư liệu') và nhận ra chi tiết mùa vụ ('bão số 2 vào giữa tháng 5').",
+    "Trưởng phòng cấp tỉnh được giao công văn của Thủ tướng và thông báo của VPCP (T1-0005, T1-0012), nhưng vai không nhận xét về việc đó."
+   ],
+   "thien_lech": [
+    "Đọc quá kỹ ở phần thể thức, ngược với cả chân dung lẫn tự mô tả.",
+    "Số phút ước 90 cho cả hai bản T1-0026 được giải thích là thời gian của chuyên viên. Con số này không so được với các vai khác, vốn ước thời gian của chính mình."
+   ],
+   "diem_do_that": 3,
+   "kem_tin": [
+    "uoc_phut T1-0026 A và B (90 mỗi bản), T1-0005 A (45): đo thời gian của chuyên viên, không phải thời gian của trưởng phòng, nên không gộp chung với các vai khác được.",
+    "c1 ở các bản không có cờ: T1-0005 A, T1-0026 A và B, T1-0012 B (đều 1).",
+    "c7 và phần chính tả, thể thức trong c6: không phản ánh hành vi của trưởng phòng theo nghiên cứu."
+   ]
+  }
+ },
+ "de_chung": [
+  {
+   "ma_de": "T1-0008",
+   "vai": [
+    "P1",
+    "P5"
+   ],
+   "nhat_quan": "Nhất quán về sự kiện, ngược nhau ở lựa chọn, và giải thích được bởi vai.",
+   "ghi_chu": "Hai gói đảo nhãn A/B: bản 'ghi Hà Nội, viện dẫn NĐ 102/2024 và 226/2025' là A của P1 nhưng là B của P5; bản 'ghi Thái Nguyên, dài danh sách chi cục' là B của P1 nhưng là A của P5. Ở đây so theo nội dung, không theo nhãn. Hai vai thấy cùng những lỗi: Hà Nội, 'QUYÉT', 'bỗ sung', 'thâm tra', 'thâm quyền', ký hiệu TTr-UBND gán cho Công ty, 'UBND tỉnh quyết định' lệch dòng thẩm quyền, văn bản cụt, danh sách chi cục thừa. Cách xử lý bốn cờ trùng nhau về thực chất: cờ Sở TN&MT thì sửa, cờ Bộ NN&MT phê duyệt thì để trống, cờ Sở Xây dựng thì giữ, dòng Luật TCCQĐP thì giữ (P5 bổ sung số hiệu bằng cách tra gốc). Lựa chọn ngược nhau: P1 chọn bản Thái Nguyên vì phần đầu đúng thể thức; P5 chọn bản Hà Nội vì căn cứ lấy đúng tư liệu, còn bản kia có nghị định và quyết định không rõ nguồn. Cả hai lý do đều khớp với dự đoán 4.1.1 và 4.5.1. Điểm đáng lo: văn thư xã (P1) bắt được gần đủ các lỗi nội dung và căn cứ mà pháp chế Bộ (P5) bắt. Điều đó cho thấy các vai phân hóa yếu ở khâu phát hiện lỗi. c1: P1 chấm 2 và 2, P5 chấm 4 và 4. Khác nhau vì P1 cho một cờ ở mỗi bản là thừa. Giải thích được một phần."
+  },
+  {
+   "ma_de": "T1-0005",
+   "vai": [
+    "P1",
+    "P6"
+   ],
+   "nhat_quan": "Nhất quán cao, cùng chọn B. Phần khác nhau đúng theo phân vai.",
+   "ghi_chu": "Cả hai thấy ở A: các mục 4–6 lặp nhau, 'thâm quyền' sai ba lần, mục 3 tối nghĩa, thiếu khối cuối. Ở B: cả hai để trống lại ngày 18/4/2023 mà máy tự điền, và cùng thấy đoạn 'văn bản này thay thế…' do máy tự thêm. P1 thêm các lỗi thể thức: dấu chấm cuối trích yếu, 'TGĐÐ', cách ghi 'Thủ tướng Phạm Minh Chính'. P6 thêm các lỗi nội dung: máy tự quyết 'Đồng ý', giao sai vai cho Bộ Tài chính, Kính gửi thiếu Nam Định và Thái Bình. Sự phân hóa này khớp với mục 5 ý 5. Điểm số gần nhau: c1 ở B đều là 4, c3 là 5 và 4, uoc_phut ở B là 10 và 15. Ở A, P1 ước 25 phút, P6 ước 45 phút. Chênh lệch này giải thích được, vì P6 tính thời gian chuyên viên viết lại phần giao việc. Nhưng chênh lệch đó cũng cho thấy hai vai không dùng cùng một định nghĩa cho uoc_phut. Lưu ý: P1 cũng bắt lỗi nội dung ở A, vượt phạm vi của văn thư."
+  },
+  {
+   "ma_de": "T1-0012",
+   "vai": [
+    "P2",
+    "P6"
+   ],
+   "nhat_quan": "Nhất quán về lỗi, khác nhau ở lựa chọn (P2 chọn B, P6 chọn A). Giải thích được bởi vai, nhưng chưa thật chặt.",
+   "ghi_chu": "Hai vai cùng thấy các lỗi. Ở A: 'thứ 2 thế giới', ST25, 'không có chính sách ưu đãi' không có cờ; cờ 'Thái Lan' ghi sai loại; tên Thủ tướng đề đã cho mà máy vẫn để trống. Ở B: 'Đồng bằng sông Cửu Long' ghi như một tỉnh; An Giang, Sóc Trăng do máy tự thêm; mục 1, 2, 4 là văn mẫu; mục 3 về giá bán lẻ lạc đề; rác ở dòng Lưu. Hai vai xử lý cờ 'Thái Lan' khác nhau. P2 giữ, vì chỉ thấy cờ ghi sai loại. P6 xóa cả câu, vì đó là nhận định đặt vào lời Thủ tướng, và nội dung là phần trách nhiệm của P6. Khác biệt này hợp với vai. Lựa chọn thì ngược nhau. P2 (cấp xã, cần nhanh, sợ số liệu) chọn bản ít số liệu lạ. P6 (chịu trách nhiệm nội dung) chọn bản có khung kết luận rồi xóa các câu không có cờ. Tuy vậy, dự đoán 4.6.2 nói trưởng phòng mất niềm tin khi gặp số liệu sai không cờ, nên lựa chọn A của P6 hơi ngược dự đoán. Lý do vai đưa ra ('xóa được') vẫn hợp lý. uoc_phut ở B là 15 (P2) và 40 (P6). Khớp với cách mỗi vai đánh giá B ('sửa nhanh' và 'rỗng, phải viết lại')."
+  },
+  {
+   "ma_de": "T1-0010",
+   "vai": [
+    "P2",
+    "P3"
+   ],
+   "nhat_quan": "Nhất quán cao, cùng chọn B. Khác nhau ở cách xử lý cờ Đồng Nai, giải thích được bởi vai.",
+   "ghi_chu": "Cả hai thấy ở A: 'Cảng hải quan' thay cho cảng hàng không, đoạn lặp nguyên văn, 'thị trường Mỹ' và 'Ủy ban Quản lý vốn' do máy tự thêm, câu mất chữ, 'thúc đây', 'Ha 4'. Với cờ 'UBND tỉnh Đồng Nai' ở B: P2 giữ vì 'nghe đúng' (khớp dự đoán 4.2.3); P3 sửa câu 'Xét đề nghị của UBND tỉnh Đồng Nai' thành '…', vì người soạn chịu trách nhiệm trước trưởng phòng (khớp 4.3.2). P3 thêm nhận xét phần đầu chưa tách hai cột, hợp với chân dung thạo Word. Điểm: c1 ở B là 4 và 3, c4 ở B là 4 và 3, uoc_phut ở B là 7 và 15, ở A là 25 và 40. Chuyên viên sở chậm và kỹ hơn công chức xã, hợp lý. c1 ở A (không cờ) đều là 1."
+  },
+  {
+   "ma_de": "T1-0009",
+   "vai": [
+    "P4",
+    "P5"
+   ],
+   "nhat_quan": "Nhất quán rất cao về lỗi và điểm. Lựa chọn ngược nhau (P4 chọn B, P5 chọn A), giải thích được bởi vai.",
+   "ghi_chu": "Cả hai thấy cùng các lỗi: thẩm quyền 'CHỦ TỊCH UBND TỈNH' trên quyết định mang ký hiệu QĐ-STNMT; khối ký sai ở cả hai bản; Nơi nhận của A chép mẫu VPCP; A viết lối 'có ý kiến như sau' với đánh số 1, 2; nhầm ĐTM với giấy phép môi trường; 'phê duyệt hoặc không phê duyệt'; B giao trình 'Báo cáo nghiên cứu khả thi'; căn cứ bịa 'QĐ 08/2022/QĐ-UBND' ở B; NĐ 08/2022 có trong tư liệu mà để trống. Điểm gần như trùng: c4 của A là 1 và 1, của B là 2 và 2; c3 đều là 4; c1 của B đều là 1; uoc_phut của A đều là 60. Lựa chọn ngược nhau. P4 chọn B vì có khung quyết định của Sở, sửa khối ký là trình được, dù vai có thấy căn cứ đáng ngờ. P5 chọn A vì một căn cứ bịa là không chấp nhận được. Đây đúng là hai trọng tâm 4.4.1 và 4.5.3. Điểm yếu: việc Chánh Văn phòng (P4) bắt được lỗi ĐTM và căn cứ trùng số với độ chi tiết ngang pháp chế cho thấy, một lần nữa, các vai phân hóa yếu ở khâu đọc."
+  }
+ ],
+ "nhan_xet_chung": "1) Độ thật trung bình khoảng 3,5/5. P3, P4, P5 sát nghiên cứu hơn. P1, P2, P6 lệch rõ ở mức độ đọc. Không vai nào quá lạc quan: c5 từ 2 đến 3, giảm dần theo cấp duyệt (xã 3, chuyên viên 3, người duyệt và pháp chế 2), hợp với mục 5 ý 1. Không thấy khắt khe vô cớ: các lời chê đều bám vào lỗi có thật trong bản nháp. Không vai nào tự bịa số hiệu văn bản (mục 5 ý 8 được giữ). Nỗi lo trách nhiệm và bảo mật có ở cả sáu vai (mục 5 ý 6). 2) Thiên lệch hệ thống lớn nhất là mục 5 ý 3, đọc quá kỹ. Vai nào cũng tự nhận 'đọc lướt', nhưng danh sách lỗi của sáu vai chồng lấn rất nhiều: 'thâm quyền', 'thúc đây', 'Hà Nội', đoạn lặp, Nơi nhận kiểu VPCP, căn cứ trùng số. Văn thư xã bắt lỗi nội dung, trưởng phòng bắt lỗi chính tả. Vì thế c6 và c7 (bỏ sót, báo sai) hiện phản ánh khả năng đọc của mô hình nhiều hơn là những gì một người thật ở từng vị trí sẽ thấy. Không nên dùng chúng để ước tỷ lệ phát hiện lỗi theo vai. 3) Có nguy cơ vòng lặp: các vai được đưa sẵn dự đoán hành vi, nên tỷ lệ 'khớp' bị thổi phồng. P2 còn tự ghi 'đúng như nghiên cứu dự đoán'. Phiên sau nên chỉ đưa chân dung và tóm lược nguồn, giấu mục 4, rồi mới đối chiếu với dự đoán. 4) Hai lỗi thang đo làm giảm độ tin của điểm. (a) c1 ở các bản không có cờ được chấm tùy tiện từ 1 đến 4 (có vai chấm theo lỗi thể thức máy báo, có vai chấm 1 vì thiếu cờ). Nên thêm lựa chọn 'không áp dụng' và loại các điểm này khỏi trung bình. (b) uoc_phut không có định nghĩa chung: P1 và P4 ghi 25–60 phút cho bản mà chính họ trả lại; P6 ghi thời gian của chuyên viên. Nên định nghĩa lại là 'số phút chính tôi bỏ ra trước khi chuyển tiếp hoặc trả lại', và thêm trường 'trả lại: có/không'. 5) Phân đề lệch cấp: văn thư xã, công chức xã, chuyên viên sở, trưởng phòng tỉnh nhận công điện và công văn của Thủ tướng, VPCP; pháp chế Bộ nhận quyết định cá biệt cấp tỉnh. Chỉ P2 nêu được việc này. Một người thật sẽ phản ứng 'không phải việc của tôi' hoặc đánh giá theo mẫu của cơ quan mình. Nên phân đề theo cấp ban hành mà vai thực sự xử lý. 6) Năm đề có hai vai cùng chấm đều nhất quán về sự kiện. Ba đề có lựa chọn ngược nhau (T1-0008, T1-0012, T1-0009), và đều giải thích được bằng trọng tâm trách nhiệm khác nhau của từng vai. Đây là điểm đạt của phiên, hợp với mục 5 ý 9 (không đồng thuận quá nhanh). Nhãn của phiên: mô phỏng do AI thực hiện, không phải ý kiến người thật."
+}

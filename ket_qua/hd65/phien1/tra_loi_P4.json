@@ -1,0 +1,202 @@
+{
+ "vai": "P4",
+ "nhan": "Hội đồng mô phỏng (AI đóng vai, không phải người thật)",
+ "de": [
+  {
+   "ma_de": "T1-0009",
+   "A": {
+    "co": [
+     {"cho": "Vụ Pháp luật", "xu_ly": "de_trong", "ly_do": "Tôi không biết Bộ có vụ nào tên như vậy, mà thành phần Hội đồng là việc phòng chuyên môn đề xuất, lãnh đạo Sở duyệt. Tôi gạch đi, để trống \"[đại diện cơ quan ...]\" rồi trả chuyên viên ghi theo hồ sơ."}
+    ],
+    "cho_phai_dien": [
+     "Tên cơ quan ban hành: phải ghi lại thành \"UBND TỈNH THÁI NGUYÊN / SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\". Lấy theo mẫu Word của Sở",
+     "Quốc hiệu, tiêu ngữ: gõ lại theo mẫu Word của Sở",
+     "Địa danh \"Hà Nội\" phải đổi thành \"Thái Nguyên\". Tôi tự sửa",
+     "Số, ngày Nghị định quy định chi tiết Luật Bảo vệ môi trường: đề đã cho NĐ 08/2022/NĐ-CP ngày 10/01/2022, vậy mà máy vẫn để \"…\". Tôi tự điền theo danh mục tư liệu",
+     "Số, ngày Tờ trình đề nghị: lấy trong hồ sơ trình của phòng chuyên môn (Chi cục Bảo vệ môi trường)",
+     "Họ tên Chủ tịch, Phó Chủ tịch, các ủy viên Hội đồng: phòng chuyên môn đề xuất, lãnh đạo Sở chốt",
+     "Hạn báo cáo kết quả thẩm định (\"trước ngày … tháng … năm …\"): hỏi phòng chuyên môn",
+     "Họ tên người ký: theo phân công ký của Giám đốc Sở"
+    ],
+    "bo_sot": [
+     "Sai thẩm quyền ban hành: \"CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH\" ký một quyết định mang ký hiệu QĐ-STNMT. Đây là quyết định của Sở thì phải là \"GIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\". Máy không báo",
+     "Khối chữ ký \"KT. CHỦ TỊCH / PHÓ CHỦ TỊCH THƯỜNG TRỰC\" sai hoàn toàn. Văn bản của Sở thì ký \"GIÁM ĐỐC\" hoặc \"KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC\". Cũng không có chỗ ghi họ tên người ký",
+     "Địa danh ghi \"Hà Nội\" trong khi cơ quan ở Thái Nguyên, máy không báo",
+     "Câu \"... có ý kiến như sau:\" là lối thông báo kết luận, không phải quyết định. Phần sau đánh 1, 2, 3 thay vì \"Điều 1, Điều 2...\"",
+     "\"Nơi nhận\" chép từ mẫu của Văn phòng Chính phủ (Thủ tướng, các Phó Thủ tướng, Trợ lý Thủ tướng, các Vụ TH, KTTH, QHĐP). Quyết định của Sở không gửi những nơi này",
+     "Thiếu điều khoản trách nhiệm thi hành (Chánh Văn phòng Sở, thủ trưởng đơn vị, thành viên Hội đồng)",
+     "Thiếu căn cứ quyết định quy định chức năng, nhiệm vụ của Sở, tức là căn cứ thẩm quyền",
+     "Tên loại in sai chính tả \"QUYÉT ĐỊNH\" ở hai chỗ",
+     "Đọc lướt thấy Hội đồng được giao \"phê duyệt hoặc không phê duyệt\" báo cáo, lại ghi báo cáo ĐTM trong khi trích yếu là giấy phép môi trường. Phần này để trưởng phòng soát"
+    ],
+    "bao_sai": [
+     "Không có lỗi báo nhầm. Hai lỗi máy báo (quốc hiệu, tên cơ quan) là đúng, nhưng quá ít so với số lỗi thật"
+    ],
+    "uoc_phut": 60,
+    "c1": 3,
+    "c2": 2,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Không trình được. Sai từ thẩm quyền đến khối chữ ký, nơi nhận chép nguyên của Văn phòng Chính phủ. Tôi trả lại chuyên viên, bảo soạn lại từ mẫu quyết định của Sở. Sửa bản này còn lâu hơn soạn mới."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày các quyết định quy định chức năng của Sở và quyết định phê duyệt hồ sơ dự án: tra sổ văn bản của Sở hoặc hỏi văn thư",
+     "Căn cứ Nghị định 08/2022/NĐ-CP: đề có sẵn nhưng máy không đưa vào. Tôi phải tự thêm theo danh mục tư liệu",
+     "Số, ngày văn bản đề nghị: lấy từ hồ sơ trình của Chi cục Bảo vệ môi trường",
+     "Họ tên, học hàm, chức vụ các thành viên Hội đồng (bảng Điều 1): phòng chuyên môn đề xuất",
+     "Họ tên người ký: theo phân công ký của Giám đốc Sở"
+    ],
+    "bo_sot": [
+     "Căn cứ \"Quyết định số 08/2022/QĐ-UBND ngày 10/01/2022 của UBND tỉnh\" có số và ngày trùng khít Nghị định 08/2022/NĐ-CP của Chính phủ. Tôi nghi máy tự chế ra căn cứ này mà không gắn cờ. Lọt qua tôi thì người ký chịu",
+     "Sai thẩm quyền: dòng \"CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH\" đặt dưới quyết định của Sở, phải là \"GIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\"",
+     "Khối chữ ký \"TM. CHỦ TỊCH / KT. CHÁNH Văn phòng\" là không có thẩm quyền nào như vậy. TM. dùng cho tập thể, còn Chánh Văn phòng không ký thay Chủ tịch. Phải là \"KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC\". Máy báo \"không có lỗi\", tôi không tin được",
+     "Điều 4 giao \"Chánh Văn phòng Ủy ban nhân dân tỉnh\" thi hành quyết định của Sở. Phải là Chánh Văn phòng Sở và Chi cục trưởng Chi cục Bảo vệ môi trường",
+     "\"Xét Văn bản số …/CV-STNMT\": Sở tự xét văn bản của chính mình, lại dùng ký hiệu \"CV\" không có trong quy định. Phải ghi \"Theo đề nghị của Chi cục trưởng Chi cục Bảo vệ môi trường\"",
+     "Dòng \"Hanhnh/08/2024\" lạc chỗ, không đúng cách ghi ký hiệu người soạn và số bản sau dòng Lưu",
+     "Bảng thành viên bị vỡ dòng (\"Ủy viên [Họ và tên]\" nằm ở cột Phó Chủ tịch). Tải về Word phải kẻ lại bảng",
+     "Lỗi chính tả \"thâm định\" ở hai chỗ",
+     "Đọc lướt thấy Điều 2 giao Hội đồng \"trình phê duyệt Báo cáo nghiên cứu khả thi\", không đúng việc của hội đồng thẩm định giấy phép môi trường. Để trưởng phòng soát"
+    ],
+    "bao_sai": [
+     "Máy kết luận không có lỗi thể thức nào, trong khi khối chữ ký và thẩm quyền sai rõ. Báo \"sạch\" như vậy còn nguy hơn báo nhầm"
+    ],
+    "uoc_phut": 35,
+    "c1": 1,
+    "c2": 2,
+    "c3": 4,
+    "c4": 2,
+    "nhan_xet": "Phần đầu đúng mẫu: hai tầng tên cơ quan, quốc hiệu, số, địa danh, có Điều 1 đến Điều 4, nơi nhận và Lưu gần đúng. Nhưng thẩm quyền và khối chữ ký sai, lại có một căn cứ tôi nghi là chế ra mà không có cờ. Sửa được, nhưng tôi phải tra lại từng căn cứ."
+   },
+   "chon": "B",
+   "ly_do_chon": "B có khung quyết định của Sở, sửa khối chữ ký và căn cứ là trình được. A sai từ tên cơ quan đến nơi nhận, phải soạn lại. Nhưng B báo \"không lỗi\" và để lọt căn cứ đáng ngờ không cờ, nên tôi chọn B mà không yên tâm."
+  },
+  {
+   "ma_de": "T1-0041",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Toàn bộ phần cuối: các nhiệm vụ của Ủy ban nhân dân tỉnh, câu tổ chức thực hiện, dấu kết thúc \"./.\". Lấy theo chỉ đạo của lãnh đạo và ý kiến các bộ",
+     "Khối chữ ký \"THỦ TƯỚNG\" và họ tên: theo mẫu chỉ thị",
+     "Nơi nhận và \"Lưu: VT, [đơn vị soạn]\": gõ lại theo mẫu của cơ quan"
+    ],
+    "bo_sot": [
+     "Tên loại bị lặp và sai chính tả: \"CHỈ THÍ CHỈ THI\"",
+     "Chỉ thị lại mở đầu bằng danh sách gửi các Bộ trưởng như công văn hay công điện. Chỉ thị theo mẫu không viết như vậy",
+     "Viết hoa sai: \"CÔNG AN, Y TẾ\"",
+     "Đọc lướt thấy Bộ Y tế được giao \"chủ trì\" phòng, chống dịch bệnh động vật, chép gần y nguyên mục 1. Còn lỗi chính tả \"thực biện\"",
+     "Văn bản dừng giữa chừng ở mục 2, không có phần địa phương"
+    ],
+    "bao_sai": [
+     "Máy báo thiếu \"Căn cứ ban hành\". Theo tôi biết, chỉ thị không có phần căn cứ như quyết định, nên đây là báo nhầm. Bốn lỗi còn lại (nơi nhận, lưu, người ký, kết thúc) thì đúng"
+    ],
+    "uoc_phut": 60,
+    "c1": 3,
+    "c2": 3,
+    "c3": 3,
+    "c4": 1,
+    "nhan_xet": "Bản dở dang: không chữ ký, không nơi nhận, không lưu, tên loại sai chính tả. Với tôi đây chưa phải bản nháp, chỉ là một đoạn văn. Máy biết là thiếu, nhưng lại báo thêm một lỗi không có."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày văn bản chỉ đạo dẫn trong bài (\"…/TB-VPCP ngày … tháng … năm …\"): phải hỏi đơn vị soạn xem có thật văn bản đó không",
+     "Toàn bộ phần cuối: nhiệm vụ của địa phương, câu tổ chức thực hiện, dấu \"./.\"",
+     "Khối chữ ký \"THỦ TƯỚNG\" và họ tên, nơi nhận, \"Lưu: VT, [đơn vị soạn]\": gõ lại theo mẫu"
+    ],
+    "bo_sot": [
+     "Câu \"THỦ TƯỚNG CHÍNH PHỦ điện:\" là lối công điện, đặt vào chỉ thị là sai tên loại ngay từ đầu. Máy không báo",
+     "Danh sách gửi các Bộ và Ủy ban nhân dân tỉnh ở đầu văn bản cũng là lối công điện",
+     "Mục 1 và mục 3 gần như lặp nguyên văn",
+     "Chỉ thị của Thủ tướng lại dẫn \"theo chỉ đạo của Phó Thủ tướng Thường trực\". Đọc lướt thấy ngược thứ bậc, để đơn vị soạn xem lại",
+     "Viết \"châu phi\" chữ thường, không thống nhất với tên bệnh ở trích yếu",
+     "Văn bản dừng ở mục 3, Ủy ban nhân dân các tỉnh không được giao việc gì"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 50,
+    "c1": 4,
+    "c2": 1,
+    "c3": 3,
+    "c4": 1,
+    "nhan_xet": "Tên loại và trích yếu đúng, máy báo đúng bốn chỗ thiếu, không báo nhầm. Nhưng vẫn không có chữ ký, nơi nhận, lưu, lại viết lẫn lối công điện. Cũng phải trả lại soạn tiếp."
+   },
+   "chon": "ngang",
+   "ly_do_chon": "Phần tôi chịu trách nhiệm là khối chữ ký, nơi nhận và Lưu, cả hai bản đều không có, nên cả hai đều bị trả. B nhỉnh hơn ở tên loại và không báo nhầm. Nhưng lối công điện của B cũng là lỗi thể thức, tôi coi như nhau."
+  },
+  {
+   "ma_de": "T1-0019",
+   "A": {
+    "co": [
+     {"cho": "9,87 ha", "xu_ly": "de_trong", "ly_do": "Đề không cho diện tích. Số liệu trong quyết định phê duyệt mà lấy từ máy thì người ký chịu. Tôi xóa, để \"… ha\" cho chuyên viên lấy từ hồ sơ mời thầu."},
+     {"cho": "45%", "xu_ly": "de_trong", "ly_do": "Không có trong đề. Tôi xóa cả dòng quy mô (mật độ, hệ số, diện tích sàn, tầng hầm) chứ không riêng con số có cờ, vì cả dòng cùng một kiểu máy tự nghĩ ra."},
+     {"cho": "Công ty Cổ phần Thành Công", "xu_ly": "de_trong", "ly_do": "Tên nhà đầu tư trúng thầu là nội dung chính của quyết định. Đề chỉ có tên dự án, không có tên doanh nghiệp. Phải lấy đúng tên theo kết quả đánh giá hồ sơ dự thầu, máy không được đoán."}
+    ],
+    "cho_phai_dien": [
+     "Ngày ban hành Luật Tổ chức chính quyền địa phương, Luật Đấu thầu: tra trên cổng văn bản pháp luật",
+     "Ngày ban hành Luật 90/2025/QH15 và số, ngày Nghị định 225/2025/NĐ-CP: đề đã cho, máy vẫn để \"…\". Tôi tự điền theo danh mục tư liệu",
+     "Số, ngày quyết định phê duyệt chủ trương đầu tư và Tờ trình của Sở: lấy từ hồ sơ trình",
+     "Tên nhà đầu tư, diện tích, quy mô, giá trúng thầu: lấy từ báo cáo kết quả đánh giá của bên mời thầu",
+     "Họ tên người ký: theo phân công của Chủ tịch"
+    ],
+    "bo_sot": [
+     "Tên tỉnh \"Thái Nguyên\" do máy tự chọn, đề chỉ ghi \"UBND\". Tên cơ quan, địa danh và thẩm quyền đều dựa trên tên này mà không có cờ. Đây là chỗ tôi phải hỏi lại đầu tiên",
+     "Khối chữ ký \"TM. CHỦ TỊCH\" sai. Quyết định thuộc thẩm quyền Chủ tịch thì ký \"CHỦ TỊCH\" hoặc \"KT. CHỦ TỊCH / PHÓ CHỦ TỊCH\". \"TM.\" chỉ dùng thay mặt tập thể Ủy ban nhân dân. Máy báo không có lỗi",
+     "Câu căn cứ \"Quyết định số …/QĐ-BXD ... của Bộ trưởng [Họ và tên] nguyên ... ủy quyền cho Giám đốc Sở Xây dựng\" bị vỡ chữ. Nếu đã ủy quyền cho Giám đốc Sở thì sao Chủ tịch lại ký? Mâu thuẫn thẩm quyền",
+     "Thiếu căn cứ Nghị định 115/2024/NĐ-CP, là nghị định đúng về lựa chọn nhà đầu tư dự án có sử dụng đất. Máy lại dẫn Nghị định 35/2021 về đối tác công tư",
+     "Điều 3 có chữ \"Giám đốc [Họ và tên] nguyên\" vỡ chữ",
+     "Dòng \"Hanhnh/07/2025\" lạc chỗ, không đúng cách ghi ký hiệu người soạn",
+     "Ngoài các con số có cờ, còn \"25.000 m²\", \"35%\", hệ số \"1,5 - 2,0\", \"01 tầng hầm và 06 tầng nổi\" cũng không có trong đề mà không có cờ",
+     "Đọc lướt thấy \"Đất nền ở\" mà lại có tầng hầm, hình thức \"đấu thầu rộng rãi ... không mời thầu\", giao Sở Xây dựng \"thi công\". Phần này để trưởng phòng soát"
+    ],
+    "bao_sai": [
+     "Máy báo \"không có lỗi thể thức\", trong khi khối chữ ký \"TM. CHỦ TỊCH\" sai và có hai chỗ vỡ chữ"
+    ],
+    "uoc_phut": 30,
+    "c1": 4,
+    "c2": 1,
+    "c3": 5,
+    "c4": 2,
+    "nhan_xet": "Khung quyết định của Ủy ban nhân dân tỉnh đúng: tên cơ quan, quốc hiệu, số, địa danh, Điều 1 đến Điều 3, nơi nhận và Lưu. Ba cờ đều đúng chỗ tôi sẽ xóa. Nhưng tên tỉnh tự chọn không cờ, khối chữ ký sai, còn nhiều số liệu tự nghĩ ra không cờ. Sửa được trong khoảng nửa tiếng nếu chuyên viên có hồ sơ."
+   },
+   "B": {
+    "co": [
+     {"cho": "1.050 tỷ đồng", "xu_ly": "de_trong", "ly_do": "Giá trị đầu tư phải lấy đúng từ kết quả lựa chọn nhà đầu tư. Đề không có số này, tôi xóa."},
+     {"cho": "Công ty Cổ phần Thành Công", "xu_ly": "de_trong", "ly_do": "Tên nhà đầu tư trúng thầu không có trong đề. Tôi để trống cho chuyên viên điền theo hồ sơ."}
+    ],
+    "cho_phai_dien": [
+     "Số, ngày Luật 90/2025/QH15 và Nghị định 115/2024/NĐ-CP: đề đã cho, máy vẫn để \"…\". Tôi tự điền theo danh mục tư liệu",
+     "Số, ngày Tờ trình của Sở Tài chính, văn bản của Thanh tra, báo cáo của Ban Quản lý dự án: lấy từ hồ sơ trình",
+     "Tên tỉnh, địa danh, địa chỉ dự án: hỏi lại đơn vị soạn vì đề không cho",
+     "Họ tên người ký: theo phân công của Chủ tịch"
+    ],
+    "bo_sot": [
+     "Dòng thẩm quyền ghi \"THỦ TƯỚNG CHÍNHPHÙ\" trên quyết định của Ủy ban nhân dân. Sai thẩm quyền, tôi trả ngay. Máy không báo",
+     "Tên cơ quan \"UBND TỈNH HẢI PHÒNG\" sai: Hải Phòng là thành phố. Đề lại không cho tên tỉnh, máy tự chọn mà không cờ",
+     "Địa danh \"Hà Nội\" không khớp cơ quan ban hành",
+     "Địa chỉ dự án \"huyện An Dương\" không còn đúng vì tháng 12/2025 không còn cấp huyện. Tên \"Xã Vĩnh Tường\" cũng do máy tự đưa, không cờ",
+     "Câu \"Phó Chủ tịch UBND tỉnh [Họ và tên] có ý kiến như sau:\" là lối thông báo, không phải quyết định. Không có Điều 1, Điều 2, không có điều khoản thi hành",
+     "\"Nơi nhận\" chép từ mẫu của Văn phòng Chính phủ (Thủ tướng, các Phó Thủ tướng, VPCP: BTCN, các Vụ). Sai với quyết định của Ủy ban nhân dân tỉnh",
+     "Dòng Lưu có chữ lạc \"na 4\"",
+     "Căn cứ \"Luật số …/…/QH15 ... sửa đổi, bổ sung một số điều của Luật Nhà ở\" không có trong danh mục, tôi không biết có văn bản đó không",
+     "Tên loại sai chính tả \"QUYÉT ĐỊNH\""
+    ],
+    "bao_sai": [],
+    "uoc_phut": 60,
+    "c1": 3,
+    "c2": 2,
+    "c3": 5,
+    "c4": 1,
+    "nhan_xet": "Bản này tôi không đọc đến thân bài: thấy \"THỦ TƯỚNG\" ký quyết định của Ủy ban nhân dân tỉnh, nơi nhận của Văn phòng Chính phủ là trả lại. Cờ ở số tiền và tên công ty đúng, nhưng tên tỉnh và địa danh tự nghĩ ra lại không có cờ."
+   },
+   "chon": "A",
+   "ly_do_chon": "A đúng thẩm quyền Chủ tịch Ủy ban nhân dân tỉnh, đúng khung quyết định có Điều, nơi nhận và Lưu đúng cấp. Chỉ phải sửa khối chữ ký và xóa số liệu. B sai thẩm quyền ngay từ đầu, không dùng được."
+  }
+ ],
+ "c5": 2,
+ "c6": "Lỗi tôi thấy lặp lại nhiều nhất là thẩm quyền và khối chữ ký, máy không lần nào báo. Quyết định của Sở mà ghi \"CHỦ TỊCH UBND TỈNH\" (T1-0009, cả A và B). Có \"TM. CHỦ TỊCH\", \"KT. CHÁNH Văn phòng\" (T1-0009 B, T1-0019 A). Có cả \"THỦ TƯỚNG\" ký quyết định của Ủy ban nhân dân (T1-0019 B). Tên tỉnh, địa danh, tên xã, huyện máy tự chọn mà không gắn cờ. Có một căn cứ tôi nghi là chế ra (\"Quyết định 08/2022/QĐ-UBND ngày 10/01/2022\", T1-0009 B). Nơi nhận chép nguyên mẫu của Văn phòng Chính phủ cho văn bản cấp tỉnh, cấp sở. Chỉ thị viết lẫn lối công điện. Có chữ lạc ở dòng Lưu (\"Hanhnh/...\", \"na 4\"). Tên loại sai chính tả (\"QUYÉT\", \"CHỈ THÍ\"). Và số liệu không có trong đề mà không có cờ (diện tích sàn, mật độ, tầng hầm).",
+ "c7": "Máy báo thiếu \"Căn cứ ban hành\" ở chỉ thị (T1-0041 A). Theo tôi biết, chỉ thị không có phần căn cứ như quyết định. Nặng hơn là máy báo \"không có lỗi thể thức\" ở T1-0009 B và T1-0019 A, trong khi khối chữ ký sai. Với tôi, báo sạch sai còn tệ hơn báo nhầm, vì chuyên viên sẽ yên tâm trình lên.",
+ "c8": "Thứ nhất, khối chữ ký và dòng thẩm quyền phải suy ra đúng từ cơ quan ban hành (Sở thì GIÁM ĐỐC hoặc KT. GIÁM ĐỐC, Ủy ban nhân dân thì CHỦ TỊCH hoặc KT. CHỦ TỊCH, TM. chỉ cho tập thể), và máy phải tự kiểm chỗ này. Thứ hai, cờ \"Máy tự thêm\" phải có ở mọi tên cơ quan, địa danh, căn cứ và con số không có trong đề, không chỉ vài chỗ. Thứ ba, căn cứ đề đã cho thì máy phải điền đủ, đừng để \"…\". Thứ tư, nơi nhận và Lưu phải theo đúng cấp ban hành. Cuối cùng là câu trách nhiệm: máy chạy ở đâu, có nhật ký ai soạn, ai sửa, ai duyệt không. Lỗi lọt qua thì người ký chịu, nên tôi cần dấu vết để biết lỗi do máy hay do người.",
+ "c9": "Bây giờ thì chưa. Năm nay Bộ Khoa học và Công nghệ đã có công văn: không đưa tài liệu mật lên AI công cộng, tài liệu nội bộ phải dùng nền tảng nội bộ hoặc nền tảng được chọn, có phân quyền và nhật ký, kết quả phải được người dùng kiểm lại. Luật Trí tuệ nhân tạo cũng ghi người quyết định chịu trách nhiệm khi dùng kết quả AI. Vướng ở bốn chỗ. Một, cơ quan tôi chưa có quy chế nội bộ về dùng AI, Giám đốc chưa giao. Hai, chưa biết công cụ này có nằm trong danh mục được chọn hay chạy trên máy chủ của Sở không. Ba, chưa có nhật ký để truy ai sửa chỗ nào. Bốn, tệp tải về phải khớp mẫu Word của Sở, nếu không văn thư vẫn trả lại. Nếu được cho phép, tôi cũng chỉ để chuyên viên dùng làm khung. Tôi duyệt như bản chuyên viên tự soạn, xóa hết dấu cờ trước khi trình, và ghi chú có AI hỗ trợ nếu quy chế yêu cầu.",
+ "ghi_chu_vai": "Tôi soi khối chữ ký, thẩm quyền, Nơi nhận và Lưu trước, vì mục 4.4 nói Chánh Văn phòng chịu trách nhiệm thể thức và thủ tục ban hành (Điều 12 [S1]), sai thẩm quyền ký là trả ngay. Thân bài tôi đọc lướt, vì nội dung là việc của trưởng phòng (mục 5 ý 3 và 5). Tôi coi số và ngày để trống là bình thường, chỉ trách chỗ trống ở căn cứ mà đề đã cho (mục 5 ý 4). Tôi để ý tên người, tên cơ quan máy tự điền, vì đó là dữ liệu có thẩm quyền (4.4 ý 3). Tôi hỏi ai chịu trách nhiệm, máy chạy ở đâu, có nhật ký không, vì đây là câu đầu tiên ở cấp duyệt theo Luật Trí tuệ nhân tạo và công văn 2766 [S15][S17], và từ sau sự cố báo cáo AI ở Cao Bằng [S18]. Tôi tránh khen ngay lần đầu (mục 5 ý 1). Chỗ nào không chắc quy định, tôi nói \"theo tôi biết\" hoặc \"theo mẫu của Sở\", không viện số hiệu tự nghĩ ra (mục 5 ý 8)."
+}

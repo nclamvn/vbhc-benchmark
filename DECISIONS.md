@@ -1331,3 +1331,10 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Ứng viên (kích thước đo trên Hugging Face 20/12):** M1 `mlx-community/Qwen3-30B-A3B-mixed-3-4bit` 14,0 GB; M2 `mlx-community/Qwen3-30B-A3B-4bit-DWQ` 17,2 GB; M3 (tuỳ chọn) `mlx-community/Qwen3.6-35B-A3B-4bit-DWQ` 20,7 GB.
 - **Đo** (`scripts/do_moe_mac.sh`): mỗi mô hình 30 vòng LoRA, 16 lớp, hạng 16, ở 2.048 và 3.072 token, dữ liệu 200 bài m16. **Cổng mỗi cấu hình (ghi trước):** mã thoát 0, không lỗi GPU/hết bộ nhớ, đỉnh ≤ 24 GB, swap không tăng. Mô hình không đạt ở 2.048 token thì script xoá bản tải của chính nó để lấy chỗ ổ đĩa (ổ máy chỉ còn ~22 GB).
 - **Sau A0:** chọn cấu hình rẻ nhất đạt cổng để huấn luyện thật trên m17 (val loss đo đủ 111 bài), ngưỡng so với B4 và v1.1 sẽ ghi trước khi chạy.
+
+### QĐ-65 · Kết quả phiên 1 (20/12/2026) · Hội đồng mô phỏng (AI đóng vai, không phải người thật)
+
+- 6 vai × 3 đề × 2 bản (v1.1 và B4, che A/B), 2 phản biện mù khoá, 1 agent tổng hợp. Mở khoá bằng `scripts/hd65_tong_phien1.py` → `ket_qua/hd65/phien1/tong.json`. Kết luận: `ket_qua/hd65/phien1/ket_luan.md`.
+- Theo ngưỡng ghi trước (không đổi): c1 = 2,36; c2 = 1,53; c5 = 2,5; phút lớn nhất 90. **Mở rộng: không đạt. Sửa trước khi mở rộng: đạt. B4 ưu tiên: không đạt** (3/6 vai chọn B4; c4 B4 1,78, v1.1 2,06).
+- Phản biện 1: độ thật trung bình 3,5/5; thiên lệch đọc quá kỹ; câu 1 thiếu "không áp dụng"; số phút không có định nghĩa chung; phân đề lệch cấp; vai được xem trước dự đoán. Phản biện 2: 326 đúng / 2 sai / 4 không kiểm được (0,994); 18 lỗi cả máy và vai bỏ sót, 4 mục dựa hiểu biết ngoài hồ sơ cần đối chiếu văn bản gốc.
+- Vững nhất là "sửa trước" (riêng c5 đủ kích hoạt). Không dựa vào vế c1 < 3 và vế > 15 phút. Sản phẩm giữ v1.1. Kết luận này chờ đầu mối nghiệm thu; không tự đổi gì trong sản phẩm.

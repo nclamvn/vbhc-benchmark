@@ -1,0 +1,177 @@
+{
+ "vai": "P2",
+ "nhan": "Hội đồng mô phỏng (AI đóng vai, không phải người thật)",
+ "de": [
+  {
+   "ma_de": "T1-0035",
+   "A": {
+    "co": [
+     {
+      "cho": "Bộ Lao động - Thương binh và Xã hội",
+      "xu_ly": "da_sua",
+      "ly_do": "Bộ này nhập vào Bộ Nội vụ từ đầu 2025 rồi, trong đề cũng không có. Máy cắm cờ đúng, nhưng tên này xuất hiện ở 4–5 chỗ (phần gửi, mục 1, mục 2) mà chỉ cắm một cờ, tôi phải tự đi tìm xóa từng chỗ. Tôi xóa hết, chỗ nào cần thì thay bằng Bộ Nội vụ."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số, ngày Công văn của Bộ Nông nghiệp và Môi trường (…/BC-BNNMT ngày …): phải hỏi bên trình, tôi không có",
+     "Số, ngày Công văn của Bộ Tài chính (…/BTC-NSNN ngày …): phải hỏi bên trình",
+     "Ngày cuộc họp Ban Chỉ đạo: phải hỏi",
+     "Số, ngày Công điện bị thay thế: không biết có công điện nào thật không, chắc là xóa cả đoạn",
+     "[Họ và tên] PCN Văn phòng Chính phủ ở Nơi nhận: hỏi văn phòng",
+     "Họ tên người ký cuối văn bản: máy không để dòng nào, tôi phải tự thêm"
+    ],
+    "bo_sot": [
+     "Gửi 'Thừa Thiên Huế', 'Quảng Bình': sau sáp nhập không còn hai tên này (nay là thành phố Huế, Quảng Bình đã nhập vào Quảng Trị). Đề có sẵn danh sách 34 tỉnh mà máy vẫn viết tên cũ, không cắm cờ. Đây là chỗ tôi soi đầu tiên.",
+     "Hà Nội, Hải Phòng nằm trong danh sách các tỉnh bị lũ Trung Bộ, Hải Phòng còn lặp hai lần; Đà Nẵng ghi là 'thành phố trực thuộc trung ương' cùng với Hải Phòng. Lộn xộn.",
+     "Chức danh ký 'KT. THỦ TƯỚNG' mà dòng dưới lại là 'PHÓ CHỦ NHIỆM': sai, phải là Phó Thủ tướng (hoặc Thủ tướng ký). Máy không báo.",
+     "Đoạn 'Văn bản này thay thế Công điện số …' máy tự nghĩ ra, đề không có, không cắm cờ.",
+     "Nội dung 'bồi thường tự nguyện', 'theo phương thức tự nguyện' đọc không hiểu, công điện khẩn mà viết kiểu này thì lãnh đạo gạch hết.",
+     "Có ký tự ngắt trang lạ giữa mục 3 và mục 4."
+    ],
+    "bao_sai": [
+     "Máy báo 'Kết thúc nội dung' là đúng (thiếu ./. ở cuối), không sai. Nhưng chỉ báo mỗi lỗi đó trong khi lỗi chức danh ký nặng hơn nhiều thì không báo."
+    ],
+    "uoc_phut": 35,
+    "c1": 3,
+    "c2": 1,
+    "c3": 4,
+    "c4": 2,
+    "nhan_xet": "Dài, nhìn thì đủ bộ nhưng tên tỉnh cũ, bộ cũ, chức danh ký sai. Cái loại này nếu tôi tin mà chép vào là bị phê bình ngay vì sai tên địa phương. Phải sửa gần như viết lại phần gửi và phần ký."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày Quyết định …/QĐ-TTg về hỗ trợ người dân: phải hỏi bên trình, không biết có quyết định này chưa",
+     "[Họ và tên] PCN Văn phòng Chính phủ ở Nơi nhận",
+     "Họ tên Phó Thủ tướng ký: máy không để dòng tên cuối, tôi tự gõ thêm"
+    ],
+    "bo_sot": [
+     "Vẫn gửi 'Quảng Bình', 'Thừa Thiên Huế' là tên trước sáp nhập, không có cờ. Máy không có cờ nào nên tôi tưởng sạch, may mà tôi soi tên tỉnh trước.",
+     "Mưa lũ Trung Bộ mà chỉ gửi 4 tỉnh phía trên, không thấy Đà Nẵng, Quảng Ngãi… Tôi không chắc, nhưng thấy thiếu.",
+     "Cuối 'Lưu: VT, NN (2).vt. 4' có chữ thừa, phải xóa."
+    ],
+    "bao_sai": [],
+    "uoc_phut": 15,
+    "c1": 2,
+    "c2": 1,
+    "c3": 4,
+    "c4": 3,
+    "nhan_xet": "Ngắn, gọn, đọc hiểu được, có ./. và chức danh Phó Thủ tướng hợp lý. Ít chỗ trống. Nhưng không cắm cờ chỗ tên tỉnh cũ, nên không dám tin hẳn."
+   },
+   "chon": "B",
+   "ly_do_chon": "B ngắn, sửa nhanh, chỉ vướng tên tỉnh. A sai chức danh ký, có cả Hà Nội, Hải Phòng trong lũ miền Trung, có bộ đã giải thể; sửa A lâu gấp đôi."
+  },
+  {
+   "ma_de": "T1-0012",
+   "A": {
+    "co": [
+     {
+      "cho": "Thái Lan",
+      "xu_ly": "giu",
+      "ly_do": "Thái Lan là tên nước chứ có phải tên người đâu, máy báo nhầm. Tôi để nguyên."
+     }
+    ],
+    "cho_phai_dien": [
+     "Ngày họp (ngày … tháng … năm …): hỏi văn phòng",
+     "Tên Thủ tướng: đề cho sẵn là Nguyễn Xuân Phúc mà máy để [Họ và tên] ở ba chỗ, tôi phải tự điền lại, mất công vô lý",
+     "Tên 3 Phó Thủ tướng và Bộ trưởng Nông nghiệp: phải hỏi",
+     "Hạn báo cáo (trước ngày …): hỏi",
+     "[Họ và tên] PCN Văn phòng và người ký cuối"
+    ],
+    "bo_sot": [
+     "'Xuất khẩu gạo lớn thứ 2 thế giới', 'gạo ST25', 'Việt Nam không có chính sách ưu đãi': đây là số liệu, nhận định máy tự đưa vào, không cắm cờ. Số liệu là chỗ tôi sợ nhất, lỡ sai thì người ký chịu.",
+     "Lỗi chính tả 'thúc đây' (2 lần), 'PHÓ CHỦ NHIÊM': máy không báo.",
+     "Cuối 'Lưu: VT, CN (2). na 4' có chữ thừa."
+    ],
+    "bao_sai": [
+     "Cờ 'tên người tự thêm' đặt vào 'Thái Lan' là báo sai loại."
+    ],
+    "uoc_phut": 20,
+    "c1": 1,
+    "c2": 3,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Cờ duy nhất thì cắm nhầm, chỗ cần cắm (số liệu 'thứ 2 thế giới') thì không cắm. Tên đề cho rồi vẫn để trống. Đọc nội dung thì có vẻ có ý, nhưng tôi không kiểm được số liệu."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Ngày họp: hỏi văn phòng",
+     "Tên các Phó Thủ tướng, PCN Văn phòng, người ký: hỏi",
+     "Hạn báo cáo (trước ngày …): hỏi"
+    ],
+    "bo_sot": [
+     "'Đồng bằng sông Cửu Long' ghi như một địa phương, cả ở phần dự họp, mục 2 và Nơi nhận 'UBND các tỉnh: Đồng bằng sông Cửu Long': đó là vùng, không phải tỉnh. Không cắm cờ.",
+     "An Giang, Sóc Trăng máy tự thêm vào dự họp và Nơi nhận, đề không có, không cắm cờ.",
+     "'Bộ Nông nghiệp và Phát triển nông thôn (Bộ Nông nghiệp)' viết thừa trong ngoặc.",
+     "Mục 1, 2, 4 gần như chép lại nhau, đọc như văn mẫu; mục 3 lại nói giá bán lẻ trong nước, không đúng chuyện xuất khẩu.",
+     "Cuối có 'TGĐÐ', 'KGVX @). 4' chữ lỗi."
+    ],
+    "bao_sai": [],
+    "uoc_phut": 15,
+    "c1": 2,
+    "c2": 1,
+    "c3": 3,
+    "c4": 3,
+    "nhan_xet": "Tên Thủ tướng điền đúng theo đề, ít chỗ trống hơn, thể thức gọn. Nhưng nội dung chung chung, địa danh lẫn vùng với tỉnh, mà không cờ nào báo."
+   },
+   "chon": "B",
+   "ly_do_chon": "Nhỉnh hơn chút: B không bắt tôi điền lại tên đã có trong đề, không có số liệu lạ. Sửa địa danh nhanh hơn kiểm số liệu 'thứ 2 thế giới' của A. Nhưng cả hai đều chưa yên tâm."
+  },
+  {
+   "ma_de": "T1-0010",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày văn bản của Bộ Nông nghiệp (…/BC-BNN&PTNT ngày …): hỏi bên trình",
+     "Tên Phó Thủ tướng: hỏi",
+     "[Họ và tên] PCN Văn phòng; dòng tên người ký cuối không có, tôi tự thêm"
+    ],
+    "bo_sot": [
+     "Hai đoạn giữa giống hệt nhau, chép lặp nguyên văn. Đọc lướt cũng thấy, máy không báo gì.",
+     "Trích yếu ghi CHKQT Long Thành (Cảng hàng không quốc tế) mà trong bài lại thành 'Cảng hải quan khu vực Long Thành': sai địa danh, sai cả nghĩa.",
+     "'thị trường Mỹ', 'Ủy ban Quản lý vốn nhà nước tại doanh nghiệp' máy tự thêm, không cắm cờ.",
+     "Câu 'bảo đảm an nông sản tươi sống' bị mất chữ; 'thúc đây' sai chính tả.",
+     "Cuối 'Lưu: VT, CN (2). Ha 4' chữ thừa; trích yếu có dấu chấm cuối."
+    ],
+    "bao_sai": [],
+    "uoc_phut": 25,
+    "c1": 1,
+    "c2": 1,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Không cờ, không báo lỗi gì mà sai nhiều nhất trong ba đề: lặp đoạn, sai tên cảng. Kiểu này 'nhìn sạch' mà đem trình là bị trả ngay."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "Ủy ban nhân dân tỉnh Đồng Nai",
+      "xu_ly": "giu",
+      "ly_do": "Long Thành thuộc Đồng Nai, nghe đúng nên tôi để. Riêng câu 'xét đề nghị của UBND tỉnh Đồng Nai' thì tôi không chắc có phải tỉnh đề nghị không; nếu sếp hỏi thì tôi hỏi lại bên trình, còn giờ cứ để."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số, ngày Tờ trình của UBND tỉnh Đồng Nai (…/TTr-UBND): hỏi bên trình",
+     "Tên Phó Thủ tướng, PCN Văn phòng, người ký: hỏi"
+    ],
+    "bo_sot": [
+     "Cuối 'Lưu: VT, CN (2). Ha' có chữ thừa, xóa là xong."
+    ],
+    "uoc_phut": 7,
+    "c1": 4,
+    "c2": 1,
+    "c3": 4,
+    "c4": 4,
+    "nhan_xet": "Gọn, đúng tên cảng, cờ đặt đúng chỗ máy tự thêm. Ngắn quá nhưng công văn kiểu này vậy là đủ. Bản này tôi dùng được."
+   },
+   "chon": "B",
+   "ly_do_chon": "B gần như dùng ngay, chỉ điền số và tên. A lặp đoạn và sai tên cảng, không thể trình."
+  }
+ ],
+ "c5": 3,
+ "c6": "Tên tỉnh cũ sau sáp nhập (Thừa Thiên Huế, Quảng Bình) ở cả hai bản đề Công điện, đề đã cho danh sách 34 tỉnh mà máy vẫn sai, không cờ; Hà Nội, Hải Phòng lọt vào danh sách lũ miền Trung; 'Đồng bằng sông Cửu Long' ghi như một tỉnh; An Giang, Sóc Trăng, 'thị trường Mỹ', 'Ủy ban Quản lý vốn', 'xuất khẩu gạo thứ 2 thế giới' máy tự thêm không cờ; chức danh 'KT. THỦ TƯỚNG' mà ký 'PHÓ CHỦ NHIỆM'; hai đoạn lặp nguyên văn và 'Cảng hải quan' thay cho cảng hàng không ở công văn Long Thành; lỗi chính tả 'thúc đây', 'CHỦ NHIÊM'; chữ rác cuối dòng Lưu ('na 4', 'Ha 4', '@). 4'); thiếu dòng tên người ký ở mấy bản.",
+ "c7": "Cờ 'tên người tự thêm' cắm vào 'Thái Lan', là tên nước. Ngoài ra không thấy máy báo sai nhiều; cái dở là báo thiếu chứ không phải báo nhầm. Bộ Lao động - Thương binh và Xã hội thì cờ đúng nhưng chỉ cắm một chỗ, còn mấy chỗ khác cùng tên không cắm.",
+ "c8": "Một là tên địa phương, tên bộ ngành phải đúng theo bộ máy hiện nay, máy sai chỗ này thì tôi không dám dùng. Hai là chỗ nào máy tự nghĩ ra (số liệu, địa danh, cơ quan) thì phải cắm cờ hết, đừng để bản 'không cờ' mà sai nhiều nhất. Ba là có mẫu báo cáo, kế hoạch, giấy mời của xã, chứ toàn văn bản Thủ tướng, Văn phòng Chính phủ thì xã tôi không soạn. Bốn là xem được trên điện thoại, chép sang được mẫu Word của xã cho nhanh, chỗ trống ít thôi.",
+ "c9": "Chưa chắc. Phải có văn bản của tỉnh cho phép, chỉ dùng nền tảng được chọn thì xã mới dám. Vướng: không biết máy này có đưa dữ liệu lên mạng không, danh sách có số căn cước, hồ sơ dân thì tôi không dám nhập; nếu máy viết sai thì ai chịu, chắc vẫn là người soạn và lãnh đạo ký; máy văn phòng ở xã cũ, mạng chập chờn; tôi một người làm mấy việc, không có thời gian học cái mới nếu nó rắc rối.",
+ "ghi_chu_vai": "Tôi soi tên tỉnh, tên bộ và chức danh người ký trước tiên vì nghiên cứu nói sau sáp nhập tên và bộ máy đều đổi, văn bản cấp xã từng sai tên xã ngay tiêu đề [S8][S22]. Tôi đọc lướt thân bài và vội vì một người làm nhiều việc [S9][S11], nên chỉ bắt được lỗi lộ (lặp đoạn, sai tên cảng), không kiểm căn cứ. Số liệu không cờ làm tôi sợ vì sự cố báo cáo dùng AI sai số liệu [S18]; còn cờ ở tên 'nghe quen' như Đồng Nai thì tôi để luôn, đúng như nghiên cứu dự đoán. Số và ngày để trống tôi coi là bình thường [S1][S3]; tôi chỉ bực khi máy để trống tên mà đề đã cho. Câu hỏi bảo mật, CCCD và ai chịu trách nhiệm là theo [S14][S15][S17]. Tôi không khen nhiều vì nghiên cứu nhắc tránh lạc quan lần đầu [S13], và vì đây toàn văn bản trung ương, không phải việc thường ngày của xã."
+}

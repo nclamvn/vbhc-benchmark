@@ -1,0 +1,144 @@
+{
+ "nhan": "Hội đồng mô phỏng QĐ-65 phiên 1 (AI đóng vai, không phải người thật)",
+ "cong_cu": {
+  "c1": 2.36,
+  "c2": 1.53,
+  "c3": 3.78,
+  "c4": 1.92,
+  "c5": 2.5,
+  "phut_max": 90
+ },
+ "theo_he": {
+  "v1.1": {
+   "c1": 2.22,
+   "c2": 1.56,
+   "c3": 3.72,
+   "c4": 2.06,
+   "phut": 38.33,
+   "phut_max": 90
+  },
+  "B4": {
+   "c1": 2.5,
+   "c2": 1.5,
+   "c3": 3.83,
+   "c4": 1.78,
+   "phut": 40.39,
+   "phut_max": 90
+  }
+ },
+ "chon_vai": {
+  "P1": "v1.1",
+  "P2": "B4",
+  "P3": "B4",
+  "P4": "v1.1",
+  "P5": "B4",
+  "P6": "v1.1"
+ },
+ "so_vai_chon_B4": 3,
+ "chon_tung_de": [
+  {
+   "vai": "P1",
+   "ma_de": "T1-0008",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0028",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0005",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0035",
+   "chon": "B4"
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0012",
+   "chon": "B4"
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0010",
+   "chon": "B4"
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0010",
+   "chon": "B4"
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0018",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0025",
+   "chon": "B4"
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0009",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0041",
+   "chon": "ngang"
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0019",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0020",
+   "chon": "B4"
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0009",
+   "chon": "B4"
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0008",
+   "chon": "B4"
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0005",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0026",
+   "chon": "v1.1"
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0012",
+   "chon": "v1.1"
+  }
+ ],
+ "c5_tung_vai": {
+  "P1": 3,
+  "P2": 3,
+  "P3": 3,
+  "P4": 2,
+  "P5": 2,
+  "P6": 2
+ },
+ "ket_luan": {
+  "mo_rong_thu_nghiem": false,
+  "sua_truoc_khi_mo_rong": true,
+  "B4_duoc_uu_tien": false
+ },
+ "nguong": "mở rộng: c1,c5 ≥ 4 và c2 ≤ 2; sửa: c1 hoặc c5 < 3 hoặc nhiệm vụ 2 > 15 phút; B4 ưu tiên: ≥ 4/6 vai chọn B4 và c4(B4) ≥ c4(v1.1) − 0,5"
+}

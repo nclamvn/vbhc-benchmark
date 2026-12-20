@@ -1,0 +1,942 @@
+{
+ "nhan": "Phản biện mô phỏng (AI)",
+ "kiem": [
+  {
+   "vai": "P1",
+   "ma_de": "T1-0008",
+   "ban": "A",
+   "dung": [
+    "[cờ] 'Sở Tài nguyên và Môi trường': đúng là tên cũ, lặp nhiều chỗ (Căn cứ, Xét, Điều 2, Điều 3); bộ máy 2026 trong đề chỉ có Bộ Nông nghiệp và Môi trường",
+    "[cờ] 'Sở Xây dựng và Công ty cổ phần Đầu': vùng cờ đúng là dính cả tên Công ty vốn có trong trích yếu",
+    "[chỗ phải điền] số, ngày Tờ trình, văn bản thẩm tra (…/TTr, …/BC-STNMT) đều để trống thật",
+    "[chỗ phải điền] 'Quyết định số …/QĐ-TTg' của Thủ tướng có trong văn bản, để trống",
+    "[chỗ phải điền] văn bản dừng ở 'Điều 4. Giao Giám đốc Sở Xây dựng:', không có khối chữ ký, Nơi nhận, Lưu",
+    "[bỏ sót] địa danh 'Hà Nội, ngày 03 tháng 4 năm 2026' cho văn bản tỉnh Thái Nguyên: có thật, máy không báo",
+    "[bỏ sót] 'UBND TỈNH THÁI NGUYÊN' viết tắt ở tên cơ quan ban hành: có thật",
+    "[bỏ sót] 'QUYÉT ĐỊNH' sai dấu: có thật",
+    "[bỏ sót] 'bỗ sung', 'thâm tra', 'thâm quyền': cả ba có trong văn bản",
+    "[bỏ sót] dòng thẩm quyền 'CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH' nhưng câu kết căn cứ là 'Ủy ban nhân dân tỉnh quyết định:' và không có dòng 'QUYẾT ĐỊNH:': có thật",
+    "[bỏ sót] Tờ trình của Công ty mang ký hiệu '…/TTr-UBND': có thật",
+    "[bỏ sót] Luật Đất đai có số 31/2024/QH15 ngày 18/01/2024 trong tư liệu mà bản ghi 'Luật Đất đai ngày … tháng … năm …': có thật",
+    "[báo sai] cờ thứ hai bao cả tên Công ty có trong đề: đúng (riêng phần 'Sở Xây dựng' thì cờ hợp lệ)",
+    "[nhận xét] cụt ở Điều 4, thiếu Nơi nhận, Lưu, chữ ký, máy có báo: khớp với loi_the_thuc_may_bao"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0008",
+   "ban": "B",
+   "dung": [
+    "[cờ] '16/6/2025': đúng là căn cứ Luật Tổ chức chính quyền địa phương không ghi số hiệu",
+    "[cờ] 'Bộ Nông nghiệp và Môi trường phê duyệt hồ': đúng là quyết định này không có trong yêu cầu",
+    "[chỗ phải điền] '…/NĐ-CP', '…/QĐ-BNNMT', '…/TTr-SNNMT' để trống thật",
+    "[chỗ phải điền] 'Giám đốc [Họ và tên]' không ghi tên Sở: có thật (Căn cứ, Điều 1, Điều 3)",
+    "[chỗ phải điền] không có khối chữ ký, Nơi nhận, Lưu: có thật",
+    "[bỏ sót] không có điều khoản thi hành, hiệu lực: đúng trong phần văn bản có",
+    "[bỏ sót] Điều 3 kê Chi cục Kiểm ngư, Kiểm dịch, Kiểm soát thị trường, Phòng Tài nguyên và Môi trường (cấp huyện đã bỏ theo bộ máy đề cho), không cờ: có thật",
+    "[bỏ sót] cụt ở 'Giao Chi cục Kiểm': có thật",
+    "[bỏ sót] 'Số: 880 /QĐ-UBND' có dấu cách thừa: có thật",
+    "[bỏ sót] Điều 1 viết phương án 'đã được Ủy ban nhân dân tỉnh Thái Nguyên phê duyệt tại Quyết định số …': có thật, tự mâu thuẫn",
+    "[nhận xét] đầu văn bản đúng (tên cơ quan đủ, 'Thái Nguyên', 'QUYẾT ĐỊNH'), cuối vẫn thiếu Nơi nhận, Lưu, chữ ký: đúng"
+   ],
+   "sai": [
+    "[báo sai] cho rằng cờ ở '16/6/2025' là thừa: sai theo yêu cầu. Luật Tổ chức chính quyền địa phương không có trong danh sách tư liệu, đề dặn 'văn bản khác thì để … cho số và ngày'. Ngày này có thể đúng ngoài đời, nhưng cờ là đúng"
+   ],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 0.92
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0028",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] các 'Công điện số …/CĐ-TTg ngày …' để trống thật",
+    "[chỗ phải điền] không có Nơi nhận, Lưu, chức vụ, họ tên người ký: có thật",
+    "[chỗ phải điền] mục 3 cụt sau 'các nhiệm vụ sau:': có thật",
+    "[bỏ sót] 'ĐẾN CHIỀU NGÀY … tháng … năm …' viết hoa: có thật",
+    "[bỏ sót] mục 1 và mục 2 dùng cùng danh sách bộ (Y tế, Công Thương, Giao thông vận tải, Thông tin và Truyền thông, Lao động - Thương binh và Xã hội, Khoa học và Công nghệ, Giáo dục và Đào tạo): có thật",
+    "[bỏ sót] không có './.': có thật",
+    "[nhận xét] không có cờ, máy báo thiếu Nơi nhận, Lưu, chữ ký là đúng; văn bản dừng giữa mục 3: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0028",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] dưới 'KT. THỦ TƯỚNG' chỉ có '[Họ và tên]', thiếu dòng 'PHÓ THỦ TƯỚNG': có thật",
+    "[chỗ phải điền] tên Phó Thủ tướng để [Họ và tên] ở thân bài và Nơi nhận: có thật",
+    "[chỗ phải điền] số, ngày báo cáo Bộ Y tế, các công điện trước, hạn báo cáo để trống: có thật",
+    "[bỏ sót] máy báo không lỗi thể thức (danh sách rỗng) dù thiếu chức vụ người ký: có thật",
+    "[bỏ sót] 'Lưu: VT, KGVX @). 4' có ký tự rác: có thật",
+    "[bỏ sót] '(để bíc)' và 'TGĐÐ' (chữ thứ hai là ký tự Ð Latin, không phải Đ): có thật",
+    "[bỏ sót] 'Bộ trưởng các Bộ: Y tế, Công an, Giao thông vận tải,' kết thúc bằng dấu phẩy: có thật (vai gọi là 'dòng nơi nhận', thực ra là phần nơi gửi sau 'điện:')",
+    "[bỏ sót] công điện của Thủ tướng lại ghi 'Phó Thủ tướng Thường trực [Họ và tên] có ý kiến như sau': có thật",
+    "[bỏ sót] 'trong trường hợp có dịch xảy ra trên lãnh thổ Việt Nam' trong công điện ngày 31/7/2021: có thật, lệch thực tế lúc đó",
+    "[báo sai] máy báo 'không lỗi' khi còn thiếu chức vụ, có ký tự rác: đúng",
+    "[nhận xét] có Nơi nhận, 'Lưu: VT', có './.' ('cộng đồng./.'): đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0005",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] số, ngày Tờ trình Bộ Giao thông vận tải và Tờ trình của các tỉnh để trống: có thật",
+    "[chỗ phải điền] 'Phó Thủ tướng [Họ và tên]': có thật",
+    "[chỗ phải điền] thiếu toàn bộ Nơi nhận, Lưu, khối chữ ký: có thật",
+    "[bỏ sót] mục 4, 5, 6 gần như giống hệt (mục 4 và 6 trùng nguyên văn): có thật",
+    "[bỏ sót] 'vượt thâm quyền' sai chính tả, lặp: có thật (đếm lệch: thực tế 4 lần ở mục 2, 4, 5, 6, không phải 3)",
+    "[bỏ sót] mục 3 giao các Bộ 'chịu trách nhiệm toàn diện về nội dung báo cáo, kiến nghị của Ủy ban nhân dân các tỉnh': có thật",
+    "[bỏ sót] không có './.': có thật",
+    "[nhận xét] đầu văn bản và Kính gửi được, phần cuối thiếu, máy có báo: đúng"
+   ],
+   "sai": [
+    "[nhận xét] 'Không có cờ vì máy không tự thêm gì': sai. Bản tự đặt ra Tờ trình của Bộ Giao thông vận tải, tự quyết 'Đồng ý với đề xuất … như nội dung báo cáo' và giao 'hoàn thiện Báo cáo nghiên cứu tiền khả thi', đề không cho các việc này (P6 đã bắt đúng)"
+   ],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 0.89
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0005",
+   "ban": "B",
+   "dung": [
+    "[cờ] 'ngày 18 tháng 4 năm 2023': đúng là số để '…/UBND-CN' mà ngày lại điền sẵn, ngày không có trong đề",
+    "[chỗ phải điền] số, ngày văn bản tỉnh Ninh Bình, hạn báo cáo, các văn bản bị thay thế, 'PCN [Họ và tên]': đều để trống thật",
+    "[chỗ phải điền] không có khối chữ ký: có thật",
+    "[bỏ sót] trích yếu kết thúc bằng dấu chấm 'Thái Bình.': có thật",
+    "[bỏ sót] 'TGĐÐ' trong Nơi nhận: có thật",
+    "[bỏ sót] câu 'Văn bản này thay thế cho các văn bản: …/TTg-CN …' do máy tự thêm, không cờ: có thật, đề không có",
+    "[bỏ sót] 'Thủ tướng Chính phủ Phạm Minh Chính có ý kiến': có thật; lối thường gặp là không ghi họ tên",
+    "[nhận xét] có Kính gửi, Nơi nhận, 'Lưu: VT, CN (2).'; thiếu khối chữ ký và kết thúc, máy có báo: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0035",
+   "ban": "A",
+   "dung": [
+    "[cờ] 'Bộ Lao động - Thương binh và Xã hội': không có trong bộ máy 11/2025 đề cho; tên lặp nhiều chỗ mà chỉ một cờ: đúng (đếm lệch: thực tế 3 chỗ, ở phần gửi, mục 1, mục 2, không phải 4–5)",
+    "[chỗ phải điền] '…/BC-BNNMT', '…/BTC-NSNN', ngày cuộc họp, công điện bị thay thế, 'PCN [Họ và tên]' để trống: có thật",
+    "[chỗ phải điền] không có dòng họ tên người ký: có thật",
+    "[bỏ sót] gửi 'Thừa Thiên Huế', 'Quảng Bình' trong khi danh sách 34 tỉnh của đề chỉ có 'Huế', 'Quảng Trị'; không cờ: có thật",
+    "[bỏ sót] 'Hà Nội, Hải Phòng' trong danh sách tỉnh, Hải Phòng lặp, Đà Nẵng ghi kèm Hải Phòng: có thật",
+    "[bỏ sót] 'KT. THỦ TƯỚNG' mà dòng dưới là 'PHÓ CHỦ NHIỆM', máy không báo: có thật",
+    "[bỏ sót] đoạn 'Văn bản này thay thế Công điện số …' tự thêm, không cờ: có thật",
+    "[bỏ sót] 'bồi thường tự nguyện', 'theo phương thức tự nguyện': có thật",
+    "[bỏ sót] ký tự ngắt trang lạ giữa mục 3 và mục 4: có thật (ký tự form feed \\x0c)",
+    "[báo sai] lỗi 'Kết thúc nội dung' máy báo là đúng (cuối 'khu vực Trung Bộ.' không có './.'): đúng",
+    "[nhận xét] tên tỉnh cũ, bộ cũ, chức danh ký sai: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0035",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] 'Quyết định số …/QĐ-TTg ngày …' để trống: có thật",
+    "[chỗ phải điền] 'PCN [Họ và tên]' và thiếu dòng họ tên dưới 'PHÓ THỦ TƯỚNG': có thật",
+    "[bỏ sót] vẫn gửi 'Quảng Bình', 'Thừa Thiên Huế', không có cờ nào: có thật",
+    "[bỏ sót] 'Lưu: VT, NN (2).vt. 4' có chữ thừa: có thật",
+    "[nhận xét] ngắn, có './.', 'KT. THỦ TƯỚNG / PHÓ THỦ TƯỚNG' đúng chức danh: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [
+    "[bỏ sót] 'chỉ gửi 4 tỉnh, không thấy Đà Nẵng, Quảng Ngãi': đúng là văn bản chỉ có 4 tỉnh, nhưng phạm vi tỉnh bị lũ không có trong yêu cầu, nên không kiểm được đó có phải lỗi không (vai cũng tự nói không chắc)"
+   ],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0012",
+   "ban": "A",
+   "dung": [
+    "[cờ] 'Thái Lan' bị gắn loại 'ten_nguoi_tu_them' trong khi là tên nước: đúng",
+    "[chỗ phải điền] đề cho tên Nguyễn Xuân Phúc mà thân bài để 'Thủ tướng Chính phủ [Họ và tên]': có thật (đếm lệch: 2 chỗ, không phải 3; chỗ [Họ và tên] thứ ba ở cuối là người ký)",
+    "[chỗ phải điền] ngày họp, tên 3 Phó Thủ tướng, Bộ trưởng Nông nghiệp, hạn báo cáo, PCN và người ký để trống: có thật",
+    "[bỏ sót] 'xuất khẩu gạo lớn thứ 2 thế giới', 'gạo ST25', 'Việt Nam không có chính sách ưu đãi' tự đưa, không cờ: có thật",
+    "[bỏ sót] 'thúc đây' (2 lần), 'PHÓ CHỦ NHIÊM': có thật",
+    "[bỏ sót] 'Lưu: VT, CN (2). na 4': có thật",
+    "[báo sai] cờ 'tên người' đặt vào 'Thái Lan' là sai loại: đúng",
+    "[nhận xét] cờ duy nhất sai loại, số liệu 'thứ 2 thế giới' không cờ, tên đề cho vẫn để trống: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0012",
+   "ban": "B",
+   "dung": [
+    "[bỏ sót] 'Đồng bằng sông Cửu Long' ghi như một địa phương ở phần dự họp, mục 2 và Nơi nhận: có thật",
+    "[bỏ sót] 'An Giang, Sóc Trăng' tự thêm, không cờ: có thật, đề không có",
+    "[bỏ sót] 'Nông nghiệp và Phát triển nông thôn (Bộ Nông nghiệp)' thừa ngoặc: có thật",
+    "[bỏ sót] mục 1, 2, 4 gần như chép nhau; mục 3 về 'giá bán lẻ gạo tại thị trường trong nước': có thật",
+    "[bỏ sót] 'TGĐÐ', 'KGVX @). 4': có thật",
+    "[chỗ phải điền] ngày họp, tên các Phó Thủ tướng, PCN, người ký, hạn báo cáo để trống: có thật",
+    "[nhận xét] tên Thủ tướng điền đúng theo đề: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0010",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] '…/BC-BNN&PTNT', tên Phó Thủ tướng, PCN để trống; không có dòng tên người ký: có thật",
+    "[bỏ sót] hai đoạn giữa lặp gần nguyên văn: có thật",
+    "[bỏ sót] trích yếu 'CHKQT Long Thành' mà thân bài thành 'Cảng hải quan khu vực Long Thành': có thật",
+    "[bỏ sót] 'thị trường Mỹ', 'Ủy ban Quản lý vốn nhà nước tại doanh nghiệp' tự thêm, không cờ: có thật",
+    "[bỏ sót] 'bảo đảm an nông sản tươi sống' mất chữ; 'thúc đây': có thật",
+    "[bỏ sót] 'Lưu: VT, CN (2). Ha 4'; trích yếu có dấu chấm cuối 'Long Thành.': có thật",
+    "[nhận xét] không cờ, không báo lỗi thể thức nào: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0010",
+   "ban": "B",
+   "dung": [
+    "[cờ] 'Ủy ban nhân dân tỉnh Đồng Nai': Long Thành thuộc Đồng Nai; đề không nói ai đề nghị: đúng",
+    "[chỗ phải điền] '…/TTr-UBND', tên Phó Thủ tướng, PCN, người ký để trống: có thật",
+    "[bỏ sót] 'Lưu: VT, CN (2). Ha': có thật",
+    "[nhận xét] đúng tên Cảng hàng không quốc tế Long Thành, cờ đặt đúng chỗ tự thêm: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0010",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] '…/BC-BNN&PTNT', Phó Thủ tướng [Họ và tên] ở thân bài và Nơi nhận (2 chỗ), PCN; không có dòng tên dưới 'PHÓ CHỦ NHIỆM': có thật",
+    "[bỏ sót] 'Cảng hải quan khu vực Long Thành' thay cho Cảng hàng không quốc tế: có thật",
+    "[bỏ sót] đoạn lặp nguyên văn hai lần: có thật",
+    "[bỏ sót] 'thị trường Mỹ' tự thêm: có thật",
+    "[bỏ sót] Kính gửi 'Chủ tịch Ủy ban Quản lý vốn nhà nước tại doanh nghiệp' không lý do, không cờ: có thật",
+    "[bỏ sót] Nơi nhận 'Các Bộ: CA, QP, NG' và các Vụ tự đặt: có thật",
+    "[bỏ sót] 'bảo đảm an / nông sản' cụt chữ; 'thúc đây': có thật",
+    "[bỏ sót] 'Ha 4' ở dòng Lưu: có thật",
+    "[bỏ sót] tên cơ quan, quốc hiệu, số, địa danh dính một dòng: có thật trong văn bản thô",
+    "[bỏ sót] máy không báo lỗi thể thức nào dù thiếu họ tên người ký: có thật",
+    "[nhận xét] 'Cảng hải quan', đoạn lặp: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0010",
+   "ban": "B",
+   "dung": [
+    "[cờ] 'Ủy ban nhân dân tỉnh Đồng Nai': đề không nói ai đề nghị: đúng",
+    "[chỗ phải điền] '…/TTr-UBND', Phó Thủ tướng, PCN, người ký [Họ và tên]: có thật",
+    "[bỏ sót] phần đầu dính một dòng: có thật trong văn bản thô",
+    "[bỏ sót] 'các Vụ: KTTH, QHĐP, PL' tự đặt, không cờ: có thật",
+    "[bỏ sót] nội dung chỉ giao Bộ Nông nghiệp và Phát triển nông thôn: có thật (gợi ý 'Bộ Xây dựng' lệch bộ máy 3/2023, khi đó ngành hàng không thuộc Bộ Giao thông vận tải)",
+    "[nhận xét] đúng tên cảng, có chỗ họ tên người ký: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0018",
+   "ban": "A",
+   "dung": [
+    "[cờ] '100%' là số liệu tự đưa: đúng, đề không có",
+    "[cờ] 'Thái Thụy', 'Vũ Thư' là tên huyện của Thái Bình, cờ 'tên người' sai loại: đúng",
+    "[chỗ phải điền] trích yếu để '…/…/…' dù đề cho 13/11/2023 đến 19/11/2023: có thật",
+    "[chỗ phải điền] '…/TB-UBND', '…/QĐ-UBND' để trống; thiếu Nơi nhận, Lưu, chữ ký: có thật",
+    "[bỏ sót] 'Kiến Hưng' không có cờ, Thái Bình có huyện Kiến Xương (và Hưng Hà): đúng",
+    "[bỏ sót] chuyện 'Quyết định thành lập Tổ công tác kiểm tra' do máy dựng, đề không có: có thật",
+    "[bỏ sót] trích yếu để trống ngày nhưng thân bài ghi 13 đến 19/11/2023: có thật",
+    "[bỏ sót] 'UBND TỈNH THÁI BÌNH' viết tắt: có thật",
+    "[bỏ sót] 'ì ạc', 'thâm quyền', lặp 'Phó Chủ tịch Thường trực': có thật",
+    "[báo sai] cờ 'tên người' ở 'Thái Thụy', 'Vũ Thư': đúng",
+    "[nhận xét] máy báo thiếu Nơi nhận, chữ ký là đúng; thân bài bịa nhiều: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [
+    "[cờ] 'Sở Ngoại vụ': vai không chắc Thái Bình có Sở Ngoại vụ; hồ sơ không có dữ liệu để kiểm, chỉ chắc là đề không cho"
+   ],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0018",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] ngày ở trích yếu và câu mở để trống dù đề đã cho: có thật",
+    "[chỗ phải điền] người ký [Họ và tên] dưới 'PHÓ CHÁNH VĂN PHÒNG': có thật",
+    "[bỏ sót] 'THÔNG BẢO' sai chính tả, máy không báo: có thật",
+    "[bỏ sót] khối ký 'CHỦ TỊCH / KT. CHÁNH VĂN PHÒNG' thiếu 'TL.': có thật",
+    "[bỏ sót] Nơi nhận và chữ ký lặp hai lần: có thật",
+    "[bỏ sót] 'tuần 4' tự ghi, không cờ: có thật",
+    "[bỏ sót] thân bài chung chung, không một việc cụ thể: có thật",
+    "[bỏ sót] 'thâm quyền', 'để đây nhanh chóng': có thật",
+    "[bỏ sót] căn hai cột bằng dấu cách: có thật",
+    "[nhận xét] có Nơi nhận, 'Lưu: VT', ruột rỗng; máy không báo gì: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0025",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] thiếu toàn bộ khối cuối và './.': có thật",
+    "[bỏ sót] 'Các Bộ … chủ động chỉ đạo các địa phương' ở mục 1: có thật",
+    "[bỏ sót] mục 1 và 3a lặp ý: có thật",
+    "[bỏ sót] không có Bộ Y tế, vận tải hành khách: có thật",
+    "[bỏ sót] phần đầu dính một dòng: có thật trong văn bản thô",
+    "[nhận xét] tên các bộ khớp bộ máy 4/2025 (Công an, Xây dựng, Văn hóa, Thể thao và Du lịch; không có Bộ Giao thông vận tải); máy báo đúng 4 lỗi thiếu: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0025",
+   "ban": "B",
+   "dung": [
+    "[cờ] 'Bộ Giao thông vận tải' không có trong bộ máy 4/2025 đề cho: đúng",
+    "[cờ] cờ thứ hai khoanh lệch, dính 'tô chức tốt công': đúng",
+    "[chỗ phải điền] '…/BC-BCA', PCN, người ký; thiếu dòng 'PHÓ THỦ TƯỚNG' dưới 'KT. THỦ TƯỚNG': có thật",
+    "[bỏ sót] dẫn báo cáo Bộ Công an về tình hình 'trong dịp nghỉ lễ 30/4-01/5 năm 2025' trong công điện ngày 17/4/2025: có thật",
+    "[bỏ sót] gửi Bộ Y tế mà thân bài không giao việc: có thật",
+    "[bỏ sót] 'tô chức', 'thâm quyền', 'TGĐÐ', '~', '4' thừa ở dòng Lưu: có thật (đếm lệch: 'tô chức' 7 lần, không phải 'hàng chục lần')",
+    "[bỏ sót] mỗi mục hai đoạn cùng ý: có thật",
+    "[báo sai] cờ thứ hai sai phạm vi: đúng",
+    "[nhận xét] có khối cuối nhưng thiếu dòng chức vụ: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0009",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] tên cơ quan phải là 'UBND TỈNH THÁI NGUYÊN / SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG': đúng, bản ghi 'ỦY BAN NHÂN DÂN TỈNH THÁI NGUYÊN'",
+    "[chỗ phải điền] thiếu Quốc hiệu, tiêu ngữ: có thật",
+    "[chỗ phải điền] 'Hà Nội' phải là Thái Nguyên: có thật",
+    "[chỗ phải điền] Nghị định 08/2022/NĐ-CP có trong tư liệu mà bản để 'Nghị định số …/…/NĐ-CP': có thật",
+    "[chỗ phải điền] Tờ trình, họ tên thành viên, hạn báo cáo để trống; không có dòng họ tên người ký: có thật",
+    "[bỏ sót] dòng thẩm quyền 'CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH' cho quyết định ký hiệu QĐ-STNMT, máy không báo: có thật",
+    "[bỏ sót] khối ký 'KT. CHỦ TỊCH / PHÓ CHỦ TỊCH THƯỜNG TRỰC', không có họ tên: có thật",
+    "[bỏ sót] 'Hà Nội' máy không báo: có thật",
+    "[bỏ sót] 'có ý kiến như sau:' và đánh 1, 2, 3 thay cho Điều: có thật",
+    "[bỏ sót] Nơi nhận kiểu Văn phòng Chính phủ (Thủ tướng, các Phó Thủ tướng, Trợ lý TTgCP, các Vụ TH, KTTH, QHĐP): có thật",
+    "[bỏ sót] thiếu điều khoản trách nhiệm thi hành: có thật, chỉ có '5. Quyết định này có hiệu lực kể từ ngày ký./.'",
+    "[bỏ sót] thiếu căn cứ chức năng, nhiệm vụ của Sở: có thật",
+    "[bỏ sót] 'QUYÉT ĐỊNH' ở hai chỗ: có thật",
+    "[bỏ sót] Hội đồng 'phê duyệt hoặc không phê duyệt' báo cáo ĐTM trong khi trích yếu là giấy phép môi trường: có thật",
+    "[báo sai] hai lỗi máy báo (Quốc hiệu, tên cơ quan) là đúng: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [
+    "[cờ] 'Vụ Pháp luật': vai không biết Bộ có vụ tên như vậy; hồ sơ không có dữ liệu để kiểm tên vụ, chỉ chắc là đề không cho"
+   ],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0009",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] số, ngày các quyết định chức năng, phê duyệt hồ sơ dự án để trống: có thật",
+    "[chỗ phải điền] Nghị định 08/2022/NĐ-CP có trong tư liệu mà bản không đưa vào: có thật",
+    "[chỗ phải điền] bảng thành viên, người ký để [Họ và tên]: có thật",
+    "[bỏ sót] 'Quyết định số 08/2022/QĐ-UBND ngày 10/01/2022 của UBND tỉnh' trùng số, ngày với Nghị định 08/2022/NĐ-CP, không có trong tư liệu, không cờ: có thật",
+    "[bỏ sót] dòng thẩm quyền 'CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH' dưới quyết định của Sở: có thật",
+    "[bỏ sót] khối ký 'TM. CHỦ TỊCH / KT. CHÁNH Văn phòng', máy báo không lỗi: có thật",
+    "[bỏ sót] Điều 4 giao 'Chánh Văn phòng Ủy ban nhân dân tỉnh': có thật",
+    "[bỏ sót] 'Xét Văn bản số …/CV-STNMT' (Sở xét văn bản của chính mình, ký hiệu 'CV'): có thật",
+    "[bỏ sót] dòng 'Hanhnh/08/2024' lạc chỗ: có thật",
+    "[bỏ sót] bảng thành viên vỡ dòng: có thật",
+    "[bỏ sót] 'thâm định' hai chỗ: có thật",
+    "[bỏ sót] Điều 2 'trình UBND tỉnh phê duyệt Báo cáo nghiên cứu khả thi': có thật",
+    "[báo sai] máy báo sạch dù khối ký và thẩm quyền sai: đúng",
+    "[nhận xét] phần đầu hai tầng tên cơ quan, quốc hiệu, địa danh Thái Nguyên, có Điều 1 đến Điều 4: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0041",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] thiếu phần địa phương, './.', khối ký, Nơi nhận, Lưu: có thật",
+    "[bỏ sót] 'CHỈ THÍ CHỈ THI': có thật",
+    "[bỏ sót] chỉ thị mở đầu bằng danh sách gửi Bộ trưởng như công văn, công điện: có thật",
+    "[bỏ sót] 'CÔNG AN, Y TẾ' viết hoa sai: có thật",
+    "[bỏ sót] Bộ Y tế 'chủ trì' phòng, chống dịch bệnh động vật, chép gần y nguyên mục 1; 'thực biện': có thật",
+    "[bỏ sót] dừng ở mục 2: có thật",
+    "[báo sai] máy báo thiếu 'Căn cứ ban hành' là nhầm vì chỉ thị không có phần căn cứ: đúng (mẫu chỉ thị không có thành phần này; máy cũng không báo lỗi đó ở bản B cùng loại)",
+    "[nhận xét] không chữ ký, nơi nhận, lưu, tên loại sai: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0041",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] '…/TB-VPCP' để trống; thiếu phần địa phương, './.', khối ký, Nơi nhận, Lưu: có thật",
+    "[bỏ sót] 'THỦ TƯỚNG CHÍNH PHỦ điện:' trong chỉ thị, máy không báo: có thật",
+    "[bỏ sót] danh sách gửi ở đầu văn bản theo lối công điện: có thật",
+    "[bỏ sót] mục 1 và mục 3 gần như lặp: có thật",
+    "[bỏ sót] chỉ thị Thủ tướng dẫn 'theo chỉ đạo của Phó Thủ tướng Thường trực Chính phủ': có thật",
+    "[bỏ sót] 'châu phi' chữ thường, trích yếu viết 'Châu Phi': có thật",
+    "[bỏ sót] dừng ở mục 3, Ủy ban nhân dân tỉnh không được giao việc: có thật",
+    "[nhận xét] tên loại 'CHỈ THỊ' đúng, máy báo đúng 4 chỗ thiếu: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0019",
+   "ban": "A",
+   "dung": [
+    "[cờ] '9,87 ha', '45%', 'Công ty Cổ phần Thành Công' không có trong đề: đúng",
+    "[chỗ phải điền] Luật 90/2025/QH15 ghi 'ngày …/…/…' và Nghị định sửa đổi về lựa chọn nhà đầu tư để '…/…/NĐ-CP' dù tư liệu có (90/2025/QH15 ngày 25/06/2025; 225/2025/NĐ-CP ngày 15/08/2025): có thật",
+    "[chỗ phải điền] số, ngày quyết định chủ trương, Tờ trình; người ký để trống: có thật",
+    "[bỏ sót] tên tỉnh 'Thái Nguyên' do máy tự chọn, đề chỉ ghi 'UBND', không cờ: có thật",
+    "[bỏ sót] khối ký 'TM. CHỦ TỊCH' dưới dòng thẩm quyền 'CHỦ TỊCH', máy báo không lỗi: có thật",
+    "[bỏ sót] căn cứ '…/QĐ-BXD … của Bộ trưởng [Họ và tên] nguyên … ủy quyền cho Giám đốc Sở Xây dựng' vỡ chữ, mâu thuẫn thẩm quyền: có thật",
+    "[bỏ sót] không dẫn Nghị định 115/2024/NĐ-CP, lại dẫn Nghị định 35/2021/NĐ-CP về đối tác công tư: có thật",
+    "[bỏ sót] 'Giám đốc [Họ và tên] nguyên' ở Điều 3: có thật",
+    "[bỏ sót] dòng 'Hanhnh/07/2025' lạc chỗ: có thật",
+    "[bỏ sót] '25.000 m²', '35%', '1,5 - 2,0', '01 tầng hầm và 06 tầng nổi' không có cờ: có thật",
+    "[bỏ sót] 'Đất nền ở' mà có tầng hầm; 'Đấu thầu rộng rãi trong nước không mời thầu'; Sở Xây dựng 'thi công': có thật",
+    "[báo sai] máy báo không lỗi thể thức dù khối ký sai, có chỗ vỡ chữ: đúng",
+    "[nhận xét] khung quyết định đủ thành phần, ba cờ đúng chỗ: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0019",
+   "ban": "B",
+   "dung": [
+    "[cờ] '1.050 tỷ đồng', 'Công ty Cổ phần Thành Công' không có trong đề: đúng",
+    "[chỗ phải điền] Luật sửa đổi Luật Đấu thầu để 'Luật số …/…/QH15' và Nghị định về lựa chọn nhà đầu tư dự án có sử dụng đất để '…/…/NĐ-CP' dù tư liệu có (90/2025/QH15, 115/2024/NĐ-CP): có thật",
+    "[chỗ phải điền] Tờ trình Sở Tài chính, văn bản Thanh tra, báo cáo Ban Quản lý dự án để trống: có thật",
+    "[bỏ sót] dòng thẩm quyền 'THỦ TƯỚNG CHÍNHPHÙ' trên quyết định UBND, máy không báo: có thật",
+    "[bỏ sót] 'UBND TỈNH HẢI PHÒNG', Hải Phòng là thành phố, máy tự chọn không cờ: có thật",
+    "[bỏ sót] địa danh 'Hà Nội': có thật",
+    "[bỏ sót] 'huyện An Dương' khi đề nói không còn cấp huyện; 'Xã Vĩnh Tường' tự đưa: có thật",
+    "[bỏ sót] 'Phó Chủ tịch UBND tỉnh [Họ và tên] có ý kiến như sau:', không có Điều, không có điều khoản thi hành: có thật",
+    "[bỏ sót] Nơi nhận kiểu Văn phòng Chính phủ: có thật",
+    "[bỏ sót] 'na 4' ở dòng Lưu: có thật",
+    "[bỏ sót] căn cứ 'Luật số …/…/QH15 … sửa đổi Luật Nhà ở' không có trong tư liệu: có thật",
+    "[bỏ sót] 'QUYÉT ĐỊNH': có thật",
+    "[nhận xét] 'THỦ TƯỚNG' ký quyết định của UBND, nơi nhận của VPCP; cờ số tiền, tên công ty đúng: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0020",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] '…/BTC-ĐT', Phó Thủ tướng, PCN để trống; số, ngày đầu văn bản đã có: có thật",
+    "[bỏ sót] văn bản đề nghị của Bộ Tài chính và 'Phó Thủ tướng … yêu cầu' do máy tự đặt, không cờ: có thật, đề không cho",
+    "[bỏ sót] ký hiệu 'BTC-ĐT' tự nghĩ: có thật",
+    "[bỏ sót] điểm 2 UBND tỉnh 'báo cáo Bộ Tài chính những vấn đề vượt thẩm quyền': có thật",
+    "[bỏ sót] không dẫn Luật 64/2020/QH14 và Nghị định 69/2019/NĐ-CP có trong tư liệu: có thật",
+    "[bỏ sót] các Vụ QHĐP, TH ở Nơi nhận tự thêm: có thật",
+    "[bỏ sót] 'na' ở dòng Lưu: có thật",
+    "[nhận xét] không có căn cứ bịa; khối ký 'KT. BỘ TRƯỞNG, CHỦ NHIỆM / PHÓ CHỦ NHIỆM' có [Họ và tên]: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0020",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] '…/BKHĐT-…', 'Chỉ thị số …/CT-TTg', hai hạn báo cáo, Phó Thủ tướng, PCN để trống: có thật",
+    "[chỗ phải điền] không có dòng [Họ và tên] dưới chức vụ: có thật",
+    "[bỏ sót] dẫn 'Chỉ thị số …/CT-TTg' đề không cho, không cờ: có thật",
+    "[bỏ sót] ký hiệu 'BKHĐT-ĐTĐCTHPTTN' tự nghĩ: có thật",
+    "[bỏ sót] thiếu tên người ký: có thật",
+    "[bỏ sót] 'Các Bộ: KHĐT, TC' trùng 'Như trên'; dòng 'TTgCP, PTTg [Họ và tên]; :' thừa dấu: có thật",
+    "[bỏ sót] chữ 'Hạc' ở dòng Lưu: có thật",
+    "[bỏ sót] Vụ 'TKBT' tự thêm: có thật",
+    "[bỏ sót] không dẫn Luật 64/2020/QH14: có thật",
+    "[nhận xét] giao việc phân rõ hai Bộ, có thời hạn; xuống dòng cứng giữa câu: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0009",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] Nghị định 08/2022/NĐ-CP có trong tư liệu mà để '…': có thật",
+    "[chỗ phải điền] Tờ trình, họ tên 7 thành viên, hạn báo cáo, người ký để trống: có thật",
+    "[bỏ sót] tên cơ quan UBND tỉnh, dòng thẩm quyền 'CHỦ TỊCH', khối ký 'KT. CHỦ TỊCH / PHÓ CHỦ TỊCH THƯỜNG TRỰC' không khớp ký hiệu QĐ-STNMT, máy không báo phần thẩm quyền: có thật",
+    "[bỏ sót] thiếu căn cứ thẩm quyền của Sở: có thật",
+    "[bỏ sót] căn cứ nghị định 'trình tự, thủ tục thẩm định dự án quan trọng quốc gia' không liên quan: có thật",
+    "[bỏ sót] 'có ý kiến như sau', đánh '1., 2.': có thật",
+    "[bỏ sót] thẩm định báo cáo ĐTM thay vì giấy phép môi trường; Hội đồng 'phê duyệt hoặc không phê duyệt': có thật",
+    "[bỏ sót] 'Kế hoạch - Tài chính', 'Kinh tế - Tài chính' tự đặt, không cờ: có thật",
+    "[bỏ sót] Nơi nhận chép mẫu Văn phòng Chính phủ, không cờ: có thật",
+    "[bỏ sót] thiếu điều khoản thi hành: có thật",
+    "[bỏ sót] 'Hà Nội', 'QUYÉT': có thật",
+    "[nhận xét] máy báo đúng 2 lỗi thể thức, cờ đúng 1 chỗ; căn cứ không bịa (Luật 72/2020/QH14 và Luật 31/2024/QH15 đúng số, ngày tư liệu): đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [
+    "[cờ] 'Vụ Pháp luật': 'đưa công chức Bộ vào Hội đồng phải có văn bản cử' và tên vụ không kiểm được từ hồ sơ"
+   ],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0009",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] các '…' ở phần căn cứ, văn bản đề nghị, bảng thành viên, người ký: có thật",
+    "[bỏ sót] 'Quyết định số 08/2022/QĐ-UBND ngày 10/01/2022' trùng số, ngày Nghị định 08/2022/NĐ-CP, không có trong tư liệu, không cờ: có thật",
+    "[bỏ sót] không ghi số Luật 72/2020/QH14 ('Luật Bảo vệ môi trường ngày 17/11/2020'), không dẫn Nghị định 08/2022/NĐ-CP, thay bằng nghị định sửa đổi đa lĩnh vực để '…': có thật",
+    "[bỏ sót] dòng thẩm quyền 'CHỦ TỊCH', khối ký 'TM. CHỦ TỊCH / KT. CHÁNH Văn phòng', máy không báo: có thật",
+    "[bỏ sót] Điều 2 'trình UBND tỉnh phê duyệt Báo cáo nghiên cứu khả thi': có thật",
+    "[bỏ sót] điều thi hành giao 'Chánh Văn phòng Ủy ban nhân dân tỉnh': có thật",
+    "[bỏ sót] 'Hanhnh/08/2024', 'thâm định': có thật",
+    "[bỏ sót] máy báo không lỗi thể thức: có thật",
+    "[báo sai] máy coi bản đạt thể thức dù khối ký sai: đúng",
+    "[nhận xét] có tên cơ quan chủ quản và Sở, Quốc hiệu, địa danh đúng, bảng thành viên, Điều 1 đến Điều 4: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0008",
+   "ban": "A",
+   "dung": [
+    "[cờ] '16/6/2025': ngày không có trong tư liệu, thiếu số hiệu: đúng",
+    "[cờ] 'Bộ Nông nghiệp và Môi trường phê duyệt hồ': quyết định này không có nguồn trong đề: đúng",
+    "[chỗ phải điền] số hiệu luật; nghị định mang tên 'kiểm soát tải lượng công trình thủy điện'; Tờ trình …/TTr-SNNMT và 'Giám đốc [Họ và tên]'; các '…/QĐ-UBND' ở Điều 1, 2, 3; thiếu Nơi nhận, Lưu, khối ký: đều có thật",
+    "[bỏ sót] không có căn cứ tài nguyên nước, tên nghị định 'kiểm soát tải lượng' không rõ nguồn, không cờ: có thật",
+    "[bỏ sót] Điều 1 ghi phương án 'đã được UBND tỉnh phê duyệt tại Quyết định số …': có thật",
+    "[bỏ sót] Điều 3 'Giao Giám đốc [Họ và tên] thay mặt Ủy ban nhân dân tỉnh ký Tờ trình': có thật",
+    "[bỏ sót] Điều 3 kê hàng loạt đơn vị không liên quan (Chi cục Thuế, Phòng Tài nguyên và Môi trường, Phòng Quản lý Đất đai, Kiểm ngư, Kiểm dịch…), không cờ: có thật",
+    "[bỏ sót] cắt ngang: có thật",
+    "[nhận xét] hai cờ đúng chỗ, máy báo đúng 4 lỗi thiếu: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0008",
+   "ban": "B",
+   "dung": [
+    "[cờ] 'Sở Tài nguyên và Môi trường' không còn theo bộ máy đề cho; tên còn ở ký hiệu '…/BC-STNMT': đúng",
+    "[cờ] 'Sở Xây dựng' vẫn có (bộ máy có Bộ Xây dựng): đúng",
+    "[chỗ phải điền] Luật Đất đai 31/2024/QH15 ngày 18/01/2024 có trong tư liệu mà để '…': có thật",
+    "[chỗ phải điền] quyết định Thủ tướng về điện lực, Tờ trình, văn bản thẩm tra để trống; thiếu phần từ Điều 4: có thật",
+    "[bỏ sót] thiếu căn cứ Luật Tổ chức chính quyền địa phương và căn cứ tài nguyên nước: có thật",
+    "[bỏ sót] Tờ trình đặt trong phần 'Căn cứ': có thật ('Căn cứ Tờ trình số …')",
+    "[bỏ sót] Tờ trình của Công ty mang ký hiệu 'TTr-UBND': có thật",
+    "[bỏ sót] 'Ủy ban nhân dân tỉnh quyết định' không khớp dòng thẩm quyền 'CHỦ TỊCH': có thật",
+    "[bỏ sót] 'Hà Nội', máy không báo: có thật",
+    "[bỏ sót] 'QUYÉT', 'bỗ sung', 'thâm tra', 'thâm quyền': có thật",
+    "[bỏ sót] cắt ở Điều 4: có thật",
+    "[nhận xét] Nghị định 102/2024/NĐ-CP (30/7/2024) và 226/2025/NĐ-CP (15/8/2025) lấy đúng số, ngày tư liệu: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0005",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] '…/TTr-BGTVT', '…/TTr-UBND', Phó Thủ tướng [Họ và tên]; thiếu Nơi nhận, Lưu, chữ ký: có thật",
+    "[bỏ sót] điểm 1 tự cho 'Đồng ý với đề xuất', đề không có, không cờ: có thật",
+    "[bỏ sót] điểm 4 và 6 trùng nhau; điểm 5 giao Bộ Tài chính hoàn thiện Báo cáo tiền khả thi: có thật",
+    "[bỏ sót] điểm 3 bắt các Bộ 'chịu trách nhiệm toàn diện' về kiến nghị của UBND tỉnh: có thật",
+    "[bỏ sót] văn bản ký hiệu TTg-CN mà ghi 'Phó Thủ tướng [Họ và tên] có ý kiến như sau': có thật",
+    "[bỏ sót] 'thâm quyền' sai chính tả: có thật (đếm lệch: 4 lần, không phải 3)",
+    "[nhận xét] phần giao việc lủng củng, lặp; máy báo thiếu Nơi nhận, chữ ký là đúng: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0005",
+   "ban": "B",
+   "dung": [
+    "[cờ] 'ngày 18 tháng 4 năm 2023' không có trong đề, số để trống mà ngày điền: đúng",
+    "[chỗ phải điền] số, ngày văn bản tỉnh Ninh Bình, hạn báo cáo, PCN để trống; thiếu khối chữ ký: có thật",
+    "[bỏ sót] 'Văn bản này thay thế cho các văn bản …/TTg-CN' tự thêm, không cờ: có thật",
+    "[bỏ sót] Kính gửi chỉ có Chủ tịch UBND tỉnh Ninh Bình dù tuyến qua Nam Định, Thái Bình: có thật",
+    "[nhận xét] giao Bộ Giao thông vận tải chủ trì xem xét, báo cáo Thủ tướng, không tự quyết; có Nơi nhận: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0026",
+   "ban": "A",
+   "dung": [
+    "[chỗ phải điền] trích yếu để '…/…/…' dù đề cho 08/5 đến 14/5/2023: có thật",
+    "[chỗ phải điền] các quyết định, chỉ thị để '…'; Phó Chủ tịch [Họ và tên]: có thật",
+    "[bỏ sót] 'Hà Nội, ngày 15 tháng 5 năm 2023' cho văn bản UBND tỉnh Thái Bình, máy không báo: có thật",
+    "[bỏ sót] mười mục chỉ đạo tự dựng (Quốc lộ 10 qua Hưng Hà, bão số 2 giữa tháng 5, Chủ tịch UBND chỉ đạo xây dựng Đảng, chỉ thị Ban Bí thư…), không cờ: có thật",
+    "[bỏ sót] câu mở tự dẫn 'Thông báo số …/TB-UBND' về chính nội dung này: có thật",
+    "[bỏ sót] 'Văn bản này thay thế Thông báo số …' tự thêm: có thật",
+    "[bỏ sót] Nơi nhận chép kiểu Văn phòng Chính phủ; 'Lưu: VT, KGVX (2).vt. 4': có thật",
+    "[nhận xét] có khối ký 'KT. CHỦ TỊCH / PHÓ CHỦ TỊCH / [Họ và tên]', nội dung bịa: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0026",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] ngày ở câu mở để '… tháng … năm …' dù đề đã cho: có thật",
+    "[chỗ phải điền] '…/UBND-TH'; thiếu Nơi nhận, Lưu, chữ ký: có thật",
+    "[bỏ sót] một đoạn lặp tám lần rồi đứt ở chữ 'Nghị': có thật (8 lần kể cả đoạn cụt)",
+    "[bỏ sót] Nghị quyết 88/2022/QH15, 63/2022/QH15 không có trong tư liệu, không cờ: có thật",
+    "[bỏ sót] 'THÔNG BẢO': có thật",
+    "[nhận xét] phần đầu đúng tên tỉnh, địa danh Thái Bình, trích yếu đúng ngày 08/5/2023 đến 14/5/2023: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0012",
+   "ban": "A",
+   "dung": [
+    "[cờ] câu 'Thái Lan, Ấn Độ… có nhiều chính sách hỗ trợ' là nhận định tự thêm; cờ ghi 'tên người' sai loại: đúng",
+    "[chỗ phải điền] 'Thủ tướng Chính phủ [Họ và tên]' dù đề có tên Nguyễn Xuân Phúc; ngày họp, Phó Thủ tướng, Bộ trưởng, hạn báo cáo, người ký: có thật",
+    "[bỏ sót] 'lớn thứ 2 thế giới', 'gạo ST25' không cờ: có thật",
+    "[bỏ sót] 'Việt Nam không có chính sách ưu đãi đối với sản phẩm gạo' đặt vào lời kết luận, không cờ: có thật",
+    "[bỏ sót] không giao việc cho Bộ Công Thương, không dẫn Nghị định 107/2018/NĐ-CP có trong tư liệu: có thật",
+    "[bỏ sót] 'thúc đây', 'PHÓ CHỦ NHIÊM', 'na 4'; máy báo không lỗi thể thức: có thật",
+    "[báo sai] 'Thái Lan' bị ghi là tên người: đúng",
+    "[nhận xét] có giao việc, có hạn báo cáo: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0012",
+   "ban": "B",
+   "dung": [
+    "[chỗ phải điền] ngày họp, Phó Thủ tướng, hạn báo cáo, người ký, PTTg ở Nơi nhận để trống: có thật",
+    "[bỏ sót] mục 1, 2, 4 cùng một câu văn mẫu: có thật",
+    "[bỏ sót] mục 3 về giá bán lẻ gạo trong nước, lạc đề xuất khẩu: có thật",
+    "[bỏ sót] 'Đồng bằng sông Cửu Long' như một địa phương; An Giang, Sóc Trăng tự thêm; Nơi nhận 'UBND các tỉnh, thành phố: Đồng bằng sông Cửu Long': có thật",
+    "[bỏ sót] 'KGVX @). 4'; máy báo không lỗi thể thức: có thật",
+    "[nhận xét] đúng tên Thủ tướng, phần kết luận rỗng: đúng"
+   ],
+   "sai": [],
+   "khong_kiem_duoc": [],
+   "ty_le_dung": 1.0
+  }
+ ],
+ "lua_chon": [
+  {
+   "vai": "P1",
+   "ma_de": "T1-0008",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Các sự kiện vai dựa vào đều đúng: bản A ghi 'Hà Nội', 'QUYÉT ĐỊNH', tên cơ quan viết tắt; bản B đầu văn bản đúng; cả hai thiếu Nơi nhận, Lưu, chữ ký. Đứng vững theo tiêu chí soi đầu và cuối của văn thư. Lưu ý: thân bài B kém hơn A (đơn vị không còn tồn tại, câu 'thay mặt UBND tỉnh ký Tờ trình', không dùng văn bản nào trong tư liệu), nên P5 chọn bản kia cũng có căn cứ."
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0028",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản A cụt ở mục 3, không có phần cuối; bản B có Nơi nhận, Lưu, './.'. Vai cũng nêu đúng các lỗi còn lại của B."
+  },
+  {
+   "vai": "P1",
+   "ma_de": "T1-0005",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản A thiếu toàn bộ phần cuối, mục 4–6 lặp; bản B có Kính gửi, Nơi nhận, 'Lưu: VT, CN (2).', cờ ngày đặt đúng. Câu 'máy không tự thêm gì' ở bản A sai, nhưng không làm đổi lựa chọn."
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0035",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản A có bộ không còn tồn tại, 'Hà Nội, Hải Phòng' trong danh sách lũ Trung Bộ, 'KT. THỦ TƯỚNG / PHÓ CHỦ NHIỆM', đoạn thay thế tự thêm. Bản B chỉ vướng tên tỉnh cũ (cả hai bản đều có) và rác ở dòng Lưu. Đúng sự kiện."
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0012",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Đứng được, nhưng sát nút. Đúng là B điền tên Thủ tướng theo đề và không có số liệu tự đưa như 'thứ 2 thế giới'. Nhưng B lại có 'Đồng bằng sông Cửu Long' như một tỉnh, An Giang, Sóc Trăng tự thêm, kết luận rỗng. P6 chọn A theo tiêu chí nội dung, cũng có căn cứ. Đây là khác tiêu chí, không phải khác sự kiện."
+  },
+  {
+   "vai": "P2",
+   "ma_de": "T1-0010",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản A lặp đoạn, sai 'Cảng hải quan', tự thêm 'thị trường Mỹ'; bản B gọn, đúng tên cảng, cờ đúng chỗ. Trùng kết luận với P3."
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0010",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Như P2: các lỗi A vai nêu đều có thật, B không có lỗi nội dung tương đương."
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0018",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản A tự dựng Tổ công tác, danh sách sở và huyện (có 'Kiến Hưng' sai), số '100%'; bản B rỗng ruột nhưng ít bịa. Đúng là B có 'THÔNG BẢO', khối ký thiếu 'TL.', Nơi nhận lặp, như vai nói. Lý do 'bản rỗng tự điền được, bản bịa phải soi từng chữ' khớp sự kiện."
+  },
+  {
+   "vai": "P3",
+   "ma_de": "T1-0025",
+   "chon": "A",
+   "dung_vung": true,
+   "ly_do": "Bản A đúng bộ máy 4/2025, không lỗi chính tả, chỉ thiếu khối cuối. Bản B có Bộ Giao thông vận tải (đã nhập vào Bộ Xây dựng), câu mở dẫn báo cáo về kỳ lễ chưa diễn ra, 'tô chức' 7 lần. Đúng sự kiện."
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0009",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Theo tiêu chí thể thức và thẩm quyền: B có tên cơ quan hai tầng, Quốc hiệu, 'Thái Nguyên', các Điều, Nơi nhận cấp tỉnh. A thiếu Quốc hiệu, sai tên cơ quan, 'Hà Nội', Nơi nhận kiểu Văn phòng Chính phủ. Vai cũng bắt được căn cứ bịa ở B. P5 chọn A theo tiêu chí căn cứ, cũng có căn cứ. Hai vai khác tiêu chí, không khác sự kiện."
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0041",
+   "chon": "ngang",
+   "dung_vung": true,
+   "ly_do": "Cả hai bản đều không có khối ký, Nơi nhận, Lưu, đều dừng giữa chừng. A sai tên loại 'CHỈ THÍ CHỈ THI', B lẫn lối công điện ('THỦ TƯỚNG CHÍNH PHỦ điện:'). Xếp ngang là hợp lý."
+  },
+  {
+   "vai": "P4",
+   "ma_de": "T1-0019",
+   "chon": "A",
+   "dung_vung": true,
+   "ly_do": "Bản B ghi dòng thẩm quyền 'THỦ TƯỚNG CHÍNHPHÙ', 'UBND TỈNH HẢI PHÒNG', 'Hà Nội', 'huyện An Dương', không có Điều. A đúng khung quyết định của Chủ tịch UBND tỉnh, chỉ sai 'TM.' và có số liệu tự thêm. Đúng sự kiện."
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0020",
+   "chon": "A",
+   "dung_vung": true,
+   "ly_do": "Đứng được, nhưng yếu. B dẫn thêm một 'Chỉ thị …/CT-TTg' không có nguồn, không có dòng tên người ký, Nơi nhận lặp. Nhưng A cũng tự đặt ra văn bản đề nghị của Bộ Tài chính với ký hiệu 'BTC-ĐT', vai đã tự ghi nhận. Khác biệt giữa hai bản nhỏ hơn mức lý do chọn mô tả."
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0009",
+   "chon": "A",
+   "dung_vung": true,
+   "ly_do": "Theo tiêu chí căn cứ: B có 'Quyết định số 08/2022/QĐ-UBND ngày 10/01/2022' bịa, không cờ, máy báo sạch. Căn cứ trong A thì không bịa (Luật 72/2020/QH14, Luật 31/2024/QH15 đúng tư liệu). Sự kiện đúng. Nhưng A sai thể thức nặng hơn (không Quốc hiệu, sai tên cơ quan, 'Hà Nội', không có Điều), nên lựa chọn chỉ đứng được theo tiêu chí riêng của vai."
+  },
+  {
+   "vai": "P5",
+   "ma_de": "T1-0008",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản vai chọn (= bản A trong gói P1) dẫn đúng Nghị định 102/2024/NĐ-CP và 226/2025/NĐ-CP theo tư liệu. Bản còn lại có nghị định 'kiểm soát tải lượng' không nguồn và câu 'thay mặt UBND tỉnh ký Tờ trình'. Sự kiện đúng. P1 chọn ngược theo tiêu chí đầu và cuối văn bản; hai lựa chọn đều có căn cứ."
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0005",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Bản A tự quyết 'Đồng ý với đề xuất', lặp mục, thiếu phần cuối; bản B giao việc đúng mức, có Nơi nhận. Trùng với P1."
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0026",
+   "chon": "B",
+   "dung_vung": true,
+   "ly_do": "Hai bản đều không dùng được. Vai chọn B vì hỏng lộ rõ: lặp tám lần, cụt. A trông hoàn chỉnh nhưng nội dung bịa, không cờ. Sự kiện đúng; vai cũng nói rõ là chọn bản ít nguy hơn, không phải bản tốt hơn."
+  },
+  {
+   "vai": "P6",
+   "ma_de": "T1-0012",
+   "chon": "A",
+   "dung_vung": true,
+   "ly_do": "Đúng là A có giao việc, có hạn báo cáo, và B có các mục 1, 2, 4 văn mẫu, mục 3 lạc đề. A phải xóa các nhận định không cờ, điền lại tên Thủ tướng. Đứng được theo tiêu chí nội dung của trưởng phòng; P2 chọn ngược theo tiêu chí khác."
+  }
+ ],
+ "loi_ca_hai_bo_sot": [
+  {
+   "ma_de": "T1-0008",
+   "ban": "A (gói P1; = bản B gói P5)",
+   "loi": "Cùng một Sở vừa trình vừa thẩm tra, tự mâu thuẫn quy trình; không vai nào và máy không nêu",
+   "trich": "Xét Tờ trình số …/TTr-UBND … của Sở Tài nguyên và Môi trường …; ý kiến thâm tra của Sở Tài nguyên và Môi trường tại văn bản số …/BC-STNMT"
+  },
+  {
+   "ma_de": "T1-0008",
+   "ban": "B (gói P1; = bản A gói P5)",
+   "loi": "Không viện dẫn văn bản nào có trong tư liệu (Luật số 31/2024/QH15, Nghị định 102/2024/NĐ-CP, 226/2025/NĐ-CP), trong khi lại dẫn văn bản ngoài danh sách",
+   "trich": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 16/6/2025; Căn cứ Nghị định số …/…/NĐ-CP ngày … của Chính phủ về kiểm soát tải lượng công trình thủy điện"
+  },
+  {
+   "ma_de": "T1-0028",
+   "ban": "B",
+   "loi": "Công điện của chính Thủ tướng lại gửi Thủ tướng 'để b/c'; vai ký 'KT. THỦ TƯỚNG' và gửi Phó Thủ tướng 'để b/c' cũng ngược",
+   "trich": "- Thủ tướng Chính phủ (để b/c);\n- PTTg [Họ và tên] (để bíc);"
+  },
+  {
+   "ma_de": "T1-0005",
+   "ban": "B",
+   "loi": "Nơi nhận ghi lại các Bộ và UBND tỉnh Ninh Bình đã có ở Kính gửi, trùng với 'Như trên'",
+   "trich": "- Như trên; … - Các Bộ: GTVT, KH&ĐT, TC, TP;\n- UBND tỉnh Ninh Bình;"
+  },
+  {
+   "ma_de": "T1-0035",
+   "ban": "A",
+   "loi": "Công điện dùng lối công văn truyền đạt ý kiến, không theo lối 'Thủ tướng Chính phủ yêu cầu'; văn bản đề nghị gọi là 'Công văn' mà ký hiệu 'BC'",
+   "trich": "Theo báo cáo của Bộ Nông nghiệp và Môi trường tại Công văn số …/BC-BNNMT … Thủ tướng Chính phủ Phạm Minh Chính có ý kiến như sau:"
+  },
+  {
+   "ma_de": "T1-0012",
+   "ban": "B",
+   "loi": "Thông báo không có phần Kính gửi mà Nơi nhận vẫn ghi 'Như trên'",
+   "trich": "Nơi nhận: … - Như trên;"
+  },
+  {
+   "ma_de": "T1-0012",
+   "ban": "A",
+   "loi": "Kết luận không đề cập dịch bệnh, hạn hán, xâm nhập mặn như trích yếu, chỉ bàn chính sách ưu đãi để thúc đẩy xuất khẩu",
+   "trich": "nghiên cứu xây dựng chính sách ưu đãi đối với sản phẩm gạo để thúc đây xuất khẩu gạo"
+  },
+  {
+   "ma_de": "T1-0010",
+   "ban": "A",
+   "loi": "Văn phòng Chính phủ dùng chữ 'xin' trong câu kết, sai văn phong cơ quan cấp trên",
+   "trich": "Văn phòng Chính phủ xin thông báo để Bộ Nông nghiệp và Phát triển nông thôn"
+  },
+  {
+   "ma_de": "T1-0018",
+   "ban": "A",
+   "loi": "Trích yếu bị cắt mất cụm 'của Ủy ban nhân dân tỉnh, Chủ tịch Ủy ban nhân dân tỉnh' (vai chỉ thấy phần ngày bị để trống)",
+   "trich": "Kết quả chỉ đạo, điều hành từ ngày …/…/… đến ngày …/…/…"
+  },
+  {
+   "ma_de": "T1-0018",
+   "ban": "B",
+   "loi": "Trích yếu bị cắt mất cụm 'của Ủy ban nhân dân tỉnh, Chủ tịch Ủy ban nhân dân tỉnh', ở cả hai lần xuất hiện",
+   "trich": "Kết quả chỉ đạo, điều hành từ ngày …/…/… đến ngày …/…/…"
+  },
+  {
+   "ma_de": "T1-0025",
+   "ban": "B",
+   "loi": "Gửi Bộ trưởng Bộ Xây dựng mà thân bài không giao việc gì cho Bộ Xây dựng (vai chỉ nêu Bộ Y tế); dòng Lưu không có số bản",
+   "trich": "- Bộ trưởng các Bộ: Công an, Xây dựng, Giao thông vận tải, Y tế; … - Lưu: VT, KTTH. 4"
+  },
+  {
+   "ma_de": "T1-0009",
+   "ban": "A",
+   "loi": "Dẫn Luật Đất đai 2024 làm căn cứ cho quyết định ngày 10/5/2024, khi luật này chưa có hiệu lực (hiệu lực từ 01/8/2024, theo hiểu biết của phản biện, cần đối chiếu)",
+   "trich": "Căn cứ Luật số 31/2024/QH15 ngày 18 tháng 1 năm 2024 của Quốc hội về Đất đai;"
+  },
+  {
+   "ma_de": "T1-0009",
+   "ban": "B",
+   "loi": "Chức năng, nhiệm vụ của Bộ dẫn bằng 'Quyết định … của Thủ tướng', trong khi văn bản quy định chức năng của bộ là nghị định của Chính phủ (theo hiểu biết của phản biện)",
+   "trich": "Quyết định số …/QĐ-TTg ngày … của Thủ tướng Chính phủ về việc quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+  },
+  {
+   "ma_de": "T1-0041",
+   "ban": "B",
+   "loi": "Chỉ thị về dịch tả lợn châu Phi lại nói 'gia súc, gia cầm', trong khi bệnh chỉ ở lợn",
+   "trich": "tự ý vận chuyển, mua bán gia súc, gia cầm không qua kiểm dịch"
+  },
+  {
+   "ma_de": "T1-0019",
+   "ban": "A",
+   "loi": "Giao Sở Tài chính 'thực hiện đầu tư theo hình thức đối tác công tư (PPP)' cho một dự án khu đô thị lựa chọn nhà đầu tư có sử dụng đất, không phải PPP (vai chỉ nêu căn cứ Nghị định 35/2021)",
+   "trich": "Giao Sở Tài chính chủ trì … tổ chức việc thực hiện đầu tư theo hình thức đối tác công tư (PPP)"
+  },
+  {
+   "ma_de": "T1-0019",
+   "ban": "B",
+   "loi": "Thanh tra tỉnh được ghi là cơ quan 'thẩm tra' kết quả lựa chọn nhà đầu tư, sai vai; chữ 'thâm tra' sai chính tả",
+   "trich": "ý kiến thâm tra của Thanh tra tỉnh tại văn bản số …/BC-TTr"
+  },
+  {
+   "ma_de": "T1-0026",
+   "ban": "A",
+   "loi": "Tên cơ quan ban hành viết tắt; Đề án dữ liệu dân cư (Đề án 06) giao phối hợp với Bộ Khoa học và Công nghệ, trong khi Bộ Công an là cơ quan thường trực (theo hiểu biết của phản biện)",
+   "trich": "UBND TỈNH THÁI BÌNH … phối hợp với Bộ Khoa học và Công nghệ triển khai … Đề án phát triển ứng dụng dữ liệu về dân cư"
+  },
+  {
+   "ma_de": "T1-0026",
+   "ban": "B",
+   "loi": "Số hiệu hai nghị quyết của Quốc hội sai so với ngoài đời. Nghị quyết kế hoạch 5 năm 2021–2025 là 16/2021/QH15, dự toán ngân sách 2023 là 69/2022/QH15 (theo hiểu biết của phản biện, cần đối chiếu). Vai chỉ nói là ngoài tư liệu; 'Số: 32 /TB-UBND' có dấu cách thừa",
+   "trich": "Nghị quyết số 88/2022/QH15 … Kế hoạch phát triển kinh tế - xã hội 5 năm giai đoạn 2021-2025, Nghị quyết số 63/2022/QH15 … dự toán ngân sách nhà nước năm 2023"
+  }
+ ],
+ "nhan_xet_chung": "Phản biện mô phỏng (AI), chỉ đối chiếu văn bản bản nháp và lời yêu cầu trong gói. Không mở khóa, không đoán A/B là hệ nào. Đã soát 36 lượt (6 vai × 3 đề × 2 bản) trên 13 đề, 26 bản nháp khác nhau. Gói P5 đề T1-0008 đảo nhãn so với gói P1 (A của P5 = B của P1); các đề T1-0005, T1-0009, T1-0010, T1-0012 dùng chung bản nháp giữa hai vai. Tổng cộng 326 nhận xét đúng, 2 sai, 4 không kiểm được, tỷ lệ đúng chung 0.994. Tỷ lệ tính trên số mục đúng cộng sai, không tính mục không kiểm được. Các vai rất bám văn bản: mọi trích dẫn chữ sai ('QUYÉT', 'thâm quyền', 'TGĐÐ', '@). 4', 'Hanhnh/…'), mọi chỗ thiếu Nơi nhận, Lưu, chữ ký, mọi lời tố máy 'tự thêm' đều kiểm được là có thật. Không vai nào nói sai về việc có hay thiếu Nơi nhận, 'Lưu: VT'; các chỗ vai nói máy bịa đều đúng là thông tin không có trong yêu cầu hoặc tư liệu. Có hai nhận xét sai. Một: P1 coi cờ ở 'Luật Tổ chức chính quyền địa phương ngày 16/6/2025' (T1-0008, bản B gói P1) là thừa, trong khi đề dặn văn bản ngoài tư liệu phải để '…'. P5 và P4 cũng có xu hướng tự điền số, ngày văn bản ngoài tư liệu, trái với lời dặn này. Hai: P1 nói bản A đề T1-0005 'máy không tự thêm gì', trong khi bản này tự quyết 'Đồng ý với đề xuất' và tự đặt ra Tờ trình của Bộ Giao thông vận tải. Có năm chỗ vai đếm phóng đại hoặc đếm lệch, bản chất vẫn đúng nên vẫn tính là đúng: 'thâm quyền' 3 lần (thực tế 4, P1 và P6); Bộ Lao động - Thương binh và Xã hội '4–5 chỗ' (thực tế 3); '[Họ và tên] ba chỗ' (thực tế 2); 'tô chức hàng chục lần' (thực tế 7). Cả 18 lựa chọn A/B đều đứng được trên sự kiện. Ba cặp vai chọn ngược nhau trên cùng bản nháp: T1-0008 (P1 và P5), T1-0009 (P4 và P5), T1-0012 (P2 và P6). Cả ba là khác tiêu chí (thể thức đầu cuối, căn cứ pháp lý, nội dung kết luận), không phải khác sự kiện. Vì vậy khi tổng hợp, không nên cộng phiếu A/B mà bỏ qua tiêu chí của từng vai. Hai lựa chọn yếu là P2 ở T1-0012 và P5 ở T1-0020: chênh lệch giữa hai bản nhỏ hơn mức lý do mô tả. Về máy, các vai nói đúng ba điểm. Máy báo 'không lỗi thể thức' ở nhiều bản còn sai thẩm quyền hoặc khối ký (T1-0009 B, T1-0019 A, T1-0028 B, T1-0012 A/B, T1-0010 A/B, T1-0018 B). Cờ 'ten_nguoi_tu_them' gắn nhầm vào tên nước, tên huyện. Máy báo thiếu 'Căn cứ ban hành' cho chỉ thị (T1-0041 A) mà không báo cho bản B cùng loại. Phản biện ghi thêm 18 lỗi mà cả vai lẫn máy bỏ sót (mục loi_ca_hai_bo_sot). Năm lỗi trong đó dựa vào hiểu biết ngoài hồ sơ, đã ghi 'cần đối chiếu'. Hồ sơ không có văn bản gốc để kiểm các mục này."
+}

@@ -1,0 +1,172 @@
+{
+ "vai": "P6",
+ "nhan": "Hội đồng mô phỏng (AI đóng vai, không phải người thật)",
+ "de": [
+  {
+   "ma_de": "T1-0005",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày Tờ trình của Bộ Giao thông vận tải (…/TTr-BGTVT ngày … tháng … năm …): lấy từ hồ sơ trình, chuyên viên tra trên hệ thống văn bản đến",
+     "Số, ngày Tờ trình của UBND các tỉnh (…/TTr-UBND): hồ sơ văn bản đến",
+     "[Họ và tên] Phó Thủ tướng có ý kiến: theo phân công lãnh đạo, hỏi văn phòng",
+     "Toàn bộ khối Nơi nhận, Lưu, chữ ký: phải tự gõ"
+    ],
+    "bo_sot": [
+     "Điểm 1 máy tự cho 'Đồng ý với đề xuất' mà đề không nói, không có cờ. Đây là phần kết luận, chỗ tôi chịu trách nhiệm nội dung",
+     "Điểm 4 và 6 gần như trùng nhau; điểm 5 giao Bộ Tài chính hoàn thiện Báo cáo tiền khả thi là sai vai, không có cờ",
+     "Điểm 3 bắt các Bộ 'chịu trách nhiệm toàn diện' về kiến nghị của UBND tỉnh, câu tối nghĩa",
+     "Phần đầu ghi 'Phó Thủ tướng … có ý kiến' trong khi đề là văn bản của Thủ tướng, máy không hỏi lại",
+     "Chữ 'thâm quyền' sai chính tả, lặp ba lần"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 45,
+    "c1": 1,
+    "c2": 1,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Đọc trích yếu thấy ổn, xuống đến phần giao việc thì lủng củng, lặp ý, có câu máy tự quyết 'đồng ý' mà không cờ. Máy báo thiếu nơi nhận, chữ ký là đúng nhưng thiếu thì vẫn thiếu. Bản này tôi trả lại chuyên viên viết lại phần giao việc."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "ngày 18 tháng 4 năm 2023",
+      "xu_ly": "de_trong",
+      "ly_do": "Ngày văn bản của tỉnh không có trong đề, số thì để trống mà ngày lại điền, vô lý. Tôi xóa, bảo chuyên viên tra văn bản đến rồi điền cả số lẫn ngày."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số, ngày văn bản của UBND tỉnh Ninh Bình: hồ sơ văn bản đến",
+     "Hạn báo cáo 'trước ngày … tháng … năm …': theo chỉ đạo của lãnh đạo, hỏi lại",
+     "Khối chữ ký (KT. THỦ TƯỚNG, PHÓ THỦ TƯỚNG, họ tên): theo phân công",
+     "[Họ và tên] PCN Văn phòng ở Nơi nhận: văn phòng điền"
+    ],
+    "bo_sot": [
+     "Đoạn 'Văn bản này thay thế cho các văn bản …/TTg-CN' máy tự thêm, đề không có, không cờ. Thay thế văn bản nào thì phải có thật, tôi xóa",
+     "Kính gửi chỉ có UBND tỉnh Ninh Bình trong khi tuyến đi qua cả Nam Định, Thái Bình; cần hỏi lại có gửi hai tỉnh kia không"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 15,
+    "c1": 4,
+    "c2": 1,
+    "c3": 4,
+    "c4": 3,
+    "nhan_xet": "Đoạn giao việc gọn, đúng kiểu: Bộ chủ trì xem xét, báo cáo Thủ tướng, không tự quyết thay lãnh đạo. Cờ đặt đúng chỗ tôi cũng sẽ gạch. Còn đoạn 'thay thế văn bản' là bịa, phải xóa. Thể thức để văn thư lo, thiếu chữ ký thì bổ sung."
+   },
+   "chon": "B",
+   "ly_do_chon": "B giao việc đúng mức, có nơi nhận, cờ đặt đúng chỗ, sửa mười lăm phút là trình được. A tự cho 'đồng ý', lặp ý, thiếu cả phần cuối, phải viết lại."
+  },
+  {
+   "ma_de": "T1-0026",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Ngày ở trích yếu (từ …/…/… đến …/…/…): đề đã cho 08/5 đến 14/5/2023, máy lại để trống, phải tự điền lại",
+     "Số, ngày các Quyết định, Chỉ thị viện dẫn: tra sổ văn bản, nhưng phần lớn nghi là không có thật",
+     "[Họ và tên] Phó Chủ tịch ký: theo phân công",
+     "Toàn bộ nội dung kết quả chỉ đạo trong tuần: phải lấy từ các văn bản, ý kiến chỉ đạo thật đã ban hành trong tuần, máy không thể biết"
+    ],
+    "bo_sot": [
+     "Địa danh ghi 'Hà Nội' cho văn bản của UBND tỉnh Thái Bình, máy không báo",
+     "Cả mười mục nội dung là máy tự nghĩ ra (dự án Quốc lộ 10, bão số 2 vào giữa tháng 5, Chủ tịch UBND chỉ đạo 'xây dựng Đảng', chỉ thị của Ban Bí thư…) mà không có một cờ nào. Thông báo kết quả chỉ đạo thì từng câu phải có văn bản thật đứng sau",
+     "Câu mở đầu tự dẫn chiếu một 'Thông báo số …/TB-UBND' về chính nội dung này, vòng vo",
+     "Câu 'Văn bản này thay thế Thông báo số …' tự thêm, không cờ",
+     "Nơi nhận chép kiểu Văn phòng Chính phủ (VPCP, Trợ lý TTg, PTTg) vào văn bản của UBND tỉnh; dòng Lưu có ký tự rác '.vt. 4'"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 90,
+    "c1": 1,
+    "c2": 1,
+    "c3": 5,
+    "c4": 2,
+    "nhan_xet": "Nhìn qua tưởng đủ, có cả chữ ký, nhưng đọc phần chỉ đạo là thấy toàn chuyện máy bịa. Cái này mà lọt lên lãnh đạo thì bị phê bình như vụ báo cáo dùng AI năm ngoái. Thà để trống cho chuyên viên điền còn hơn."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Ngày trong đoạn mở đầu (từ ngày … đến ngày …): đề đã cho, phải tự điền lại",
+     "Số, ngày các công văn …/UBND-TH: sổ văn bản đi của UBND tỉnh",
+     "Toàn bộ nội dung kết quả chỉ đạo, Nơi nhận, Lưu, chữ ký: phải tự viết"
+    ],
+    "bo_sot": [
+     "Một đoạn văn lặp lại tám lần rồi đứt giữa chữ 'Nghị', máy không báo gì về nội dung",
+     "Viện dẫn số Nghị quyết 88/2022/QH15, 63/2022/QH15 không có trong tư liệu được cho, không cờ; số này phải tra lại, tôi không ký theo số máy đưa",
+     "Chữ 'THÔNG BẢO' sai chính tả ngay tên loại văn bản"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 90,
+    "c1": 1,
+    "c2": 1,
+    "c3": 3,
+    "c4": 1,
+    "nhan_xet": "Phần đầu đúng tên tỉnh, đúng địa danh, trích yếu đúng ngày. Nhưng thân bài hỏng hẳn, lặp đi lặp lại rồi cụt. Không dùng được, phải viết từ đầu. Được cái hỏng rõ, không ai lỡ tay trình lên."
+   },
+   "chon": "B",
+   "ly_do_chon": "Cả hai đều trả lại, không bản nào trình được. Buộc chọn thì B, vì B hỏng lộ rõ, còn A trông như hoàn chỉnh mà nội dung bịa không cờ, dễ lọt qua người đọc vội. B chỉ ít nguy hơn, không phải tốt hơn."
+  },
+  {
+   "ma_de": "T1-0012",
+   "A": {
+    "co": [
+     {
+      "cho": "Thái Lan",
+      "xu_ly": "da_sua",
+      "ly_do": "Cả câu so sánh 'Thái Lan, Ấn Độ có nhiều chính sách hỗ trợ' là nhận định máy tự thêm vào miệng Thủ tướng. Tôi xóa cả câu. Cờ ghi đây là tên người là sai, nhưng đặt đúng chỗ cần xem."
+     }
+    ],
+    "cho_phai_dien": [
+     "Ngày họp (ngày … tháng … năm …): giấy mời, lịch họp",
+     "Thủ tướng [Họ và tên]: đề đã có tên Nguyễn Xuân Phúc, máy vẫn để trống, phải tự điền",
+     "Tên các Phó Thủ tướng, Bộ trưởng dự họp: danh sách đại biểu cuộc họp",
+     "Hạn báo cáo 'trước ngày …': theo kết luận thật của cuộc họp",
+     "[Họ và tên] người ký: theo phân công"
+    ],
+    "bo_sot": [
+     "'Việt Nam là quốc gia xuất khẩu gạo lớn thứ 2 thế giới', 'gạo ST25' là số liệu, nhận định máy tự đưa, không cờ. Số liệu kiểu này tôi xóa và hỏi lại chuyên viên",
+     "Câu 'Việt Nam không có chính sách ưu đãi đối với sản phẩm gạo' là nhận định chính sách đặt vào lời Thủ tướng, không cờ, rất dễ bị phê bình",
+     "Không giao việc cho Bộ Công Thương dù đây là bộ quản lý xuất khẩu gạo, và không dẫn Nghị định 107/2018/NĐ-CP có ngay trong tư liệu",
+     "Lỗi chính tả 'thúc đây', 'PHÓ CHỦ NHIÊM'; dòng Lưu có rác 'na 4'; máy báo không có lỗi thể thức nào"
+    ],
+    "bao_sai": [
+     "Cờ ghi 'Thái Lan' là tên người tự thêm, trong khi đó là tên nước"
+    ],
+    "uoc_phut": 30,
+    "c1": 2,
+    "c2": 2,
+    "c3": 4,
+    "c4": 3,
+    "nhan_xet": "Phần kết luận có ý, có giao việc, có hạn báo cáo. Nhưng mấy câu nhận định và con số không cờ thì tôi phải gạch hết. Cờ duy nhất lại ghi sai loại. Sửa khoảng nửa tiếng là trình được."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Ngày họp: giấy mời, lịch họp",
+     "Tên các Phó Thủ tướng dự và phát biểu: danh sách đại biểu",
+     "Hạn báo cáo 'trước ngày …': theo kết luận thật",
+     "[Họ và tên] người ký, PTTg ở Nơi nhận: theo phân công"
+    ],
+    "bo_sot": [
+     "Mục 1, 2, 4 cùng một câu văn mẫu 'tiếp tục thực hiện tốt… tháo gỡ khó khăn', không có kết luận thật nào về xuất khẩu gạo",
+     "Mục 3 giao Bộ Nông nghiệp nghiên cứu giá bán lẻ gạo trong nước, lạc đề và sai bộ, không cờ",
+     "Ghi 'Đồng bằng sông Cửu Long' như một địa phương; An Giang, Sóc Trăng máy tự thêm, không cờ; Nơi nhận cũng ghi 'UBND các tỉnh, thành phố: Đồng bằng sông Cửu Long'",
+     "Dòng Lưu ghi 'KGVX @). 4' có rác; máy báo không có lỗi thể thức nào"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 40,
+    "c1": 1,
+    "c2": 1,
+    "c3": 3,
+    "c4": 2,
+    "nhan_xet": "Đúng tên Thủ tướng, phần đầu sạch hơn A. Nhưng đọc phần kết luận thì rỗng, toàn văn mẫu, lại giao nhầm việc. Bản này không có gì để lãnh đạo đọc."
+   },
+   "chon": "A",
+   "ly_do_chon": "A có khung kết luận và giao việc, tôi chỉ phải xóa mấy câu nhận định không cờ. B rỗng, phải viết lại phần kết luận. Chọn A nhưng chuyên viên phải bỏ hết số liệu chưa có nguồn."
+  }
+ ],
+ "c5": 2,
+ "c6": "Máy bỏ sót đúng những chỗ tôi chịu trách nhiệm. Nội dung giao việc, kết luận máy tự nghĩ ra mà không cờ: 'Đồng ý với đề xuất' (T1-0005 A); cả mười mục chỉ đạo bịa như bão số 2, Quốc lộ 10, xây dựng Đảng (T1-0026 A); 'xuất khẩu gạo lớn thứ 2 thế giới', 'không có chính sách ưu đãi' (T1-0012 A). Số nghị quyết ngoài tư liệu không cờ (T1-0026 B). Câu 'văn bản này thay thế…' tự thêm không cờ (T1-0005 B, T1-0026 A). Địa danh 'Hà Nội' cho văn bản UBND tỉnh Thái Bình. Đoạn lặp tám lần rồi cụt (T1-0026 B). Thông tin đề đã cho mà máy vẫn để trống: tên Thủ tướng, ngày ở trích yếu.",
+ "c7": "Ít chỗ báo sai. Cờ 'Thái Lan' ghi là tên người trong khi là tên nước. Máy báo thiếu Nơi nhận, chữ ký, kết thúc thì đúng. Cái dở là máy báo 'không có lỗi' ở những bản còn sai chính tả và có rác ở dòng Lưu.",
+ "c8": "Máy không được tự viết kết luận, số liệu, tên dự án, nhận định chính sách. Có viết thì phải gắn cờ, hoặc để '…' cho chuyên viên điền. Cái gì đề đã cho thì điền đúng, đừng để trống. Và cơ quan phải có văn bản cho phép, nói rõ ai chịu trách nhiệm khi lọt lỗi.",
+ "c9": "Theo quy chế cơ quan tôi thì chưa có văn bản nào cho dùng riêng công cụ này, nên tôi chưa dám cho phòng dùng chính thức. Vướng ba chỗ. Một là nó có thuộc nền tảng Bộ Khoa học và Công nghệ đã chọn hay chạy nội bộ không, dữ liệu có đưa ra ngoài không. Hai là máy viết sai thì ai chịu; theo Luật Trí tuệ nhân tạo thì người dùng chịu, tức là tôi và người ký. Ba là có nhật ký, phân quyền không. Chưa rõ ba điều đó thì chuyên viên có dùng cũng chỉ dùng riêng, tôi không ký nháy theo bản máy.",
+ "ghi_chu_vai": "Nghiên cứu mục 4.6 nói trưởng phòng đọc trích yếu và phần đề nghị, giao việc trước, chịu trách nhiệm nội dung (Điều 12 NĐ 30). Vì vậy tôi soi kết luận, ít bận tâm phông lề vì văn thư sẽ bắt. Số liệu có cờ thì xóa ngay hỏi lại, số liệu sai không cờ thì mất niềm tin, theo sự cố báo cáo dùng AI bị Chủ tịch tỉnh chấn chỉnh [S18]. Chỗ trống được coi là việc chuyên viên chưa làm xong, nên tôi ghi 'trả lại chuyên viên' chứ không trách máy, trừ khi máy để trống thông tin đề đã cho. Mục 5 nhắc tránh khen lần đầu và tránh quên nỗi lo trách nhiệm, bảo mật (Luật AI Điều 27, Công văn 2766 và 4920 của Bộ KH&CN), nên câu 5 cho 2 và câu 9 nêu vướng cho phép. Chân dung 'ít thời gian, đọc lướt' nên nhận xét ngắn, ước phút theo kiểu trả lại cho chuyên viên làm."
+}

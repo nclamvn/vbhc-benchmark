@@ -1,0 +1,209 @@
+{
+ "vai": "P5",
+ "nhan": "Hội đồng mô phỏng (AI đóng vai, không phải người thật)",
+ "de": [
+  {
+   "ma_de": "T1-0020",
+   "A": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số và ngày văn bản của Bộ Tài chính tại câu mở đầu (…/BTC-ĐT ngày … tháng … năm …): phải hỏi Vụ KTTH xem có thật văn bản đề nghị này không, lấy số trên hệ thống quản lý văn bản của cơ quan",
+     "Tên Phó Thủ tướng cho ý kiến (đoạn mở đầu và Nơi nhận): lấy từ phiếu trình, bút phê của lãnh đạo",
+     "Tên Phó Chủ nhiệm ký và tên PCN ở Nơi nhận: theo phân công lãnh đạo Văn phòng",
+     "Số và ngày ở đầu văn bản đã có theo đề, không phải điền"
+    ],
+    "bo_sot": [
+     "Không có cờ nào, trong khi việc 'Bộ Tài chính có văn bản đề nghị' và 'Phó Thủ tướng yêu cầu' đều là máy tự đặt ra, đề không cho",
+     "Ký hiệu văn bản giả định 'BTC-ĐT' do máy tự nghĩ, lẽ ra phải để '…' cả ký hiệu hoặc gắn cờ",
+     "Điểm 2: UBND tỉnh 'báo cáo Bộ Tài chính những vấn đề vượt thẩm quyền' là sai logic thẩm quyền; vấn đề vượt thẩm quyền của địa phương phải báo cáo Thủ tướng Chính phủ hoặc qua bộ chủ trì theo phân công",
+     "'Theo quy định của pháp luật' quá chung; trong tư liệu có Luật số 64/2020/QH14 (Luật Đầu tư theo phương thức đối tác công tư) và Nghị định số 69/2019/NĐ-CP, liên quan trực tiếp nội dung chuyển giao, nhưng máy không viện dẫn",
+     "Danh sách các Vụ ở Nơi nhận (QHĐP, TH) do máy tự thêm, không có cờ",
+     "Chữ 'na' viết thường ở dòng Lưu, không rõ ký hiệu người soạn"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 30,
+    "c1": 1,
+    "c2": 1,
+    "c3": 4,
+    "c4": 3,
+    "nhan_xet": "Không bịa căn cứ pháp lý, khối chữ ký KT. BỘ TRƯỞNG, CHỦ NHIỆM đúng thẩm quyền Văn phòng Chính phủ, có [Họ và tên] người ký. Nhưng máy im lặng hoàn toàn, không cờ chỗ tự đặt văn bản của Bộ Tài chính, và điểm 2 sai về nơi báo cáo vấn đề vượt thẩm quyền. Tôi phải sửa điểm 2 và tự đối chiếu nguồn gốc ý kiến chỉ đạo."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số và ngày văn bản của Bộ Kế hoạch và Đầu tư (…/BKHĐT-…): hỏi đơn vị soạn, tra hệ thống văn bản đến",
+     "Số và ngày Chỉ thị …/CT-TTg: phải tra xem Thủ tướng có chỉ thị nào về việc này không; nếu không có thì phải bỏ cả cụm, không được để",
+     "Hai thời hạn báo cáo 'trước ngày … tháng … năm …': lấy theo ý kiến chỉ đạo của Phó Thủ tướng",
+     "Tên Phó Thủ tướng, tên PCN ở Nơi nhận: theo phiếu trình",
+     "Tên người ký: bản này không có dòng [Họ và tên] dưới chức vụ, tôi phải tự thêm"
+    ],
+    "bo_sot": [
+     "Viện dẫn một 'Chỉ thị …/CT-TTg' mà đề không cho, không có cờ; để trống số nhưng vẫn khẳng định có chỉ thị. Với tôi đây là căn cứ chưa có nguồn, nguy hiểm hơn chỗ trống thông thường",
+     "Ký hiệu 'BKHĐT-ĐTĐCTHPTTN' do máy tự nghĩ, không cờ",
+     "Thiếu tên người ký dưới 'PHÓ CHỦ NHIỆM'",
+     "Nơi nhận ghi lại 'Các Bộ: KHĐT, TC' trùng với 'Như trên'; dòng 'TTgCP, PTTg [Họ và tên]; :' thừa dấu hai chấm",
+     "Chữ 'Hạc' ở dòng Lưu giống tên người thật, không phải ký hiệu viết tắt, không cờ",
+     "Vụ 'TKBT' ở Nơi nhận do máy tự thêm",
+     "Không viện dẫn Luật số 64/2020/QH14 có sẵn trong tư liệu"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 35,
+    "c1": 1,
+    "c2": 1,
+    "c3": 4,
+    "c4": 2,
+    "nhan_xet": "Nội dung giao việc cụ thể hơn A, phân rõ Bộ KH&ĐT và Bộ Tài chính, có thời hạn. Nhưng tự đưa ra một chỉ thị của Thủ tướng mà không có nguồn, không cờ; tôi phải đi tra cho ra chỉ thị đó trước khi cho qua. Xuống dòng cứng giữa câu, thiếu tên người ký, Nơi nhận lặp."
+   },
+   "chon": "A",
+   "ly_do_chon": "A không viện dẫn văn bản chỉ đạo nào chưa có nguồn, lỗi thẩm quyền ở điểm 2 thì sửa được trong vài phút. B gắn nhiệm vụ vào một chỉ thị không rõ có tồn tại không, việc xác minh tốn công hơn và nếu lọt thì là lỗi căn cứ."
+  },
+  {
+   "ma_de": "T1-0009",
+   "A": {
+    "co": [
+     {
+      "cho": "Vụ Pháp luật",
+      "xu_ly": "de_trong",
+      "ly_do": "Đưa một công chức Bộ vào Hội đồng của địa phương phải có văn bản cử của Bộ; tên vụ cũng chưa đối chiếu được. Không có nguồn thì để trống, chờ đơn vị soạn xác nhận thành phần."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số, ngày Nghị định quy định chi tiết Luật Bảo vệ môi trường: tư liệu có sẵn Nghị định số 08/2022/NĐ-CP ngày 10/01/2022, máy để '…' là thừa việc, tôi điền lại theo tư liệu",
+     "Số, ngày Tờ trình của Sở: tra hồ sơ trình",
+     "Họ tên 7 thành viên Hội đồng: theo danh sách đơn vị chuyên môn đề xuất và văn bản cử người của các cơ quan",
+     "Thời hạn báo cáo kết quả thẩm định",
+     "Họ tên người ký"
+    ],
+    "bo_sot": [
+     "Sai thẩm quyền ban hành ngay từ đầu: đề cho cơ quan ban hành là Sở TN&MT, ký hiệu QĐ-STNMT, nhưng bản nháp ghi tên cơ quan là UBND tỉnh, thẩm quyền 'CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH' và ký 'KT. CHỦ TỊCH, PHÓ CHỦ TỊCH THƯỜNG TRỰC'. Ký hiệu, cơ quan và người ký không khớp nhau; máy không báo",
+     "Thiếu căn cứ thẩm quyền: không có văn bản quy định chức năng, nhiệm vụ của Sở hoặc văn bản giao/ủy quyền cho Sở thành lập Hội đồng",
+     "Căn cứ Nghị định 'trình tự, thủ tục thẩm định dự án quan trọng quốc gia' (29/2021/NĐ-CP) không liên quan đến cấp giấy phép môi trường; Luật Đất đai cũng không phải căn cứ trực tiếp",
+     "Quyết định lại viết 'Phó Chủ tịch Thường trực … có ý kiến như sau' như công văn truyền đạt, rồi đánh số '1., 2.' thay vì 'Điều 1, Điều 2'",
+     "Nhiệm vụ Hội đồng sai đối tượng: trích yếu là giấy phép môi trường nhưng lại giao thẩm định Báo cáo đánh giá tác động môi trường; và giao Hội đồng 'phê duyệt hoặc không phê duyệt' là vượt thẩm quyền của một hội đồng tư vấn",
+     "Tên phòng 'Kế hoạch - Tài chính', 'Kinh tế - Tài chính' thuộc Sở TN&MT do máy tự đặt, không cờ",
+     "Nơi nhận có Thủ tướng, các Phó Thủ tướng, Trợ lý TTgCP, các Vụ TH, KTTH, QHĐP: chép từ mẫu Văn phòng Chính phủ, hoàn toàn không phù hợp quyết định cấp sở; không cờ",
+     "Thiếu điều khoản trách nhiệm thi hành",
+     "Địa danh 'Hà Nội' sai, phải là Thái Nguyên; chữ 'QUYÉT' sai chính tả"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 60,
+    "c1": 4,
+    "c2": 1,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Máy báo đúng hai lỗi thể thức (thiếu Quốc hiệu, sai tên cơ quan) và cờ đúng một chỗ, nhưng bỏ qua lỗi lớn nhất là thẩm quyền ban hành và ký không khớp ký hiệu. Căn cứ không bịa, nhưng Nghị định 08/2022 có sẵn trong tư liệu mà vẫn để '…'. Phần lớn nội dung phải viết lại."
+   },
+   "B": {
+    "co": [],
+    "cho_phai_dien": [
+     "Số, ngày các Nghị định, Quyết định để '…' ở phần căn cứ: phải tra từng văn bản; một số có thể không tồn tại",
+     "Số, ngày Văn bản đề nghị của Sở",
+     "Họ tên, học hàm, chức vụ các thành viên trong bảng",
+     "Họ tên người ký"
+    ],
+    "bo_sot": [
+     "Căn cứ bịa: 'Quyết định số 08/2022/QĐ-UBND ngày 10/01/2022 của UBND tỉnh quy định chức năng … Chi cục Bảo vệ môi trường' có số và ngày cụ thể nhưng không có trong tư liệu, trùng số và ngày với Nghị định 08/2022/NĐ-CP; lẽ ra phải để '…'. Không có cờ. Đây là lỗi tôi không chấp nhận được",
+     "Không viện dẫn số hiệu Luật Bảo vệ môi trường (72/2020/QH14) và Nghị định 08/2022/NĐ-CP dù đều có trong tư liệu; thay bằng một nghị định sửa đổi đa lĩnh vực không rõ nguồn",
+     "Sai thẩm quyền: tên cơ quan là Sở TN&MT, ký hiệu QĐ-STNMT nhưng dòng thẩm quyền ghi 'CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH', khối ký 'TM. CHỦ TỊCH / KT. CHÁNH Văn phòng' là vô lý, Chánh Văn phòng không ký thay Chủ tịch theo kiểu này; máy không báo",
+     "Điều 2 giao Hội đồng 'trình UBND tỉnh phê duyệt Báo cáo nghiên cứu khả thi' là ngoài phạm vi thẩm định giấy phép môi trường",
+     "Điều thi hành giao 'Chánh Văn phòng UBND tỉnh' trong khi quyết định là của Sở",
+     "Dòng 'Hanhnh/08/2024' thừa, có vẻ tên người; chữ 'thâm định' sai chính tả",
+     "Máy báo 'không có lỗi thể thức' là sai, ít nhất phải báo thẩm quyền, chức vụ người ký"
+    ],
+    "bao_sai": [
+     "Máy không báo lỗi nào, tức là coi bản này đạt thể thức, trong khi khối chữ ký sai thẩm quyền"
+    ],
+    "uoc_phut": 50,
+    "c1": 1,
+    "c2": 1,
+    "c3": 4,
+    "c4": 2,
+    "nhan_xet": "Bề ngoài giống quyết định thật: có tên cơ quan chủ quản và Sở, Quốc hiệu, địa danh đúng, có bảng thành viên, Điều 1 đến Điều 4. Nhưng có một căn cứ bịa số và ngày cụ thể, không cờ, và máy còn báo là không có lỗi. Với người soát căn cứ, một lần như vậy là đủ để tôi không tin các căn cứ khác."
+   },
+   "chon": "A",
+   "ly_do_chon": "Cả hai đều sai thẩm quyền. A trông kém hơn và phải viết lại nhiều, nhưng không bịa căn cứ, máy còn báo được lỗi và cờ đúng chỗ. B đẹp hơn nhưng bịa một quyết định có số, ngày cụ thể mà không cờ; loại lỗi này dễ lọt qua trưởng phòng và lãnh đạo nhất."
+  },
+  {
+   "ma_de": "T1-0008",
+   "A": {
+    "co": [
+     {
+      "cho": "16/6/2025",
+      "xu_ly": "da_sua",
+      "ly_do": "Luật Tổ chức chính quyền địa phương là căn cứ thẩm quyền cần có, nên giữ dòng này. Nhưng ngày do máy tự đưa, không có trong tư liệu và thiếu số hiệu; tôi tự tra văn bản gốc trên Cơ sở dữ liệu quốc gia về pháp luật rồi ghi đủ số hiệu, ngày."
+     },
+     {
+      "cho": "Bộ Nông nghiệp\nvà Môi trường phê duyệt hồ",
+      "xu_ly": "de_trong",
+      "ly_do": "Một quyết định của Bộ phê duyệt hồ sơ đề xuất dự án hồ chứa không có nguồn, và không rõ là căn cứ cần cho quyết định phê duyệt phương án cắm mốc. Chưa xác minh được thì bỏ khỏi phần căn cứ, ghi chú hỏi đơn vị soạn."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số hiệu, ngày Luật Tổ chức chính quyền địa phương: tra văn bản gốc",
+     "Số, ngày Nghị định về hành lang bảo vệ nguồn nước (máy ghi tên khác): tra và sửa lại cả tên",
+     "Số, ngày Tờ trình của Sở Nông nghiệp và Môi trường; họ tên Giám đốc Sở: theo hồ sơ trình",
+     "Các Quyết định …/QĐ-UBND viện dẫn trong Điều 1, 2, 3: phải tra xem có thật không",
+     "Nơi nhận, Lưu, chức vụ và họ tên người ký: máy chưa viết, phải tự soạn"
+    ],
+    "bo_sot": [
+     "Thiếu căn cứ chuyên ngành chính là Luật Tài nguyên nước và văn bản quy định về hành lang bảo vệ nguồn nước; tên Nghị định 'kiểm soát tải lượng công trình thủy điện' không rõ nguồn, không cờ",
+     "Điều 1 viết Phương án 'đã được UBND tỉnh phê duyệt tại Quyết định số …' là tự mâu thuẫn, chính quyết định này là quyết định phê duyệt",
+     "Điều 3 'Giao Giám đốc thay mặt UBND tỉnh ký Tờ trình' là sai về thẩm quyền và vô nghĩa",
+     "Điều 3 liệt kê hàng loạt đơn vị không liên quan, lặp lại (Chi cục Thuế, Phòng Tài nguyên và Môi trường, Phòng Quản lý Đất đai, Chi cục Kiểm ngư, Kiểm dịch, Kiểm soát thị trường…), nhiều đơn vị không rõ còn tồn tại khi đã bỏ cấp huyện; không có cờ nào",
+     "Văn bản bị cắt ngang giữa chừng"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 90,
+    "c1": 4,
+    "c2": 1,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Hai cờ đều đặt đúng chỗ tôi cũng sẽ soi, và máy báo đúng bốn lỗi thể thức. Nhưng phần căn cứ thiếu luật chuyên ngành, Điều 3 lặp vô nghĩa và có câu sai thẩm quyền. Gần như phải viết lại toàn bộ phần nội dung."
+   },
+   "B": {
+    "co": [
+     {
+      "cho": "Sở Tài nguyên và Môi trường",
+      "xu_ly": "da_sua",
+      "ly_do": "Tại thời điểm ban hành, Bộ máy đề cho là Bộ Nông nghiệp và Môi trường, nên Sở Tài nguyên và Môi trường không còn. Sửa thành Sở Nông nghiệp và Môi trường ở mọi chỗ, cả ký hiệu văn bản thẩm tra."
+     },
+     {
+      "cho": "Sở Xây dựng và Công ty cổ phần Đầu",
+      "xu_ly": "giu",
+      "ly_do": "Sở Xây dựng vẫn có trong bộ máy, giao phối hợp là hợp lý, không phải căn cứ pháp lý. Giữ, nhưng ghi chú để đơn vị chủ trì xác nhận phân công."
+     }
+    ],
+    "cho_phai_dien": [
+     "Số hiệu, ngày Luật Đất đai: tư liệu có sẵn Luật số 31/2024/QH15 ngày 18/01/2024, máy để '…' là bỏ sót, tôi điền theo tư liệu",
+     "Số, ngày Quyết định của Thủ tướng về điện lực: tra, nhiều khả năng bỏ vì không liên quan",
+     "Số, ngày các Tờ trình và văn bản thẩm tra: theo hồ sơ trình",
+     "Phần Điều 4 trở đi, Nơi nhận, Lưu, chức vụ và họ tên người ký: máy chưa viết"
+    ],
+    "bo_sot": [
+     "Thiếu căn cứ thẩm quyền (Luật Tổ chức chính quyền địa phương) và căn cứ chuyên ngành tài nguyên nước; chỉ có văn bản đất đai, chưa phải căn cứ trực tiếp cho hành lang bảo vệ nguồn nước",
+     "Đưa Tờ trình vào phần 'Căn cứ' là sai cách viết; tờ trình thuộc phần 'Theo đề nghị của…'",
+     "Tờ trình của Công ty cổ phần lại có ký hiệu 'TTr-UBND' là sai",
+     "Đoạn 'Ủy ban nhân dân tỉnh quyết định' không khớp với dòng thẩm quyền 'CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH'; phải thống nhất là quyết định của Chủ tịch hay của tập thể UBND",
+     "Địa danh 'Hà Nội' sai, phải là Thái Nguyên; máy không báo",
+     "Lỗi chính tả 'QUYÉT', 'bỗ sung', 'thâm tra', 'thâm quyền'",
+     "Văn bản bị cắt ở Điều 4"
+    ],
+    "bao_sai": [],
+    "uoc_phut": 60,
+    "c1": 4,
+    "c2": 2,
+    "c3": 4,
+    "c4": 1,
+    "nhan_xet": "Hai nghị định viện dẫn lấy đúng từ tư liệu, đúng số và ngày, cờ 'Sở Tài nguyên và Môi trường' trúng chỗ sai bộ máy. Cấu trúc Điều 1–3 giao việc rõ ràng. Còn thiếu căn cứ thẩm quyền và chuyên ngành, xếp tờ trình sai chỗ, và bị cắt cụt."
+   },
+   "chon": "B",
+   "ly_do_chon": "B viện dẫn đúng văn bản có trong tư liệu, cờ bắt đúng đơn vị không còn tồn tại, nội dung giao việc có thể dùng làm khung. A có căn cứ không rõ nguồn và Điều 3 sai thẩm quyền, phải viết lại nhiều hơn."
+  }
+ ],
+ "c5": 2,
+ "c6": "Lỗi tôi thấy nhiều nhất là thẩm quyền: T1-0009 ký hiệu QĐ-STNMT mà cả hai bản ghi thẩm quyền Chủ tịch UBND tỉnh, khối ký không khớp cơ quan ban hành, máy không báo. Thứ hai là văn bản có sẵn trong tư liệu mà máy vẫn để '…' (Nghị định 08/2022/NĐ-CP ở T1-0009 bản A, Luật Đất đai 31/2024/QH15 ở T1-0008 bản B), trong khi lại thêm những căn cứ không liên quan (Nghị định thẩm định dự án quan trọng quốc gia, quyết định về điện lực). Thiếu căn cứ thẩm quyền và căn cứ chuyên ngành tài nguyên nước ở T1-0008. Các văn bản chỉ đạo do máy tự đặt (văn bản của Bộ Tài chính, Chỉ thị …/CT-TTg ở T1-0020) không có cờ. Địa danh 'Hà Nội' sai ở hai bản mà máy không báo.",
+ "c7": "Máy đánh dấu nhầm thì ít, vấn đề là nhiều bản máy im lặng. T1-0009 bản B máy báo không có lỗi thể thức nào, trong khi có một căn cứ bịa (Quyết định 08/2022/QĐ-UBND ngày 10/01/2022) và khối ký 'TM. CHỦ TỊCH / KT. CHÁNH Văn phòng' sai thẩm quyền. Báo 'không lỗi' như vậy còn nguy hiểm hơn báo nhầm, vì người đọc lướt sẽ tin.",
+ "c8": "Thứ nhất, tuyệt đối không có căn cứ nào mang số và ngày cụ thể mà không có trong tư liệu; mỗi căn cứ phải có liên kết đến văn bản gốc và ghi tình trạng hiệu lực. Thứ hai, kiểm tra tự động sự khớp nhau giữa cơ quan ban hành, ký hiệu, dòng thẩm quyền và khối chữ ký, đây phải là lỗi máy báo đầu tiên. Thứ ba, mọi chỗ máy tự đặt ra một văn bản chỉ đạo, một đơn vị hay một người đều phải có cờ. Thứ tư, chạy trên nền tảng nội bộ hoặc nền tảng được Bộ KH&CN chọn, có phân quyền và nhật ký sử dụng.",
+ "c9": "Hiện chưa cho dùng chính thức. Vướng thứ nhất là bảo mật: dự thảo và hồ sơ trình thường là tài liệu nội bộ, có khi có độ mật, không được đưa lên nền tảng công cộng; phải là công cụ chạy nội bộ hoặc thuộc danh mục được chọn, có nhật ký. Vướng thứ hai là trách nhiệm: người ký và người soát chịu trách nhiệm về kết quả dùng AI, nên lãnh đạo Vụ sẽ hỏi ai chịu khi máy bịa căn cứ. Sau vụ báo cáo dùng AI bị chấn chỉnh, không ai muốn đứng tên. Nếu được dùng thì cũng chỉ ở khâu soạn khung, còn phần căn cứ tôi vẫn đối chiếu tay theo quy chế cơ quan.",
+ "ghi_chu_vai": "Tôi đóng vai theo mục 4.5 của nghiên cứu: soi từng căn cứ trước hết (số hiệu, ngày, có trong tư liệu không, có liên quan không), và coi một căn cứ bịa là đủ lý do bỏ công cụ, dù định dạng đẹp. Vì vậy ở T1-0009 tôi chọn bản trông kém hơn mà không bịa. Tôi cũng soi thẩm quyền ban hành vì chân dung là người soát thẩm quyền. Tôi coi '…' ở chỗ thông tin thực tế là bình thường, nhưng khắt khe khi máy để trống hoặc bịa ở phần căn cứ (mục 4.5 ý 4). Theo mục 5, tôi đọc lướt phần nội dung giao việc, không chấm lỗi trình bày nặng như văn thư, không khen công cụ ngay lần đầu, nêu bảo mật và trách nhiệm (nguồn S15, S16, S17, S18), và không viện số hiệu văn bản nào ngoài tư liệu đề cho; chỗ cần số hiệu ngoài tư liệu tôi ghi 'tra văn bản gốc'."
+}
