@@ -15,7 +15,8 @@
 #       M3  mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit     17,2 GB · 4 bit, bộ định tuyến 8 bit, bản Qwen3 tháng 7/2025
 #       M2  mlx-community/Qwen3-30B-A3B-4bit-DWQ               17,2 GB · 4 bit chưng cất từ bản 6 bit, bộ định tuyến 4 bit
 #   - Script CHỈ xoá bản tải của chính nó (trong moe_hf), và chỉ khi mô hình đó đã đo xong mà ổ không đủ chỗ cho nền kế tiếp.
-#     Lỗi mạng hay lỗi lạ thì dừng, không xoá gì. Nền được chọn sẽ tải lại khi huấn luyện.
+#     Lượt nào (A, C, B hay A/2.048) gặp lỗi ngoài bộ nhớ hoặc thiếu kết quả thì script dừng ngay: không xoá gì,
+#     không sang nền kế, không báo XONG. Nền được chọn sẽ tải lại khi huấn luyện.
 set -u
 GOC="$HOME/Documents/vbhc-benchmark"; KQ="$HOME/Documents/vbhc-ketqua/do_moe"; HF="$HOME/Documents/vbhc-ketqua/moe_hf"
 mkdir -p "$KQ" "$HF"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
@@ -110,28 +111,37 @@ xoa_ban_tai () {  # chỉ xoá thư mục tải của chính script
   case "$D" in "$HOME/Documents/vbhc-ketqua/moe_hf/hub/models--mlx-community--Qwen3-30B-A3B"*) echo "--- xoá bản tải $D để lấy chỗ cho nền kế tiếp"; rm -rf "$D";; esac
 }
 
+dung_loi () {  # $1 nhãn nền, $2 tên lượt: lượt không có kết quả đo hợp lệ → dừng, không xoá gì
+  echo "=== DỪNG ở $1: lượt $2 không có kết quả đo hợp lệ (cong=$(truong "$2" cong), ly_do=$(truong "$2" ly_do)). Không xoá gì. Xem $KQ/$2.log rồi chạy lại."
+}
+
 do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần (0 nếu là nền cuối)
   local N=$1 R=$2 CAN=$3 KE=$4 A="${1}_A_3072"
   if ! xong "$A" && [ "$(trong_gb)" -lt "$((CAN + 4))" ]; then echo "=== DỪNG ở $N: ổ chỉ còn $(trong_gb) GB, cần ~$((CAN + 4)) GB"; return 1; fi
   chay "$A" "$R" 3072 A
   if qua "$A"; then
     chay "${N}_C_3072" "$R" 3072 C
+    xong "${N}_C_3072" || { dung_loi "$N" "${N}_C_3072"; return 1; }
     if python3 -c "import sys; sys.exit(0 if float('$(truong "$A" dinh_GB)') + 4.5 <= float('$TRAN') else 1)" </dev/null; then
       chay "${N}_B_3072" "$R" 3072 B
+      xong "${N}_B_3072" || { dung_loi "$N" "${N}_B_3072"; return 1; }
     else echo "--- ${N}_B_3072: bỏ, vì đỉnh A + 4,5 GB vượt trần $TRAN GB"; fi
   elif [ "$(truong "$A" cong)" = "KHONG_DAT" ]; then
     chay "${N}_A_2048" "$R" 2048 A
+    xong "${N}_A_2048" || { dung_loi "$N" "${N}_A_2048"; return 1; }
   else
-    echo "=== DỪNG ở $N: lượt $A gặp lỗi không phải do bộ nhớ ($(truong "$A" ly_do)). Không xoá gì. Xem $KQ/$A.log rồi chạy lại."; return 1
+    dung_loi "$N" "$A"; return 1
   fi
+  # Tới đây mọi lượt của nền này đều có kết quả đo hợp lệ (DAT, SAT hoặc KHONG_DAT). Chỉ khi đó mới được dọn bản tải.
   if [ "$KE" -gt 0 ] && [ "$(trong_gb)" -lt "$((KE + 4))" ]; then xoa_ban_tai "$R"; fi
   return 0
 }
 
-do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14 17 &&
-do_mo_hinh M3 mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 17 &&
-do_mo_hinh M2 mlx-community/Qwen3-30B-A3B-4bit-DWQ 17 0
+if do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14 17 &&
+   do_mo_hinh M3 mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 17 &&
+   do_mo_hinh M2 mlx-community/Qwen3-30B-A3B-4bit-DWQ 17 0; then HET=1; else HET=0; fi
 
 echo "=== TÓM TẮT (trần $TRAN GB)"; grep "^KQ " "$KQ/tong.txt" 2>/dev/null
 echo "Cổng: mã thoát 0, không lỗi GPU/hết bộ nhớ, swap tăng không quá 256 MB; ĐẠT khi đỉnh ≤ 90% trần, SÁT khi đỉnh ≤ trần."
-echo "=== DO MoE XONG $(date '+%F %T'). Báo Claude: \"moe xong\"."
+if [ "$HET" = "1" ]; then echo "=== DO MoE XONG $(date '+%F %T'). Báo Claude: \"moe xong\"."
+else echo "=== DO MoE DỪNG GIỮA CHỪNG $(date '+%F %T'): chưa đo hết, không xoá thêm gì. Báo Claude: \"moe dừng\"."; exit 1; fi

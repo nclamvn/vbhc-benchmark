@@ -1346,3 +1346,4 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Cổng mới (ghi trước):** trần = min(24 GB, giới hạn ghim máy báo). ĐẠT khi đỉnh ≤ 90% trần; SÁT khi đỉnh ≤ trần; swap được tăng tối đa 256 MB; mã thoát 0, không lỗi GPU hay hết bộ nhớ. Chỉ cấu hình ĐẠT mới được huấn luyện đủ.
 - Script chỉ xoá bản tải của chính nó khi nền đã đo xong mà ổ không đủ chỗ cho nền kế; lỗi khác thì dừng, không xoá.
 - Việc còn nợ trước khi huấn luyện 30B: bước 0 (đo nền chưa tinh chỉnh trên 194 đề) và ghi ngưỡng so với bản 14 tỷ.
+- **Sửa thêm 20/12 tối, vẫn trước khi đo:** lượt C, B hoặc A/2.048 gặp lỗi ngoài bộ nhớ hoặc thiếu kết quả thì script dừng ngay, không dọn bản tải, không sang nền kế, không in "XONG" (in "DỪNG GIỮA CHỪNG", mã thoát 1). Ngưỡng đo giữ nguyên. Đã thử luồng điều khiển bằng lượt giả, 7 tình huống.
