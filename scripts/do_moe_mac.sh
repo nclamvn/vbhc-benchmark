@@ -1,35 +1,67 @@
 #!/bin/bash
-# QĐ-66 · Đo thử huấn luyện QLoRA mô hình MoE cỡ 30B trên MacBook Pro M1 Max 32 GB (A0 cho mô hình 30B).
+# QĐ-66 · Đo thử (A0) huấn luyện QLoRA mô hình MoE Qwen3-30B-A3B trên MacBook Pro M1 Max 32 GB. BẢN 2.
 # Chạy:  curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/do_moe_mac.sh | bash
 # Để máy RẢNH suốt lúc chạy (macOS ngắt GPU khi máy bị dùng việc khác). Cắm sạc, mở nắp.
 #
-#   M1  mlx-community/Qwen3-30B-A3B-mixed-3-4bit  (~14,0 GB)  → bản nén trộn 3/4-bit, rẻ nhất
-#   M2  mlx-community/Qwen3-30B-A3B-4bit-DWQ      (~17,2 GB)  → 4-bit chưng cất
-#   (Qwen3.6-35B-A3B 4-bit DWQ ~20,7 GB: chỉ thử khi THEM_36=1 và ổ còn đủ chỗ)
-# Mỗi mô hình: 30 vòng LoRA, 16 lớp, độ dài 2048 rồi 3072 token, đo đỉnh bộ nhớ, swap, tốc độ.
-# Mô hình tải vào thư mục riêng ~/Documents/vbhc-ketqua/moe_hf; đo xong mô hình nào KHÔNG đạt thì xoá chính thư mục tải của nó để lấy chỗ.
+# Bản 2 sửa theo bản thẩm định docs/tham_dinh_30b_macbook.md, TRƯỚC khi có phép đo nào:
+#   - Dữ liệu đo là 30 bài DÀI NHẤT của tập huấn luyện: mọi vòng đều là trường hợp xấu về bộ nhớ.
+#   - Khai rõ nơi gắn LoRA (bản 1 không khai, mlx-lm sẽ gắn vào mọi lớp kể cả 128 chuyên gia và bộ định tuyến):
+#       A  hạng 16, chỉ attention (q,k,v,o)                      ~4,5 triệu tham số học
+#       C  hạng 4, attention + chuyên gia, không bộ định tuyến    ~70 triệu
+#       B  hạng 16, attention + chuyên gia, không bộ định tuyến   ~281 triệu (chỉ đo khi đỉnh A + 4,5 GB còn dưới trần)
+#   - Trần = min(24 GB, giới hạn bộ nhớ ghim do máy báo). ĐẠT: đỉnh ≤ 90% trần. SÁT: đỉnh ≤ trần. Swap được tăng tối đa 256 MB.
+#   - Ba nền, đo lần lượt (ổ máy chỉ còn ~22 GB nên mỗi lúc chỉ giữ một bản tải):
+#       M1  mlx-community/Qwen3-30B-A3B-mixed-3-4bit           14,0 GB · 3,67 bit, bộ định tuyến 3 bit, không chưng cất
+#       M3  mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit     17,2 GB · 4 bit, bộ định tuyến 8 bit, bản Qwen3 tháng 7/2025
+#       M2  mlx-community/Qwen3-30B-A3B-4bit-DWQ               17,2 GB · 4 bit chưng cất từ bản 6 bit, bộ định tuyến 4 bit
+#   - Script CHỈ xoá bản tải của chính nó (trong moe_hf), và chỉ khi mô hình đó đã đo xong mà ổ không đủ chỗ cho nền kế tiếp.
+#     Lỗi mạng hay lỗi lạ thì dừng, không xoá gì. Nền được chọn sẽ tải lại khi huấn luyện.
 set -u
 GOC="$HOME/Documents/vbhc-benchmark"; KQ="$HOME/Documents/vbhc-ketqua/do_moe"; HF="$HOME/Documents/vbhc-ketqua/moe_hf"
 mkdir -p "$KQ" "$HF"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
-echo "=== DO MoE bắt đầu $(date '+%F %T')"
+echo "=== DO MoE bản 2 bắt đầu $(date '+%F %T')"
 cd "$GOC" || { echo "LỖI: không thấy $GOC"; exit 1; }
-git pull -q --ff-only 2>/dev/null || echo "(không pull được, dùng bản đang có)"
+git pull -q --ff-only </dev/null 2>/dev/null || echo "(không pull được, dùng bản đang có)"
 source .venv/bin/activate || { echo "LỖI: thiếu .venv"; exit 1; }
-python3 -c "import mlx.core as mx, importlib.metadata as m; print('mlx', mx.__version__, '| mlx-lm', m.version('mlx-lm'))"
 export HF_HOME="$HF"
-[ -f m7b/train.jsonl ] || xz -dkf m7b/train.jsonl.xz
-DL="$KQ/du_lieu"; mkdir -p "$DL"; head -n 200 m16/train.jsonl > "$DL/train.jsonl" 2>/dev/null || head -n 200 m7b/train.jsonl > "$DL/train.jsonl"
-head -n 20 m16/valid.jsonl > "$DL/valid.jsonl" 2>/dev/null || head -n 20 m7b/valid.jsonl > "$DL/valid.jsonl"
-printf 'lora_parameters:\n  rank: 16\n  dropout: 0.05\n  scale: 20.0\n' > "$KQ/lora.yaml"
+python3 - <<'PY' | tee "$KQ/may.txt"
+import mlx.core as mx, platform, importlib.metadata as m
+d = mx.device_info(); g = 1e9
+print('mlx', mx.__version__, '| mlx-lm', m.version('mlx-lm'), '| macOS', platform.mac_ver()[0],
+      '| RAM %.1f GB' % (d.get('memory_size', 0) / g), '| GHIM_GB %.2f' % (d.get('max_recommended_working_set_size', 0) / g))
+PY
+GHIM=$(sed -nE 's/.*GHIM_GB ([0-9.]+).*/\1/p' "$KQ/may.txt" | tail -n 1); GHIM=${GHIM:-24}; case "$GHIM" in 0|0.0|0.00) GHIM=24;; esac
+TRAN=$(python3 -c "print('%.2f' % min(24.0, float('$GHIM')))" </dev/null)
+echo "giới hạn ghim $GHIM GB → trần $TRAN GB (ĐẠT ≤ 90% trần; ghim chỉ có hiệu lực từ macOS 15)"
+
+DL="$KQ/du_lieu"; mkdir -p "$DL"
+NGUON=m17/train.jsonl; [ -f "$NGUON" ] || NGUON=m16/train.jsonl
+[ -f "$NGUON" ] || { [ -f m7b/train.jsonl ] || xz -dkf m7b/train.jsonl.xz; NGUON=m7b/train.jsonl; }
+python3 - "$NGUON" "$DL/train.jsonl" <<'PY'
+import sys
+d = sorted(open(sys.argv[1], encoding='utf-8'), key=len, reverse=True)[:30]
+open(sys.argv[2], 'w', encoding='utf-8').writelines(d)
+print('dữ liệu đo: 30 bài dài nhất của', sys.argv[1], '| ký tự mỗi dòng từ', len(d[-1]), 'đến', len(d[0]), '(với m17: 2.679–2.982 token)')
+PY
+V=m17/valid.jsonl; [ -f "$V" ] || V=m16/valid.jsonl; [ -f "$V" ] || V=m7b/valid.jsonl; head -n 20 "$V" > "$DL/valid.jsonl"
+ATT='"self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj"'
+EXP='"mlp.switch_mlp.gate_proj", "mlp.switch_mlp.up_proj", "mlp.switch_mlp.down_proj"'
+printf 'lora_parameters:\n  rank: 16\n  dropout: 0.05\n  scale: 20.0\n  keys: [%s]\n' "$ATT" > "$KQ/lora_A.yaml"
+printf 'lora_parameters:\n  rank: 16\n  dropout: 0.05\n  scale: 20.0\n  keys: [%s, %s]\n' "$ATT" "$EXP" > "$KQ/lora_B.yaml"
+printf 'lora_parameters:\n  rank: 4\n  dropout: 0.05\n  scale: 20.0\n  keys: [%s, %s]\n' "$ATT" "$EXP" > "$KQ/lora_C.yaml"
 
 trong_gb () { df -g "$HOME" | awk 'NR==2{print $4}'; }
+kq_cuoi () { grep "^KQ $1 " "$KQ/tong.txt" 2>/dev/null | tail -n 1; }
+truong () { kq_cuoi "$1" | sed -nE "s/.* $2=([^ ]+).*/\1/p"; }   # $1 tên lượt, $2 tên trường
+xong () { case "$(truong "$1" cong)" in DAT|SAT|KHONG_DAT) return 0;; *) return 1;; esac; }   # LOI thì được đo lại
+qua () { case "$(truong "$1" cong)" in DAT|SAT) return 0;; *) return 1;; esac; }
 
-chay () {  # $1 tên, $2 mô hình, $3 độ dài
-  local TEN=$1 MH=$2 DAI=$3 LOG="$KQ/$1.log"
-  if grep -q "^KQ $TEN " "$KQ/tong.txt" 2>/dev/null; then echo "--- $TEN đã có, bỏ qua"; return; fi
-  echo "--- $TEN: $MH, 16 lớp, $DAI token, 30 vòng ($(date '+%T')), ổ trống $(trong_gb) GB"
+chay () {  # $1 tên, $2 mô hình, $3 độ dài, $4 cấu hình LoRA (A|B|C)
+  local TEN=$1 MH=$2 DAI=$3 CH=$4 LOG="$KQ/$1.log"
+  if xong "$TEN"; then echo "--- $TEN đã có kết quả ($(truong "$TEN" cong)), bỏ qua"; return; fi
+  echo "--- $TEN: $MH, LoRA cấu hình $CH, 16 lớp, $DAI token, 30 vòng ($(date '+%T')), ổ trống $(trong_gb) GB"
   local SW0; SW0=$(sysctl -n vm.swapusage | sed -E 's/.*used = ([0-9.]+)M.*/\1/'); local T0; T0=$(date +%s)
-  caffeinate -ims python3 - "$MH" "$DAI" "$DL" "$KQ/ad_$TEN" "$KQ/lora.yaml" > "$LOG" 2>&1 <<'PY'
+  caffeinate -ims python3 - "$MH" "$DAI" "$DL" "$KQ/ad_$TEN" "$KQ/lora_$CH.yaml" > "$LOG" 2>&1 <<'PY'
 import sys, runpy, mlx.core as mx
 mh, dai, dl, ad, cfg = sys.argv[1:6]
 sys.argv = ['mlx_lm.lora', '-c', cfg, '--model', mh, '--train', '--data', dl, '--iters', '30', '--batch-size', '1',
@@ -39,40 +71,67 @@ sys.argv = ['mlx_lm.lora', '-c', cfg, '--model', mh, '--train', '--data', dl, '-
 try:
     runpy.run_module('mlx_lm.lora', run_name='__main__')
 finally:
-    f = getattr(mx, 'get_peak_memory', None) or mx.metal.get_peak_memory
-    print('PEAK_GB %.2f' % (f() / 1e9), flush=True)
+    print('PEAK_GB %.2f' % (mx.get_peak_memory() / 1e9), 'ACTIVE_GB %.2f' % (mx.get_active_memory() / 1e9),
+          'CACHE_GB %.2f' % (mx.get_cache_memory() / 1e9), flush=True)
 PY
   local MA=$? T1; T1=$(date +%s); local SW1; SW1=$(sysctl -n vm.swapusage | sed -E 's/.*used = ([0-9.]+)M.*/\1/')
-  python3 - "$TEN" "$LOG" "$MA" "$((T1-T0))" "$SW0" "$SW1" >> "$KQ/tong.txt" <<'PY'
+  python3 - "$TEN" "$LOG" "$MA" "$((T1-T0))" "$SW0" "$SW1" "$TRAN" >> "$KQ/tong.txt" <<'PY'
 import re, sys
-ten, log, ma, giay, sw0, sw1 = sys.argv[1:7]
-s = re.sub(r'\x1b\[[0-9;]*m', '', open(log, encoding='utf-8', errors='ignore').read()).replace('\r', '\n')
-tps = [float(m.group(1)) for m in re.finditer(r'^\s*\d+\s+[\d.]+\s*[▲▼]?\s+([\d.]+)\s+[\d.]+k?\s*$', s, re.M)] + [float(x) for x in re.findall(r'Tokens/sec ([\d.]+)', s)]
-pk = re.findall(r'PEAK_GB ([\d.]+)', s) or re.findall(r'Peak mem ([\d.]+) GB', s)
-tr = re.findall(r'Trainable parameters: ([\d.]+)% \(([\d.]+)M', s)
-loi = bool(re.search(r'out of memory|Insufficient Memory|OutOfMemory|ImpactingInteractivity|Traceback', s, re.I))
-tb = sum(tps[1:]) / len(tps[1:]) if len(tps) > 1 else (tps[0] if tps else 0)
-dat = ma == '0' and not loi and pk and float(pk[-1]) <= 24 and float(sw1) <= float(sw0)
-print(f'KQ {ten} ma_thoat={ma} giay={giay} tok_s_tb={tb:.1f} dinh_GB={pk[-1] if pk else "?"} swap_MB={sw0}->{sw1} '
-      f'loi={loi} tham_so_hoc_M={tr[-1][1] if tr else "?"} cong={"DAT" if dat else "KHONG_DAT"}')
+ten, log, ma, giay, sw0, sw1, tran = sys.argv[1:8]
+tran = float(tran)
+try:
+    s = re.sub(r'\x1b\[[0-9;]*m', '', open(log, encoding='utf-8', errors='ignore').read()).replace('\r', '\n')
+    so = lambda x: float(x.replace(',', ''))
+    tps = [so(m.group(1)) for m in re.finditer(r'^\s*\d+\s+[\d.]+\s*[▲▼]?\s+([\d.,]+)\s+[\d.,]+k?\s*$', s, re.M)] + [so(x) for x in re.findall(r'Tokens/sec ([\d.,]+)', s)]
+    pk = re.findall(r'PEAK_GB ([\d.]+)', s)
+    tr = re.findall(r'Trainable parameters: ([\d.]+)% \(([\d.]+)M', s)
+    het = bool(re.search(r'out of memory|Insufficient Memory|OutOfMemory', s, re.I))
+    ngat = bool(re.search(r'ImpactingInteractivity', s))
+    tb = sum(tps[1:]) / len(tps[1:]) if len(tps) > 1 else (tps[0] if tps else 0)
+    dinh = float(pk[-1]) if pk else None
+    swap_ok = float(sw1) - float(sw0) <= 256
+    if het: cong, ly = 'KHONG_DAT', 'bo_nho'
+    elif ngat: cong, ly = 'LOI', 'gpu_bi_ngat'
+    elif ma != '0' or dinh is None or not tr: cong, ly = 'LOI', 'loi_khac'
+    elif dinh > tran: cong, ly = 'KHONG_DAT', 'bo_nho'
+    elif not swap_ok: cong, ly = 'KHONG_DAT', 'swap'
+    elif dinh <= 0.9 * tran: cong, ly = 'DAT', '-'
+    else: cong, ly = 'SAT', '-'
+    print(f'KQ {ten} ma_thoat={ma} giay_ca_tai={giay} tok_s_tb={tb:.1f} dinh_GB={dinh if dinh is not None else "?"} tran_GB={tran:.2f} '
+          f'swap_MB={sw0}->{sw1} tham_so_hoc_M={tr[-1][1] if tr else "?"} cong={cong} ly_do={ly}')
+except Exception as e:
+    print(f'KQ {ten} ma_thoat={ma} cong=LOI ly_do=phan_tich:{type(e).__name__}')
 PY
-  tail -n 1 "$KQ/tong.txt"
+  kq_cuoi "$TEN"
 }
 
-do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần
-  local N=$1 R=$2 CAN=$3
-  [ "$(trong_gb)" -ge "$((CAN + 4))" ] || { echo "=== BỎ $N: ổ chỉ còn $(trong_gb) GB, cần ~$((CAN + 4)) GB"; return; }
-  chay "${N}_2048" "$R" 2048
-  chay "${N}_3072" "$R" 3072
-  if ! grep -q "^KQ ${N}_2048 .*cong=DAT" "$KQ/tong.txt"; then
-    local D="$HF/hub/models--${R//\//--}"; echo "--- $N không đạt ở 2048 token: xoá bản tải $D để lấy chỗ"; rm -rf "$D"
+xoa_ban_tai () {  # chỉ xoá thư mục tải của chính script
+  local D="$HF/hub/models--${1//\//--}"
+  case "$D" in "$HOME/Documents/vbhc-ketqua/moe_hf/hub/models--mlx-community--Qwen3-30B-A3B"*) echo "--- xoá bản tải $D để lấy chỗ cho nền kế tiếp"; rm -rf "$D";; esac
+}
+
+do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần (0 nếu là nền cuối)
+  local N=$1 R=$2 CAN=$3 KE=$4 A="${1}_A_3072"
+  if ! xong "$A" && [ "$(trong_gb)" -lt "$((CAN + 4))" ]; then echo "=== DỪNG ở $N: ổ chỉ còn $(trong_gb) GB, cần ~$((CAN + 4)) GB"; return 1; fi
+  chay "$A" "$R" 3072 A
+  if qua "$A"; then
+    chay "${N}_C_3072" "$R" 3072 C
+    if python3 -c "import sys; sys.exit(0 if float('$(truong "$A" dinh_GB)') + 4.5 <= float('$TRAN') else 1)" </dev/null; then
+      chay "${N}_B_3072" "$R" 3072 B
+    else echo "--- ${N}_B_3072: bỏ, vì đỉnh A + 4,5 GB vượt trần $TRAN GB"; fi
+  elif [ "$(truong "$A" cong)" = "KHONG_DAT" ]; then
+    chay "${N}_A_2048" "$R" 2048 A
+  else
+    echo "=== DỪNG ở $N: lượt $A gặp lỗi không phải do bộ nhớ ($(truong "$A" ly_do)). Không xoá gì. Xem $KQ/$A.log rồi chạy lại."; return 1
   fi
+  if [ "$KE" -gt 0 ] && [ "$(trong_gb)" -lt "$((KE + 4))" ]; then xoa_ban_tai "$R"; fi
+  return 0
 }
 
-do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14
-do_mo_hinh M2 mlx-community/Qwen3-30B-A3B-4bit-DWQ 17
-[ "${THEM_36:-0}" = "1" ] && do_mo_hinh M3 mlx-community/Qwen3.6-35B-A3B-4bit-DWQ 21
+do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14 17 &&
+do_mo_hinh M3 mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 17 &&
+do_mo_hinh M2 mlx-community/Qwen3-30B-A3B-4bit-DWQ 17 0
 
-echo "=== TÓM TẮT"; cat "$KQ/tong.txt"
-echo "Cổng mỗi cấu hình: mã thoát 0, không lỗi GPU/hết bộ nhớ, đỉnh ≤ 24 GB, swap không tăng."
+echo "=== TÓM TẮT (trần $TRAN GB)"; grep "^KQ " "$KQ/tong.txt" 2>/dev/null
+echo "Cổng: mã thoát 0, không lỗi GPU/hết bộ nhớ, swap tăng không quá 256 MB; ĐẠT khi đỉnh ≤ 90% trần, SÁT khi đỉnh ≤ trần."
 echo "=== DO MoE XONG $(date '+%F %T'). Báo Claude: \"moe xong\"."

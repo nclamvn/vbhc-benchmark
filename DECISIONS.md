@@ -1338,3 +1338,11 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - Theo ngưỡng ghi trước (không đổi): c1 = 2,36; c2 = 1,53; c5 = 2,5; phút lớn nhất 90. **Mở rộng: không đạt. Sửa trước khi mở rộng: đạt. B4 ưu tiên: không đạt** (3/6 vai chọn B4; c4 B4 1,78, v1.1 2,06).
 - Phản biện 1: độ thật trung bình 3,5/5; thiên lệch đọc quá kỹ; câu 1 thiếu "không áp dụng"; số phút không có định nghĩa chung; phân đề lệch cấp; vai được xem trước dự đoán. Phản biện 2: 326 đúng / 2 sai / 4 không kiểm được (0,994); 18 lỗi cả máy và vai bỏ sót, 4 mục dựa hiểu biết ngoài hồ sơ cần đối chiếu văn bản gốc.
 - Vững nhất là "sửa trước" (riêng c5 đủ kích hoạt). Không dựa vào vế c1 < 3 và vế > 15 phút. Sản phẩm giữ v1.1. Kết luận này chờ đầu mối nghiệm thu; không tự đổi gì trong sản phẩm.
+
+### QĐ-66 · Sửa giao thức A0 trước khi đo (20/12/2026)
+
+- Căn cứ: bản thẩm định `docs/tham_dinh_30b_macbook.md` và hai phản biện mô phỏng trong `ket_qua/hd65/tham_dinh_30b/` (AI đóng vai, không phải người thật). Chưa có phép đo 30B nào khi sửa, nên đây không phải nới cổng sau khi đo.
+- `scripts/do_moe_mac.sh` bản 2: dữ liệu là 30 bài dài nhất của m17; khai `keys` (A: attention hạng 16; C: attention và chuyên gia hạng 4; B: như C nhưng hạng 16; không gắn bộ định tuyến); thêm nền M3 `Qwen3-30B-A3B-Instruct-2507-4bit`.
+- **Cổng mới (ghi trước):** trần = min(24 GB, giới hạn ghim máy báo). ĐẠT khi đỉnh ≤ 90% trần; SÁT khi đỉnh ≤ trần; swap được tăng tối đa 256 MB; mã thoát 0, không lỗi GPU hay hết bộ nhớ. Chỉ cấu hình ĐẠT mới được huấn luyện đủ.
+- Script chỉ xoá bản tải của chính nó khi nền đã đo xong mà ổ không đủ chỗ cho nền kế; lỗi khác thì dừng, không xoá.
+- Việc còn nợ trước khi huấn luyện 30B: bước 0 (đo nền chưa tinh chỉnh trên 194 đề) và ghi ngưỡng so với bản 14 tỷ.
