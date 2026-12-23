@@ -95,6 +95,7 @@ try:
     elif ngat: cong, ly = 'LOI', 'gpu_bi_ngat'
     elif ma != '0' or dinh is None or not tr: cong, ly = 'LOI', 'loi_khac'
     elif dinh > tran: cong, ly = 'KHONG_DAT', 'bo_nho'
+    elif re.search(r'^\s*\d+\s+nan\b', s, re.M): cong, ly = 'KHONG_DAT', 'loss_nan'
     elif not swap_ok: cong, ly = 'KHONG_DAT', 'swap'
     elif dinh <= 0.9 * tran: cong, ly = 'DAT', '-'
     else: cong, ly = 'SAT', '-'
