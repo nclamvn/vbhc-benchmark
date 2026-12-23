@@ -18,6 +18,7 @@
 #     Lượt nào (A, C, B hay A/2.048) gặp lỗi ngoài bộ nhớ hoặc thiếu kết quả thì script dừng ngay: không xoá gì,
 #     không sang nền kế, không báo XONG. Nền được chọn sẽ tải lại khi huấn luyện.
 set -u
+LAI=0; [ "${1:-}" = "lai" ] && LAI=1   # bash -s lai: chỉ đo lại M3, một lần
 GOC="$HOME/Documents/vbhc-benchmark"; KQ="$HOME/Documents/vbhc-ketqua/do_moe"; HF="$HOME/Documents/vbhc-ketqua/moe_hf"
 mkdir -p "$KQ" "$HF"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
 echo "=== DO MoE bản 2 bắt đầu $(date '+%F %T')"
@@ -135,6 +136,7 @@ do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần
       xong "${N}_B_3072" || { dung_loi "$N" "${N}_B_3072"; return 1; }
     else echo "--- ${N}_B_3072: bỏ, vì đỉnh A + 4,5 GB vượt trần $TRAN GB"; fi
   elif [ "$(truong "$A" cong)" = "KHONG_DAT" ]; then
+    if [ "$LAI" = "1" ]; then echo "--- $N: đo lại vẫn không đạt ($(truong "$A" ly_do)). Kết luận chốt, không đo thêm."; date '+%F %T' > "$KQ/$N.hoan_tat"; return 0; fi
     chay "${N}_A_2048" "$R" 2048 A
     xong "${N}_A_2048" || { dung_loi "$N" "${N}_A_2048"; return 1; }
   else
@@ -146,7 +148,10 @@ do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần
   return 0
 }
 
-if do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14 17 &&
+if [ "$LAI" = "1" ]; then
+  # Đo lại ĐÚNG MỘT LẦN nền M3 sau khi khởi động lại máy, ngưỡng giữ nguyên (DECISIONS QĐ-66, ghi trước khi đo).
+  if do_mo_hinh M3L mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 0; then HET=1; else HET=0; fi
+elif do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14 17 &&
    do_mo_hinh M3 mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 17 &&
    do_mo_hinh M2 mlx-community/Qwen3-30B-A3B-4bit-DWQ 17 0; then HET=1; else HET=0; fi
 
