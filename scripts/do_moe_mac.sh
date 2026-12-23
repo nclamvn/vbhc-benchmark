@@ -106,9 +106,12 @@ PY
   kq_cuoi "$TEN"
 }
 
+noi_tai () { echo "$HF/ban_tai/${1##*/}"; }
+da_tai_gb () { local G; G=$(du -sg "$(noi_tai "$1")" 2>/dev/null | cut -f1); echo "${G:-0}"; }
+
 xoa_ban_tai () {  # chỉ xoá thư mục tải của chính script
-  local D="$HF/hub/models--${1//\//--}"
-  case "$D" in "$HOME/Documents/vbhc-ketqua/moe_hf/hub/models--mlx-community--Qwen3-30B-A3B"*) echo "--- xoá bản tải $D để lấy chỗ cho nền kế tiếp"; rm -rf "$D";; esac
+  local D; D=$(noi_tai "$1")
+  case "$D" in "$HOME/Documents/vbhc-ketqua/moe_hf/ban_tai/Qwen3-30B-A3B"*) echo "--- xoá bản tải $D để lấy chỗ cho nền kế tiếp"; rm -rf "$D";; esac
 }
 
 dung_loi () {  # $1 nhãn nền, $2 tên lượt: lượt không có kết quả đo hợp lệ → dừng, không xoá gì
@@ -117,7 +120,11 @@ dung_loi () {  # $1 nhãn nền, $2 tên lượt: lượt không có kết quả
 
 do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần (0 nếu là nền cuối)
   local N=$1 R=$2 CAN=$3 KE=$4 A="${1}_A_3072"
-  if ! xong "$A" && [ "$(trong_gb)" -lt "$((CAN + 4))" ]; then echo "=== DỪNG ở $N: ổ chỉ còn $(trong_gb) GB, cần ~$((CAN + 4)) GB"; return 1; fi
+  if [ -f "$KQ/$N.hoan_tat" ]; then echo "--- $N đã đo xong mọi lượt, bỏ qua"; return 0; fi
+  if ! xong "$A" && [ "$(( $(trong_gb) + $(da_tai_gb "$R") ))" -lt "$((CAN + 4))" ]; then echo "=== DỪNG ở $N: ổ chỉ còn $(trong_gb) GB, cần ~$((CAN + 4)) GB"; return 1; fi
+  local RR=$R; R=$(noi_tai "$RR")
+  echo "--- $N: tải và kiểm mã băm $RR ($(date '+%T'))"
+  caffeinate -ims python3 scripts/tai_mo_hinh.py "$RR" "$R" "$HF" </dev/null || { echo "=== DỪNG ở $N: tải chưa trọn. Không xoá gì. Chạy lại lệnh, phần đã tải được giữ."; return 1; }
   chay "$A" "$R" 3072 A
   if qua "$A"; then
     chay "${N}_C_3072" "$R" 3072 C
@@ -133,7 +140,8 @@ do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần
     dung_loi "$N" "$A"; return 1
   fi
   # Tới đây mọi lượt của nền này đều có kết quả đo hợp lệ (DAT, SAT hoặc KHONG_DAT). Chỉ khi đó mới được dọn bản tải.
-  if [ "$KE" -gt 0 ] && [ "$(trong_gb)" -lt "$((KE + 4))" ]; then xoa_ban_tai "$R"; fi
+  date '+%F %T' > "$KQ/$N.hoan_tat"
+  if [ "$KE" -gt 0 ] && [ "$(trong_gb)" -lt "$((KE + 4))" ]; then xoa_ban_tai "$RR"; fi
   return 0
 }
 
