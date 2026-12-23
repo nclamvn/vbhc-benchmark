@@ -20,6 +20,9 @@
 set -u
 LAI=0; [ "${1:-}" = "lai" ] && LAI=1   # bash -s lai: chỉ đo lại M3, một lần
 GOC="$HOME/Documents/vbhc-benchmark"; KQ="$HOME/Documents/vbhc-ketqua/do_moe"; HF="$HOME/Documents/vbhc-ketqua/moe_hf"
+if pgrep -f 'ban_tai/Qwen3-30B-A3B' >/dev/null 2>&1; then
+  echo "=== CHƯA CHẠY: một lượt đo khác đang chạy trên máy này. Đợi nó xong rồi dán lại lệnh. Không có gì bị thay đổi."; exit 1
+fi
 mkdir -p "$KQ" "$HF"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
 echo "=== DO MoE bản 2 bắt đầu $(date '+%F %T')"
 cd "$GOC" || { echo "LỖI: không thấy $GOC"; exit 1; }
@@ -150,7 +153,11 @@ do_mo_hinh () {  # $1 nhãn, $2 repo, $3 GB cần, $4 GB nền kế tiếp cần
 
 if [ "$LAI" = "1" ]; then
   # Đo lại ĐÚNG MỘT LẦN nền M3 sau khi khởi động lại máy, ngưỡng giữ nguyên (DECISIONS QĐ-66, ghi trước khi đo).
-  if do_mo_hinh M3L mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 0; then HET=1; else HET=0; fi
+  # Kèm M2R_C: đo lại cấu hình C của nền DWQ, vì lượt M2_C bị lệnh thứ hai chạy chồng lên lúc 19:44.
+  HET=1; D2=$(noi_tai mlx-community/Qwen3-30B-A3B-4bit-DWQ)
+  if [ -f "$D2/config.json" ]; then chay M2R_C_3072 "$D2" 3072 C; xong M2R_C_3072 || { dung_loi M2R M2R_C_3072; HET=0; }
+  else echo "--- M2R: không thấy bản tải DWQ, bỏ qua"; fi
+  if [ "$HET" = "1" ]; then do_mo_hinh M3L mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 0 || HET=0; fi
 elif do_mo_hinh M1 mlx-community/Qwen3-30B-A3B-mixed-3-4bit 14 17 &&
    do_mo_hinh M3 mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit 17 17 &&
    do_mo_hinh M2 mlx-community/Qwen3-30B-A3B-4bit-DWQ 17 0; then HET=1; else HET=0; fi
