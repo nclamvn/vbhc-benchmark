@@ -1,5 +1,7 @@
 # VBHC · Bộ dữ liệu và bộ đánh giá văn bản hành chính tiếng Việt
 
+> Mục tiêu và nguyên tắc nền của dự án: [docs/TRIET_LY.md](docs/TRIET_LY.md)
+
 Bộ dữ liệu mở và bộ đánh giá đo năng lực soạn và rà soát văn bản hành chính đúng thể thức Nghị định 30/2020/NĐ-CP. Kèm mốc so sánh từ các mô hình mở nhỏ.
 
 **Đây là bản pilot.** Theo QĐ-08, các việc cần người (kiểm thông tin cá nhân, xác nhận luật, kiểm đáp án) trong pilot do AI làm và được ghi nhãn "mô phỏng". Chưa có người kiểm lại.

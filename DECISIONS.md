@@ -1347,3 +1347,11 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - Script chỉ xoá bản tải của chính nó khi nền đã đo xong mà ổ không đủ chỗ cho nền kế; lỗi khác thì dừng, không xoá.
 - Việc còn nợ trước khi huấn luyện 30B: bước 0 (đo nền chưa tinh chỉnh trên 194 đề) và ghi ngưỡng so với bản 14 tỷ.
 - **Sửa thêm 20/12 tối, vẫn trước khi đo:** lượt C, B hoặc A/2.048 gặp lỗi ngoài bộ nhớ hoặc thiếu kết quả thì script dừng ngay, không dọn bản tải, không sang nền kế, không in "XONG" (in "DỪNG GIỮA CHỪNG", mã thoát 1). Ngưỡng đo giữ nguyên. Đã thử luồng điều khiển bằng lượt giả, 7 tình huống.
+
+## QĐ-67 · Triết lý dự án và mở rộng mục đích sử dụng
+
+- **Ngày:** 23/12/2026 · **Người quyết:** đầu mối
+- **Chốt:** thêm `docs/TRIET_LY.md` làm tài liệu nền. Pháp luật Việt Nam đang có hiệu lực là nguồn sự thật; câu trả lời về chủ quyền là hệ quả của văn bản, không khẳng định mù quáng.
+- **Mở rộng:** ngoài soạn thảo, hệ thống trả lời về thủ tục hành chính và cả câu hỏi thông thường. Phần hỏi đáp chung dựa vào mô hình nền.
+- **Claude bổ sung, chờ đầu mối nghiệm thu:** nguyên tắc 5 (không huấn luyện trên dữ liệu mật, nội bộ), 6 (đo năng lực chung sau tinh chỉnh) và 7 (đo trên sản phẩm hoàn chỉnh).
+- **Hệ quả cho hướng 30B:** bước 0 đo thêm hai nhóm ngoài 194 đề: câu hỏi pháp luật và chủ quyền, câu hỏi thông thường. Bộ câu hỏi và ngưỡng phải ghi trước khi đo; hiện chưa soạn.
