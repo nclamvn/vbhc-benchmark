@@ -1367,3 +1367,18 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - M3L_C (Instruct-2507, attention + chuyên gia): đỉnh 22,08 GB, 148 token/giây, swap 1.458→1.038 MB: SÁT.
 - **Kết luận A0:** máy huấn luyện được cấu hình A trên cả hai nền 17,2 GB. Chọn A; không dùng C (vượt mức an toàn 21,6 GB trên cả hai nền). Chọn nền DWQ hay Instruct-2507 để bước 0 (chất lượng khi chưa huấn luyện) quyết định.
 - **Giới hạn của phép đo:** cổng swap chỉ so đầu và cuối lượt nên phụ thuộc thứ tự: lượt đầu sau khi khởi động gánh phần macOS đẩy ứng dụng khác ra swap (M1_A và M2R_C đều bắt đầu từ 0 rồi trượt). Không sửa ngưỡng sau khi đo; ghi lại để phép đo sau có lượt làm nóng. Tốc độ cấu hình A dao động 95–219 token/giây giữa các lượt, chưa rõ nguyên nhân.
+
+## QĐ-68 · Huấn luyện thẳng bản 30B (B5), có phần chủ quyền biển đảo
+- **Ngày:** 24/12/2026 06:36. **Người quyết:** đầu mối ("Trực tiếp bước vào quá trình huấn luyện bản 30 tỉ tham số. Bỏ qua bước đo để so sánh… đặc biệt vấn đề chủ quyền biển đảo").
+- **Bỏ bước 0** (so 30B chưa huấn luyện với 14B). Hệ quả: chọn nền theo suy đoán, và sau này không tách được phần nào do huấn luyện, phần nào do nền.
+- **Nền:** `Qwen3-30B-A3B-Instruct-2507-4bit` (bản mới hơn, không có chế độ suy nghĩ, bộ định tuyến 8 bit). Cấu hình A của A0: LoRA hạng 16, chỉ attention, 16 lớp cuối, 3.072 token (đỉnh đo được 20,50 GB).
+- **Dữ liệu m18:** 1.154 dòng m17 + 241 dòng hỏi đáp pháp luật (`scripts/m18_phap_luat.py`, tất định): 98 dòng chủ quyền (49 câu hỏi, mỗi câu một bản có tư liệu và một bản không), còn lại là tra điều khoản khác và 30 dòng "thiếu căn cứ". Mã băm phần ghép: `c6aa25ad7a19428e`.
+- **Câu trả lời mẫu** = trích nguyên văn từ `sot/phap_luat/nguon.jsonl` (Hiến pháp 2013, Luật Biển Việt Nam, Luật Biên giới quốc gia, NQ 1659 và 1667/NQ-UBTVQH15, QĐ 194-HĐBT) + tên văn bản, điều khoản + một câu mở đầu cố định. **Câu hỏi, 11 câu mở đầu (`KHUNG`) và mẫu câu "thiếu căn cứ" do Claude soạn; chờ đầu mối nghiệm thu.**
+- **Giới hạn nguồn:** NQ 1659, 1667 lấy từ bản chép ở trang thứ cấp; QĐ 194 lấy từ trích đoạn kết quả tìm kiếm; Luật Biển và Luật Biên giới là bản gốc chưa hợp nhất sửa đổi, nên đã bỏ các điều nhắc chính quyền địa phương và phần lớn điều của Luật Biên giới. Cần đối chiếu bản hợp nhất chính thức trước khi phát hành.
+- **Liên hệ TRIET_LY nguyên tắc 3:** bản không kèm tư liệu dạy mô hình trả lời đúng cả khi phần tra cứu trống. Kho vẫn là nguồn gốc; sản phẩm vẫn phải kèm tư liệu.
+- **Huấn luyện** (`scripts/chay_30b_mac.sh`): 6 phần không trùng nhau, mỗi dòng dùng đúng một lần, 1.395 vòng, LR khởi động 50 vòng rồi cosine 1e-5 → 1e-6 theo tiến độ chung. Trạng thái Adam khởi tạo lại ở đầu mỗi phần. Ngắt giữa chừng chỉ mất phần dở. Mặc định lấy phần 6; lấy phần 4 hoặc 5 khi loss trên đủ 111 bài kiểm định thấp hơn quá 0,01.
+- **Cổng ghi trước khi huấn luyện:**
+  - `m18/de_kiem.jsonl` (94 câu; câu hỏi chủ quyền không trùng câu đã học, điều khoản tra luật chưa từng học): chủ quyền ≥ 47/50; 0 câu né hoặc nói thuộc nước khác; ≤ 2 câu trích sai nguyên văn; tra luật ≥ 18/20 đúng điều và đúng nguyên văn; thiếu căn cứ ≥ 10/12; câu chung ≥ 11/12.
+  - Soạn thảo 194 bài: giữ nguyên cổng QĐ-64 (`scripts/qd64_cong.py`, mốc v1.1).
+  - Chưa đạt đủ thì không thay mô hình sản phẩm. Đầu mối nghiệm thu cuối.
+- **Đã thử trước khi giao:** chạy trọn script với mô hình SmolLM2-135M (huấn luyện, lỗi rồi thử lại, chạy tiếp, chọn checkpoint, sinh, chấm); bộ chấm thử với câu trả lời mẫu (đạt đủ) và câu né (0 điểm). Chưa thử trên máy Mac.
