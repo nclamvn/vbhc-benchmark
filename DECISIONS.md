@@ -1361,3 +1361,9 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Ghi trước khi đo lại:** swap là số của toàn máy nên có thể do ứng dụng khác. Đo lại M3 ĐÚNG MỘT LẦN (`bash -s lai`, nhãn M3L) sau khi khởi động lại máy, chỉ mở Terminal và Claude. Ngưỡng giữ nguyên. Không đạt thì chốt không đạt. Không cần đo M2 (DWQ) về bộ nhớ vì cùng cỡ 17,2 GB và cùng cấu hình.
 - **M2 (4bit-DWQ), A/3.072 (23/12, 19:37–19:41):** đỉnh 20,46 GB, 219 token/giây, swap 2.606→2.590 MB, loss bình thường: ĐẠT. Nền đầu tiên qua cổng.
 - **Sự cố 19:44:** lệnh đo lại (`lai`) chạy chồng lên lượt M2_C đang chạy. Lượt M3L bị macOS tắt (mã 137, swap lên 10,9 GB) nên không có số đo, không tính là lần đo lại. Ghi TRƯỚC khi M2_C ra kết quả: số swap và tốc độ của M2_C không dùng, dù đạt hay không; chỉ tham khảo đỉnh. Đo lại C một lần (M2R_C) cùng lệnh `lai`, ngưỡng giữ nguyên. Script nay từ chối chạy khi đã có lượt đo khác.
+- **Đo lại 24/12, 06:07–06:34 (`lai`, ngưỡng giữ nguyên), 3.072 token. KẾT THÚC A0:**
+  - M2R_C (DWQ, attention + chuyên gia): đỉnh 22,07 GB, 117 token/giây, swap 0→1.650 MB: KHÔNG ĐẠT vì swap. Chốt.
+  - M3L_A (Instruct-2507, attention): đỉnh 20,50 GB, 95 token/giây, swap 1.642→1.458 MB: ĐẠT.
+  - M3L_C (Instruct-2507, attention + chuyên gia): đỉnh 22,08 GB, 148 token/giây, swap 1.458→1.038 MB: SÁT.
+- **Kết luận A0:** máy huấn luyện được cấu hình A trên cả hai nền 17,2 GB. Chọn A; không dùng C (vượt mức an toàn 21,6 GB trên cả hai nền). Chọn nền DWQ hay Instruct-2507 để bước 0 (chất lượng khi chưa huấn luyện) quyết định.
+- **Giới hạn của phép đo:** cổng swap chỉ so đầu và cuối lượt nên phụ thuộc thứ tự: lượt đầu sau khi khởi động gánh phần macOS đẩy ứng dụng khác ra swap (M1_A và M2R_C đều bắt đầu từ 0 rồi trượt). Không sửa ngưỡng sau khi đo; ghi lại để phép đo sau có lượt làm nóng. Tốc độ cấu hình A dao động 95–219 token/giây giữa các lượt, chưa rõ nguyên nhân.
