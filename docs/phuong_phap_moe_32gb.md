@@ -22,9 +22,9 @@ Trên một MacBook Pro M1 Max 32 GB, có thể tinh chỉnh một mô hình kho
 
 | Bậc | Câu hỏi | Điều kiện qua | Trạng thái |
 |---|---|---|---|
-| 0 | Có vừa máy không? | Đỉnh bộ nhớ dưới 24 GB với 30 bài dài nhất, không lỗi | **Qua** (20,5 GB khi chỉ học phần chú ý; 22,1 GB khi học cả chuyên gia hạng 4) |
+| 0 | Có vừa máy không? | Đỉnh bộ nhớ dưới 24 GB với 30 bài dài nhất, không lỗi | **Qua** (20,5 GB khi chỉ học phần chú ý; 21,7 GB khi thêm chuyên gia hạng 2; 22,1 GB với hạng 4) |
 | 1 | Có học được hết và chịu được ngắt không? | Học trọn dữ liệu, loss giảm, làm tiếp được sau sự cố | **Qua** (ba lượt B5, B6, B7: 15 phần, 3.403 vòng; mất điện một lần, rút sạc một lần) |
-| 2 | Học ở đâu trong mô hình thì có tác dụng? | Cấu hình có chuyên gia (E hoặc F) thấp hơn cấu hình chỉ có phần chú ý (A) từ 0,005 loss | Chờ lượt B8 |
+| 2 | Học ở đâu trong mô hình thì có tác dụng? | Cấu hình có chuyên gia (E hoặc F) thấp hơn cấu hình chỉ có phần chú ý (A) từ 0,005 loss | **Qua** (24/12: A 0,714, E 0,693, F 0,670; một hạt giống) |
 | 3 | Có ngang mô hình nhỏ hơn không? | Không thua ở chỉ số máy nào (`scripts/qd72_do.py`) và chấm mù 30 cặp thắng ≥ thua, so với B4 rồi so với B9 cùng dữ liệu | **Chưa qua** (B5, B6, B7 đều thua B4); chờ B8 |
 | 4 | Có giữ được năng lực sẵn có không? | Tắt phần huấn luyện thì câu trả lời trùng mô hình gốc; có số so với 14B trên 75 câu hỏi chung | Đã đúng trên mô hình thử tí hon (lệch 0), chờ kiểm trên bản 30B |
 | 5 | Có lặp lại được không? | Chạy lại với hạt giống khác cho kết quả gần như nhau; làm lại trên một mô hình MoE khác hãng | Chưa bắt đầu |

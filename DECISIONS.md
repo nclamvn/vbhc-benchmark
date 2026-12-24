@@ -1529,3 +1529,15 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Đề hỏi chung** (`scripts/hoi_chung.py`, `m22/de_hoi_chung.jsonl`): 75 câu do AI soạn để kiểm, không bao giờ dùng để học: 25 toán (đáp án tính bằng Python), 30 kiến thức phổ thông, 20 đọc hiểu và chữ nghĩa. Cho hai mô hình GỐC làm, không phần huấn luyện, không công cụ, 14B tắt chế độ suy nghĩ. So cặp bằng kiểm dấu; p ≥ 0,05 thì ghi là chưa đủ để nói bản nào hơn. Chạy ở cuối lượt B8.
 - **Căn cứ ngoài cho nhận định "nền 30B tốt hơn"** (tra 24/12): arXiv 2601.15593 đo cả hai: MMLU 84,67 và 87,20, MMLU-Pro 70,49 và 74,09, TriviaQA 61,19 và 65,52 (14B và 30B Instruct-2507). Báo cáo Qwen3 (arXiv 2505.09388), bản 30B đời đầu, tiếng Việt không suy nghĩ: trung bình 43,2 và 44,8. Tức là hơn vài điểm, không phải hơn hẳn; chưa có số tiếng Việt cho bản 2507.
 - **Phỏng đoán ghi trước (Claude):** B9 qua hết số đo máy so với B4: 55%. Trên 75 câu, 30B gốc đúng nhiều hơn 14B gốc: 65%; chênh đủ rõ (p < 0,05): 15%.
+
+**QĐ-72 · kết quả học thử, bậc 2 (24/12, 20:43–21:34).** Ba cấu hình học cùng 158 bài, cùng thứ tự, cùng hạt giống; loss trên 31 bài kiểm định:
+
+| Cấu hình | Tham số học | Tốc độ học | Loss kiểm định | Đỉnh bộ nhớ |
+| --- | --- | --- | --- | --- |
+| A, chỉ phần chú ý (như B5–B7) | 4,5 triệu | 1e-5 | 0,714 | 20,47 GB |
+| E, thêm chuyên gia hạng 2 | 39,1 triệu | 1e-5 | 0,693 | 21,74 GB |
+| F, như E | 39,1 triệu | 3e-5 | **0,670** | 21,74 GB |
+
+- E thấp hơn A 0,021, F thấp hơn A 0,044; ngưỡng ghi trước là 0,005. **Giả thuyết "phần học của B5–B7 quá hẹp" được ủng hộ.** Script chọn F theo đúng quy tắc.
+- **Giới hạn:** một hạt giống, 31 bài. Chỉ cặp A–E tách riêng tác dụng của nơi đặt phần học; phần F hơn E là do tốc độ học. Chưa thử A với tốc độ 3e-5 nên chưa biết phần chú ý một mình học nhanh hơn thì tới đâu. Loss thấp hơn chưa có nghĩa là bài viết tốt hơn: bậc 3 mới trả lời.
+- Swap không tăng (937 → 929 MB). Bộ nhớ thêm 1,27 GB so với A, khớp ước tính trước (khoảng 1 GB).
