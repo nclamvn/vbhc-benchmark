@@ -1,0 +1,27 @@
+{
+ "nhan": "B8_30b_m21",
+ "so_bai": 194,
+ "ten_mau": 0.0,
+ "sdt_bia": 0.005,
+ "giay_tv": 16.1,
+ "vi_du": {
+  "ten_mau": [],
+  "sdt_bia": [
+   "T1-0019"
+  ]
+ },
+ "qd62": {
+  "bat_ky": 0.299,
+  "ten_nguoi": 0.005,
+  "don_vi": 0.278,
+  "ngay": 0.01,
+  "so_lieu": 0.021,
+  "dia_danh_ho_ten": 0.0,
+  "bo_truong_hong": 0.0,
+  "cho_trong_moi_bai": 7.1,
+  "so_bai": 194,
+  "T1": 99.1,
+  "the_thuc": 95.5,
+  "so_bai_cham_T1": 194
+ }
+}

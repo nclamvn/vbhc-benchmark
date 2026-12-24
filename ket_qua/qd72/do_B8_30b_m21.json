@@ -1,0 +1,23 @@
+{
+ "nhan": "B8_30b_m21",
+ "so_bai": 194,
+ "bat_ky": 0.299,
+ "don_vi": 0.278,
+ "ten_nguoi": 0.005,
+ "T1": 99.1,
+ "the_thuc": 95.5,
+ "ten_mau": 0.0,
+ "sdt_bia": 0.005,
+ "giay_tv": 16.1,
+ "cut": 0.165,
+ "lap": 0.005,
+ "co_y": {
+  "so_bai": 36,
+  "han_so_lieu_giao": 57,
+  "bo_sot_han_so_lieu": 0.228,
+  "bai_bo_sot": 0.306,
+  "bai_tu_them": 0.222,
+  "cut": 0.056,
+  "lap": 0.0
+ }
+}

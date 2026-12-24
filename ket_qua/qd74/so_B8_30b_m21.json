@@ -1,0 +1,59 @@
+{
+ "nhan": "B8_30b_m21",
+ "chi_trich_yeu": {
+  "so_bai": 194,
+  "bai_co_so_ngoai_de": 0.711,
+  "bai": {
+   "so_hieu": 137,
+   "bat_ky": 138,
+   "thu_dien_tu": 1,
+   "dien_thoai": 2,
+   "ma_so": 3
+  },
+  "luot": {
+   "so_hieu": 278,
+   "dien_thoai": 2,
+   "thu_dien_tu": 1,
+   "ma_so": 3
+  },
+  "vi_du": [
+   "T1-0001: 143/TB-UBND",
+   "T1-0002: 104/TTr-UBND",
+   "T1-0003: 76/2025/QH15",
+   "T1-0004: 387/QĐ-BXD",
+   "T1-0005: 4156/BGTVT-KHĐT",
+   "T1-0006: 306/TB-VPCP",
+   "T1-0007: 46/TTr-LĐTBXH",
+   "T1-0008: 865/QĐ-BXD",
+   "T1-0009: 214/TTr-STNMT",
+   "T1-0010: 104/TTr-BNNPTNT",
+   "T1-0013: 01/2025/TT-VPCP",
+   "T1-0014: 104/TTr-UBND"
+  ]
+ },
+ "co_y": {
+  "so_bai": 36,
+  "bai_co_so_ngoai_de": 0.611,
+  "bai": {
+   "bat_ky": 22,
+   "so_hieu": 22
+  },
+  "luot": {
+   "so_hieu": 47
+  },
+  "vi_du": [
+   "Y-M12-0004: 3485/BNG-PLT",
+   "Y-M12-0020: 7658/TTr-",
+   "Y-T1-0004: 765/QĐ-BTC",
+   "Y-M12-0028: 753/BC-",
+   "Y-M12-0021: 103/BNN-TCTS",
+   "Y-M12-0045: 37/2024/CV-TBHB",
+   "Y-M12-0001: 1053/BCA-C08",
+   "Y-M12-0137: 367/TB-VPCP",
+   "Y-M12-0102: 456/TTr-SXD",
+   "Y-T1-0039: 57/CĐ-TTg",
+   "Y-M12-0036: 9873/BGTVT-",
+   "Y-M12-0031: 754/BKHĐT-QLDN"
+  ]
+ }
+}

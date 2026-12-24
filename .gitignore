@@ -62,3 +62,7 @@ m21/train.jsonl
 m21/valid.jsonl
 m21/de_y.jsonl
 m21/dap_an_y.jsonl
+# QĐ-74: dựng lại được bằng scripts/m23_du_lieu.py
+m23/phan_*/
+m23/train.jsonl
+m23/valid.jsonl

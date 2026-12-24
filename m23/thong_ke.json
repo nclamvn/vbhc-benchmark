@@ -1,0 +1,51 @@
+{
+ "nguon": {},
+ "van_ban": {
+  "train": 613,
+  "valid": 28
+ },
+ "dong": {
+  "train": 1443,
+  "valid": 28
+ },
+ "kieu": {
+  "train:N": 608,
+  "train:Y": 835,
+  "valid:Y": 20,
+  "valid:N": 8
+ },
+ "loai": {
+  "train:Thông báo": 330,
+  "valid:Công văn": 20,
+  "train:Công văn": 842,
+  "train:Quyết định (cá biệt)": 186,
+  "valid:Thông báo": 4,
+  "train:Công điện": 85,
+  "valid:Quyết định (cá biệt)": 3,
+  "valid:Công điện": 1
+ },
+ "bo": {
+  "N:noi_gui_hong": 237,
+  "Y:noi_gui_hong": 237,
+  "N:con_co_ten": 395,
+  "Y:con_co_ten": 238,
+  "Y:it_y": 30,
+  "Y:dai": 53,
+  "N:qua_nhieu_cho_trong": 3,
+  "N:lap_sau_khi_che": 3,
+  "Y:lap_sau_khi_che": 3,
+  "N:dai": 6
+ },
+ "va": {
+  "che_so_hieu": 5286,
+  "noi_gui_de_trong": 485,
+  "y_khong_neu_noi_gui": 45,
+  "cuu_bang_de_trong": 144,
+  "che_ma_so": 70,
+  "che_dien_thoai": 4
+ },
+ "token_dai_nhat": 2939,
+ "token_dich": 1202592,
+ "sha_train": "ed5a912176b09c9e",
+ "sha_valid": "b7948096ada4784b"
+}

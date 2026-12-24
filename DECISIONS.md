@@ -1541,3 +1541,39 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - E thấp hơn A 0,021, F thấp hơn A 0,044; ngưỡng ghi trước là 0,005. **Giả thuyết "phần học của B5–B7 quá hẹp" được ủng hộ.** Script chọn F theo đúng quy tắc.
 - **Giới hạn:** một hạt giống, 31 bài. Chỉ cặp A–E tách riêng tác dụng của nơi đặt phần học; phần F hơn E là do tốc độ học. Chưa thử A với tốc độ 3e-5 nên chưa biết phần chú ý một mình học nhanh hơn thì tới đâu. Loss thấp hơn chưa có nghĩa là bài viết tốt hơn: bậc 3 mới trả lời.
 - Swap không tăng (937 → 929 MB). Bộ nhớ thêm 1,27 GB so với A, khớp ước tính trước (khoảng 1 GB).
+
+**QĐ-72 · kết quả B8 (30B lần 4), học xong 23:57 ngày 24/12, đo xong 01:18 ngày 25/12.** Loss kiểm định bản cuối 0,597 (học thử 0,670). Đo lại trên máy chứa từ tệp bài gốc: trùng mọi con số.
+
+| 194 đề chỉ có trích yếu | B8 (30B) | B4 (14B) | Cổng |
+| --- | --- | --- | --- |
+| Có thông tin tự thêm | 29,9% | 21,1% | **trượt** |
+| Tên cơ quan tự thêm | 27,8% | 15,5% | **trượt** |
+| Tên người tự thêm | 0,5% | 1,5% | đạt |
+| Bịa số điện thoại | 0,5% (1 bài) | 0 | **trượt** |
+| Cụt / lặp | 16,5% / 0,5% | 21,6% / 8,2% | đạt / đạt |
+| T1 / thể thức | 99,1 / 95,5 | 98,5 / 93,1 | đạt / đạt |
+| Giây mỗi bài | 16,1 | 40,1 | đạt |
+| 36 đề có ý: bỏ sót hạn, số liệu | 22,8% (13/57) | chưa đo | **trượt** (≤ 10%) |
+| 36 đề có ý: bài tự thêm | 22,2% | chưa đo | **trượt** (≤ 15%) |
+
+- **Kết luận theo cổng: B8 KHÔNG ĐẠT.** v1.1 vẫn là mô hình soạn thảo của sản phẩm. Đã trượt số đo máy nên không chấm mù 30 cặp: kết quả chấm không đổi được kết luận.
+- **Lỗi nặng mà KHÔNG cổng nào thấy, tìm ra khi đọc bài: B8 bịa số hiệu văn bản ở 71% bài** (138/194, 278 lượt, ví dụ "143/TB-UBND"), 61% ở đề có ý; 3 bài bịa mã số doanh nghiệp. B4 1,0%, B1 4,1%, B7 5,7% (`scripts/so_ngoai_de.py`, số liệu ở `ket_qua/qd74/`). Bộ chấm T1 và luật 13 xếp số hiệu lạ vào nhóm "không kiểm được" nên bỏ qua. Nếu B8 lọt cổng thì đây là lỗi ra tới người dùng.
+- **Nguyên nhân: lỗi của Claude khi dựng m21.** Mọi tập trước đều che số hiệu ngoài đầu vào; m21 dựng lại từ kho gốc và làm sót bước đó: 75% bài mẫu m21 có số hiệu mà lời yêu cầu không có (m17: 11%). Mô hình học đúng thứ được dạy.
+- **Tên cơ quan: không phải do m21.** So theo tên trong sổ (bỏ chỗ bộ bắt ăn lố chữ sau, như "Bộ Công an và Ủy"): B8 20,1%, B7 19,1%, v1.1 20,1%, B4 12,9%. 30B giữ mức này từ trước khi có m21. Phần B8 tăng so với B7 phần lớn là bắt oan (15 so với 6 bài). Chỉ khoảng 30% tên máy đoán (14/46) trùng văn bản thật.
+- **Đính chính:** lúc 02:50 ngày 25/12 Claude báo đầu mối rằng lỗi tên cơ quan "nhiều khả năng" do m21, dẫn số "nơi gửi để trống 82% so với 38%". Số đó sai vì cửa sổ đếm lẫn cả đoạn văn sau dòng Kính gửi. Đếm đúng nơi gửi: để trống 8% (m17) và 6% (m21); ghi tên cơ quan mà thông tin được giao không nêu 44% và 60%, bài B4 46%, bài B8 85%.
+- **Lỗi của lệnh chạy:** báo "mô hình 14B không còn trên máy" là sai. Phép kiểm đòi cả tệp phụ (.gitattributes) không bao giờ được tải. Vì vậy thiếu số B4 trên 36 đề có ý. Đã sửa ở cả ba lệnh.
+- **75 câu hỏi chung, hai mô hình gốc:** 30B đúng 71, 14B đúng 67; toán 25/25 cả hai; 30B nhanh gấp đôi (1,7 và 3,3 giây). AI đọc lại phần kiến thức và chữ nghĩa thấy máy chấm sai 4 chỗ, bù nhau nên tổng không đổi: chấm oan KT-06 của 30B ("Phan-xi-păng"), KT-23 của 14B ("Can-berra"); chấm nới KT-22 của 30B (kết luận Hồ Tây), KT-11 của 14B (đàn bầu "6 dây"). Sau khi sửa: chỉ 14B đúng 3 câu, chỉ 30B đúng 7 câu, p = 0,34. **30B nhỉnh hơn, chưa đủ để nói chắc.**
+- **So với phỏng đoán ghi trước:** E hoặc F hơn A (75%): đúng. Đạt đủ số đo máy (40%): không. Trên 75 câu 30B đúng nhiều hơn (65%): đúng; chênh đủ rõ (15%): không.
+- **Tệp công khai** `ket_qua/qd62/p20_B8_*` đã che số điện thoại, mã số, thư điện tử (6 chỗ) vì số bịa có thể trùng của người thật; số đo tính trên bản chưa che.
+
+## QĐ-74 · Dữ liệu m23, cổng mới "số ngoài đầu vào", bản 30B lần 5 (B10) chạy trước 14B lần 3
+- **Ngày:** 25/12/2026. Trong phạm vi hai mục tiêu QĐ-73.
+- **Cổng thêm, ghi TRƯỚC khi huấn luyện** (`scripts/so_ngoai_de.py cong`): số bài nêu số hiệu văn bản, mã số, điện thoại, thư điện tử mà đầu vào không có không được hơn B4 quá 0,5 điểm phần trăm, trên cả 194 đề và 36 đề có ý. Mọi cổng QĐ-72 giữ nguyên, kể cả bộ bắt tên cơ quan đang đóng băng (biết là có bắt oan).
+- **m23** (`scripts/m23_du_lieu.py`, tất định; dựng lại ở bản sao sạch ra cùng mã `ed5a912176b09c9e`): văn bản nguồn như m21, ba chỗ vá:
+  - số hiệu, ngày đi kèm, mã số, điện thoại ngoài đầu vào thì để trống: còn 0/1.443 bài (m21: 1.186/1.572);
+  - nơi gửi mà thông tin được giao không nêu thì để trống, kể cả tên bộ có trong danh sách bộ máy đính kèm; tên đó trong thân bài cũng để trống. Bài chỉ có trích yếu: nơi gửi để trống 91% (m21: 6%);
+  - gỡ vết dấu của bản quét chen vào nơi gửi (gỡ không chắc thì bỏ văn bản); 45 lượt bỏ dòng "Gửi" khỏi ý chỉ đạo để dạy trường hợp người giao việc quên nêu.
+  - 613 văn bản, 1.443 bài (835 có ý, 608 chỉ trích yếu), khoảng 1,2 triệu token đích. Răng mới chạy trên từng bài, sai một bài là dừng.
+- **Thứ tự đổi:** B10 (30B, khoảng 5 giờ) chạy trước để thử dữ liệu; đạt rồi mới cho 14B học (B9, 17 giờ). B9 đổi sang m23, nếu học m21 thì 14B cũng sẽ học thói bịa số hiệu. Học từ mô hình gốc, cấu hình F như B8, nên B8 với B10 chỉ khác dữ liệu.
+- **Rủi ro:** mô hình có thể để trống quá nhiều. Báo kèm số chỗ trống mỗi bài (B4 12,7; B8 7,1) và chấm mù nếu qua số đo máy.
+- **Phỏng đoán ghi trước (Claude; bốn lần trước đều đoán quá cao):** B10 qua cổng số ngoài đầu vào: 65%. Qua cổng tên cơ quan: 35%. Bỏ sót hạn, số liệu ≤ 10%: 15%, vì m23 chưa sửa gì cho lỗi này. Đạt đủ mọi số đo máy: 10%.

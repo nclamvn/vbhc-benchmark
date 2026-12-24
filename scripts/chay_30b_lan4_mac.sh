@@ -149,7 +149,7 @@ sinh "$MH" "$AD" m3/test_de.jsonl "$KQ/p20_${TEN}_m3.jsonl" --tra-cuu || dung "s
 sinh "$MH" "$AD" m12/de.jsonl "$KQ/p20_${TEN}_m12.jsonl" --tra-cuu || dung "sinh m12"
 # 14B làm cùng 36 đề có ý chỉ đạo, chỉ khi mô hình 14B còn sẵn trên máy (không tải lại 8 GB)
 B4="$R/qd62/tot_nhat_B4_14b_m17"
-if [ -f "$B4/adapters.safetensors" ] && HF_HUB_OFFLINE=1 python3 -c "from huggingface_hub import snapshot_download as s; s('mlx-community/Qwen3-14B-4bit')" >/dev/null 2>&1; then
+if [ -f "$B4/adapters.safetensors" ] && HF_HUB_OFFLINE=1 python3 -c "from mlx_lm.utils import hf_repo_to_path as h; h('mlx-community/Qwen3-14B-4bit')" >/dev/null 2>&1; then
   HF_HUB_OFFLINE=1 sinh mlx-community/Qwen3-14B-4bit "$B4" m21/de_y.jsonl "$KQ/y_B4_14b_m17.jsonl" || echo "(14B không làm được đề có ý chỉ đạo, bỏ qua)"
 else echo "(mô hình 14B không còn trên máy: chưa so được 36 đề có ý chỉ đạo với 14B)"; fi
 # QĐ-73: năng lực sẵn có của hai mô hình GỐC (không phần huấn luyện) trên 75 câu hỏi chung

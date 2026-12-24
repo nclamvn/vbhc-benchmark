@@ -1,14 +1,15 @@
 #!/bin/bash
-# QĐ-73 · Bản 14B lần 3 (B9): mục tiêu 1, đưa 14B tới mức tốt nhất. Học tiếp từ B4 trên cùng dữ liệu m21 với bản 30B lần 4.
+# QĐ-73, QĐ-74 · Bản 14B lần 3 (B9): mục tiêu 1, đưa 14B tới mức tốt nhất. Học tiếp từ B4 trên cùng dữ liệu m23 với bản 30B lần 5.
+# CHẠY SAU khi 30B lần 5 có kết quả: 30B thử dữ liệu mới trong 5 giờ, 14B cần 17 giờ.
 #   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_14b_lan3_mac.sh | bash            chạy tới khi xong (khoảng 17 giờ)
 #   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_14b_lan3_mac.sh | bash -s 8       chạy khoảng 8 giờ rồi nghỉ ở ranh giới phần; hôm sau dán lại lệnh để làm tiếp
 # Tự làm hết: học thử hai tốc độ học → 10 phần → 194 đề soạn thảo, 36 đề có ý chỉ đạo → so với B4 và bản 30B lần 4 nếu có.
 # Bị ngắt thì dán lại đúng lệnh. ĐÓNG trợ lý, cắm đúng sạc, mở nắp, để máy yên. Đỉnh bộ nhớ khoảng 13 GB.
 set -u
-GIO="${1:-99}"; GOC="${GOC:-$HOME/Documents/vbhc-benchmark}"; R="${R:-$HOME/Documents/vbhc-ketqua}"; KQ="${KQ:-$R/m21_14b}"
-MH="${MH:-mlx-community/Qwen3-14B-4bit}"; TU="${TU:-$R/qd62/tot_nhat_B4_14b_m17}"; SO_PHAN=${SO_PHAN:-10}; TEN=B9_14b_m21; LOP=${LOP:-16}; NGHI=${NGHI:-60}
+GIO="${1:-99}"; GOC="${GOC:-$HOME/Documents/vbhc-benchmark}"; R="${R:-$HOME/Documents/vbhc-ketqua}"; KQ="${KQ:-$R/m23_14b}"
+MH="${MH:-mlx-community/Qwen3-14B-4bit}"; TU="${TU:-$R/qd62/tot_nhat_B4_14b_m17}"; SO_PHAN=${SO_PHAN:-10}; TEN=B9_14b_m23; LOP=${LOP:-16}; NGHI=${NGHI:-60}
 if pgrep -f 'tro_ly/may_chu.py' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: trợ lý đang mở và giữ 17 GB bộ nhớ. Đóng cửa sổ Terminal của trợ lý rồi dán lại lệnh."; exit 1; fi
-if pgrep -f 'ban_tai/Qwen3-30B-A3B|_30b/nen|python3 - -c .*m21_14b' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: đã có một lượt huấn luyện đang chạy trên máy này. Đợi Terminal kia xong rồi dán lại lệnh."; exit 1; fi
+if pgrep -f 'ban_tai/Qwen3-30B-A3B|_30b/nen|python3 - -c .*m23_14b' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: đã có một lượt huấn luyện đang chạy trên máy này. Đợi Terminal kia xong rồi dán lại lệnh."; exit 1; fi
 mkdir -p "$KQ"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
 echo "=== 14B LẦN 3 bắt đầu $(date '+%F %T')"
 het_gio () { if [ "$SECONDS" -ge "$((GIO * 3600))" ]; then echo "=== NGHỈ Ở RANH GIỚI PHẦN $(date '+%F %T'): đã chạy đủ $GIO giờ. Không mất gì. Dán lại lệnh để làm tiếp."; exit 0; fi; }
@@ -41,17 +42,20 @@ nguon () {
 swap () { sysctl -n vm.swapusage 2>/dev/null | sed -E 's/.*used = ([0-9.]+)M.*/\1/'; }
 
 # mô hình 14B: dùng bản đã có; chưa có thì tải 8,3 GB
-if [ -z "${THU:-}" ] && ! HF_HUB_OFFLINE=1 python3 -c "from huggingface_hub import snapshot_download as s; s('$MH')" </dev/null >/dev/null 2>&1; then
+if [ -z "${THU:-}" ] && ! HF_HUB_OFFLINE=1 python3 -c "from mlx_lm.utils import hf_repo_to_path as h; h('$MH')" </dev/null >/dev/null 2>&1; then
   T=$(df -g "$HOME" | awk 'NR==2{print $4}'); [ "$T" -ge 13 ] || dung "mô hình 14B không còn trên máy và ổ chỉ còn $T GB, cần 13 GB để tải lại"
-  echo "--- mô hình 14B không còn trên máy, đang tải lại 8,3 GB ($(date '+%T'))"; python3 -c "from huggingface_hub import snapshot_download as s; s('$MH')" </dev/null || dung "tải mô hình 14B"
+  echo "--- mô hình 14B không còn trên máy, đang tải lại 8,3 GB ($(date '+%T'))"; python3 -c "from mlx_lm.utils import _download as t; t('$MH')" </dev/null || dung "tải mô hình 14B"
 fi
 [ -n "${THU:-}" ] || export HF_HUB_OFFLINE=1
 
 if [ -z "${THU:-}" ] && [ ! -f "$KQ/du_lieu_xong" ]; then
-  echo "--- dựng dữ liệu m21 ($(date '+%T'), khoảng 5 phút)"
-  python3 scripts/m21_du_lieu.py </dev/null > "$KQ/m21.txt" 2>&1 || { tail -5 "$KQ/m21.txt"; dung "dựng m21"; }
-  [ "$(shasum -a 256 m21/train.jsonl | cut -c1-16)" = "45317d406e722923" ] || dung "dữ liệu m21 khác bản đã kiểm"
+  if [ "$(shasum -a 256 m21/de_y.jsonl 2>/dev/null | cut -c1-16)" != "29fa0de9de697b95" ]; then
+    echo "--- dựng 36 đề có ý chỉ đạo ($(date '+%T'), khoảng 5 phút)"; python3 scripts/m21_du_lieu.py </dev/null > "$KQ/m21.txt" 2>&1 || { tail -5 "$KQ/m21.txt"; dung "dựng m21"; }
+  fi
   [ "$(shasum -a 256 m21/de_y.jsonl | cut -c1-16)" = "29fa0de9de697b95" ] || dung "đề có ý chỉ đạo khác bản đã kiểm"
+  echo "--- dựng dữ liệu m23 ($(date '+%T'), khoảng 5 phút)"
+  python3 scripts/m23_du_lieu.py </dev/null > "$KQ/m23.txt" 2>&1 || { tail -5 "$KQ/m23.txt"; dung "dựng m23"; }
+  [ "$(shasum -a 256 m23/train.jsonl | cut -c1-16)" = "ed5a912176b09c9e" ] || dung "dữ liệu m23 khác bản đã kiểm"
   touch "$KQ/du_lieu_xong"
 fi
 
@@ -61,11 +65,11 @@ cau_hinh () {  # $1 cấu hình T1|T3, $2 phần (0 = học thử 60 bài), $3 t
 import math, os, sys
 ch, p, ra, k = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4]); tr, day = (3e-5, 3e-6) if ch == 'T3' else (1e-5, 1e-6)
 if p == 0:
-    x = open('m21/phan_1/train.jsonl', encoding='utf-8').read().splitlines(True)[:60]; os.makedirs('m21/phan_0', exist_ok=True); open('m21/phan_0/train.jsonl', 'w', encoding='utf-8').writelines(x)
-    for f in ('valid', 'test'): open(f'm21/phan_0/{f}.jsonl', 'w', encoding='utf-8').write(open('m21/phan_1/valid.jsonl', encoding='utf-8').read())
+    x = open('m23/phan_1/train.jsonl', encoding='utf-8').read().splitlines(True)[:60]; os.makedirs('m23/phan_0', exist_ok=True); open('m23/phan_0/train.jsonl', 'w', encoding='utf-8').writelines(x)
+    for f in ('valid', 'test'): open(f'm23/phan_0/{f}.jsonl', 'w', encoding='utf-8').write(open('m23/phan_1/valid.jsonl', encoding='utf-8').read())
     a, b, N, w = tr, tr * .9, len(x), 10
 else:
-    n = [sum(1 for _ in open(f'm21/phan_{i}/train.jsonl', encoding='utf-8')) for i in range(1, k + 1)]; lr = lambda t: day + 0.5 * (tr - day) * (1 + math.cos(math.pi * t / sum(n))); A = sum(n[:p - 1]); N = n[p - 1]; a, b, w = lr(A), lr(A + N), 20 if p == 1 else 10
+    n = [sum(1 for _ in open(f'm23/phan_{i}/train.jsonl', encoding='utf-8')) for i in range(1, k + 1)]; lr = lambda t: day + 0.5 * (tr - day) * (1 + math.cos(math.pi * t / sum(n))); A = sum(n[:p - 1]); N = n[p - 1]; a, b, w = lr(A), lr(A + N), 20 if p == 1 else 10
 open(ra, 'w').write(f'lora_parameters:\n  rank: 16\n  dropout: 0.05\n  scale: 20.0\nlr_schedule:\n  name: cosine_decay\n  warmup: {w}\n  warmup_init: {a / 10:.3e}\n  arguments: [{a:.4e}, {N}, {b:.4e}]\n')
 print(N)
 PY
@@ -86,7 +90,7 @@ hoc () {  # $1 cấu hình, $2 phần, $3 thư mục ra, $4 bản học tiếp t
   for lan in 1 2 3; do
     echo "--- $CH phần $p/$SO_PHAN: $N vòng, lần $lan ($(date '+%T')), swap $(swap) MB"; LOG="$AD.lan_$lan.log"
     if [ "$lan" -gt 1 ]; then export MLX_MAX_OPS_PER_BUFFER=2 MLX_MAX_MB_PER_BUFFER=256; sleep "$NGHI"; fi
-    mlx -c "$AD.yaml" --model "$MH" --train --data "m21/phan_$p" --iters "$N" --batch-size 1 --num-layers "$LOP" --max-seq-length 3072 --grad-checkpoint --mask-prompt \
+    mlx -c "$AD.yaml" --model "$MH" --train --data "m23/phan_$p" --iters "$N" --batch-size 1 --num-layers "$LOP" --max-seq-length 3072 --grad-checkpoint --mask-prompt \
       --steps-per-report 20 --steps-per-eval 100000 --val-batches 1 --save-every 100000 --seed "$((40 + p))" --adapter-path "$AD" ${TRUOC:+--resume-adapter-file "$TRUOC"} > "$LOG" 2>&1
     MA=$?; unset MLX_MAX_OPS_PER_BUFFER MLX_MAX_MB_PER_BUFFER
     TT=$(python3 - "$LOG" "$AD/adapters.safetensors" "$MA" <<'PY'
@@ -104,7 +108,7 @@ PY
 }
 do_loss () {  # $1 thư mục phần huấn luyện → tệp loss
   [ -s "$1.loss" ] && return 0
-  mlx --model "$MH" --adapter-path "$1" --data m21/phan_1 --test --test-batches -1 --batch-size 1 --max-seq-length 3072 --mask-prompt </dev/null > "$1.loss.log" 2>&1 || return 1
+  mlx --model "$MH" --adapter-path "$1" --data m23/phan_1 --test --test-batches -1 --batch-size 1 --max-seq-length 3072 --mask-prompt </dev/null > "$1.loss.log" 2>&1 || return 1
   python3 -c "import re,sys; s=re.sub(r'\x1b\[[0-9;]*m','',open(sys.argv[1],errors='ignore').read()); print(re.findall(r'[Tt]est loss\s+([\d.]+)',s)[-1])" "$1.loss.log" > "$1.loss" || { rm -f "$1.loss"; return 1; }
 }
 
@@ -141,12 +145,12 @@ sinh () {  # $1 mô hình, $2 phần huấn luyện, $3 đề, $4 tệp ra, $5�
 het_gio; sinh "$MH" "$AD" m21/de_y.jsonl "$KQ/y_$TEN.jsonl" || dung "sinh đề có ý chỉ đạo"
 het_gio; sinh "$MH" "$AD" m3/test_de.jsonl "$KQ/p20_${TEN}_m3.jsonl" --tra-cuu || dung "sinh m3"
 het_gio; sinh "$MH" "$AD" m12/de.jsonl "$KQ/p20_${TEN}_m12.jsonl" --tra-cuu || dung "sinh m12"
-Y4="$R/m21_30b/y_B4_14b_m17.jsonl"; if [ ! -s "$Y4" ]; then Y4="$KQ/y_B4_14b_m17.jsonl"; sinh "$MH" "$TU" m21/de_y.jsonl "$Y4" || dung "B4 làm đề có ý chỉ đạo"; fi
-Q=ket_qua/qd62; python3 scripts/qd72_do.py do $TEN "$KQ/p20_${TEN}_m3.jsonl" "$KQ/p20_${TEN}_m12.jsonl" "$KQ/y_$TEN.jsonl" </dev/null
-python3 scripts/qd72_do.py do B4_14b_m17 $Q/p20_B4_14b_m17_m3.jsonl $Q/p20_B4_14b_m17_m12.jsonl "$Y4" </dev/null
-echo "=== 14B LẦN 3 SO VỚI B4"; python3 scripts/qd72_do.py cong $TEN B4_14b_m17 </dev/null
-K8="$R/m21_30b"; if [ -s "$K8/p20_B8_30b_m21_m12.jsonl" ]; then
-  python3 scripts/qd72_do.py do B8_30b_m21 "$K8/p20_B8_30b_m21_m3.jsonl" "$K8/p20_B8_30b_m21_m12.jsonl" "$K8/y_B8_30b_m21.jsonl" </dev/null; echo "=== 30B LẦN 4 SO VỚI 14B LẦN 3 (cùng dữ liệu m21)"; python3 scripts/qd72_do.py cong B8_30b_m21 $TEN </dev/null; fi
-[ -s "$KQ/hc_14b_goc.jsonl" ] || [ -s "$K8/hc_14b_goc.jsonl" ] || giu_may python3 scripts/hoi_chung.py sinh --model "$MH" --ra "$KQ/hc_14b_goc.jsonl" </dev/null
-H4="$KQ/hc_14b_goc.jsonl"; [ -s "$H4" ] || H4="$K8/hc_14b_goc.jsonl"; if [ -s "$K8/hc_30b_goc.jsonl" ]; then python3 scripts/hoi_chung.py cham "$H4" "$K8/hc_30b_goc.jsonl" </dev/null; else python3 scripts/hoi_chung.py cham "$H4" </dev/null; fi
+Y4="$R/m21_30b/y_B4_14b_m17.jsonl"; if [ ! -s "$Y4" ] || [ "$(wc -l < "$Y4")" -lt 36 ]; then Y4="$KQ/y_B4_14b_m17.jsonl"; sinh "$MH" "$TU" m21/de_y.jsonl "$Y4" || dung "B4 làm đề có ý chỉ đạo"; fi
+Q=ket_qua/qd62; K10="$R/m23_30b"; T10=B10_30b_m23
+for x in qd72_do so_ngoai_de; do
+  python3 scripts/$x.py do $TEN "$KQ/p20_${TEN}_m3.jsonl" "$KQ/p20_${TEN}_m12.jsonl" "$KQ/y_$TEN.jsonl" </dev/null
+  python3 scripts/$x.py do B4_14b_m17 $Q/p20_B4_14b_m17_m3.jsonl $Q/p20_B4_14b_m17_m12.jsonl "$Y4" </dev/null
+  echo "=== 14B LẦN 3 SO VỚI B4 ($x)"; python3 scripts/$x.py cong $TEN B4_14b_m17 </dev/null
+  if [ -s "$K10/p20_${T10}_m12.jsonl" ]; then python3 scripts/$x.py do $T10 "$K10/p20_${T10}_m3.jsonl" "$K10/p20_${T10}_m12.jsonl" "$K10/y_$T10.jsonl" </dev/null; echo "=== 30B LẦN 5 SO VỚI 14B LẦN 3, cùng dữ liệu m23 ($x)"; python3 scripts/$x.py cong $T10 $TEN </dev/null; fi
+done
 echo "=== 14B LẦN 3 XONG $(date '+%F %T'). Báo Claude: \"14b lần 3 xong\"."

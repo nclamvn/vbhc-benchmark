@@ -1,0 +1,32 @@
+{
+ "nhan": "B6_30b_m19",
+ "chi_trich_yeu": {
+  "so_bai": 194,
+  "bai_co_so_ngoai_de": 0.067,
+  "bai": {
+   "bat_ky": 13,
+   "so_hieu": 12,
+   "thu_dien_tu": 1,
+   "ma_so": 1
+  },
+  "luot": {
+   "so_hieu": 33,
+   "thu_dien_tu": 1,
+   "ma_so": 3
+  },
+  "vi_du": [
+   "M12-0015: 203/2021/BTTT-TT",
+   "M12-0041: 2096/BC-UBTVQH",
+   "M12-0065: 205-TB/BKHCN",
+   "M12-0069: (thu_dien_tu)",
+   "M12-0079: 20/CĐ-TTg",
+   "M12-0080: 146/QĐ-TTg",
+   "M12-0096: 55/2014/QH13",
+   "M12-0097: 01/2024/NĐ-CP",
+   "M12-0104: 167/2013/NĐ-CP",
+   "M12-0105: 369/2024/NQ-UBTVQH15",
+   "M12-0128: 2019/TT-BTC",
+   "M12-0134: 26-NQ/TW"
+  ]
+ }
+}
