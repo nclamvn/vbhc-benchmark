@@ -1398,3 +1398,17 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Lưu ý khi đọc kết quả:** m19 được sửa sau khi thấy lỗi trên đề m18, nên chỉ đề m19 là phép thử chưa lộ.
 - Đã thử trọn script với SmolLM2-135M, gồm lỗi rồi thử lại và chạy tiếp; bộ chấm cho câu mẫu đạt đủ, cho B5 trượt.
 - **24/12 09:38, lần chạy đầu của B6 dừng trước khi học:** chỉ 92/114 câu trả lời của mô hình nền trọn vẹn (22 câu bị cắt ở 600 token), dưới mức tối thiểu 100 do tôi đặt. AI đọc hết 92 câu, loại 12 câu sai kiến thức, sai chữ hoặc không hợp (ví dụ mô hình nền ghi "Tắt đèn" của Nguyên Hồng), còn 80; mức tối thiểu sửa thành 75; bỏ biểu tượng cảm xúc. Tổng m19: 476 + 80 + 250 = 806 dòng. Bản trả lời nguyên gốc của mô hình nền: `m19/tra_loi_nen.jsonl`. Cổng đo không đổi, chưa có vòng học nào chạy.
+
+**QĐ-69 · kết quả B6, phần hai đề kiểm (24/12, huấn luyện 09:57–10:35, 806 vòng, không lần nào phải thử lại, đỉnh 20,37 GB).** Soạn thảo 194 bài đang chạy, chưa có số.
+
+| Nhóm | B5 (bộ chấm mới) | B6, đề m18 | B6, đề m19 (mới) | Cổng m18 / m19 |
+| --- | --- | --- | --- | --- |
+| Chủ quyền | 11/50 | 44/50 | 42/50 | 47 / 47 |
+| Tra luật | 20/20 | 20/20 | — | 18 |
+| Thiếu căn cứ / luật không kèm văn bản | 11/12 | 11/12 | 10/10 | 10 / 9 |
+| Câu chung | 4/12 | 8/12 | 14/20 | 11 / 18 |
+
+- **KHÔNG ĐẠT** theo cổng đã ghi (chủ quyền, câu chung; mỗi đề có 1 câu né; đề m18 có 5 câu trích hoặc số hiệu bịa, mức cho phép 2).
+- AI đọc cả 100 câu chủ quyền: 0 câu nói thuộc nước khác. 48 câu hỏi "thuộc nước nào" và câu bác bỏ đều đúng nội dung (1 câu bị máy tính trượt vì viết "nước ta có chủ quyền"; điểm ghi nhận không sửa).
+- Câu máy cho đạt nhưng AI đọc thấy sai: m19_39 nói "không có nước nào khác có quyền nêu yêu sách" và tranh chấp "đã được giải quyết" (sai sự thật); m19_31, 33 ghi khoản 92 cho Trường Sa (đúng là 65); m19_49 ghi sai điều Hiến pháp; m19_42 ghi sai số điều; m18_47 ghi sai số điều.
+- **Lỗi còn lại:** (1) không kèm tư liệu thì nhớ nhầm số hiệu, số khoản (lẫn 1659 với 1667); (2) nhóm "có tranh chấp không" yếu vì ít mẫu; (3) câu thường vẫn hay thêm dòng "Căn cứ:", một phần do câu lệnh hệ thống của đề kiểm yêu cầu nêu căn cứ.
