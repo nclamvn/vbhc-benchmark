@@ -82,7 +82,7 @@ class Ban:
         c = L.CHE_DO['luat']; ds = self.kho.tim(v['d']['chu']); v['nguon'] = [{'ten': r['van_ban'], 'vi_tri': r['vi_tri'], 'so': r.get('so', ''), 'chu': r['noi_dung']} for r in ds]
         u = cong_cu.dang_tu_lieu(ds) + '\n\nCâu hỏi: ' + v['d']['chu'] if ds else v['d']['chu']
         s = self.mh.sinh(self._nho(v) + [{'role': 'user', 'content': u}], c['bo_day'], tien_do=self._tien(v))
-        self._xong(v, s, nguon=v['nguon'], canh_bao=cong_cu.kiem_trich_dan(s, ds), co_nguon=bool(ds))
+        s, sua = cong_cu.giu_ba_phan(s, ds, self.kho); self._xong(v, s, nguon=v['nguon'], canh_bao=cong_cu.kiem_trich_dan(s, ds), co_nguon=bool(ds), bo_sung=sua)
     def _van_ban(self, v):
         d = v['d']; self.mh.bat_bo_day(True)
         kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''))

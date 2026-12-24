@@ -103,6 +103,7 @@ function veTin(m) {
   else if (m.tt === 'xong') { h = chuHoa(m.kq.chu); const p = m.kq.phep_tinh || [], s = p.filter(x => !x.dung);
     if (s.length) h += `<div class="dau ho">${LUUY}<span>Máy tính thấy sai: ${E(s.map(x => x.bieu_thuc + ' = ' + x.ghi).join('; '))}</span></div>`; else if (p.length || (m.kq.buoc || []).some(b => b.cong_cu === 'tinh' && b.ra.ket_qua)) h += `<div class="dau">${XONG}Máy tính đã kiểm phép tính</div>`;
     if (m.kieu === 'luat') { const c = m.kq.canh_bao || []; h += m.kq.co_nguon ? c.length ? `<div class="dau ho">${LUUY}<span>${c.length} chỗ trích hoặc số hiệu không khớp kho luật: ${E(c.map(x => x.chu).join('; '))}</span></div>` : `<div class="dau">${XONG}Trích dẫn khớp nguyên văn trong kho luật</div>` : `<div class="dau ho">${LUUY}<span>Kho luật chưa có văn bản về việc này. Câu trả lời chưa có căn cứ, cần tra văn bản gốc.</span></div>`;
+      if ((m.kq.bo_sung || []).length) h += `<div class="dau ho">${LUUY}<span>Phần mềm đã sửa theo kho luật: ${E([...new Set(m.kq.bo_sung)].join('; '))}</span></div>`;
       if (m.kq.co_nguon) h += `<div class="hang"><button type="button" class="nut" data-mo="${m.so}">Xem ${m.kq.nguon.length} nguồn</button></div>`; } }
   if (m.tt === 'tu_choi' || m.tt === 'loi') h = `<p class="sai">${E(m.loi_may)}</p>`;
   return `<div class="may">${h}</div>`;

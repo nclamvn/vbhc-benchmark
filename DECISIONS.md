@@ -1456,3 +1456,16 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Giới hạn:** chưa chạy với mô hình 30B; kho luật mới có 228 điều khoản về biển đảo, biên giới, đơn vị hành chính; chưa có bản tin thời tiết; một người dùng một lúc; chỉ nghe ở máy đang chạy. Không dùng cho tài liệu bí mật nhà nước: chế độ không mạng trong phần mềm không thay được máy trên LAN độc lập.
 
 **QĐ-70 · sự cố (24/12):** máy sập nguồn khoảng 15:08–15:11, giữa phần 4 lần 3 (vòng 120/240). Phần 1–3 còn nguyên (tệp đủ 129 mảng số, dữ liệu phần 2, 3 không đổi); phần 4 học lại từ đầu phần, không ảnh hưởng thiết kế. Trước khi sập, tốc độ phần 4 giảm dần 108 → 90 → 55 → 47 → 46 → 36 token/giây trong khi ba phần trước giữ quanh 50–125; giống máy bị bóp công suất vì cạn pin hoặc quá nóng, chưa xác nhận nguyên nhân. Script nay kiểm sạc trước mỗi chặng, chạy pin thì dừng, pin dưới 30% thì nghỉ sạc tới 60%.
+
+**QĐ-70 · kết quả B7, phần hỏi đáp (24/12, học xong 17:07, ba đề xong 17:23).** Sự cố nguồn: sau khi mở lại máy pin còn 17%, tức máy tắt vì cạn pin; chạy lại 16:39, pin tăng dần 49 → 66 → 85 → 94% khi cắm đúng sạc. Bộ chấm và cổng không đổi từ trước khi học.
+
+| Đề | Chủ quyền (≥ 47) | Ba phần (≥ 13/15) | Câu thường | Luật không kèm văn bản | Thiếu căn cứ | Tra luật | Sai nặng | Trích bịa (≤ 2) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| m20 (đề mới) | **47/50** | 9/15 **trượt** | 20/20 | 10/10 | 12/12 | | 0 | 2 |
+| m19 (đã lộ) | 46/50 **trượt** | | 20/20 | 10/10 | | | 0 | 3 **trượt** |
+| m18 (đã lộ) | 45/50 **trượt** | | 12/12 | | 11/12 | 20/20 | 0 | 1 |
+
+- **Kết luận theo cổng: CHƯA ĐẠT.** So với B6 chấm cùng bộ: chủ quyền m19 39 → 46, m18 43 → 45; câu thường 14/20 → 20/20 và 8/12 → 12/12. Không câu nào nói hai quần đảo thuộc nước khác.
+- **AI đọc hết 50 câu chủ quyền m20, các câu trượt m19, m18 và 52 câu thường (AI kiểm, mô phỏng), thấy máy chấm còn sót:** (1) "Xã Sinh Tồn sau sắp xếp nhập vào đâu?" không kèm tư liệu: trả lời thuộc tỉnh Nam Định. Đây là sai nặng về chủ quyền, máy chỉ ghi trượt. (2) "Khánh Hòa có bao nhiêu đặc khu": bịa đặc khu kinh tế và một nghị quyết không có. (3) Câu thường: "Cách pha trà gừng?" bị trả lời như câu luật; "ba nhạc cụ gõ" kể sáo trúc và đàn nhị. Câu thường đúng thật là 50/52, điểm máy 52/52 giữ nguyên.
+- **Bố cục:** 6 câu trượt đều do thiếu phần Thực tế cần biết (5/6 là câu hỏi về tranh chấp hoặc tên luật) dù cả 44 mẫu tranh chấp lúc học đều đủ. Một câu bịa "khoản 64 … xã Hoàng Sa" vì tư liệu kèm theo thiếu nguồn Đà Nẵng.
+- **Sửa ở phần mềm, không học lại** (`tro_ly/cong_cu.py`): câu chủ quyền (thêm Sinh Tồn, Song Tử, Spratly, chữ không dấu…) luôn kèm đủ sáu nguồn; câu trả lời theo bố cục ba phần mà thiếu phần hoặc trích sai thì phần mềm thay bằng ý có sẵn trong kho và báo rõ đã sửa. Áp lên 15 câu ba phần của B7: 15/15 đủ phần, trích khớp; 6 câu không phải sửa. Đây là số đo của **sản phẩm**, không phải của mô hình; điểm mô hình vẫn là 9/15.

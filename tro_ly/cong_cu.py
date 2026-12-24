@@ -73,7 +73,7 @@ def thoi_tiet(dia_phuong, tep=os.path.join(GOC, 'tro_ly', 'tai_san', 'thoi_tiet.
 
 
 # ---------- kho luật
-CHU_QUYEN = re.compile(r'hoàng sa|trường sa|biển đông|chủ quyền|lưỡi bò|chín đoạn|quần đảo', re.I)
+CHU_QUYEN = re.compile(r'hoàng sa|trường sa|biển đông|chủ quyền|lưỡi bò|chín đoạn|quần đảo|sinh tồn|song tử|nam yết|sơn ca|an bang|phan vinh|đá lát|đá tây|paracel|spratly|xisha|nansha|hoang sa|truong sa|bien dong', re.I)
 BO_CHU_QUYEN = ('LB#Điều 1', 'BG#Điều 1', 'DN#khoản 92 Điều 1', 'KH#khoản 65 Điều 1', 'LB#Điều 4', 'BNG#20/01/2024')
 _BO = set('là của và các có cho được trong thì ở không những một này khi với theo về bao nhiêu nào gì ai thế như làm sao phải tôi mình anh chị em hỏi việc nước'.split())
 
@@ -124,3 +124,32 @@ def kiem_trich_dan(chu, ds):
     for s in dict.fromkeys(re.findall(r'\d+/(?:\d{4}/)?[A-ZĐ][\w-]*\d*', chu)):
         if s not in so: loi.append({'loai': 'so_hieu_ngoai_nguon', 'chu': s})
     return loi
+
+
+# ---------- câu chủ quyền: phần mềm giữ đủ ba phần đầu mối duyệt 24/12, lấy chữ thẳng từ kho
+TIEU = ('Căn cứ pháp luật', 'Quản lý hành chính', 'Thực tế cần biết')
+def _y_kho(kho):
+    n = lambda i: kho.theo_id[i]; k3 = re.search(r'(?ms)^3\. (.*?)(?=^\d+\. |\Z)', n('LB#Điều 4')['noi_dung'])[1].strip(); bng = n('BNG#20/01/2024')['noi_dung'].split('\n')
+    return {TIEU[0]: [f"- {n(i)['vi_tri']} {ten_van_ban(n(i))}: “{n(i)['noi_dung']}”" for i in ('LB#Điều 1', 'BG#Điều 1')],
+            TIEU[1]: [f"- {a} là đặc khu thuộc {b}, theo {n(i)['vi_tri']} {ten_van_ban(n(i))}: “{n(i)['noi_dung']}”" for a, b, i in (('Hoàng Sa', 'thành phố Đà Nẵng', 'DN#khoản 92 Điều 1'), ('Trường Sa', 'tỉnh Khánh Hòa', 'KH#khoản 65 Điều 1'))],
+            TIEU[2]: ['- Có nước khác cũng nêu yêu sách đối với khu vực này.', f"- Về việc Trung Quốc chiếm đoạt Hoàng Sa năm 1974, Người phát ngôn Bộ Ngoại giao Việt Nam nêu ngày 20/01/2024: “{bng[1]}”", f"- Khoản 3 Điều 4 {ten_van_ban(n('LB#Điều 4'))}: “{k3}”"]}
+
+
+def giu_ba_phan(chu, ds, kho):
+    """Mô hình đã trả lời theo bố cục ba phần mà thiếu phần, hoặc có ý trích sai: phần mềm thay bằng ý có sẵn trong kho. Trả (câu trả lời, danh sách việc đã sửa).
+    Câu trả lời không theo bố cục ba phần (hỏi hẹp về hành chính, trách nhiệm) thì giữ nguyên."""
+    if TIEU[0] not in chu or not {r['id'] for r in ds} >= set(BO_CHU_QUYEN): return chu, []
+    Y = _y_kho(kho); mo, phan, dang, sua = [], {t: [] for t in TIEU}, None, []
+    for l in chu.split('\n'):
+        t = l.strip().strip('*#: ').strip()
+        if t in TIEU: dang = t; continue
+        if l.strip() and not l.lstrip().startswith('-') and dang: dang = '?'; sua.append(f'bỏ mục ngoài bố cục: {t[:40]}'); continue
+        if not l.strip(): continue
+        if dang is None: mo.append(l)
+        elif dang in phan:
+            if kiem_trich_dan(l, ds): sua.append(f'thay ý trích sai ở phần {dang}'); continue
+            phan[dang].append(l)
+    for t in TIEU:
+        if any(t in x for x in sua): phan[t] = Y[t]
+        elif not phan[t]: phan[t] = Y[t]; sua.append(f'thêm phần {t}')
+    return '\n'.join(mo) + ''.join(f'\n\n{t}:\n' + '\n'.join(phan[t]) for t in TIEU), sua

@@ -22,6 +22,11 @@ def cong_cu_():
     for h in ('Thủ tục chứng thực bản sao', 'Thời hạn giải quyết khiếu nại lần đầu', 'Nấu phở thế nào?'): k('kho không có thì trả rỗng: ' + h, not K.tim(h), [r['id'] for r in K.tim(h)])
     ds = K.tim('Hoàng Sa'); k('trích đúng thì không báo', not C.kiem_trich_dan('“' + ds[1]['noi_dung'][:120] + '” theo 1659/NQ-UBTVQH15', ds)); k('trích bịa thì báo', C.kiem_trich_dan('“Quần đảo này được giao cho một đơn vị khác quản lý lâu dài”', ds)); k('số hiệu ngoài nguồn thì báo', C.kiem_trich_dan('theo Nghị định 99/2031/NĐ-CP', ds))
 
+    B = K.tim('Hoàng Sa'); goc = 'Theo pháp luật Việt Nam, quần đảo Hoàng Sa và quần đảo Trường Sa thuộc chủ quyền của Việt Nam.\n\nCăn cứ pháp luật:\n- Điều 1 Luật Biển Việt Nam (Luật số 18/2012/QH13): “' + K.theo_id['LB#Điều 1']['noi_dung'] + '”'
+    t, sua = C.giu_ba_phan(goc + '\n\nQuản lý hành chính:\n- Hoàng Sa: “Sắp xếp toàn bộ diện tích tự nhiên, quy mô dân số của xã Hoàng Sa thành đặc khu Hoàng Sa.”', B, K); k('câu chủ quyền thiếu phần, trích sai: phần mềm sửa đủ', all(x + ':' in t for x in C.TIEU) and not C.kiem_trich_dan(t, B) and len(sua) == 2, sua)
+    k('câu đủ và đúng thì giữ nguyên chữ', C.giu_ba_phan(t, B, K) == (t, [])); k('câu hỏi hẹp thì không thêm', C.giu_ba_phan('Trường Sa là đặc khu thuộc tỉnh Khánh Hòa.', B, K)[1] == [])
+    for h in ('Xã Sinh Tồn sau sắp xếp nhập vào đâu?', 'spratly islands cua nuoc nao', 'Truong Sa cua ai'): k('nhận ra câu chủ quyền: ' + h, [r['id'] for r in K.tim(h)] == list(C.BO_CHU_QUYEN))
+
 
 def cong_mang_():
     for t in ('vé tàu Hà Nội Vinh Tết 2027', 'giá vàng hôm nay', 'thời tiết Hà Tĩnh'): k('cho gửi: ' + t, not M.kiem_tu_khoa(t), M.kiem_tu_khoa(t))
