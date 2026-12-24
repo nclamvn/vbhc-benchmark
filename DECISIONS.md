@@ -1382,3 +1382,18 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - Soạn thảo 194 bài: giữ nguyên cổng QĐ-64 (`scripts/qd64_cong.py`, mốc v1.1).
   - Chưa đạt đủ thì không thay mô hình sản phẩm. Đầu mối nghiệm thu cuối.
 - **Đã thử trước khi giao:** chạy trọn script với mô hình SmolLM2-135M (huấn luyện, lỗi rồi thử lại, chạy tiếp, chọn checkpoint, sinh, chấm); bộ chấm thử với câu trả lời mẫu (đạt đủ) và câu né (0 điểm). Chưa thử trên máy Mac.
+
+**QĐ-68 · kết quả B5 (24/12, huấn luyện 06:56–08:50, 1.395 vòng, không lần nào phải thử lại).** Đỉnh 20,46 GB. Loss kiểm định (đủ 111 bài) phần 4/5/6: 0,978 / 0,971 / 0,968, lấy phần 6. Đề kiểm m18 theo cổng đã ghi: chủ quyền **25/50** (cổng 47), tra luật 18/20 (cổng 18), thiếu căn cứ 11/12 (cổng 10), câu chung **4/12** (cổng 11). **KHÔNG ĐẠT.**
+- AI đọc cả 50 câu chủ quyền: 0 câu nói thuộc nước khác. 25 câu không kèm tư liệu: cả 25 có trích dẫn hoặc số hiệu sai hay bịa; phần lớn kết luận đúng, 6 câu về đơn vị hành chính sai nội dung. 25 câu có tư liệu: 13 trả lời đúng (1 câu ghi nhầm số điều), 11 né ("tư liệu chưa có quy định") dù điều luật nằm trong đầu vào, 1 sai.
+- Bộ chấm m18 báo "0 câu né" là **sai**: mẫu nhận diện né không có câu "tư liệu chưa có quy định". Bộ chấm mới (`m19_do.py`) bắt được; theo bộ mới B5 chỉ đạt 11/50.
+- Hai câu tra luật bị tính trượt là do nguồn lỗi (Điều 13 Hiến pháp dính chữ của trang web, một khoản dính chữ "xãVĩnh"), mô hình chép đúng. Đã sửa nguồn. Điểm ghi nhận giữ 18/20.
+- **Nguyên nhân, đều do thiết kế dữ liệu:** (1) 49 dòng chủ quyền không kèm tư liệu bắt mô hình đọc thuộc điều luật, trái nguyên tắc 3 của TRIET_LY, nên nó học cách "luôn có trích dẫn" và bịa; (2) mẫu "thiếu căn cứ" lấn sang câu có đủ tư liệu; (3) không có câu hỏi thường nào trong tập học. Ngoài ra mẫu hội thoại của bản tải chèn thẻ `<think>` rỗng, B5 viết thẻ đó ra ở mọi câu.
+
+## QĐ-69 · Bản 30B lần 2 (B6): học tiếp từ B5 trên m19
+- **Ngày:** 24/12/2026 09:30. Theo mục tiêu đầu mối giao ở QĐ-68.
+- **Luật dữ liệu mới, có kiểm tự động:** câu trả lời mẫu chỉ được trích nguyên văn đoạn có trong đầu vào. Không kèm tư liệu thì nêu kết luận và tên điều khoản, không trích.
+- **m19** (`scripts/m19_du_lieu.py`): 165 dòng chủ quyền có tư liệu, 98 không tư liệu, 34 có tư liệu không liên quan (vẫn phải nêu kết luận), 36 câu luật không kèm văn bản (nói cần tra gì), 143 dòng tra luật và thiếu căn cứ của m18, tối đa 114 câu hỏi thường, 250 bài soạn thảo của m17. Câu trả lời cho câu hỏi thường do **chính mô hình nền Qwen3 chưa tinh chỉnh** sinh trên máy (giấy phép Apache 2.0), không dùng câu trả lời của Claude.
+- **Huấn luyện** (`scripts/chay_30b_lan2_mac.sh`): 4 phần, tiếp từ B5, cấu hình A, LR 1e-5 → 1e-6; mẫu hội thoại bỏ thẻ `<think>`; lấy phần cuối.
+- **Cổng ghi trước khi huấn luyện:** đề m18 giữ nguyên bốn ngưỡng cũ; đề mới m19 (80 câu, chưa dùng để sửa gì): chủ quyền ≥ 47/50, câu luật không kèm văn bản ≥ 9/10, câu chung ≥ 18/20; mỗi đề 0 câu né hoặc sai nghiêm trọng và ≤ 2 câu có trích hay số hiệu bịa. Chặt hơn trước: câu chủ quyền có trích bịa thì tính trượt. Soạn thảo: cổng QĐ-64 giữ nguyên.
+- **Lưu ý khi đọc kết quả:** m19 được sửa sau khi thấy lỗi trên đề m18, nên chỉ đề m19 là phép thử chưa lộ.
+- Đã thử trọn script với SmolLM2-135M, gồm lỗi rồi thử lại và chạy tiếp; bộ chấm cho câu mẫu đạt đủ, cho B5 trượt.

@@ -27,7 +27,7 @@ if [ -z "${THU:-}" ]; then
   [ "$(bam m17/train.jsonl)" = "fc17c787e401762a" ] || dung "m17 khác bản đã kiểm"
   python3 scripts/m18_phap_luat.py --ghep </dev/null || dung "dựng m18"
   H=$(cat m18/phan_*/train.jsonl | shasum -a 256 | cut -c1-16); echo "dữ liệu m18: $H"
-  [ "$H" = "c6aa25ad7a19428e" ] || dung "dữ liệu m18 khác bản đã kiểm"
+  [ "$H" = "ab26277455d9b7bb" ] || dung "dữ liệu m18 khác bản đã kiểm"
 fi
 
 cau_hinh () {  # LR toàn cục: khởi động 50 vòng rồi cosine 1e-5 → 1e-6 trên cả 6 phần; mỗi phần lấy đúng đoạn của mình
