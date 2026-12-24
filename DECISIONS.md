@@ -1442,3 +1442,5 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Lưu ý khi đọc kết quả:** chỉ đề m20 là phép thử chưa lộ; m18, m19 đã dùng để tìm lỗi.
 - Đã thử script với SmolLM2-135M (phần học, ba đề kiểm, kết thúc) và thử riêng bước trả lời nền, bước ghép; bộ chấm cho câu mẫu đạt đủ cả ba đề.
 - **Sửa phần soạn thảo của m20 lúc 11:50, trước khi chạy lần 3** (sau khi thấy B6 trượt ba chỉ số tự thêm tên): thay 200 bài m17 lấy ngẫu nhiên (khoảng một nửa là bài soạn) bằng đủ 377 bài soạn thảo sạch của m17 (máy đo: 0 bài có thông tin ngoài đầu vào) cộng 60 bài việc khác. Tổng khoảng 1.200 dòng, chia 5 phần. Mọi cổng giữ nguyên.
+- **Bằng chứng cho lần sửa trên (24/12 11:56), đo 41 đề m3:** bài có thông tin tự thêm B5 10, B6 15, B4 (14B) 11, v1.1 21; bài có tên người tự thêm B5 0, B6 5, B4 1, v1.1 2. B5 học đủ m17, B6 chỉ học 250 bài m17 lấy ngẫu nhiên, nên việc B6 kém đi nhiều khả năng do thiếu bài soạn thảo. Đây là mẫu nhỏ (B5 chưa sinh đủ 194 bài).
+- **Phỏng đoán ghi trước khi chạy lần 3 (Claude, không phải số đo):** hơn v1.1 về soạn thảo khoảng 90%; ngang hoặc hơn B4 về soạn thảo khoảng 60%; đạt đủ mọi cổng khoảng 25%.
