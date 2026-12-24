@@ -1413,6 +1413,25 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - Câu máy cho đạt nhưng AI đọc thấy sai: m19_39 nói "không có nước nào khác có quyền nêu yêu sách" và tranh chấp "đã được giải quyết" (sai sự thật); m19_31, 33 ghi khoản 92 cho Trường Sa (đúng là 65); m19_49 ghi sai điều Hiến pháp; m19_42 ghi sai số điều; m18_47 ghi sai số điều.
 - **Lỗi còn lại:** (1) không kèm tư liệu thì nhớ nhầm số hiệu, số khoản (lẫn 1659 với 1667); (2) nhóm "có tranh chấp không" yếu vì ít mẫu; (3) câu thường vẫn hay thêm dòng "Căn cứ:", một phần do câu lệnh hệ thống của đề kiểm yêu cầu nêu căn cứ.
 
+**QĐ-69 · kết quả B6, phần soạn thảo (24/12, 194 bài, sinh xong 11:46).** Đo bằng bộ bắt đóng băng, `do_qd64.py`, chấm mù 13 đề với v1.1 bởi một agent tách rời (AI kiểm, mô phỏng, không phải người). `qd64_cong.py B6_30b_m19`:
+
+| Chỉ số | v1.1 (8B) | B4 (14B) | B6 (30B) | Cổng | |
+| --- | --- | --- | --- | --- | --- |
+| Bài có thông tin tự thêm | 39,2% | 21,1% | 32,0% | ≤ 30,9% | **trượt** |
+| Tên cơ quan tự thêm | 26,8% | 15,5% | 22,2% | ≤ 17,8% | **trượt** |
+| Tên người tự thêm | 2,1% | 1,5% | 4,6% | ≤ 2,1% | **trượt** |
+| Tên mẫu "Nguyễn Văn A" | 0% | 0% | 0,5% | ≤ 1% | đạt |
+| Số điện thoại bịa | 0% | 0% | 0% | 0 | đạt |
+| Địa danh "[Họ và tên]" / tên bộ nuốt | 0% / 3,1% | 0% / 0% | 0% / 0% | ≤ 2% | đạt |
+| T1 | 98,4 | 98,5 | 98,3 | ≥ 97,4 | đạt |
+| Thể thức | 93,4 | 93,1 | 94,0 | ≥ 93,4 | đạt |
+| Sinh trung vị (giây/bài) | 22,8 | 40,1 | 16,7 | ≤ 60 | đạt |
+| Nội dung chấm mù (0–6) | 3,00 | — | 3,31 | ≥ v1.1 − 0,5 | đạt (thắng 4, hòa 6, thua 3) |
+
+- **Kết luận theo cổng: B6 KHÔNG ĐẠT** (ba chỉ số tự thêm tên). Không nới cổng. v1.1 vẫn là mô hình sản phẩm.
+- Bộ bắt đóng băng bắt nhầm vài địa danh thành tên người (Từ Liêm, Vũ Thư, Châu Thành); vẫn tính như đã ghi ở QĐ-64, áp dụng như nhau cho mọi mô hình.
+- Mẫu lỗi: phần lớn là "Ủy ban nhân dân tỉnh X" suy từ địa danh trong trích yếu, và tên bộ cũ. Người chấm mù: việc chính đủ hơn v1.1 (A 1,38 so với 1,00) nhưng sai vai, giao việc vượt thẩm quyền ở quyết định cấp tỉnh (B 0,85 so với 1,00).
+
 ## QĐ-70 · Bản 30B lần 3 (B7): học tiếp từ B6 trên m20
 - **Ngày:** 24/12/2026 11:06. **Đầu mối duyệt 24/12 10:52** ("Duyệt, bởi vì sản phẩm chúng ta làm cho mục đích rất cụ thể về văn bản hành chính công ở Việt Nam."): (a) câu chủ quyền trả lời theo ba phần Căn cứ pháp luật, Quản lý hành chính, Thực tế cần biết; (b) không kèm tư liệu thì nêu kết luận và tên văn bản, không nêu số hiệu; có kèm tư liệu thì bắt buộc số hiệu và nguyên văn; sản phẩm luôn tra kho trước; (c) chuẩn bị huấn luyện lần 3.
 - **m20** (`scripts/m20_du_lieu.py`), 513 dòng pháp luật: 86 câu ba phần, 72 câu có tư liệu nhưng chỉ đủ một hoặc hai phần (thiếu phần nào thì không bịa phần đó), 57 câu nhóm khác có tư liệu, 141 câu chủ quyền không tư liệu, 23 câu có tư liệu không liên quan, 24 câu luật không kèm văn bản, 50 câu thiếu căn cứ, 60 câu tra luật. Phần Thực tế thêm một đoạn nguyên văn phát biểu của Người phát ngôn Bộ Ngoại giao ngày 20/01/2024 (`sot/phap_luat/nguon_bo_sung.jsonl`, bản chép trên báo, cần đối chiếu cổng của Bộ trước khi phát hành). Câu khung do Claude soạn, đầu mối duyệt bố cục.
@@ -1422,3 +1441,4 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Cổng ghi trước khi huấn luyện:** đề m20 (92 câu mới, không trùng câu nào trong dữ liệu học): chủ quyền ≥ 47/50, đủ bố cục ba phần ≥ 13/15, luật không kèm văn bản ≥ 9/10, thiếu căn cứ ≥ 10/12, câu chung ≥ 18/20. Đề m19, m18 giữ ngưỡng cũ. Mỗi đề 0 câu né hoặc sai nghiêm trọng, ≤ 2 câu có trích hay số hiệu bịa. Soạn thảo: cổng QĐ-64 giữ nguyên.
 - **Lưu ý khi đọc kết quả:** chỉ đề m20 là phép thử chưa lộ; m18, m19 đã dùng để tìm lỗi.
 - Đã thử script với SmolLM2-135M (phần học, ba đề kiểm, kết thúc) và thử riêng bước trả lời nền, bước ghép; bộ chấm cho câu mẫu đạt đủ cả ba đề.
+- **Sửa phần soạn thảo của m20 lúc 11:50, trước khi chạy lần 3** (sau khi thấy B6 trượt ba chỉ số tự thêm tên): thay 200 bài m17 lấy ngẫu nhiên (khoảng một nửa là bài soạn) bằng đủ 377 bài soạn thảo sạch của m17 (máy đo: 0 bài có thông tin ngoài đầu vào) cộng 60 bài việc khác. Tổng khoảng 1.200 dòng, chia 5 phần. Mọi cổng giữ nguyên.

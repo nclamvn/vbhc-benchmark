@@ -1,11 +1,11 @@
 #!/bin/bash
 # QĐ-70 · Bản 30B lần 3 (B7): học tiếp từ B6 trên dữ liệu m20: câu trả lời chủ quyền ba phần, không nhớ số hiệu bằng trí nhớ, câu thường không dẫn luật.
 #   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/chay_30b_lan3_mac.sh | bash
-# Tự làm hết: mô hình nền trả lời câu hỏi thường → ghép dữ liệu → học 4 phần → ba đề kiểm → 194 bài soạn thảo.
+# Tự làm hết: mô hình nền trả lời câu hỏi thường → ghép dữ liệu → học 5 phần → ba đề kiểm → 194 bài soạn thảo.
 # Bị ngắt thì dán lại đúng lệnh này. Cắm sạc, mở nắp, chỉ mở Terminal và Claude, để máy yên.
 set -u
 GOC="${GOC:-$HOME/Documents/vbhc-benchmark}"; R="${R:-$HOME/Documents/vbhc-ketqua}"; KQ="${KQ:-$R/m20_30b}"
-GOC_MH="${GOC_MH:-$R/moe_hf/ban_tai/Qwen3-30B-A3B-Instruct-2507-4bit}"; TU="${TU:-$R/m19_30b/tot_nhat}"; SO_PHAN=4; TEN=B7_30b_m20
+GOC_MH="${GOC_MH:-$R/moe_hf/ban_tai/Qwen3-30B-A3B-Instruct-2507-4bit}"; TU="${TU:-$R/m19_30b/tot_nhat}"; SO_PHAN=5; TEN=B7_30b_m20
 if pgrep -f 'ban_tai/Qwen3-30B-A3B|m19_30b/nen|m20_30b/nen' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: đã có một lượt 30B đang chạy trên máy này. Đợi Terminal kia hiện \"30B XONG\" rồi dán lại lệnh."; exit 1; fi
 mkdir -p "$KQ"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
 echo "=== 30B LẦN 3 bắt đầu $(date '+%F %T')"
@@ -55,7 +55,7 @@ if [ ! -f "$KQ/ghep_xong" ]; then
   python3 scripts/m20_du_lieu.py ghep "$KQ/tra_loi_nen.jsonl" </dev/null || dung "ghép dữ liệu"
   rm -f "$KQ"/phan_*/xong; touch "$KQ/ghep_xong"
 fi
-[ -f m20/phan_4/train.jsonl ] || { python3 scripts/m20_du_lieu.py ghep "$KQ/tra_loi_nen.jsonl" </dev/null || dung "ghép lại dữ liệu"; }
+[ -f m20/phan_5/train.jsonl ] || { python3 scripts/m20_du_lieu.py ghep "$KQ/tra_loi_nen.jsonl" </dev/null || dung "ghép lại dữ liệu"; }
 
 for p in $(seq 1 $SO_PHAN); do
   AD="$KQ/phan_$p"; TRUOC="$KQ/phan_$((p - 1))/adapters.safetensors"; [ "$p" = 1 ] && TRUOC="$TU/adapters.safetensors"

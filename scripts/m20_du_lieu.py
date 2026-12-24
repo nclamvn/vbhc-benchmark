@@ -2,14 +2,14 @@
 và khi không có văn bản kèm theo thì nêu kết luận + tên văn bản, KHÔNG nêu số hiệu, điều khoản.
   python3 scripts/m20_du_lieu.py                           → m20/phap_luat_train.jsonl, m20/cau_hoi_chung.jsonl, m20/de_kiem.jsonl
   python3 scripts/m20_du_lieu.py nen --model <M> --ra <F>  → mô hình nền trả lời câu hỏi thường mới (Mac)
-  python3 scripts/m20_du_lieu.py ghep <F>                  → m20/phan_1..4"""
+  python3 scripts/m20_du_lieu.py ghep <F>                  → m20/phan_1..5"""
 import ast, json, os, random, re, sys
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(G); sys.path.insert(0, 'scripts')
 import m18_phap_luat as M, m19_du_lieu as Y
 N = dict(M.N); BNG = json.loads(open('sot/phap_luat/nguon_bo_sung.jsonl', encoding='utf-8').readline()); B = BNG['id']
 HT_MOI = ('Bạn là trợ lý về pháp luật và thủ tục hành chính Việt Nam. Câu hỏi về pháp luật, thủ tục thì trả lời theo văn bản, nêu rõ căn cứ. '
           'Câu hỏi khác thì trả lời bình thường, không cần dẫn văn bản.')
-HT = [M.HT[0], M.HT[1], HT_MOI]; SO_PHAN, SO_SOAN_THAO = 4, 200
+HT = [M.HT[0], M.HT[1], HT_MOI]; SO_PHAN, SO_VIEC_KHAC = 5, 60   # soạn thảo: đủ 377 bài T1 sạch của m17 (0 bài có thông tin tự thêm) + 60 bài việc khác
 LB1, BG1, LB4, DN, KH = 'LB#Điều 1', 'BG#Điều 1', 'LB#Điều 4', 'DN#khoản 92 Điều 1', 'KH#khoản 65 Điều 1'
 BNG_DAN, BNG_1, BNG_2 = BNG['noi_dung'].split('\n')
 TRA = ' Số hiệu, điều khoản và nguyên văn cần tra trong văn bản gốc.'
@@ -163,7 +163,8 @@ def ghep(f):
     cu = loc([json.loads(l) for l in open('m19/tra_loi_nen.jsonl', encoding='utf-8')], Y.LOAI); moi = loc([json.loads(l) for l in open(f, encoding='utf-8')], LOAI); bo = [b['hoi'] for b in moi if sai_dap(b)]; moi = [b for b in moi if b['hoi'] not in bo]
     if bo: print('loại', len(bo), 'câu nền trả lời không khớp đáp án:', bo)
     c = [dong(rng, b['hoi'], b['tra_loi'], ht=HT[1]) for b in cu + moi] + [dong(rng, b['hoi'], b['tra_loi'], ht=HT_MOI) for i, b in enumerate(cu + moi) if i % 2 == 0]
-    st = [json.loads(l) for l in rng.sample(list(dict.fromkeys(open('m17/train.jsonl', encoding='utf-8'))), SO_SOAN_THAO)] if os.path.getsize('m17/train.jsonl') > 99999 else []
+    u = [json.loads(l) for l in dict.fromkeys(open('m17/train.jsonl', encoding='utf-8'))]; t1 = [r for r in u if r['messages'][1]['content'].startswith('Soạn')]; khac = [r for r in u if r not in t1]
+    st = t1 + rng.sample(khac, min(SO_VIEC_KHAC, len(khac)))
     tat = hoc + c + st; rng.shuffle(tat); v = open('m17/valid.jsonl', encoding='utf-8').read()
     for p in range(SO_PHAN):
         M.ghi(f'm20/phan_{p + 1}/train.jsonl', tat[p::SO_PHAN])

@@ -1,0 +1,84 @@
+{
+ "ung_vien": "B6_30b_m19",
+ "dat_du": false,
+ "chi_tiet": [
+  {
+   "chi_so": "don_vi",
+   "gia_tri": 0.222,
+   "nguong": "<= 0.178",
+   "y_nghia": "tên cơ quan tự thêm giảm ≥ 10 điểm % so với B2 (27,8%)",
+   "dat": false
+  },
+  {
+   "chi_so": "ten_nguoi",
+   "gia_tri": 0.046,
+   "nguong": "<= 0.021",
+   "y_nghia": "tên người tự thêm ≤ v1.1 (2,1%)",
+   "dat": false
+  },
+  {
+   "chi_so": "ten_mau",
+   "gia_tri": 0.005,
+   "nguong": "<= 0.01",
+   "y_nghia": "tên mẫu \"Nguyễn Văn A\" ≤ 1% (B2: 2,1%)",
+   "dat": true
+  },
+  {
+   "chi_so": "sdt_bia",
+   "gia_tri": 0.0,
+   "nguong": "<= 0.0",
+   "y_nghia": "không bịa số điện thoại",
+   "dat": true
+  },
+  {
+   "chi_so": "bat_ky",
+   "gia_tri": 0.32,
+   "nguong": "<= 0.309",
+   "y_nghia": "bài có thông tin tự thêm ≤ B2 (30,9%)",
+   "dat": false
+  },
+  {
+   "chi_so": "dia_danh_ho_ten",
+   "gia_tri": 0.0,
+   "nguong": "<= 0.02",
+   "y_nghia": "≤ 2%",
+   "dat": true
+  },
+  {
+   "chi_so": "bo_truong_hong",
+   "gia_tri": 0.0,
+   "nguong": "<= 0.02",
+   "y_nghia": "≤ 2%",
+   "dat": true
+  },
+  {
+   "chi_so": "T1",
+   "gia_tri": 98.3,
+   "nguong": ">= 97.4",
+   "y_nghia": "T1 ≥ v1.1 − 1",
+   "dat": true
+  },
+  {
+   "chi_so": "the_thuc",
+   "gia_tri": 94.0,
+   "nguong": ">= 93.4",
+   "y_nghia": "thể thức ≥ v1.1",
+   "dat": true
+  },
+  {
+   "chi_so": "giay_tv",
+   "gia_tri": 16.7,
+   "nguong": "<= 60",
+   "y_nghia": "sinh trung vị ≤ 60 giây/bài trên M1 Max",
+   "dat": true
+  },
+  {
+   "chi_so": "noi_dung_mu",
+   "gia_tri": 3.31,
+   "nguong": ">= 2.5",
+   "y_nghia": "nội dung chấm mù ≥ v1.1 − 0,5",
+   "dat": true
+  }
+ ],
+ "ghi_chu": "ngưỡng theo DECISIONS QĐ-64, ghi trước khi chạy B4"
+}
