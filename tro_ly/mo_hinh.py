@@ -27,6 +27,7 @@ def cam_chu_la(tok, so_o):
 class MoHinh:
     gia = False
     def __init__(self, model, adapter):
+        import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts')); import lora_moe; lora_moe.bat()
         from mlx_lm import load
         self.model, self.tok = load(model, adapter_path=adapter)
         self.lop = [(m, m.scale) for _, m in self.model.named_modules() if hasattr(m, 'lora_a') and hasattr(m, 'scale')]

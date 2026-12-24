@@ -56,3 +56,9 @@ m17/valid.jsonl
 m18/phan_*/
 m19/phan_*/
 m20/phan_*/
+# QĐ-72: dựng lại được bằng scripts/m21_du_lieu.py
+m21/phan_*/
+m21/train.jsonl
+m21/valid.jsonl
+m21/de_y.jsonl
+m21/dap_an_y.jsonl

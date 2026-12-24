@@ -19,6 +19,7 @@ if a.tra_cuu:
     for d in D:
         if d['nhiem_vu'] == 'T1': d['de'] = tra_cuu.lam_giau_de(d['de'], TC, 8)
 xong = {json.loads(l)['id'] for l in open(a.ra, encoding='utf-8')} if os.path.exists(a.ra) else set()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lora_moe; lora_moe.bat()   # QĐ-72: chỉ có tác dụng với phần huấn luyện khai rank_chuyen_gia
 model, tok = load(a.model, adapter_path=a.adapter) if a.adapter else load(a.model)
 TOI_DA = {'T1': 1800, 'T2': 48, 'T3': 320}; t0 = time.time(); n = 0
 THEM = {}

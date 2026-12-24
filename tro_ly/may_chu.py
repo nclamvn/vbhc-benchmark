@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import cong_cu, cong_mang, luat_cung as L
+import chong_lap, cong_cu, cong_mang, luat_cung as L
 import loi, xuat_docx
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -24,6 +24,27 @@ class MaySoan(loi.May):
     def __init__(self, mh):
         loi.Loi.__init__(self); from mlx_lm.sample_utils import make_logits_processors
         self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
+
+
+    def _sinh(self, loi_yeu_cau, max_tokens, tien_do=None, tien_to='', nhiet_do=0.0, hat=0):
+        """Như loi.May._sinh, thêm bộ chặn lặp của trợ lý (QĐ-72): cắt ngay khi mô hình chép lại một dòng, một mục hay một cụm. Giao thức đo giữ bộ chặn cũ."""
+        from mlx_lm import stream_generate
+        kw = {'logits_processors': self.phat}
+        if nhiet_do > 0:
+            import mlx.core as mx
+            from mlx_lm.sample_utils import make_sampler
+            mx.random.seed(hat); kw['sampler'] = make_sampler(temp=nhiet_do, top_p=0.9)
+        t, lan, chu = tien_to, 0, 0
+        for r in stream_generate(self.model, self.tok, self._loi(loi_yeu_cau) + tien_to, max_tokens=max_tokens, **kw):
+            t += r.text; chu += 1
+            if tien_do and time.time() - lan > 0.3: tien_do(t); lan = time.time()
+            if '\n' in r.text or chu % 24 == 0:
+                c = loi.chan_lap.khoi_lap(t) if '\n' in r.text else None; m = t[:c] if c is not None else chong_lap.cat(t[:t.rfind('\n') + 1] if '\n' in r.text else t)
+                if m is not None and len(m) >= len(tien_to): t = m; break
+        return t[len(tien_to):]
+    def soan_nhap(self, *a, **k):
+        kq = super().soan_nhap(*a, **k); vao = ' '.join(str(x) for x in (*a, *k.values()) if isinstance(x, str))
+        kq['ban_nhap'] = re.sub(r'\[Họ và tên\]\s+((?:[' + loi.HOA_VIET + '][' + loi.THUONG_VIET + r']+\s?){2,4})', lambda m: m.group(1) if m.group(1).strip() in vao else m.group(0), kq['ban_nhap']); return kq
 
 
 class Ban:
@@ -49,7 +70,7 @@ class Ban:
             if v.get('huy'): raise InterruptedError
         return f
     def _nho(self, v):
-        c = v['d']['che_do']; return [{'role': 'system', 'content': L.CHE_DO[c]['he_thong']}] + [m for h, t in self.thoai.get((v['d'].get('thoai'), c), [])[-L.SO_LUOT_NHO:] for m in ({'role': 'user', 'content': h}, {'role': 'assistant', 'content': t})]
+        c = v['d']['che_do']; return [{'role': 'system', 'content': L.CHE_DO[c]['he_thong'] + (cong_cu.hien_hanh() if c == 'chung' else '')}] + [m for h, t in self.thoai.get((v['d'].get('thoai'), c), [])[-L.SO_LUOT_NHO:] for m in ({'role': 'user', 'content': h}, {'role': 'assistant', 'content': t})]
     def _xong(self, v, chu, **k):
         self.thoai.setdefault((v['d'].get('thoai'), v['d']['che_do']), []).append((v['d']['chu'], chu)); v.update(tt='xong', kq={'chu': chu, 'giay': round(time.time() - v['t'], 1), **k})
     def _chung(self, v):

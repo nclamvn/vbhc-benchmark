@@ -1,0 +1,53 @@
+{
+ "nguon": {
+  "xet": 4548,
+  "cho_sua_chu": 16268,
+  "bai_co_sua_chu": 2791,
+  "bo_dut_doan": 678,
+  "bo_mo_dau": 397,
+  "dung_lai_xong": 807,
+  "bo_cuoi": 504,
+  "bo_do_tin": 278,
+  "bo_rac": 731,
+  "bo_than_ngan_hoac_hong": 81,
+  "bo_the_thuc": 6,
+  "luat_L08": 3,
+  "luat_L11": 1,
+  "luat_L04": 2,
+  "bo_lap": 2
+ },
+ "van_ban": {
+  "train": 686,
+  "valid": 31
+ },
+ "dong": {
+  "train": 1572,
+  "valid": 31
+ },
+ "kieu": {
+  "train:Y": 956,
+  "train:N": 616,
+  "valid:Y": 18,
+  "valid:N": 13
+ },
+ "loai": {
+  "train:Thông báo": 316,
+  "train:Công văn": 991,
+  "valid:Công văn": 23,
+  "train:Quyết định (cá biệt)": 182,
+  "valid:Thông báo": 4,
+  "train:Công điện": 83,
+  "valid:Quyết định (cá biệt)": 3,
+  "valid:Công điện": 1
+ },
+ "bo": {
+  "Y:it_y": 50,
+  "N:con_co_ten": 501,
+  "Y:con_co_ten": 230,
+  "Y:dai": 61,
+  "N:lap_sau_khi_che": 3,
+  "Y:lap_sau_khi_che": 3,
+  "N:dai": 9
+ },
+ "sha_train": "45317d406e722923"
+}

@@ -6,7 +6,7 @@ set -u
 GOC="${GOC:-$HOME/Documents/vbhc-benchmark}"; R="${R:-$HOME/Documents/vbhc-ketqua}"; MH="${MH:-$R/m20_30b/nen}"; AD="${AD:-$R/m20_30b/tot_nhat}"; CONG="${CONG:-8770}"
 dung () { echo "=== CHƯA MỞ ĐƯỢC: $1"; exit 1; }
 cd "$GOC" || dung "không thấy $GOC"
-pgrep -f 'mlx_lm.lora|scripts/chay_mlx.py|scripts/m20_do.py' >/dev/null 2>&1 && dung "máy đang huấn luyện hoặc đang kiểm, đợi xong rồi mở"
+pgrep -f 'mlx_lm.lora|scripts/chay_mlx.py|scripts/m20_do.py|m21_30b/nen' >/dev/null 2>&1 && dung "máy đang huấn luyện hoặc đang kiểm, đợi xong rồi mở"
 if [ -z "${THU:-}" ]; then git pull -q --ff-only </dev/null || dung "git pull không được"; source .venv/bin/activate || dung "thiếu .venv"; fi
 [ -f "$MH/config.json" ] || dung "thiếu mô hình ở $MH"
 [ -f "$AD/adapters.safetensors" ] || dung "thiếu phần huấn luyện ở $AD"

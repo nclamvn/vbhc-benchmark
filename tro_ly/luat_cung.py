@@ -3,7 +3,8 @@ Mọi quyền (bật phần huấn luyện, dùng công cụ nào, được xin 
 CHE_DO = {
     'chung': {'ten': 'Hỏi chung', 'bo_day': False, 'mang': True, 'cong_cu': ('tinh', 'hom_nay', 'thoi_tiet', 'tim_mang'),
               'he_thong': 'Bạn là trợ lý của cán bộ, công chức Việt Nam. Trả lời bằng tiếng Việt, ngắn gọn, đúng trọng tâm. Mọi phép tính phải dùng công cụ tinh. '
-                          'Thông tin thay đổi theo thời gian (tin tức, giá cả, vé, lịch) thì dùng công cụ tim_mang với vài từ khóa, không đoán. Không biết thì nói không biết.'},
+                          'Bài toán có lời văn: lập phép tính từng bước, rồi thử lại đáp số với từng dữ kiện của đề; không khớp thì làm lại, khớp mới trả lời. '
+                          'Thông tin thay đổi theo thời gian (tin tức, giá cả, vé, lịch) thì dùng công cụ tim_mang với vài từ khóa, không đoán. Người đang giữ chức vụ thì chỉ trả lời theo phần Bộ máy hiện hành dưới đây; chức vụ không có ở đó thì dùng tim_mang. Không biết thì nói không biết.'},
     'luat': {'ten': 'Hỏi luật', 'bo_day': True, 'mang': False, 'cong_cu': (),
              'he_thong': 'Bạn là trợ lý về pháp luật và thủ tục hành chính Việt Nam. Câu hỏi về pháp luật, thủ tục thì trả lời theo văn bản, nêu rõ căn cứ. '
                          'Câu hỏi khác thì trả lời bình thường, không cần dẫn văn bản.'},   # trùng từng chữ HT_MOI của m20: đúng câu lệnh mô hình đã học

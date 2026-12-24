@@ -1488,3 +1488,34 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **So với phỏng đoán ghi trước khi chạy:** "hơn v1.1 về soạn thảo khoảng 90%" chỉ đúng một phần (ít tự thêm hơn, nhưng thể thức kém hơn và nội dung không hơn); "ngang hoặc hơn B4 khoảng 60%" sai; "đạt mọi cổng khoảng 25%" không xảy ra.
 - **Nhận định (chưa phải kết quả đo):** học chung hỏi đáp và soạn thảo trong một phần huấn luyện làm hai việc giành nhau: B6, B7 lên mạnh ở hỏi đáp trong khi soạn thảo không lên. Vì phần huấn luyện là tệp rời, đề xuất tách hai: B7 cho Hỏi luật, một phần riêng chỉ học soạn thảo cho 30B. Chờ đầu mối quyết.
 - **Sửa ở phần mềm:** `tro_ly/mo_hinh.py` chặn hẳn chữ Hán, Nhật, Hàn lúc sinh. `scripts/chay_tro_ly_mac.sh` mở trợ lý với B7 trên Mac để đầu mối dùng thử.
+
+## QĐ-72 · Vì sao 30B còn thua 14B, và bản 30B lần 4 (B8) chỉ học soạn thảo
+- **Ngày:** 24/12/2026. **Đầu mối giao (18:27):** tự vào trợ lý trên máy để hỏi đáp thay, tìm xem phải cải thiện gì "để một mô hình 30 tỷ tham số không thể nào thua được một mô hình 14 tỷ tham số".
+- **Đã thử trên ứng dụng thật với B7 (AI hỏi và đọc, mô phỏng, không phải người):** 24 câu Hỏi chung, 14 câu Hỏi luật, 14 văn bản chỉ có trích yếu (chọn trong 47 đề mà B7 cụt hoặc tự thêm còn B4 thì không), 4 văn bản trong số đó làm lại kèm ý chỉ đạo.
+  - **Hỏi chung:** sai 5/24. Diện tích hình chữ nhật (768 thay vì 192), Truyện Kiều "viết bằng chữ Hán", sáo trúc là nhạc cụ gõ, xưng "cháu" với trưởng phòng, Thủ tướng hiện nay là người nhiệm kỳ trước.
+  - **Hỏi luật:** câu chủ quyền Hoàng Sa, Trường Sa đúng và đủ ba phần. Sai 2/14: "Khánh Hòa có bao nhiêu đặc khu" trả lời về Hoàng Sa; "khu vực biên giới trên đất liền" ghép nhầm điều luật. Hai câu thủ tục thường gặp (chứng thực, khiếu nại) chưa trả lời được vì kho chưa có luật đó.
+  - **Soạn văn bản, chỉ có trích yếu:** 12 bài đọc được đều có Nơi nhận, nhưng 4/12 lặp dòng (nhiều nhất 47 dòng) và 1 bài chép một cụm hơn 20 lần trong cùng một dòng. **Kèm 3–4 dòng ý chỉ đạo: 0/4 bài lặp**, nhưng 3/4 bài để trống một ngày đã được giao (hai hạn chót, một ngày xảy ra tai nạn) và 1 bài tự thêm tên xã, huyện.
+- **So hồ sơ huấn luyện, thấy 30B học trong điều kiện kém hơn 14B (đo được, không phải phỏng đoán):**
+
+| | B4 (14B) | B7 (30B) |
+| --- | --- | --- |
+| Tham số được học | 25,7 triệu (102,8 MB), mọi lớp tuyến tính | 4,5 triệu (17,8 MB), chỉ phần chú ý |
+| Văn bản soạn thảo khác nhau đã học | 671 (m16 rồi m17) | 377 (chỉ m17) |
+| Trong đó Quyết định / Thông báo / Công điện | 27 / 115 / 47 | 9 / 40 / 32 |
+| Bài học có ý chỉ đạo | 0 | 0 |
+
+  - **Chọn "chỉ phần chú ý" là quyết định của Claude ở QĐ-66**, để giữ bộ nhớ dưới 90% trần. Hai nguồn ngoài nói cách này kém: "LoRA Without Regret" (Thinking Machines, 2025) đo thấy LoRA chỉ ở phần chú ý kém LoRA ở MLP dù cùng số tham số, phần MLP và chuyên gia MoE quan trọng nhất; arXiv 2608.00916 thấy trên MoE, LoRA chỉ ở phần chú ý kém xa. Bản kế hoạch v8 của kho (09/12) cũng đã ghi điều này cho 8B mà QĐ-66 bỏ qua.
+- **Bác bỏ một phần nhận định của QĐ-70** ("hỏi đáp và soạn thảo giành nhau"): B5 học đủ m17 với rất ít hỏi đáp. Trên 51 đề mà mọi bản đều có bài: có thông tin tự thêm B4 12, **B5 15**, B7 15; tên cơ quan 8 / 13 / 11; cụt 13 / 23 / 23. B5 đã thua 14B trước khi có vòng hỏi đáp nào, nên chỉ tách riêng phần soạn thảo thì không đủ.
+- **Dữ liệu dạy cũng bẩn, chặn trần của mọi bản:** 59% bài mẫu m17 có Nơi nhận dính cột ký; có bài phần đầu nát ("Số:?7729", "ngày 02 tháng f#năm 2024") và số, ngày lệch lời yêu cầu; trung bình 10 chỗ trống mỗi bài.
+- **Dữ liệu mới m21** (`scripts/m21_du_lieu.py`, tất định, không chữ nào do mô hình viết):
+  - Chữ quét sai sửa bằng thống kê của kho (`scripts/sua_chu_quet.py`): 16.268 chỗ trên 2.791 văn bản. AI đọc 130 chỗ lấy ngẫu nhiên: khoảng 125 đúng.
+  - Phần đầu viết lại từ chỉ mục, thân bài giữ chữ gốc, Nơi nhận tách khỏi khối ký. 807/4.548 văn bản qua hết cửa; 36 bài dựng cùng cách từ đề kiểm được máy chấm đóng băng cho 100/100 (cùng 36 đề: v1.1 95,6, B4 95,9, B7 92,0 về thể thức).
+  - 686 văn bản học (Công văn 501, Thông báo 108, Quyết định 55, Công điện 22), 1.572 bài: 956 bài kèm ý chỉ đạo rút bằng luật từ chính văn bản (đích có đủ mọi hạn, số liệu trong ý), 616 bài chỉ có trích yếu (thiếu thì để trống). Còn khoảng 2 chỗ trống mỗi bài. Không văn bản nào trùng 194 đề kiểm. Bài dài nhất 3.051 token, dưới trần 3.072 nên không bài nào bị cắt đuôi. Khối bộ máy và bộ tra cứu trùng bản sản phẩm.
+  - Giới hạn: vẫn còn sót lỗi quét ở thân bài và ở Nơi nhận; ý chỉ đạo rút bằng luật nghe máy móc hơn lời người thật; Công điện chỉ có 22 văn bản khác nhau (14B học 47 bản, chưa lọc), vì phần lớn bản quét của loại này không đọc chắc được.
+- **Đề kiểm mới `de_y`:** 36 đề có ý chỉ đạo, dựng từ văn bản thật của các đề m3, m12, không số hiệu nào có trong tập học.
+- **Huấn luyện** (`scripts/chay_30b_lan4_mac.sh`): từ mô hình gốc, chỉ soạn thảo; B7 giữ nguyên cho Hỏi luật. Học thử cùng 1/10 đầu với ba cấu hình rồi so loss trên 31 bài kiểm định:
+  - A như B5–B7; E thêm 128 chuyên gia mỗi lớp, mỗi chuyên gia hạng 2 (16 chia 8 chuyên gia chạy mỗi token), 39 triệu tham số (`scripts/lora_moe.py`); F như E, tốc độ học gấp ba.
+  - Lấy loss thấp nhất; chênh trong 0,005 thì ưu tiên E, rồi F. **E hoặc F thấp hơn A từ 0,005 trở lên thì giả thuyết "phần học quá hẹp" được ủng hộ; không thì ghi là không được ủng hộ.**
+- **Cổng "không thua 14B", ghi TRƯỚC khi huấn luyện** (`scripts/qd72_do.py`), so với B4 trên cùng 194 đề: thông tin tự thêm ≤ 21,1%; tên cơ quan ≤ 15,5%; tên người ≤ 1,5% + 0,5; tên mẫu ≤ 0,5%; không bịa số điện thoại; cụt ≤ 21,6%; lặp ≤ 8,2%; T1 ≥ 98,5 − 0,3; thể thức ≥ 93,1; thời gian ≤ 40,1 giây. Trên 36 đề có ý chỉ đạo: bỏ sót hạn và số liệu được giao ≤ 10% và không hơn B4 (nếu chạy được B4), bài tự thêm không hơn B4 (không chạy được B4 thì ≤ 15%). Chấm mù 30 cặp B8 với B4 (AI kiểm, mô phỏng): số thắng ≥ số thua. Đạt đủ mới thay v1.1; đầu mối nghiệm thu cuối.
+- **Phỏng đoán ghi trước (Claude, không phải số đo; ba lần trước đều đoán quá cao):** E hoặc F hơn A ≥ 0,005: 75%. Đạt đủ các số đo máy: 40%. Chấm mù thắng ≥ thua: 60%.
+- **Sửa ngay ở phần mềm, không chờ huấn luyện:** `tro_ly/chong_lap.py` cắt cả lặp trong một dòng và lặp trong danh sách (chạy trên 754 bài mẫu thật thì cắt oan 4); trang Hỏi chung được đưa ngày hôm nay và bộ máy hiện hành từ sổ SOT, bài toán có lời văn phải thử lại đáp số; bỏ "[Họ và tên]" thừa trước tên đã có trong yêu cầu. Bộ chặn lặp cũ trong giao thức đo giữ nguyên để so được với các bản trước.

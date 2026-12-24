@@ -28,6 +28,22 @@ def cong_cu_():
     for h in ('Xã Sinh Tồn sau sắp xếp nhập vào đâu?', 'spratly islands cua nuoc nao', 'Truong Sa cua ai'): k('nhận ra câu chủ quyền: ' + h, [r['id'] for r in K.tim(h)] == list(C.BO_CHU_QUYEN))
 
 
+def chong_lap_():
+    import chong_lap as X, re
+    def chay(t, b=6):
+        s = ''
+        for i in range(0, len(t), b):
+            s += t[i:i + b]; r = X.cat(s)
+            if r is not None: return r
+    vong = 'kết quả thực hiện Nghị quyết số …/NQ-CP ngày … tháng … năm … của Chính phủ, trong đó có nội dung: (1) tình hình phát triển; (2) '
+    r = chay('THÔNG BÁO\nLãnh đạo tỉnh đã báo cáo tình hình; ' + vong * 9); k('cắt cụm lặp trong một dòng', r and r.count('kết quả thực hiện') == 1 and r.endswith(';\n'), r)
+    m = '- Bộ Công an chủ trì, phối hợp với các cơ quan liên quan rà soát công tác phòng, chống ma túy;\n'
+    r = chay('Kết luận:\n' + m + '- Bộ Y tế hướng dẫn việc cai nghiện bằng thuốc thay thế trên toàn quốc;\n' + m * 5, 1); k('cắt mục lặp trong danh sách', r and r.count('Bộ Công an') == 1 and 'Bộ Y tế' in r, r)
+    k('không cắt oan danh sách thường', chay('Kính gửi:\n- Bộ Tài chính;\n- Bộ Công an;\n- Bộ Tài chính;\nVăn phòng Chính phủ thông báo để các cơ quan liên quan biết, thực hiện./.\n', 1) is None)
+    h = C.hien_hanh('2026-12-24'); k('bộ máy hiện hành theo ngày', 'Thủ tướng Chính phủ: Lê Minh Hưng.' in h and '34 đơn vị' in h, h); k('bộ máy ngày cũ', 'Thủ tướng Chính phủ: Phạm Minh Chính.' in C.hien_hanh('2025-12-24'))
+    k('chỉ trang Hỏi chung được nạp bộ máy hiện hành', L.CHE_DO['luat']['he_thong'].count('Thủ tướng') == 0)
+
+
 def cong_mang_():
     for t in ('vé tàu Hà Nội Vinh Tết 2027', 'giá vàng hôm nay', 'thời tiết Hà Tĩnh'): k('cho gửi: ' + t, not M.kiem_tu_khoa(t), M.kiem_tu_khoa(t))
     for t in ('công văn 145/UBND-VP', 'Nguyễn Văn Bình', '0986 222 285', 'a@b.vn', 'tài liệu mật tỉnh ủy', 'từ ' * 30, ''): k('chặn: ' + t[:30], M.kiem_tu_khoa(t))
@@ -79,6 +95,6 @@ def smol(m, a):
 
 
 if __name__ == '__main__':
-    cong_cu_(); cong_mang_(); may_chu_()
+    cong_cu_(); chong_lap_(); cong_mang_(); may_chu_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

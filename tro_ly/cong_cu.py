@@ -65,6 +65,14 @@ THU = ('thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ 
 def hom_nay(): d = datetime.date.today(); return {'ngay': f'{d.day:02d}/{d.month:02d}/{d.year}', 'thu': THU[d.weekday()]}
 
 
+def hien_hanh(ngay=None, tep=os.path.join(GOC, 'sot', 'bo_may.json')):
+    """Vài dữ kiện hay đổi mà mô hình nhớ bản cũ (24/12: hỏi Thủ tướng hiện nay, mô hình trả lời người nhiệm kỳ trước). Đọc từ sổ bộ máy của kho, theo ngày của máy."""
+    n = ngay or datetime.date.today().isoformat(); con = [r for r in json.load(open(tep, encoding='utf-8'))['ban_ghi'] if (r.get('tu') or '') <= n and (r.get('den') or '9999') >= n]; h = hom_nay() if not ngay else {'thu': '', 'ngay': ngay}
+    lay = lambda l: [r['ten'] for r in con if r['loai'] == l]
+    return (f"\n\nHôm nay là {h['thu']}, ngày {h['ngay']}.\nBộ máy hiện hành (sổ bộ máy của hệ thống):\n- Thủ tướng Chính phủ: {', '.join(lay('thu_tuong'))}.\n- Các Phó Thủ tướng: {', '.join(lay('pho_thu_tuong'))}."
+            f"\n- Cả nước có {len(lay('tinh_34'))} đơn vị hành chính cấp tỉnh; chính quyền địa phương hai cấp: tỉnh và xã, không còn cấp huyện.")
+
+
 def thoi_tiet(dia_phuong, tep=os.path.join(GOC, 'tro_ly', 'tai_san', 'thoi_tiet.json')):
     """Đọc bản tin máy chủ đã tải sẵn. Chưa có bản tin thì nói chưa có, không đoán."""
     if not os.path.exists(tep): return {'loi': 'Máy chủ chưa tải bản tin thời tiết nào.'}
