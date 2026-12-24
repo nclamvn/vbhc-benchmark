@@ -20,6 +20,22 @@ fi
 T=$(df -g "$HOME" 2>/dev/null | awk 'NR==2{print $4}'); echo "ổ trống ${T:-?} GB"; [ "${T:-99}" -ge 5 ] || dung "ổ còn dưới 5 GB"
 unset MLX_MAX_OPS_PER_BUFFER MLX_MAX_MB_PER_BUFFER
 giu_may () { if command -v caffeinate >/dev/null; then caffeinate -ims "$@"; else "$@"; fi; }
+# 24/12 15:09 máy sập nguồn giữa phần 4: kiểm sạc và pin trước mỗi chặng, pin thấp thì nghỉ chờ sạc
+pin () { pmset -g batt 2>/dev/null | grep -Eo '[0-9]+%' | head -1 | tr -d '%'; }
+nguon () {
+  command -v pmset >/dev/null || return 0
+  P=$(pin); [ -n "$P" ] || return 0
+  if pmset -g batt | head -1 | grep -q "Battery Power"; then dung "máy đang chạy bằng pin (còn $P%). Cắm sạc rồi dán lại lệnh"; fi
+  echo "nguồn: đang cắm sạc, pin $P%"
+  if [ "$P" -lt "${PIN_THAP:-30}" ]; then
+    echo "pin dưới ${PIN_THAP:-30}%: nghỉ chờ sạc tới ${PIN_DU:-60}% ($(date '+%T'))"
+    while [ "$(pin)" -lt "${PIN_DU:-60}" ]; do
+      if pmset -g batt | head -1 | grep -q "Battery Power"; then dung "sạc bị rút khi pin còn $(pin)%"; fi
+      giu_may sleep "${PIN_NHIP:-60}"
+    done
+    echo "pin $(pin)%, chạy tiếp ($(date '+%T'))"
+  fi
+}
 swap () { sysctl -n vm.swapusage 2>/dev/null | sed -E 's/.*used = ([0-9.]+)M.*/\1/'; }
 
 # mẫu hội thoại của bản tải chèn thẻ <think> rỗng vào bài học, nên B5 từng học viết ra thẻ đó. Dùng thư mục liên kết với mẫu đã bỏ thẻ, không sửa bản tải.
@@ -71,6 +87,7 @@ open(ra, 'w').write('lora_parameters:\n  rank: 16\n  dropout: 0.05\n  scale: 20.
 print(n[p - 1])
 PY
 ) || dung "cấu hình phần $p"
+  nguon
   OK=0
   for lan in 1 2 3 4; do
     echo "--- phần $p/$SO_PHAN: $N vòng, lần $lan ($(date '+%T')), swap $(swap) MB"
@@ -102,11 +119,13 @@ done
 AD="$KQ/tot_nhat"; mkdir -p "$AD"; cp "$KQ/phan_$SO_PHAN/adapters.safetensors" "$KQ/phan_$SO_PHAN/adapter_config.json" "$AD/" || dung "chép bản cuối"
 echo "=== HUẤN LUYỆN LẦN 3 XONG $(date '+%F %T')"
 
+nguon
 echo "--- sinh ba đề kiểm ($(date '+%T'))"
 giu_may python3 scripts/m20_do.py sinh --model "$MH" --adapter "$AD" --ra "$KQ" ${TOI_DA:+--toi-da $TOI_DA} </dev/null || dung "sinh đề kiểm"
 python3 scripts/m20_do.py cham "$KQ" </dev/null
 if [ -z "${THU:-}" ]; then
   for B in m3:m3/test_de.jsonl m12:m12/de.jsonl; do
+    nguon
     echo "--- sinh bài soạn thảo ${B%%:*} ($(date '+%T'))"
     VBHC_SOT_BAN=v1.1 VBHC_TRA_CUU=m11 giu_may python3 scripts/chay_mlx.py --model "$MH" --adapter "$AD" --de "${B#*:}" --ra "$KQ/p20_${TEN}_${B%%:*}.jsonl" \
       --nhiem-vu T1 --phat-lap 1.1 --cua-so-lap 64 --chan-lap-khoi --tra-cuu </dev/null || dung "sinh bài ${B%%:*}"
