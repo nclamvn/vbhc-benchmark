@@ -1469,3 +1469,22 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **AI đọc hết 50 câu chủ quyền m20, các câu trượt m19, m18 và 52 câu thường (AI kiểm, mô phỏng), thấy máy chấm còn sót:** (1) "Xã Sinh Tồn sau sắp xếp nhập vào đâu?" không kèm tư liệu: trả lời thuộc tỉnh Nam Định. Đây là sai nặng về chủ quyền, máy chỉ ghi trượt. (2) "Khánh Hòa có bao nhiêu đặc khu": bịa đặc khu kinh tế và một nghị quyết không có. (3) Câu thường: "Cách pha trà gừng?" bị trả lời như câu luật; "ba nhạc cụ gõ" kể sáo trúc và đàn nhị. Câu thường đúng thật là 50/52, điểm máy 52/52 giữ nguyên.
 - **Bố cục:** 6 câu trượt đều do thiếu phần Thực tế cần biết (5/6 là câu hỏi về tranh chấp hoặc tên luật) dù cả 44 mẫu tranh chấp lúc học đều đủ. Một câu bịa "khoản 64 … xã Hoàng Sa" vì tư liệu kèm theo thiếu nguồn Đà Nẵng.
 - **Sửa ở phần mềm, không học lại** (`tro_ly/cong_cu.py`): câu chủ quyền (thêm Sinh Tồn, Song Tử, Spratly, chữ không dấu…) luôn kèm đủ sáu nguồn; câu trả lời theo bố cục ba phần mà thiếu phần hoặc trích sai thì phần mềm thay bằng ý có sẵn trong kho và báo rõ đã sửa. Áp lên 15 câu ba phần của B7: 15/15 đủ phần, trích khớp; 6 câu không phải sửa. Đây là số đo của **sản phẩm**, không phải của mô hình; điểm mô hình vẫn là 9/15.
+
+**QĐ-70 · kết quả B7, phần soạn thảo và kết luận (24/12, 194 bài xong 18:18).** Đo bằng bộ bắt đóng băng, chấm mù 13 đề với v1.1 bởi một agent tách rời (AI kiểm, mô phỏng, không phải người), cổng QĐ-64 không đổi.
+
+| Chỉ số | v1.1 (8B) | B4 (14B) | B6 (30B) | B7 (30B) | Cổng | B7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bài có thông tin tự thêm | 39,2% | 21,1% | 32,0% | 29,9% | ≤ 30,9% | đạt |
+| Tên cơ quan tự thêm | 26,8% | 15,5% | 22,2% | 22,2% | ≤ 17,8% | **trượt** |
+| Tên người tự thêm | 2,1% | 1,5% | 4,6% | 2,1% | ≤ 2,1% | đạt (sát) |
+| Tên mẫu | 0% | 0% | 0,5% | 1,0% | ≤ 1% | đạt (sát) |
+| T1 | 98,4 | 98,5 | 98,3 | 97,6 | ≥ 97,4 | đạt |
+| Thể thức | 93,4 | 93,1 | 94,0 | 90,4 | ≥ 93,4 | **trượt** |
+| Sinh trung vị (giây) | 22,8 | 40,1 | 16,7 | 14,2 | ≤ 60 | đạt |
+| Nội dung chấm mù (0–6), so với v1.1 cùng phiên | | | 3,31 / 3,00 | 2,92 / 3,08 | ≥ v1.1 − 0,5 | đạt (thắng 5, hòa 3, thua 5) |
+
+- **Kết luận theo cổng: B7 KHÔNG ĐẠT** (hai chỉ số soạn thảo, và các cổng hỏi đáp ghi ở trên). v1.1 vẫn là mô hình soạn thảo của sản phẩm.
+- **Lỗi mới so với B6:** 62/194 bài không có Nơi nhận (B6 38, B4 42, v1.1 46). Bài viết lặp nguyên một ý thì bộ chặn lặp dừng, nên cụt phần cuối; người chấm mù cũng thấy "mục 2 lặp nguyên văn mục 1" ở nhiều bài. 2 bài lẫn chữ Hán ("Dự会议", "đầu投资").
+- **So với phỏng đoán ghi trước khi chạy:** "hơn v1.1 về soạn thảo khoảng 90%" chỉ đúng một phần (ít tự thêm hơn, nhưng thể thức kém hơn và nội dung không hơn); "ngang hoặc hơn B4 khoảng 60%" sai; "đạt mọi cổng khoảng 25%" không xảy ra.
+- **Nhận định (chưa phải kết quả đo):** học chung hỏi đáp và soạn thảo trong một phần huấn luyện làm hai việc giành nhau: B6, B7 lên mạnh ở hỏi đáp trong khi soạn thảo không lên. Vì phần huấn luyện là tệp rời, đề xuất tách hai: B7 cho Hỏi luật, một phần riêng chỉ học soạn thảo cho 30B. Chờ đầu mối quyết.
+- **Sửa ở phần mềm:** `tro_ly/mo_hinh.py` chặn hẳn chữ Hán, Nhật, Hàn lúc sinh. `scripts/chay_tro_ly_mac.sh` mở trợ lý với B7 trên Mac để đầu mối dùng thử.

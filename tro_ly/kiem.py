@@ -72,6 +72,9 @@ def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
     lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
     k('tắt phần huấn luyện: trùng khít mô hình gốc', t == 0 and t2 == 0, (t, t2)); k('bật phần huấn luyện: khác mô hình gốc', s > 0, s)
+    ma = lambda t: h.tok.encode(t, add_special_tokens=False); che = h.chan_chu(None, mx.zeros((1, goc(x).shape[-1])))[0]; bi = lambda t: any(float(che[i]) < 0 for i in ma(t))
+    k('chặn chữ Hán, Nhật, Hàn', all(bi(t) for t in ('会议', '投资', '一路顺风', 'こんにちは', '한국')), h.so_chan)
+    k('không chặn tiếng Việt, số, dấu', not any(bi(t) for t in ('Kính gửi: Ủy ban nhân dân xã Quỳnh Thắng, đặc khu Trường Sa; ngày … tháng … năm 2026./.', '“Điều 1” – 37 × 33 = 1.221', 'ẰẲẴẶ ỄỆỘỮỰ ỵỷỹ đĐ ₫ % § •')), [t for t in ('…', '“', '–', '×', '₫', '•', 'Ữ') if bi(t)])
     print('  sinh thử:', repr(h.sinh([{'role': 'user', 'content': 'Xin chào'}], False, toi_da=12))[:80])
 
 

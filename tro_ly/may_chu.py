@@ -23,7 +23,7 @@ class MaySoan(loi.May):
     """Đường soạn thảo đã đo của Bàn soạn thảo, dùng lại mô hình đang có trong bộ nhớ."""
     def __init__(self, mh):
         loi.Loi.__init__(self); from mlx_lm.sample_utils import make_logits_processors
-        self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64)
+        self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
 
 
 class Ban:
