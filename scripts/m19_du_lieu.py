@@ -111,7 +111,7 @@ def dung():
 
 def nen(a):
     from mlx_lm import load, stream_generate
-    g = lambda k: a[a.index(k) + 1]; H = [json.loads(l)['hoi'] for l in open('m19/cau_hoi_chung.jsonl', encoding='utf-8')]; ra = g('--ra'); H = H[:int(g('--so'))] if '--so' in a else H
+    g = lambda k: a[a.index(k) + 1]; H = [json.loads(l)['hoi'] for l in open(g('--cau-hoi') if '--cau-hoi' in a else 'm19/cau_hoi_chung.jsonl', encoding='utf-8')]; ra = g('--ra'); H = H[:int(g('--so'))] if '--so' in a else H
     xong = {json.loads(l)['hoi'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set()
     if len(xong) >= len(H): return
     model, tok = load(g('--model')); td = int(g('--toi-da')) if '--toi-da' in a else 600
