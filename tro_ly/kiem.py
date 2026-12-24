@@ -1,0 +1,76 @@
+"""Phép kiểm của khung trợ lý. Chạy: python3 tro_ly/kiem.py [--smol <mô hình nhỏ> <phần huấn luyện>]. Mã thoát 0 là đạt.
+Phần đầu dùng mô hình giả; --smol kiểm việc bật tắt phần huấn luyện trên mô hình thật (cần MLX)."""
+import json, os, socket, sys, threading, time, urllib.error, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE); sys.path[:0] = [HERE, os.path.join(GOC, 'scripts')]
+import may_chu as S, cong_cu as C, cong_mang as M, luat_cung as L
+from http.server import ThreadingHTTPServer
+DAT, HONG = [], []
+def k(ten, dung, them=''): (DAT if dung else HONG).append(ten); print(('  đạt  ' if dung else '  HỎNG ') + ten + (f'  {them}' if not dung else ''))
+
+
+def cong_cu_():
+    t = C.tinh
+    k('chia có dư', t('1.250 / 37')['chia_nguyen'] == {'thuong': '33', 'du': '29'}); k('phần trăm', t('30% × 90')['ket_qua'] == '27'); k('số thập phân kiểu Việt', t('3,5 * 2')['ket_qua'] == '7'); k('lũy thừa', t('2^10')['ket_qua'] == '1.024')
+    for x in ('__import__("os").system("ls")', '9**9**9', '7/0', 'a+1', '(1).__class__'):
+        try: t(x); k('từ chối ' + x, False)
+        except ValueError: k('từ chối ' + x, True)
+    r = C.kiem_phep_tinh('37 × 33 + 29 = 1.250; 5 + 5 = 11; ngày 31/01/2027'); k('bắt phép tính sai trong câu trả lời', [x['dung'] for x in r] == [True, False], r)
+    import m20_du_lieu as Z; K = C.KhoLuat(); lech = [i for i in K.theo_id if C.dang_tu_lieu([K.theo_id[i]]) != Z.tu_lieu([i])]; k('tư liệu trình bày đúng như lúc huấn luyện', not lech, lech[:3])
+    k('câu lệnh Hỏi luật trùng lúc huấn luyện', L.CHE_DO['luat']['he_thong'] == Z.HT_MOI)
+    for h in ('Hoàng Sa của nước nào?', 'Bản đồ có đường chín đoạn thì xử lý sao?', 'Quần đảo Trường Sa thuộc tỉnh nào?'): k('đủ bộ nguồn chủ quyền: ' + h, [r['id'] for r in K.tim(h)] == list(C.BO_CHU_QUYEN))
+    k('tìm đúng điều', K.tim('Vùng đặc quyền kinh tế rộng bao nhiêu hải lý?')[0]['id'] == 'LB#Điều 15')
+    for h in ('Thủ tục chứng thực bản sao', 'Thời hạn giải quyết khiếu nại lần đầu', 'Nấu phở thế nào?'): k('kho không có thì trả rỗng: ' + h, not K.tim(h), [r['id'] for r in K.tim(h)])
+    ds = K.tim('Hoàng Sa'); k('trích đúng thì không báo', not C.kiem_trich_dan('“' + ds[1]['noi_dung'][:120] + '” theo 1659/NQ-UBTVQH15', ds)); k('trích bịa thì báo', C.kiem_trich_dan('“Quần đảo này được giao cho một đơn vị khác quản lý lâu dài”', ds)); k('số hiệu ngoài nguồn thì báo', C.kiem_trich_dan('theo Nghị định 99/2031/NĐ-CP', ds))
+
+
+def cong_mang_():
+    for t in ('vé tàu Hà Nội Vinh Tết 2027', 'giá vàng hôm nay', 'thời tiết Hà Tĩnh'): k('cho gửi: ' + t, not M.kiem_tu_khoa(t), M.kiem_tu_khoa(t))
+    for t in ('công văn 145/UBND-VP', 'Nguyễn Văn Bình', '0986 222 285', 'a@b.vn', 'tài liệu mật tỉnh ủy', 'từ ' * 30, ''): k('chặn: ' + t[:30], M.kiem_tu_khoa(t))
+    vb = 'Ủy ban nhân dân xã đề nghị các đơn vị báo cáo kết quả trước ngày hai mươi'; k('chặn đoạn chép từ tài liệu', M.kiem_tu_khoa('đề nghị các đơn vị báo cáo kết quả', vb))
+    n = len(M.BI_CHAN)
+    try: socket.create_connection(('93.184.216.34', 80), 1); k('chặn kết nối ra ngoài', False)
+    except OSError: k('chặn kết nối ra ngoài', len(M.BI_CHAN) > n)
+
+
+def may_chu_():
+    class A: gia = True
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); cong = s.getsockname()[1]; s.close(); B = {}
+    def chay(): B['b'] = S.dung(A); B['b'].vong()
+    threading.Thread(target=chay, daemon=True).start()
+    while 'b' not in B: time.sleep(0.05)
+    b = B['b']; sv = ThreadingHTTPServer(('127.0.0.1', cong), S.xu_ly(b, cong, ())); threading.Thread(target=sv.serve_forever, daemon=True).start()
+    def goi(p, d=None, host=None):
+        r = urllib.request.Request(f'http://127.0.0.1:{cong}{p}', data=json.dumps(d).encode() if d is not None else None, headers={'Content-Type': 'application/json', **({'Host': host} if host else {})})
+        try:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(r, timeout=10) as x: t = x.read(); return x.status, json.loads(t) if x.headers['Content-Type'].startswith('application/json') else t
+        except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b'{}')
+    def cho(i, dung=('xong', 'xin_phep', 'loi', 'tu_choi', 'huy')):
+        for _ in range(200):
+            v = goi('/api/viec/' + i)[1]
+            if v['tt'] in dung: return v
+            time.sleep(0.05)
+    hoi = lambda c, chu, **a: cho(goi('/api/hoi', {'che_do': c, 'chu': chu, **a})[1]['id'])
+    v = hoi('chung', 'Chia đều 1.250 suất quà cho 37 tổ'); k('Hỏi chung: tính bằng công cụ', v['kq']['buoc'][0]['cong_cu'] == 'tinh' and '33 suất' in v['kq']['chu'] and all(x['dung'] for x in v['kq']['phep_tinh']), v)
+    k('Hỏi chung: tắt phần huấn luyện', b.mh.goi[-1]['bat'] is False); k('không lộ thẻ gọi công cụ', 'tool_call' not in json.dumps(v))
+    v = hoi('chung', 'Vé tàu Hà Nội đi Vinh dịp Tết còn không?'); k('ra mạng phải xin phép', v['tt'] == 'xin_phep' and v['tu_khoa'] == 'vé tàu Hà Nội Vinh Tết 2027', v)
+    k('từ khóa sửa thành tên người thì chặn', goi('/api/phep', {'id': v['id'], 'dong_y': True, 'tu_khoa': 'Nguyễn Văn Bình'})[0] == 422)
+    k('chặn xong vẫn chờ phép', goi('/api/viec/' + v['id'])[1]['tt'] == 'xin_phep'); goi('/api/phep', {'id': v['id'], 'dong_y': False}); w = cho(v['id'], ('xong', 'loi')); k('không cho gửi thì vẫn trả lời', w['tt'] == 'xong', w); k('không xin phép hai lần', goi('/api/phep', {'id': v['id'], 'dong_y': True, 'tu_khoa': 'x'})[0] == 422)
+    v = hoi('luat', 'Hoàng Sa, Trường Sa là của nước nào?'); k('Hỏi luật: bật phần huấn luyện, không công cụ', b.mh.goi[-1]['bat'] is True and not b.mh.goi[-1]['cong_cu']); k('Hỏi luật: đủ nguồn, trích khớp', len(v['kq']['nguon']) == 6 and not v['kq']['canh_bao'], v['kq'].get('canh_bao'))
+    v = hoi('luat', 'Thủ tục chứng thực bản sao thế nào?'); k('Hỏi luật: kho không có thì nói rõ', v['kq']['co_nguon'] is False)
+    k('Hỏi luật không đòi ra mạng được', b._cong_cu('luat', 'tim_mang', {'tu_khoa': 'x'})['loi'])
+    k('soạn thiếu số hiệu thì từ chối ngay', goi('/api/hoi', {'che_do': 'van_ban', 'loai': 'Công văn', 'co_quan': 'UBND xã', 'trich_yeu': 'x', 'ngay': '2026-12-24'})[0] == 422)
+    v = cho(goi('/api/hoi', {'che_do': 'van_ban', 'loai': 'Công văn', 'co_quan': 'Ủy ban nhân dân xã', 'so_ky_hieu': '12/UBND-VP', 'ngay': '2026-12-24', 'trich_yeu': 'tổng vệ sinh trước Tết'})[1]['id']); k('soạn ra bản nháp', v['tt'] == 'xong' and v['kq']['ban_nhap'], v)
+    k('máy lạ bị chặn', goi('/api/trang_thai', host='evil.example')[0] == 403); k('trang và kiểu tờ A4 có mặt', goi('/')[0] == 200 and b'.trang' in goi('/giay.css')[1]); k('không trang nào xin tài nguyên ngoài', b'http://' not in goi('/')[1].replace(b'http://www.w3.org', b'') and b'https://' not in goi('/')[1])
+
+
+def smol(m, a):
+    import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
+    lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
+    k('tắt phần huấn luyện: trùng khít mô hình gốc', t == 0 and t2 == 0, (t, t2)); k('bật phần huấn luyện: khác mô hình gốc', s > 0, s)
+    print('  sinh thử:', repr(h.sinh([{'role': 'user', 'content': 'Xin chào'}], False, toi_da=12))[:80])
+
+
+if __name__ == '__main__':
+    cong_cu_(); cong_mang_(); may_chu_()
+    if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
+    print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

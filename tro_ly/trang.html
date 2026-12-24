@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trợ lý VBHC</title>
+<link rel="stylesheet" href="/giay.css">
+<style>
+:root{--muc:#1B4B7A;--muc-dam:#12355A;--muc-nhat:#E6EEF6;--chu:#16202A;--phu:#4F5B67;--nen:#F3F5F7;--vien:#DDE2E7;--vien-o:#C3CCD5;--cam:#9A4700;--cam-dam:#7A3800;--cam-nhat:#FDEFE3;--bong-giay:0 2px 10px rgba(22,32,42,.12);--vb:"Times New Roman",Tinos,Times,serif;--ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;--nhat:#5F6B77;--ho:#9A4700}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;background:#fff;color:var(--chu);font:16px/1.6 var(--ui);overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--muc);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ben{flex:0 0 272px;padding:20px 14px 16px;background:var(--nen);display:flex;flex-direction:column;gap:16px;overflow:auto}
+.ten{display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:600}
+.muc{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;text-align:left}
+.muc:hover,.muc[aria-current=true]{background:#E1E7ED}.muc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nhom{padding:0 10px;font-size:13px;color:var(--phu)}
+.day{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--vien);font-size:13px;color:var(--phu)}
+.chinh{flex:1 1 0;min-width:0;display:flex}
+.thoai{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:20px 24px 16px}
+.cuon{flex:1 1 0;min-height:0;width:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.cot{width:100%;max-width:760px;display:flex;flex-direction:column;gap:22px;padding:4px 2px 20px}
+.mo{margin:auto 0}.mo h1{margin:0 0 6px;font-size:clamp(28px,4vw,36px);line-height:1.25;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.goi{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0 4px;border:0;border-bottom:1px solid #E6EAEE;background:none;text-align:left}.goi:hover{background:var(--nen)}
+.toi{align-self:flex-end;max-width:85%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--muc-nhat);color:#12283D;white-space:pre-wrap;overflow-wrap:anywhere}
+.may{display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.may p{margin:0}.may h3{margin:6px 0 0;font-size:17px;font-weight:600}.may ul,.may ol{margin:0;padding-left:22px}.may>p:first-child{font-size:18px;line-height:1.5}.may pre{margin:0;padding:14px;border-radius:12px;background:var(--nen);overflow:auto;font-size:14px}
+.dau{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muc)}.dau.ho{color:var(--cam)}
+.cham{color:var(--phu);display:flex;align-items:center;gap:10px}.cham i{width:8px;height:8px;border-radius:50%;background:var(--muc);animation:n 1.2s ease-in-out infinite alternate}@keyframes n{from{opacity:.25}}
+.phep{border:1.5px solid #C9691C;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}.phep b{display:flex;gap:10px;align-items:center;color:var(--cam-dam);font-weight:600}
+.phep input,.mau input,.mau select{width:100%;min-height:46px;border:1px solid var(--vien-o);border-radius:10px;padding:0 12px;background:#fff}.sai{color:#A32D2D;font-size:14px}
+.nut{min-height:44px;padding:0 16px;border:1px solid var(--vien-o);border-radius:12px;background:#fff;font-weight:500}.nut:hover{background:var(--nen)}.nut.c{border:0;background:var(--muc);color:#fff}.nut.c:hover{background:var(--muc-dam)}.nut.ra{border:0;background:var(--cam);color:#fff}.hang{display:flex;flex-wrap:wrap;gap:8px}
+.o{width:100%;max-width:760px;border:1px solid var(--vien-o);border-radius:20px;padding:8px;background:#fff;box-shadow:0 8px 28px rgba(22,32,42,.06)}
+.kieu{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--nen)}.kieu button{flex:1 1 auto;white-space:nowrap;min-height:42px;border:0;border-radius:10px;background:none;font-weight:500;color:#4A5662;padding:0 6px}.kieu button[aria-pressed=true]{background:#fff;color:var(--muc-dam)}
+.o textarea{width:100%;border:0;resize:none;padding:12px 12px 4px;font-size:17px;line-height:1.5;background:none;max-height:180px;display:block;outline-offset:-2px}.o textarea::placeholder{color:#5F6B77}
+.duoi{display:flex;align-items:center;gap:8px;padding:0 2px 2px 10px}.mang{flex:1;display:flex;align-items:center;gap:7px;font-size:13.5px;line-height:1.35;color:var(--muc)}.mang.ra{color:var(--cam)}
+.gui{width:44px;height:44px;border:0;border-radius:50%;background:var(--muc);color:#fff;display:grid;place-items:center}.gui:disabled{background:#8FA3B6}
+.chan{margin:10px 0 0;font-size:13px;color:#5F6B77;text-align:center}
+.mau{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px}.mau label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--phu)}.mau label input,.mau label select{font-size:16px;color:var(--chu)}.mau .r{grid-column:1/-1}
+.phai{flex:0 0 min(48%,860px);min-width:0;background:var(--nen);display:flex;flex-direction:column;overflow:hidden}.phai.nguon{flex-basis:min(34%,460px)}
+.ph-dau{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--vien)}.ph-dau h2{flex:1 1 160px;margin:0;font-size:17px;font-weight:600}
+.ph-than{flex:1;overflow:auto;padding:20px}.phai.vb{background:#E4E9EE}
+.ng{border-radius:14px;margin-bottom:6px}.ng[open]{background:#fff}.ng summary{list-style:none;display:flex;gap:12px;padding:12px 14px;cursor:pointer;line-height:1.4}.ng summary::-webkit-details-marker{display:none}.stt{flex:0 0 24px;height:24px;border-radius:7px;background:#D5E1ED;color:var(--muc-dam);font-size:13px;font-weight:600;display:grid;place-items:center}.ng small{display:block;font-size:13px;color:var(--phu)}.ng blockquote{margin:0;padding:0 16px 16px 50px;font:17px/1.5 var(--vb);white-space:pre-wrap}
+.co{font-size:14px;padding:10px 14px;border-radius:12px;background:var(--cam-nhat);color:var(--cam-dam);margin:0 0 14px;font-family:var(--ui)}.co ul{margin:4px 0 0;padding-left:18px}
+.ph-than .trang{margin:0 auto;font-family:var(--vb);width:100%;max-width:210mm;min-height:0;font-size:14pt;line-height:1.35;padding:14mm 12mm 16mm 20mm}
+.dong{display:none}
+@media (max-width:900px){.kieu button{font-size:15px}.ph-dau h2{display:none}.ph-dau{justify-content:flex-end}body{flex-direction:column}.ben{flex:none;flex-direction:row;align-items:center;padding:10px 12px;gap:6px}.ben .ten{flex:1}.ben .muc{width:auto}.ben #viec,.ben .nhom,.day,.ben .muc span{display:none}.chinh{position:relative;min-height:0}.thoai{padding:8px 14px 12px}.phai,.phai.nguon{position:absolute;inset:0;flex:none;z-index:2}.dong{display:block}.may>p:first-child{font-size:17px}.ph-than{padding:12px}.ph-than .trang{padding:20px 16px;font-size:15px}.ph-than .trang .vb-dau{font-size:12px}.ph-than .trang .khoi-cq,.ph-than .trang .qh,.ph-than .trang .vv{font-size:11.5px}.ph-than .trang .tn,.ph-than .trang .o-so,.ph-than .trang .o-dd{font-size:12px}.mau{grid-template-columns:1fr}.mau{max-height:46dvh;overflow:auto}}
+@media (prefers-reduced-motion:reduce){.cham i{animation:none}}
+</style>
+</head>
+<body>
+<aside class="ben">
+<div class="ten"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="stroke:none"><path d="M5 3.5h11l5 5v14H5z" fill="#1B4B7A"/><path d="M9 12h8M9 16h8M9 20h4" stroke="#fff" stroke-width="1.6"/></svg>Trợ lý VBHC</div>
+<button class="muc" id="moi" type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span>Việc mới</span></button>
+<div class="nhom" id="n_viec" hidden>Trong phiên này</div><nav id="viec" aria-label="Việc trong phiên này"></nav>
+<div class="day" id="day"></div>
+</aside>
+<div class="chinh">
+<main class="thoai">
+<div class="cuon" id="cuon"><div class="cot" id="cot"></div></div>
+<form class="o" id="o">
+<div class="kieu" id="kieu" role="group" aria-label="Chọn kiểu việc"></div>
+<div class="mau" id="mau" hidden>
+<label>Loại văn bản<select id="v_loai"></select></label><label>Cơ quan ban hành<input id="v_cq" autocomplete="off" placeholder="Ủy ban nhân dân xã …"></label>
+<label>Số, ký hiệu<input id="v_so" autocomplete="off" placeholder="12/UBND-VP"></label><label>Ngày ban hành<input id="v_ngay" type="date"></label>
+<label class="r">Về việc gì<input id="v_ty" autocomplete="off" placeholder="tổng vệ sinh môi trường trước Tết"></label></div>
+<label class="an" for="chu">Nội dung</label><textarea id="chu" rows="2"></textarea>
+<div class="duoi"><span class="mang" id="mang"></span><button class="gui" id="gui" type="submit" aria-label="Gửi"><svg width="20" height="20" viewBox="0 0 20 20" stroke-width="1.9" aria-hidden="true"><path d="M10 16V4.5M5 9.5l5-5 5 5"/></svg></button></div>
+</form>
+<p class="chan">Không nhập tài liệu mật ở đây. Trợ lý có thể sai, cán bộ soát trước khi dùng.</p>
+</main>
+<section class="phai" id="phai" hidden aria-label="Kết quả"></section>
+</div>
+<script src="/vb.js"></script>
+<script>
+const $ = i => document.getElementById(i), E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KHOA = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9h11v7.5h-11zM7 9V6.5a3 3 0 0 1 6 0V9"/></svg>', CAU = '<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.75"/><path d="M3.5 10h13M10 3.25c2.4 2 2.4 11.5 0 13.5M10 3.25c-2.4 2-2.4 11.5 0 13.5"/></svg>', XONG = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.75 3.75L15.5 6.5"/></svg>', LUUY = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.75v3.75M10 13.2v.1"/></svg>';
+const K = {
+  chung: {ten: 'Hỏi chung', goi: 'Tính toán, viết, dịch, hỏi chuyện đời sống…', mang: 'Chỉ ra mạng khi anh chị bấm đồng ý', ra: 1, mau: ['Chia đều 1.250 suất quà cho 37 tổ dân phố thì mỗi tổ mấy suất, dư bao nhiêu?', 'Hôm nay là thứ mấy?', 'Vé tàu Hà Nội đi Vinh dịp Tết còn không?']},
+  van_ban: {ten: 'Soạn văn bản', goi: 'Yêu cầu thêm: giao việc cho ai, hạn nào, số liệu gì (có thể để trống)', mang: 'Chạy trên máy chủ nội bộ, không ra mạng', mau: []},
+  luat: {ten: 'Hỏi luật', goi: 'Hỏi về luật, thủ tục. Câu trả lời kèm nguyên văn.', mang: 'Tra kho luật trên máy chủ, không ra mạng', mau: ['Hoàng Sa, Trường Sa là của nước nào?', 'Vùng đặc quyền kinh tế rộng bao nhiêu hải lý?', 'Thủ tục chứng thực bản sao thế nào?']}
+};
+let kieu = 'chung', thoai = [], dang = null, TT = {};
+const moi = k => { const t = {id: Math.random().toString(36).slice(2), kieu: k, tin: [], ten: ''}; return t; };
+let T = moi('chung');
+async function goi(p, d) { const r = await fetch(p, d ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)} : {}); const j = await r.json(); if (!r.ok) throw new Error(j.tu_choi || j.loi || 'Máy chủ không trả lời.'); return j; }
+function chuHoa(s) {   // chỉ nhận đậm, tiêu đề, gạch đầu dòng, khối mã; mọi chữ đều thoát ký tự trước
+  const nho = x => E(x).replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:600">$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  return s.split(/(```[\s\S]*?(?:```|$))/).map(k => { if (k.startsWith('```')) return '<pre>' + E(k.replace(/^```\w*\n?|```$/g, '')) + '</pre>';
+    let ra = '', ds = ''; const dong = () => { if (ds) ra += '<ul>' + ds + '</ul>'; ds = ''; };
+    for (const l of k.split('\n')) { const g = l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/), h = l.match(/^\s*(?:#{1,4}\s+(.*)|\*\*([^*]+)\*\*:?)\s*$/);
+      if (h) { dong(); ra += '<h3>' + E((h[1] || h[2]).replace(/\*\*/g, '')) + '</h3>'; } else if (g) ds += '<li>' + nho(g[1]) + '</li>'; else if (l.trim()) { dong(); ra += '<p>' + nho(l) + '</p>'; } }
+    dong(); return ra; }).join('');
+}
+function veTin(m) {
+  if (m.vai === 'toi') return `<div class="toi">${E(m.chu)}</div>`;
+  if (m.loi) return `<div class="may"><p class="sai">${E(m.loi)}</p></div>`;
+  let h = '';
+  if (m.tt === 'cho' || m.tt === 'dang') h = m.tam ? chuHoa(m.tam) : `<div class="cham"><i></i>${m.truoc ? 'Còn ' + m.truoc + ' việc phía trước' : m.kieu === 'luat' ? 'Đang tra kho luật' : m.kieu === 'van_ban' ? 'Đang soạn' : 'Đang trả lời'}</div>`;
+  if (m.tt === 'xin_phep') h = `<p>Câu này cần thông tin mới trên mạng.</p><section class="phep" aria-label="Xin phép ra mạng"><b>${CAU}Cho phép gửi từ khóa này ra mạng?</b><label style="font-size:14px;color:var(--phu)">Chỉ những chữ này rời khỏi cơ quan<input id="tk" value="${E(m.tu_khoa)}"></label><div class="sai" id="tk_loi" aria-live="polite"></div><div class="hang"><button type="button" class="nut ra" data-phep="1">Gửi ra mạng</button><button type="button" class="nut" data-phep="0">Không gửi</button></div></section>`;
+  if (m.tt === 'xong' && m.kieu === 'van_ban') { const n = m.kq.co.length; h = `<p>Đã soạn xong ${E(m.kq.loai.toLowerCase())}.</p><div class="dau ho">${LUUY}<span>${n ? n + ' chỗ máy nghi cần soát.' : 'Máy chưa thấy chỗ nghi vấn, vẫn cần người soát nội dung và thẩm quyền.'}</span></div><div class="hang"><button type="button" class="nut" data-mo="${m.so}">Mở bản thảo</button></div>`; }
+  else if (m.tt === 'xong') { h = chuHoa(m.kq.chu); const p = m.kq.phep_tinh || [], s = p.filter(x => !x.dung);
+    if (s.length) h += `<div class="dau ho">${LUUY}<span>Máy tính thấy sai: ${E(s.map(x => x.bieu_thuc + ' = ' + x.ghi).join('; '))}</span></div>`; else if (p.length || (m.kq.buoc || []).some(b => b.cong_cu === 'tinh' && b.ra.ket_qua)) h += `<div class="dau">${XONG}Máy tính đã kiểm phép tính</div>`;
+    if (m.kieu === 'luat') { const c = m.kq.canh_bao || []; h += m.kq.co_nguon ? c.length ? `<div class="dau ho">${LUUY}<span>${c.length} chỗ trích hoặc số hiệu không khớp kho luật: ${E(c.map(x => x.chu).join('; '))}</span></div>` : `<div class="dau">${XONG}Trích dẫn khớp nguyên văn trong kho luật</div>` : `<div class="dau ho">${LUUY}<span>Kho luật chưa có văn bản về việc này. Câu trả lời chưa có căn cứ, cần tra văn bản gốc.</span></div>`;
+      if (m.kq.co_nguon) h += `<div class="hang"><button type="button" class="nut" data-mo="${m.so}">Xem ${m.kq.nguon.length} nguồn</button></div>`; } }
+  if (m.tt === 'tu_choi' || m.tt === 'loi') h = `<p class="sai">${E(m.loi_may)}</p>`;
+  return `<div class="may">${h}</div>`;
+}
+function ve() {
+  const c = $('cuon'), day = c.scrollHeight - c.scrollTop - c.clientHeight < 80; $('cot').className = 'cot' + (T.tin.length ? '' : ' mo');
+  $('cot').innerHTML = T.tin.length ? T.tin.map(veTin).join('') : `<h1>${kieu === 'van_ban' ? 'Cần soạn văn bản gì?' : kieu === 'luat' ? 'Cần tra điều gì?' : 'Hôm nay cần làm gì?'}</h1><div>${K[kieu].mau.map(m => `<button type="button" class="goi" data-goi="${E(m)}">${E(m)}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>`).join('')}</div>`;
+  if (day) c.scrollTop = c.scrollHeight;
+  $('kieu').innerHTML = Object.keys(K).map(k => `<button type="button" data-kieu="${k}" aria-pressed="${k === kieu}">${K[k].ten}</button>`).join('');
+  $('mang').className = 'mang' + (K[kieu].ra ? ' ra' : ''); $('mang').innerHTML = (K[kieu].ra ? CAU : KHOA) + E(K[kieu].mang); $('chu').placeholder = K[kieu].goi; $('mau').hidden = kieu !== 'van_ban' || T.tin.length > 0 && !!dang; $('gui').disabled = !!dang;
+  $('n_viec').hidden = !thoai.length; $('viec').innerHTML = thoai.map((t, i) => `<button type="button" class="muc" data-viec="${i}" aria-current="${t === T}"><span>${E(t.ten)}</span></button>`).join('');
+}
+function dongPhai() { $('phai').hidden = true; }
+function mo(m) {
+  const p = $('phai'); p.hidden = false; const dong = '<button type="button" class="nut dong" data-dong>Đóng</button>';
+  if (m.kieu === 'luat') { p.className = 'phai nguon'; p.innerHTML = `<div class="ph-dau"><h2>Nguyên văn trong kho luật</h2>${dong}</div><div class="ph-than">${m.kq.nguon.map((n, i) => `<details class="ng"${i ? '' : ' open'}><summary><span class="stt">${i + 1}</span><span>${E(n.ten)}<small>${E([n.so, n.vi_tri].filter(Boolean).join(' · '))}</small></span></summary><blockquote>${E(n.chu)}</blockquote></details>`).join('')}</div>`; return; }
+  const cay = VB.dung(m.kq.ban_nhap, m.kq.loai), co = m.kq.co, tt = m.kq.the_thuc.loi || []; p.className = 'phai vb'; MO = {m, cay};
+  p.innerHTML = `<div class="ph-dau"><h2>Bản thảo</h2><button type="button" class="nut" data-chep>Chép chữ</button><button type="button" class="nut c" data-word>Tải về Word</button>${dong}</div><div class="ph-than">${co.length || tt.length ? `<div class="co">Cần soát trước khi trình ký:<ul>${[...tt.map(x => x.giai_thich || x.ma), ...co.map(x => (x.doi_tuong ? x.doi_tuong + ': ' : '') + x.giai_thich)].map(x => `<li>${E(x)}</li>`).join('')}</ul></div>` : ''}<div class="trang" role="document" aria-label="Tờ văn bản">${VB.ve(cay, [], {})}</div></div>`;
+}
+let MO = null;
+async function theo(m, id) {
+  dang = m; ve();
+  try { while (true) { const v = await goi('/api/viec/' + id); m.tt = v.tt; m.tam = v.tam; m.truoc = v.truoc; m.tu_khoa = v.tu_khoa; m.kq = v.kq; m.loi_may = v.loi; m.id = id;
+      if (!['cho', 'dang'].includes(v.tt)) break; if (T.tin.includes(m)) ve(); await new Promise(r => setTimeout(r, 250)); } } catch (e) { m.loi = e.message; }
+  dang = null; ve(); if (m.tt === 'xong' && T.tin.includes(m) && innerWidth > 900 && (m.kieu === 'van_ban' || m.kq.co_nguon)) mo(m);
+}
+async function gui(e) {
+  e.preventDefault(); if (dang) return; const chu = $('chu').value.trim(); if (!chu && kieu !== 'van_ban') { $('chu').focus(); return; }
+  if (T.tin.length && T.kieu !== kieu) T = moi(kieu); T.kieu = kieu;   // đổi trang là mở việc mới: nội dung trang này không sang trang kia
+  let d = {che_do: kieu, thoai: T.id, chu}, hien = chu;
+  if (kieu === 'van_ban') { d = {...d, loai: $('v_loai').value, co_quan: $('v_cq').value, so_ky_hieu: $('v_so').value, ngay: $('v_ngay').value, trich_yeu: $('v_ty').value, y_chi_dao: chu}; hien = `${d.loai} về việc ${d.trich_yeu || '…'}${chu ? '\n' + chu : ''}`; }
+  const m = {vai: 'may', kieu, tt: 'cho', so: T.tin.length + 1}; let id;
+  try { id = (await goi('/api/hoi', d)).id; } catch (x) { T.tin.push({vai: 'toi', chu: hien}, {vai: 'may', loi: x.message}); if (!thoai.includes(T)) { T.ten = hien; thoai.unshift(T); } ve(); return; }
+  if (!T.ten) { T.ten = hien.split('\n')[0]; thoai.unshift(T); } T.tin.push({vai: 'toi', chu: hien}, m); $('chu').value = ''; dongPhai(); ve(); $('cuon').scrollTop = 1e9; theo(m, id);
+}
+$('o').addEventListener('submit', gui); $('chu').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) gui(e); }); $('chu').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; });
+$('moi').onclick = () => { T = moi(kieu); dongPhai(); ve(); $('chu').focus(); };
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+  if (D.kieu) { kieu = D.kieu; if (T.tin.length && T.kieu !== kieu) { T = moi(kieu); dongPhai(); } T.kieu = kieu; ve(); }
+  if (D.goi) { $('chu').value = D.goi; $('chu').focus(); }
+  if (D.viec) { T = thoai[+D.viec]; kieu = T.kieu; dongPhai(); ve(); }
+  if (D.mo) mo(T.tin[+D.mo]);
+  if ('dong' in D) dongPhai();
+  if (D.phep !== undefined) { const m = T.tin.find(x => x.tt === 'xin_phep'); try { await goi('/api/phep', {id: m.id, dong_y: D.phep === '1', tu_khoa: $('tk').value}); theo(m, m.id); } catch (x) { $('tk_loi').textContent = x.message; } }
+  if ('chep' in D) { await navigator.clipboard.writeText(MO.m.kq.ban_nhap); b.textContent = 'Đã chép'; setTimeout(() => b.textContent = 'Chép chữ', 1500); }
+  if ('word' in D) { const r = await fetch('/api/docx', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({van_ban: MO.m.kq.ban_nhap, loai: MO.m.kq.loai, khoi: VB.khoiDocx(MO.cay)})}); if (!r.ok) { b.textContent = (await r.json()).tu_choi || 'Chưa xuất được tệp Word.'; return; } const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'ban_nhap.docx'; a.click(); }
+});
+goi('/api/trang_thai').then(t => { TT = t; $('v_loai').innerHTML = t.loai_soan.map(x => `<option>${E(x)}</option>`).join(''); $('day').textContent = (t.che_do === 'thu' ? 'CHẾ ĐỘ THỬ, chưa có mô hình. ' : '') + `Kho luật: ${t.so_nguon} điều khoản. Cổng mạng ${t.cong_mang ? 'đã nối' : 'chưa nối'}.`; });
+$('v_ngay').value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); ve();
+</script>
+</body>
+</html>

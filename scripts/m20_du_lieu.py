@@ -150,6 +150,7 @@ DAP = {'47 cộng 85': r'\b132\b', '128 cộng 256': r'\b384\b', '399 cộng 41'
 
 
 def sai_dap(b):
+    if re.search('[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]', b['tra_loi']): return True   # lẫn chữ Hán, Nhật, Hàn
     if 'Python' in b['hoi']:
         ma = re.findall(r'```(?:python)?\n(.*?)```', b['tra_loi'], re.S)
         try: return not ma or any(ast.parse(m) is None for m in ma)

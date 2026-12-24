@@ -1,0 +1,163 @@
+"""Trợ lý nội bộ VBHC · máy chủ trong máy (bản khung). Ba trang Hỏi chung, Hỏi luật, Soạn văn bản dùng chung MỘT mô hình.
+  python3 tro_ly/may_chu.py --model <thư mục mô hình gốc> --adapter <phần huấn luyện>     chạy thật (Mac)
+  python3 tro_ly/may_chu.py --gia                                                        thử giao diện, KHÔNG phải mô hình
+Mở http://127.0.0.1:8770. Không ghi nội dung hỏi đáp xuống đĩa. Không dùng cho tài liệu bí mật nhà nước."""
+import argparse, json, os, queue, re, sys, threading, time, traceback, uuid
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
+for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
+    if p not in sys.path: sys.path.insert(0, p)
+os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
+import cong_cu, cong_mang, luat_cung as L
+import loi, xuat_docx
+loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
+
+MO_TA = {'tinh': ('Tính một biểu thức số học. Dùng cho mọi phép tính.', {'bieu_thuc': 'ví dụ: 1250 / 37'}), 'hom_nay': ('Cho biết hôm nay là ngày nào, thứ mấy.', {}),
+         'thoi_tiet': ('Đọc bản tin thời tiết máy chủ đã tải sẵn.', {'dia_phuong': 'tên tỉnh, thành phố hoặc xã'}),
+         'tim_mang': ('Xin phép cán bộ để tìm trên mạng. Chỉ đưa vài từ khóa, không đưa tên người hay nội dung văn bản.', {'tu_khoa': 'tối đa 10 từ'})}
+def mo_ta(ten): m, d = MO_TA[ten]; return {'type': 'function', 'function': {'name': ten, 'description': m, 'parameters': {'type': 'object', 'properties': {k: {'type': 'string', 'description': v} for k, v in d.items()}, 'required': list(d)}}}
+GOI = re.compile(r'<tool_call>\s*(\{.*?\})\s*(?:</tool_call>|$)', re.S)
+
+
+class MaySoan(loi.May):
+    """Đường soạn thảo đã đo của Bàn soạn thảo, dùng lại mô hình đang có trong bộ nhớ."""
+    def __init__(self, mh):
+        loi.Loi.__init__(self); from mlx_lm.sample_utils import make_logits_processors
+        self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64)
+
+
+class Ban:
+    def __init__(self, mh, soan, kho, che_do):
+        self.mh, self.soan, self.kho, self.che_do = mh, soan, kho, che_do; self.viec, self.thoai, self.hang, self.khoa = {}, {}, queue.Queue(), threading.Lock()
+    def them(self, d):
+        v = {'id': uuid.uuid4().hex[:12], 'd': d, 'tt': 'cho', 't': time.time(), 'tam': '', 'buoc': []}; self.viec[v['id']] = v; self.hang.put(v['id']); return v['id']
+    def vong(self):
+        """Chạy ở luồng đã nạp mô hình (MLX gắn GPU với luồng)."""
+        while True:
+            try: v = self.viec[self.hang.get(timeout=0.5)]
+            except queue.Empty: continue
+            self.mot(v)
+    def mot(self, v):
+        v['tt'] = 'dang'
+        try: getattr(self, '_' + v['d']['che_do'])(v)
+        except loi.TuChoi as e: v.update(tt='tu_choi', loi=str(e))
+        except InterruptedError: v['tt'] = 'huy'
+        except Exception as e: v.update(tt='loi', loi=f'{type(e).__name__}: {str(e)[:200]}'); traceback.print_exc()
+    def _tien(self, v):
+        def f(s):
+            v['tam'] = GOI.sub('', s.split('<tool_call>')[0]).strip()
+            if v.get('huy'): raise InterruptedError
+        return f
+    def _nho(self, v):
+        c = v['d']['che_do']; return [{'role': 'system', 'content': L.CHE_DO[c]['he_thong']}] + [m for h, t in self.thoai.get((v['d'].get('thoai'), c), [])[-L.SO_LUOT_NHO:] for m in ({'role': 'user', 'content': h}, {'role': 'assistant', 'content': t})]
+    def _xong(self, v, chu, **k):
+        self.thoai.setdefault((v['d'].get('thoai'), v['d']['che_do']), []).append((v['d']['chu'], chu)); v.update(tt='xong', kq={'chu': chu, 'giay': round(time.time() - v['t'], 1), **k})
+    def _chung(self, v):
+        c = L.CHE_DO['chung']; tin = v.pop('tin', None) or self._nho(v) + [{'role': 'user', 'content': v['d']['chu']}]
+        while True:
+            s = self.mh.sinh(tin, c['bo_day'], [mo_ta(x) for x in c['cong_cu']], nhiet_do=0.5, tien_do=self._tien(v)); g = GOI.search(s)
+            if not g or len(v['buoc']) >= L.SO_LUOT_CONG_CU: break
+            try: j = json.loads(g[1]); ten, a = j['name'], j.get('arguments') or {}
+            except Exception: ten, a = '', {}
+            tin.append({'role': 'assistant', 'content': s})
+            if ten == 'tim_mang' and L.duoc('chung', ten):   # dừng ở đây, chờ cán bộ bấm
+                v.update(tt='xin_phep', tin=tin, tu_khoa=re.sub(r'\s+', ' ', str(a.get('tu_khoa', '')))[:120], tam=''); return
+            kq = self._cong_cu('chung', ten, a); v['buoc'].append({'cong_cu': ten, 'vao': a, 'ra': kq}); tin.append({'role': 'tool', 'content': json.dumps(kq, ensure_ascii=False)})
+        s = GOI.sub('', s).strip() or 'Tôi chưa trả lời được câu này.'
+        self._xong(v, s, phep_tinh=cong_cu.kiem_phep_tinh(s), buoc=v['buoc'])
+    def _cong_cu(self, che_do, ten, a):
+        if not L.duoc(che_do, ten): return {'loi': 'Công cụ này không được dùng ở trang này.'}
+        try: return {'tinh': lambda: cong_cu.tinh(str(a.get('bieu_thuc', ''))), 'hom_nay': cong_cu.hom_nay, 'thoi_tiet': lambda: cong_cu.thoi_tiet(str(a.get('dia_phuong', '')))}[ten]()
+        except Exception as e: return {'loi': str(e)[:200]}
+    def phep(self, i, dong_y, tu):
+        v = self.viec.get(i)
+        if not v or v['tt'] != 'xin_phep': raise loi.TuChoi('Yêu cầu này không còn chờ phép.')
+        if dong_y:
+            ly = cong_mang.kiem_tu_khoa(tu, v['d']['chu'] if len(v['d']['chu']) > 200 else '')
+            if ly: raise loi.TuChoi(' '.join(ly))
+            kq = cong_mang.gui(tu)
+        else: kq = {'da_gui': False, 'loi': 'Cán bộ không cho gửi. Trả lời từ những gì đã biết và nói rõ có thể đã cũ.'}
+        v['buoc'].append({'cong_cu': 'tim_mang', 'vao': {'tu_khoa': tu if dong_y else ''}, 'ra': kq}); v['tin'].append({'role': 'tool', 'content': json.dumps(kq, ensure_ascii=False)}); v['tt'] = 'cho'; self.hang.put(i)
+    def _luat(self, v):
+        c = L.CHE_DO['luat']; ds = self.kho.tim(v['d']['chu']); v['nguon'] = [{'ten': r['van_ban'], 'vi_tri': r['vi_tri'], 'so': r.get('so', ''), 'chu': r['noi_dung']} for r in ds]
+        u = cong_cu.dang_tu_lieu(ds) + '\n\nCâu hỏi: ' + v['d']['chu'] if ds else v['d']['chu']
+        s = self.mh.sinh(self._nho(v) + [{'role': 'user', 'content': u}], c['bo_day'], tien_do=self._tien(v))
+        self._xong(v, s, nguon=v['nguon'], canh_bao=cong_cu.kiem_trich_dan(s, ds), co_nguon=bool(ds))
+    def _van_ban(self, v):
+        d = v['d']; self.mh.bat_bo_day(True)
+        kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''))
+        v.update(tt='xong', kq={'ban_nhap': kq['ban_nhap'], 'co': kq['co'], 'the_thuc': kq['the_thuc'], 'canh_bao': kq['canh_bao'], 'giay': kq['giay'], 'loai': d['loai']})
+    def xem(self, i):
+        v = self.viec.get(i)
+        return v and {k: v[k] for k in ('id', 'tt', 'tam', 'buoc', 'tu_khoa', 'nguon', 'kq', 'loi') if k in v} | {'truoc': sum(x['tt'] in ('cho', 'dang') and x['t'] < v['t'] for x in self.viec.values()), 'da_cho': round(time.time() - v['t'], 1)}
+
+
+def giay_css():
+    """Kiểu tờ A4 lấy thẳng từ Bàn soạn thảo để hai nơi không lệch nhau."""
+    t = open(os.path.join(GOC, 'ban_soan_thao', 'trang.html'), encoding='utf-8').read(); a = t.index('\n.trang{'); b = t.index('\n', t.index('\n.trang.chay .p{') + 1)
+    return t[a:b].encode('utf-8')
+
+
+def xu_ly(ban, cong, may_khac):
+    DUOC = {f'127.0.0.1:{cong}', f'localhost:{cong}', *may_khac}
+    class X(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def _g(self, ma, b, kieu='application/json; charset=utf-8', ten=''):
+            b = b if isinstance(b, bytes) else json.dumps(b, ensure_ascii=False).encode('utf-8'); self.send_response(ma)
+            for k, x in {'Content-Type': kieu, 'Content-Length': str(len(b)), 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'", **({'Content-Disposition': f'attachment; filename="{ten}"'} if ten else {})}.items(): self.send_header(k, x)
+            self.end_headers(); self.wfile.write(b)
+        def _nha(self):
+            if self.headers.get('Host') in DUOC: return True
+            self._g(403, {'loi': 'Máy này chưa được phép.'})
+        def do_GET(self):
+            if not self._nha(): return
+            p = self.path.split('?')[0]; T = {'/': (os.path.join(HERE, 'trang.html'), 'text/html'), '/vb.js': (os.path.join(GOC, 'ban_soan_thao', 'vb.js'), 'text/javascript')}
+            if p in T: return self._g(200, open(T[p][0], 'rb').read(), T[p][1] + '; charset=utf-8')
+            if p == '/giay.css': return self._g(200, giay_css(), 'text/css; charset=utf-8')
+            if p == '/api/trang_thai': return self._g(200, {'che_do': ban.che_do, 'loai_soan': list(loi.LOAI_SOAN), 'so_nguon': len(ban.kho.R), 'bi_chan': len(cong_mang.BI_CHAN), 'cong_mang': cong_mang.TIM is not None})
+            if p.startswith('/api/viec/'): r = ban.xem(p[10:]); return self._g(200 if r else 404, r or {'loi': 'Không có việc này.'})
+            self._g(404, {'loi': 'Không có trang này.'})
+        def do_POST(self):
+            if not self._nha(): return
+            n = int(self.headers.get('Content-Length') or 0)
+            if not (self.headers.get('Content-Type') or '').startswith('application/json') or n > 5_000_000: return self._g(415, {'loi': 'Yêu cầu không hợp lệ.'})
+            try: d = json.loads(self.rfile.read(n) or b'{}'); assert isinstance(d, dict)
+            except Exception: return self._g(400, {'loi': 'Yêu cầu không hợp lệ.'})
+            try:
+                if self.path == '/api/hoi':
+                    c = d.get('che_do')
+                    if c not in L.CHE_DO: raise loi.TuChoi('Không có trang này.')
+                    if c == 'van_ban': loi.kiem_dau_vao(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''))
+                    elif not str(d.get('chu') or '').strip(): raise loi.TuChoi('Chưa có câu hỏi.')
+                    elif len(d['chu']) > 20000: raise loi.TuChoi('Dài quá 20.000 ký tự.')
+                    return self._g(200, {'id': ban.them({k: str(d[k]) for k in ('che_do', 'thoai', 'chu', 'loai', 'co_quan', 'so_ky_hieu', 'ngay', 'trich_yeu', 'y_chi_dao') if d.get(k)})})
+                if self.path == '/api/phep': ban.phep(str(d.get('id', '')), d.get('dong_y') is True, str(d.get('tu_khoa', ''))); return self._g(200, {'ok': True})
+                if self.path == '/api/huy':
+                    v = ban.viec.get(str(d.get('id', '')))
+                    if v: v['huy'] = True
+                    return self._g(200, {'ok': bool(v)})
+                if self.path == '/api/docx':
+                    vb = str(d.get('van_ban') or '')
+                    if not vb.strip() or not xuat_docx.kiem_khoi(d.get('khoi')): raise loi.TuChoi('Văn bản rỗng hoặc sai cấu trúc.')
+                    if not xuat_docx.khop_nguon(d['khoi'], vb, ''): raise loi.TuChoi('Bản trên màn hình lệch chữ so với văn bản: không xuất tệp để tránh mất chữ.')
+                    return self._g(200, xuat_docx.tao_khoi(d['khoi'], str(d.get('loai', '')), None), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'ban_nhap.docx')
+            except loi.TuChoi as e: return self._g(422, {'tu_choi': str(e)})
+            except Exception as e: traceback.print_exc(); return self._g(500, {'loi': type(e).__name__})
+            self._g(404, {'loi': 'Không có trang này.'})
+    return X
+
+
+def dung(a):
+    if a.gia: import gia; mh = gia.MoHinhGia(); from may_chu_soan_gia import MayGia; soan = MayGia(); cd = 'thu'
+    else:
+        import mo_hinh; print('đang nạp mô hình…', flush=True); mh = mo_hinh.MoHinh(os.path.expanduser(a.model), os.path.expanduser(a.adapter)); soan = MaySoan(mh); cd = 'that'
+    return Ban(mh, soan, cong_cu.KhoLuat(), cd)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default=''); ap.add_argument('--adapter', default=''); ap.add_argument('--gia', action='store_true'); ap.add_argument('--cong', type=int, default=8770); a = ap.parse_args()
+    if not a.gia and not (os.path.isdir(os.path.expanduser(a.model)) and os.path.isdir(os.path.expanduser(a.adapter))): sys.exit('Cần --model và --adapter là hai thư mục trong máy, hoặc --gia để thử giao diện.')
+    ban = dung(a); sv = ThreadingHTTPServer(('127.0.0.1', a.cong), xu_ly(ban, a.cong, ())); threading.Thread(target=sv.serve_forever, daemon=True).start()
+    print(f'SẴN SÀNG http://127.0.0.1:{a.cong}  (Ctrl+C để dừng)', flush=True)
+    try: ban.vong()
+    except KeyboardInterrupt: print('đã dừng')
