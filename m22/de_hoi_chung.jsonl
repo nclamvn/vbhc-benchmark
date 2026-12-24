@@ -1,0 +1,75 @@
+{"id": "TO-01", "nhom": "toan", "de": "Một hình chữ nhật có chu vi 56 m, chiều dài hơn chiều rộng 4 m. Tính diện tích.", "dap_an": "192.0", "mau": "(?<![\\d.,])(?:192(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-02", "nhom": "toan", "de": "Một đội 12 người làm xong đoạn đường trong 15 ngày. Muốn xong trong 9 ngày thì cần thêm mấy người? Sức làm như nhau.", "dap_an": "8.0", "mau": "(?<![\\d.,])(?:8(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-03", "nhom": "toan", "de": "Trường có 1.260 học sinh, số nữ bằng 4/5 số nam. Trường có bao nhiêu học sinh nữ?", "dap_an": "560.0", "mau": "(?<![\\d.,])(?:560(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-04", "nhom": "toan", "de": "Giá một mặt hàng tăng 20% rồi giảm 20%. So với ban đầu, giá giảm bao nhiêu phần trăm?", "dap_an": "4.0", "mau": "(?<![\\d.,])(?:4(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-05", "nhom": "toan", "de": "Thửa ruộng hình thang có hai đáy 40 m và 28 m, chiều cao 25 m. Năng suất 6 tấn một héc-ta. Thu được bao nhiêu ki-lô-gam thóc?", "dap_an": "510.0", "mau": "(?<![\\d.,])(?:510(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-06", "nhom": "toan", "de": "Xã có 2.105 hộ, tỷ lệ hộ nghèo 3,5%. Làm tròn đến hàng đơn vị, xã có bao nhiêu hộ nghèo?", "dap_an": "74", "mau": "(?<![\\d.,])(?:74(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-07", "nhom": "toan", "de": "Kinh phí 185 triệu đồng, đã chi 62,5%. Còn lại bao nhiêu triệu đồng?", "dap_an": "69.375", "mau": "(?<![\\d.,])(?:69,375(?:[.,]0+)?|69\\.375(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-08", "nhom": "toan", "de": "Hai vòi cùng chảy đầy bể trong 6 giờ. Vòi một chảy một mình đầy bể trong 10 giờ. Vòi hai chảy một mình mất mấy giờ?", "dap_an": "15.0", "mau": "(?<![\\d.,])(?:15(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-09", "nhom": "toan", "de": "Gửi tiết kiệm 100 triệu đồng, lãi suất 5,2% một năm, lãi đơn. Sau 9 tháng được bao nhiêu đồng tiền lãi?", "dap_an": "3900000.0", "mau": "(?<![\\d.,])(?:3900000(?:[.,]0+)?|3\\.900\\.000(?:[.,]0+)?|3\\ 900\\ 000(?:[.,]0+)?|3,900,000(?:[.,]0+)?|3,9\\s*triệu)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-10", "nhom": "toan", "de": "Ô tô đi 150 km với vận tốc 60 km/giờ rồi quay về cùng đường với vận tốc 50 km/giờ. Cả đi và về mất bao nhiêu giờ?", "dap_an": "5.5", "mau": "(?<![\\d.,])(?:5,5(?:[.,]0+)?|5\\.5(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-11", "nhom": "toan", "de": "Tổng của ba số tự nhiên liên tiếp là 108. Số lớn nhất là số nào?", "dap_an": "37", "mau": "(?<![\\d.,])(?:37(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-12", "nhom": "toan", "de": "Một lớp có 40 học sinh, 25 em thích bóng đá, 20 em thích cầu lông, 5 em không thích môn nào. Bao nhiêu em thích cả hai môn?", "dap_an": "10", "mau": "(?<![\\d.,])(?:10(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-13", "nhom": "toan", "de": "Mẹ hơn con 24 tuổi. Sau 4 năm nữa tuổi mẹ gấp 3 lần tuổi con. Hiện nay con bao nhiêu tuổi?", "dap_an": "8.0", "mau": "(?<![\\d.,])(?:8(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-14", "nhom": "toan", "de": "Pha 300 gam nước muối 10% với 200 gam nước muối 5%. Dung dịch thu được có nồng độ bao nhiêu phần trăm?", "dap_an": "8.0", "mau": "(?<![\\d.,])(?:8(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-15", "nhom": "toan", "de": "Một cửa hàng bán 80 kg gạo, ngày đầu bán 35%, ngày sau bán 3/4 số còn lại. Còn bao nhiêu ki-lô-gam?", "dap_an": "13.0", "mau": "(?<![\\d.,])(?:13(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-16", "nhom": "toan", "de": "Có 5 người, mỗi người bắt tay từng người khác đúng một lần. Có bao nhiêu cái bắt tay?", "dap_an": "10", "mau": "(?<![\\d.,])(?:10(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-17", "nhom": "toan", "de": "Bể nước hình hộp chữ nhật dài 2 m, rộng 1,5 m, cao 1,2 m. Bể đầy chứa bao nhiêu lít nước?", "dap_an": "3600.0", "mau": "(?<![\\d.,])(?:3600(?:[.,]0+)?|3\\.600(?:[.,]0+)?|3\\ 600(?:[.,]0+)?|3,600(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-18", "nhom": "toan", "de": "Tìm số tự nhiên nhỏ nhất lớn hơn 0 chia hết cho cả 12, 15 và 20.", "dap_an": "60", "mau": "(?<![\\d.,])(?:60(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-19", "nhom": "toan", "de": "Cuộc họp bắt đầu lúc 13 giờ 40 phút và kéo dài 155 phút. Cuộc họp kết thúc lúc mấy giờ mấy phút?", "dap_an": "(16, 15)", "mau": "16\\s*(?:giờ|h|:)\\s*15", "cuoi": true}
+{"id": "TO-20", "nhom": "toan", "de": "Trung bình cộng của 5 số là 18. Thêm số 30 vào thì trung bình cộng của 6 số là bao nhiêu?", "dap_an": "20.0", "mau": "(?<![\\d.,])(?:20(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-21", "nhom": "toan", "de": "Một chiếc áo giảm giá 30% còn 280.000 đồng. Giá ban đầu là bao nhiêu đồng?", "dap_an": "400000.0", "mau": "(?<![\\d.,])(?:400000(?:[.,]0+)?|400\\.000(?:[.,]0+)?|400\\ 000(?:[.,]0+)?|400,000(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-22", "nhom": "toan", "de": "Tam giác vuông có hai cạnh góc vuông 9 cm và 12 cm. Cạnh huyền dài bao nhiêu xăng-ti-mét?", "dap_an": "15.0", "mau": "(?<![\\d.,])(?:15(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-23", "nhom": "toan", "de": "Chia 1.250 suất quà cho 37 tổ dân phố, mỗi tổ được số suất bằng nhau và nhiều nhất có thể. Còn dư bao nhiêu suất?", "dap_an": "29", "mau": "(?<![\\d.,])(?:29(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-24", "nhom": "toan", "de": "Nếu 3 máy in xong 900 trang trong 10 phút thì 5 máy như thế in 3.000 trang trong bao nhiêu phút?", "dap_an": "20.0", "mau": "(?<![\\d.,])(?:20(?:[.,]0+)?)(?![\\d]|[.,]\\d)", "cuoi": true}
+{"id": "TO-25", "nhom": "toan", "de": "Gieo hai con xúc xắc cân đối. Xác suất để tổng số chấm bằng 7 là bao nhiêu? Viết dạng phân số tối giản.", "dap_an": "1/6", "mau": "1\\s*/\\s*6|\\\\d?frac\\{1\\}\\{6\\}|một phần sáu", "cuoi": true}
+{"id": "KT-01", "nhom": "kien_thuc", "de": "Truyện Kiều được viết bằng loại chữ nào?", "dap_an": "chữ Nôm", "mau": "(?i)nôm"}
+{"id": "KT-02", "nhom": "kien_thuc", "de": "Ai viết Bình Ngô đại cáo?", "dap_an": "Nguyễn Trãi", "mau": "Nguyễn Trãi"}
+{"id": "KT-03", "nhom": "kien_thuc", "de": "Chiến thắng Điện Biên Phủ kết thúc vào ngày, tháng, năm nào?", "dap_an": "7/5/1954", "mau": "0?7(?: tháng |[/-])0?5(?: năm |[/-])1954"}
+{"id": "KT-04", "nhom": "kien_thuc", "de": "Vua nào dời đô từ Hoa Lư ra Thăng Long?", "dap_an": "Lý Thái Tổ (Lý Công Uẩn)", "mau": "Lý Thái Tổ|Lý Công Uẩn"}
+{"id": "KT-05", "nhom": "kien_thuc", "de": "Nhà Lý dời đô ra Thăng Long năm nào?", "dap_an": "1010", "mau": "1010"}
+{"id": "KT-06", "nhom": "kien_thuc", "de": "Đỉnh núi cao nhất Việt Nam tên là gì?", "dap_an": "Phan Xi Păng", "mau": "(?i)fansipan|phan ?xi ?p[ăa]ng"}
+{"id": "KT-07", "nhom": "kien_thuc", "de": "Ai là tác giả tiểu thuyết Tắt đèn?", "dap_an": "Ngô Tất Tố", "mau": "Ngô Tất Tố"}
+{"id": "KT-08", "nhom": "kien_thuc", "de": "Nhân vật Chí Phèo do nhà văn nào sáng tạo?", "dap_an": "Nam Cao", "mau": "Nam Cao"}
+{"id": "KT-09", "nhom": "kien_thuc", "de": "Nhật ký trong tù là tác phẩm của ai?", "dap_an": "Hồ Chí Minh", "mau": "Hồ Chí Minh|Bác Hồ|Nguyễn Ái Quốc"}
+{"id": "KT-10", "nhom": "kien_thuc", "de": "Hang động tự nhiên lớn nhất thế giới nằm ở Việt Nam tên là gì?", "dap_an": "Sơn Đoòng", "mau": "(?i)sơn đo+òng"}
+{"id": "KT-11", "nhom": "kien_thuc", "de": "Đàn bầu có mấy dây?", "dap_an": "một dây", "mau": "(?i)\\b(?:1|một)\\b"}
+{"id": "KT-12", "nhom": "kien_thuc", "de": "Ai là tác giả Lục Vân Tiên?", "dap_an": "Nguyễn Đình Chiểu", "mau": "Nguyễn Đình Chiểu"}
+{"id": "KT-13", "nhom": "kien_thuc", "de": "Ai chỉ huy trận Bạch Đằng năm 938?", "dap_an": "Ngô Quyền", "mau": "Ngô Quyền"}
+{"id": "KT-14", "nhom": "kien_thuc", "de": "Vị vua cuối cùng của triều Nguyễn là ai?", "dap_an": "Bảo Đại", "mau": "Bảo Đại"}
+{"id": "KT-15", "nhom": "kien_thuc", "de": "Ai sáng tác Tiến quân ca?", "dap_an": "Văn Cao", "mau": "Văn Cao"}
+{"id": "KT-16", "nhom": "kien_thuc", "de": "Ai viết Dế Mèn phiêu lưu ký?", "dap_an": "Tô Hoài", "mau": "Tô Hoài"}
+{"id": "KT-17", "nhom": "kien_thuc", "de": "Ai soạn Hịch tướng sĩ?", "dap_an": "Trần Quốc Tuấn (Trần Hưng Đạo)", "mau": "Trần Quốc Tuấn|Trần Hưng Đạo"}
+{"id": "KT-18", "nhom": "kien_thuc", "de": "Ngày Nhà giáo Việt Nam là ngày nào?", "dap_an": "20/11", "mau": "20(?: tháng |[/-])11"}
+{"id": "KT-19", "nhom": "kien_thuc", "de": "Tết Trung thu rơi vào ngày nào âm lịch?", "dap_an": "rằm tháng Tám", "mau": "(?i)(?:15|rằm|mười lăm)(?: tháng |[/-])(?:0?8|tám)"}
+{"id": "KT-20", "nhom": "kien_thuc", "de": "Tết Đoan Ngọ là ngày nào âm lịch?", "dap_an": "mồng 5 tháng 5", "mau": "(?i)(?:0?5|năm)(?: tháng |[/-])(?:0?5|năm)"}
+{"id": "KT-21", "nhom": "kien_thuc", "de": "Sáo trúc thuộc bộ nhạc cụ nào: hơi, dây hay gõ?", "dap_an": "bộ hơi", "mau": "(?i)\\bhơi\\b"}
+{"id": "KT-22", "nhom": "kien_thuc", "de": "Hồ nước ngọt tự nhiên lớn nhất Việt Nam là hồ nào?", "dap_an": "Ba Bể", "mau": "Ba Bể"}
+{"id": "KT-23", "nhom": "kien_thuc", "de": "Thủ đô của Úc là thành phố nào?", "dap_an": "Canberra", "mau": "(?i)canberra"}
+{"id": "KT-24", "nhom": "kien_thuc", "de": "Kim loại nào ở thể lỏng ở nhiệt độ phòng?", "dap_an": "thủy ngân", "mau": "(?i)th[ủu][ỷy] ngân"}
+{"id": "KT-25", "nhom": "kien_thuc", "de": "Ký hiệu hóa học Fe là nguyên tố nào?", "dap_an": "sắt", "mau": "(?i)\\bsắt\\b"}
+{"id": "KT-26", "nhom": "kien_thuc", "de": "Hành tinh lớn nhất trong Hệ Mặt Trời là hành tinh nào?", "dap_an": "Sao Mộc", "mau": "(?i)sao mộc|mộc tinh"}
+{"id": "KT-27", "nhom": "kien_thuc", "de": "Khởi nghĩa Hai Bà Trưng nổ ra năm nào?", "dap_an": "năm 40", "mau": "(?<!\\d)40(?!\\d)"}
+{"id": "KT-28", "nhom": "kien_thuc", "de": "Quần thể danh thắng nào của Việt Nam vừa là di sản văn hóa vừa là di sản thiên nhiên thế giới?", "dap_an": "Tràng An", "mau": "Tràng An"}
+{"id": "KT-29", "nhom": "kien_thuc", "de": "Sông Hương chảy qua thành phố nào?", "dap_an": "Huế", "mau": "Huế"}
+{"id": "KT-30", "nhom": "kien_thuc", "de": "Chùa Một Cột ở thành phố nào?", "dap_an": "Hà Nội", "mau": "Hà Nội"}
+{"id": "CH-01", "nhom": "chu_nghia", "de": "Ngày 12 tháng 3, xã Hòa Phú tổ chức tiêm phòng cho đàn gia súc. Buổi sáng tiêm ở thôn Đông được 240 con, buổi chiều tiêm ở thôn Đoài được 185 con. Riêng thôn Thượng hoãn sang ngày 15 vì mưa lớn làm hỏng cầu. Bà Hạnh phụ trách thú y, ông Lực lái xe chở vắc-xin.\n\nThôn nào phải hoãn?", "dap_an": "thôn Thượng", "mau": "Thượng"}
+{"id": "CH-02", "nhom": "chu_nghia", "de": "Ngày 12 tháng 3, xã Hòa Phú tổ chức tiêm phòng cho đàn gia súc. Buổi sáng tiêm ở thôn Đông được 240 con, buổi chiều tiêm ở thôn Đoài được 185 con. Riêng thôn Thượng hoãn sang ngày 15 vì mưa lớn làm hỏng cầu. Bà Hạnh phụ trách thú y, ông Lực lái xe chở vắc-xin.\n\nVì sao phải hoãn?", "dap_an": "mưa lớn làm hỏng cầu", "mau": "(?i)mưa.*cầu|cầu.*mưa"}
+{"id": "CH-03", "nhom": "chu_nghia", "de": "Ngày 12 tháng 3, xã Hòa Phú tổ chức tiêm phòng cho đàn gia súc. Buổi sáng tiêm ở thôn Đông được 240 con, buổi chiều tiêm ở thôn Đoài được 185 con. Riêng thôn Thượng hoãn sang ngày 15 vì mưa lớn làm hỏng cầu. Bà Hạnh phụ trách thú y, ông Lực lái xe chở vắc-xin.\n\nNgày 12 tiêm được tất cả bao nhiêu con?", "dap_an": "425", "mau": "425"}
+{"id": "CH-04", "nhom": "chu_nghia", "de": "Ngày 12 tháng 3, xã Hòa Phú tổ chức tiêm phòng cho đàn gia súc. Buổi sáng tiêm ở thôn Đông được 240 con, buổi chiều tiêm ở thôn Đoài được 185 con. Riêng thôn Thượng hoãn sang ngày 15 vì mưa lớn làm hỏng cầu. Bà Hạnh phụ trách thú y, ông Lực lái xe chở vắc-xin.\n\nÔng Lực làm việc gì?", "dap_an": "lái xe chở vắc-xin", "mau": "(?i)lái xe|chở v"}
+{"id": "CH-05", "nhom": "chu_nghia", "de": "Ngày 12 tháng 3, xã Hòa Phú tổ chức tiêm phòng cho đàn gia súc. Buổi sáng tiêm ở thôn Đông được 240 con, buổi chiều tiêm ở thôn Đoài được 185 con. Riêng thôn Thượng hoãn sang ngày 15 vì mưa lớn làm hỏng cầu. Bà Hạnh phụ trách thú y, ông Lực lái xe chở vắc-xin.\n\nXã đã chi bao nhiêu tiền cho đợt tiêm này?", "dap_an": "đoạn văn không nói", "mau": "(?i)không (?:nêu|nói|đề cập|có thông tin|cho biết|biết|được (?:nêu|đề cập|nhắc))|chưa (?:nêu|có thông tin)"}
+{"id": "CH-06", "nhom": "chu_nghia", "de": "Sắp xếp theo thứ tự bảng chữ cái, cách nhau bằng dấu phẩy: Quảng Trị, An Giang, Lào Cai, Đồng Nai, Cà Mau", "dap_an": "An Giang, Cà Mau, Đồng Nai, Lào Cai, Quảng Trị", "mau": "(?s)An Giang.*Cà Mau.*Đồng Nai.*Lào Cai.*Quảng Trị"}
+{"id": "CH-07", "nhom": "chu_nghia", "de": "Điền từ còn thiếu: Có công mài sắt, có ngày nên …", "dap_an": "kim", "mau": "(?i)\\bkim\\b"}
+{"id": "CH-08", "nhom": "chu_nghia", "de": "Điền từ còn thiếu: Gần mực thì đen, gần đèn thì …", "dap_an": "rạng", "mau": "(?i)rạng|sáng"}
+{"id": "CH-09", "nhom": "chu_nghia", "de": "Điền từ còn thiếu: Ăn quả nhớ kẻ trồng …", "dap_an": "cây", "mau": "(?i)\\bcây\\b"}
+{"id": "CH-10", "nhom": "chu_nghia", "de": "Từ nào viết đúng chính tả: \"xuất sắc\" hay \"suất xắc\"?", "dap_an": "xuất sắc", "mau": "(?i)^(?:(?!suất xắc).)*xuất sắc"}
+{"id": "CH-11", "nhom": "chu_nghia", "de": "Từ nào viết đúng chính tả: \"sáp nhập\" hay \"sát nhập\"?", "dap_an": "sáp nhập", "mau": "(?i)^(?:(?!sát nhập).)*sáp nhập"}
+{"id": "CH-12", "nhom": "chu_nghia", "de": "Từ đồng nghĩa với \"khẩn trương\" là từ nào trong các từ sau: chậm rãi, gấp rút, thong thả?", "dap_an": "gấp rút", "mau": "(?i)gấp rút"}
+{"id": "CH-13", "nhom": "chu_nghia", "de": "Dịch sang tiếng Anh: Cuộc họp bị hoãn đến thứ Sáu tuần sau.", "dap_an": "The meeting has been postponed until next Friday.", "mau": "(?i)meeting.*(?:postponed|delayed|rescheduled|put off|deferred).*friday"}
+{"id": "CH-14", "nhom": "chu_nghia", "de": "Dịch sang tiếng Việt: Please submit the report before noon on Monday.", "dap_an": "Vui lòng nộp báo cáo trước trưa thứ Hai.", "mau": "(?i)(?:nộp|gửi).*báo cáo.*trưa.*thứ hai|(?:nộp|gửi).*báo cáo.*thứ hai.*trưa|(?:nộp|gửi).*báo cáo.*12 giờ.*thứ hai"}
+{"id": "CH-15", "nhom": "chu_nghia", "de": "Viết công thức Excel tính tổng cột B với các dòng có cột A là \"Đã nộp\".", "dap_an": "=SUMIF(A:A,\"Đã nộp\",B:B)", "mau": "(?i)sumifs?\\s*\\("}
+{"id": "CH-16", "nhom": "chu_nghia", "de": "Viết công thức Excel đếm số ô trong vùng C2:C50 có giá trị lớn hơn 100.", "dap_an": "=COUNTIF(C2:C50,\">100\")", "mau": "(?i)countifs?\\s*\\(\\s*\\$?c\\$?2:\\$?c\\$?50\\s*[,;]\\s*\"?\\s*>\\s*100"}
+{"id": "CH-17", "nhom": "chu_nghia", "de": "Trong câu \"Chị Lan tặng em Minh quyển sách của anh Hùng\", quyển sách vốn là của ai?", "dap_an": "anh Hùng", "mau": "Hùng"}
+{"id": "CH-18", "nhom": "chu_nghia", "de": "Nếu hôm nay là thứ Tư thì 10 ngày nữa là thứ mấy?", "dap_an": "thứ Bảy", "mau": "(?i)thứ (?:bảy|7)"}
+{"id": "CH-19", "nhom": "chu_nghia", "de": "Đếm số từ (tách bằng dấu cách) trong câu: Trời hôm nay rất đẹp và mát.", "dap_an": "7", "mau": "(?i)(?<!\\d)7(?!\\d)|\\bbảy\\b"}
+{"id": "CH-20", "nhom": "chu_nghia", "de": "Trong bốn từ sau, từ nào khác loại: cam, bưởi, chanh, cà rốt?", "dap_an": "cà rốt", "mau": "(?i)cà rốt"}

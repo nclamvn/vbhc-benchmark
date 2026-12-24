@@ -152,6 +152,10 @@ B4="$R/qd62/tot_nhat_B4_14b_m17"
 if [ -f "$B4/adapters.safetensors" ] && HF_HUB_OFFLINE=1 python3 -c "from huggingface_hub import snapshot_download as s; s('mlx-community/Qwen3-14B-4bit')" >/dev/null 2>&1; then
   HF_HUB_OFFLINE=1 sinh mlx-community/Qwen3-14B-4bit "$B4" m21/de_y.jsonl "$KQ/y_B4_14b_m17.jsonl" || echo "(14B không làm được đề có ý chỉ đạo, bỏ qua)"
 else echo "(mô hình 14B không còn trên máy: chưa so được 36 đề có ý chỉ đạo với 14B)"; fi
+# QĐ-73: năng lực sẵn có của hai mô hình GỐC (không phần huấn luyện) trên 75 câu hỏi chung
+nguon; echo "--- đề hỏi chung ($(date '+%T'))"; giu_may python3 scripts/hoi_chung.py sinh --model "$MH" --ra "$KQ/hc_30b_goc.jsonl" </dev/null || echo "(30B gốc không làm được đề hỏi chung)"
+HF_HUB_OFFLINE=1 giu_may python3 scripts/hoi_chung.py sinh --model mlx-community/Qwen3-14B-4bit --ra "$KQ/hc_14b_goc.jsonl" </dev/null >/dev/null 2>&1 || echo "(mô hình 14B không còn trên máy: chưa so được đề hỏi chung)"
+if [ -s "$KQ/hc_14b_goc.jsonl" ]; then python3 scripts/hoi_chung.py cham "$KQ/hc_14b_goc.jsonl" "$KQ/hc_30b_goc.jsonl" </dev/null; else python3 scripts/hoi_chung.py cham "$KQ/hc_30b_goc.jsonl" </dev/null; fi
 Q=ket_qua/qd62; python3 scripts/qd72_do.py do $TEN "$KQ/p20_${TEN}_m3.jsonl" "$KQ/p20_${TEN}_m12.jsonl" "$KQ/y_$TEN.jsonl" </dev/null
 Y4="$KQ/y_B4_14b_m17.jsonl"; [ -s "$Y4" ] || Y4=""; python3 scripts/qd72_do.py do B4_14b_m17 $Q/p20_B4_14b_m17_m3.jsonl $Q/p20_B4_14b_m17_m12.jsonl ${Y4:+"$Y4"} </dev/null
 python3 scripts/qd72_do.py cong $TEN B4_14b_m17 </dev/null

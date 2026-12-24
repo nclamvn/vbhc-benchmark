@@ -6,6 +6,13 @@
 
 Một trợ lý chạy được trong nội bộ cơ quan, phục vụ trước hết hệ thống pháp luật và tiếng Việt: soạn, rà soát văn bản hành chính, trả lời về pháp luật và thủ tục hành chính. Câu hỏi thông thường khác vẫn trả lời được, dựa trên năng lực sẵn có của mô hình nền.
 
+## Hai mục tiêu song song (đầu mối đặt ngày 24/12/2026, QĐ-73)
+
+1. **Có mô hình tốt nhất có thể để dùng.** Tiếp tục huấn luyện bản 14 tỷ tham số tới mức tốt nhất; bản nào qua cổng thì vào sản phẩm, không phân biệt cỡ.
+2. **Chứng minh mô hình nhiều tham số vẫn huấn luyện được trên máy hạn chế,** từng bước, theo phương pháp khoa học, tới kết quả cuối ổn định. Phương pháp và kết quả từng bậc: `docs/phuong_phap_moe_32gb.md`.
+
+Hai mục tiêu dùng chung dữ liệu, đề kiểm và ngưỡng, để kết quả của nhánh này kiểm được nhánh kia.
+
 ## Nguyên tắc nền
 
 1. **Văn bản Việt Nam đang có hiệu lực là nguồn sự thật về quy định.** Nguồn này nằm trong kho có phiên bản: số hiệu, ngày hiệu lực, ngày hết hiệu lực, quan hệ sửa đổi và thay thế, đường dẫn nguồn chính thức, ngày lấy, mã băm.
