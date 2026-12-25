@@ -16,6 +16,15 @@ het_gio () { if [ "$SECONDS" -ge "$((GIO * 3600))" ]; then echo "=== NGHỈ Ở 
 dung () { echo "=== 14B LẦN 3 DỪNG VÌ LỖI $(date '+%F %T'): $1. Không xoá gì. Dán lại lệnh để làm tiếp, hoặc báo Claude."; exit 1; }
 cd "$GOC" || dung "không thấy $GOC"
 if [ -z "${THU:-}" ]; then
+  # tệp số đo do lượt trước ghi vào thư mục này, nay bản chính thức đã có trên kho mã: cất sang vbhc-ketqua/cat_truoc_khi_pull rồi mới cập nhật (25/12 lệnh dừng vì chỗ này)
+  git fetch -q origin main </dev/null || dung "không tải được bản mới từ GitHub, kiểm tra mạng"
+  C="$R/cat_truoc_khi_pull/$(date '+%Y%m%d_%H%M%S')"
+  { git -c core.quotepath=off diff --name-only HEAD; git -c core.quotepath=off ls-files --others --exclude-standard; } | grep -E '^(ket_qua|m[0-9]+)/' | sort -u | while IFS= read -r x; do
+    git cat-file -e "origin/main:$x" 2>/dev/null || continue
+    mkdir -p "$C/$(dirname "$x")"
+    if git ls-files --error-unmatch "$x" >/dev/null 2>&1; then cp "$x" "$C/$x" && git checkout -q HEAD -- "$x"; else mv "$x" "$C/$x"; fi
+    echo "đã cất bản trên máy của $x"
+  done
   git pull -q --ff-only </dev/null || dung "git pull không được"
   source .venv/bin/activate || dung "thiếu .venv"
 fi
