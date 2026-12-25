@@ -1577,3 +1577,32 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Thứ tự đổi:** B10 (30B, khoảng 5 giờ) chạy trước để thử dữ liệu; đạt rồi mới cho 14B học (B9, 17 giờ). B9 đổi sang m23, nếu học m21 thì 14B cũng sẽ học thói bịa số hiệu. Học từ mô hình gốc, cấu hình F như B8, nên B8 với B10 chỉ khác dữ liệu.
 - **Rủi ro:** mô hình có thể để trống quá nhiều. Báo kèm số chỗ trống mỗi bài (B4 12,7; B8 7,1) và chấm mù nếu qua số đo máy.
 - **Phỏng đoán ghi trước (Claude; bốn lần trước đều đoán quá cao):** B10 qua cổng số ngoài đầu vào: 65%. Qua cổng tên cơ quan: 35%. Bỏ sót hạn, số liệu ≤ 10%: 15%, vì m23 chưa sửa gì cho lỗi này. Đạt đủ mọi số đo máy: 10%.
+
+**QĐ-74 · kết quả B10 (30B lần 5), học xong 11:16, đo xong 13:26 ngày 25/12.** Đo lại trên máy chứa: trùng mọi con số.
+
+| | B10 (30B, m23) | B8 (30B, m21) | B4 (14B) | Cổng |
+| --- | --- | --- | --- | --- |
+| Số hiệu, mã số ngoài đầu vào, 194 đề | 2,6% (5) | 71,1% | 1,0% (2) | **trượt** (≤ 1,5%) |
+| Có thông tin tự thêm | 28,9% | 29,9% | 21,1% | **trượt** |
+| Tên cơ quan tự thêm | 26,3% | 27,8% | 15,5% | **trượt** |
+| Tên người / số điện thoại bịa | 1,5% / 0 | 0,5% / 0,5% | 1,5% / 0 | đạt |
+| Cụt / lặp | 23,7% / 2,1% | 16,5% / 0,5% | 21,6% / 8,2% | **trượt** / đạt |
+| T1 / thể thức / giây | 98,7 / 93,5 / 16,1 | 99,1 / 95,5 / 16,1 | 98,5 / 93,1 / 40,1 | đạt |
+| 36 đề có ý: bỏ sót hạn, số liệu | 24,6% (14/57) | 22,8% (13/57) | 54,4% (31/57) | **trượt** (≤ 10%) |
+| 36 đề có ý: bài tự thêm / số ngoài đầu vào | 19,4% / 8,3% | 22,2% / 61,1% | 8,3% / 0 | **trượt** |
+
+- **Kết luận theo cổng: B10 KHÔNG ĐẠT.** v1.1 vẫn là mô hình soạn thảo của sản phẩm.
+- **Được chứng minh:** vá dữ liệu đưa lỗi bịa số hiệu từ 138 bài xuống 5 bài, cùng mô hình và cấu hình (dữ liệu là khác biệt chủ ý duy nhất). Nơi gửi không được giao thì để trống ở 96% bài (B4 5%).
+- **Điểm 30B hơn 14B rõ nhất từ trước tới nay: làm theo ý chỉ đạo.** Theo cặp trên 36 đề: chỉ B10 bỏ sót 1 đề, chỉ B4 bỏ sót 8 đề (p = 0,04). B4 chưa từng học dạng đề này nên đây chưa phải so sánh hai mô hình cùng điều kiện; B9 sẽ trả lời. Một phần dữ kiện "bỏ sót" nằm trong ý bị cắt cụt của đề kiểm.
+- **Tên cơ quan vẫn là điểm yếu bền của 30B:** so theo tên trong sổ 18,0% (B8 20,1%, B4 12,9%; B10 với B4 theo cặp p = 0,11). 25/43 lượt là "Ủy ban nhân dân tỉnh …" máy tự suy ra. Năm bản 30B đều ở mức này, đổi dữ liệu không hết: hướng tiếp là luật cứng khi xuất bài.
+- **Lỗi mới, đọc bài mới thấy: tự đặt tên bài báo** ("Hàng chục nghìn ha rừng bị mất trắng"): B10 và B8 5,2%, B1 3,1%, B4 1,5%. Bài mẫu m23 còn giữ tên bài báo, xã huyện, công ty ngoài đầu vào.
+- **Bậc 4 QUA** trên bản 30B: tắt phần huấn luyện, 15/15 câu hỏi chung trùng khít mô hình gốc.
+- **So với phỏng đoán:** qua cổng số ngoài đầu vào (65%): không, dù lỗi giảm 27 lần. Tên cơ quan (35%): không. Bỏ sót ≤ 10% (15%): không. Đủ mọi số đo (10%): không.
+
+## QĐ-75 · m24, thêm cổng "tên bài báo tự đặt", cho 14B học (B9)
+- **Ngày:** 25/12/2026.
+- **m24** (`scripts/m24_du_lieu.py`; dựng lại ở bản sao sạch ra cùng mã `67f2df4c3eb24465`): cùng văn bản và hạt giống với m23, che thêm tên bài báo (61 lượt), xã huyện và công ty mà đầu vào không nêu. 1.480 bài. m23 dựng lại vẫn ra mã cũ.
+- **Cổng thêm, ghi TRƯỚC khi 14B học:** số bài tự đặt tên bài báo không hơn B4 quá 0,5 điểm phần trăm. Mọi cổng cũ giữ nguyên.
+- **Đổi thứ tự so với QĐ-74, ghi rõ:** QĐ-74 viết "B10 đạt rồi mới cho 14B học". B10 không đạt cổng, nhưng điều cần thử là dữ liệu có hết dạy bịa số hiệu không, và câu trả lời là có. Chỗ B10 còn trượt nặng nhất (tên cơ quan) là thói quen của 30B từ trước m21. 14B đang bỏ sót 54% hạn chót và số liệu được giao, đúng thứ bộ dữ liệu này dạy.
+- **Giới hạn:** B9 học m24 còn B10 học m23, nên so hai bản này không còn hoàn toàn cùng dữ liệu. Muốn so sạch thì 30B phải học m24 (khoảng 5 giờ).
+- **Phỏng đoán ghi trước (Claude; năm lần trước đều đoán quá cao):** B9 bỏ sót hạn, số liệu thấp hơn B4: 85%; xuống ≤ 10%: 10%. Không thua B4 ở tên cơ quan: 40%. Đạt đủ mọi số đo máy: 8%.

@@ -2,6 +2,7 @@
  "nhan": "B7_30b_m20",
  "chi_trich_yeu": {
   "so_bai": 194,
+  "bai_co_ten_bai_bao_bia": 0.01,
   "bai_co_so_ngoai_de": 0.057,
   "bai": {
    "bat_ky": 11,

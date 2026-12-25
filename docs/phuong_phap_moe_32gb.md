@@ -25,23 +25,23 @@ Trên một MacBook Pro M1 Max 32 GB, có thể tinh chỉnh một mô hình kho
 | 0 | Có vừa máy không? | Đỉnh bộ nhớ dưới 24 GB với 30 bài dài nhất, không lỗi | **Qua** (20,5 GB khi chỉ học phần chú ý; 21,7 GB khi thêm chuyên gia hạng 2; 22,1 GB với hạng 4) |
 | 1 | Có học được hết và chịu được ngắt không? | Học trọn dữ liệu, loss giảm, làm tiếp được sau sự cố | **Qua** (ba lượt B5, B6, B7: 15 phần, 3.403 vòng; mất điện một lần, rút sạc một lần) |
 | 2 | Học ở đâu trong mô hình thì có tác dụng? | Cấu hình có chuyên gia (E hoặc F) thấp hơn cấu hình chỉ có phần chú ý (A) từ 0,005 loss | **Qua** (24/12: A 0,714, E 0,693, F 0,670; một hạt giống) |
-| 3 | Có ngang mô hình nhỏ hơn không? | Không thua ở chỉ số máy nào (`scripts/qd72_do.py`) và chấm mù 30 cặp thắng ≥ thua, so với B4 rồi so với B9 cùng dữ liệu | **Chưa qua** (B5, B6, B7, B8 đều trượt; B8 hơn B4 ở 7/10 chỉ số nhưng bịa số hiệu và tên cơ quan); chờ B10 |
-| 4 | Có giữ được năng lực sẵn có không? | Tắt phần huấn luyện thì câu trả lời trùng mô hình gốc; có số so với 14B trên 75 câu hỏi chung | Đúng trên mô hình thử tí hon; bản 30B kiểm ở cuối lượt B10 (`scripts/kiem_bac4.py`). 75 câu hỏi chung, mô hình gốc: 30B 71, 14B 67, p = 0,34, chưa đủ để nói chắc |
+| 3 | Có ngang mô hình nhỏ hơn không? | Không thua ở chỉ số máy nào (`scripts/qd72_do.py`) và chấm mù 30 cặp thắng ≥ thua, so với B4 rồi so với B9 cùng dữ liệu | **Chưa qua** (B5, B6, B7, B8, B10 đều trượt. B10 hơn 14B về làm theo ý chỉ đạo, lặp, tốc độ; thua về tự thêm tên cơ quan) |
+| 4 | Có giữ được năng lực sẵn có không? | Tắt phần huấn luyện thì câu trả lời trùng mô hình gốc; có số so với 14B trên 75 câu hỏi chung | **Qua**: bản B10 tắt phần huấn luyện, 15/15 câu trùng khít mô hình gốc (`scripts/kiem_bac4.py`). 75 câu hỏi chung, mô hình gốc: 30B 71, 14B 67, p = 0,34, chưa đủ để nói chắc |
 | 5 | Có lặp lại được không? | Chạy lại với hạt giống khác cho kết quả gần như nhau; làm lại trên một mô hình MoE khác hãng | Chưa bắt đầu |
 
 Chỉ nói "phương pháp đã được chứng minh" khi qua cả bậc 3 và bậc 5. Trước đó là kết quả trên một mô hình, một máy, một hạt giống.
 
 ## Cách tách nguyên nhân
 
-| | Dữ liệu cũ (m16, m17) | m21 (có lỗ hổng số hiệu) | m23 (đã vá) |
-|---|---|---|---|
-| **14 tỷ** | B4 | không học | B9 |
-| **30 tỷ** | B5, B6, B7 | B8 | B10 |
+| | Dữ liệu cũ (m16, m17) | m21 (có lỗ hổng số hiệu) | m23 (đã vá) | m24 (vá thêm) |
+|---|---|---|---|---|
+| **14 tỷ** | B4 | không học | không học | B9 |
+| **30 tỷ** | B5, B6, B7 | B8 | B10 | chưa |
 
-- B8 với B10: cùng mô hình, cùng cấu hình, chỉ khác dữ liệu.
+- B8 với B10: cùng mô hình, cùng cấu hình, chỉ khác dữ liệu. Bài bịa số hiệu: 71% → 2,6%.
 
 - B4 với B9: dữ liệu mới giúp được bao nhiêu.
-- B10 với B9: cùng dữ liệu, mô hình nào hơn.
+- B10 với B9: gần cùng dữ liệu (m23 và m24), mô hình nào hơn. So sạch thì 30B phải học m24.
 - Ba cấu hình học thử của B8: riêng tác dụng của nơi đặt phần học.
 - Giới hạn của phép so: B9 học tiếp từ B4 nên từng thấy cả dữ liệu cũ, còn B10 học từ mô hình gốc. B10 thua sát B9 thì chưa kết luận được là do cỡ mô hình.
 

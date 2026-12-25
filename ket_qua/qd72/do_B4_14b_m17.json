@@ -10,5 +10,14 @@
  "sdt_bia": 0.0,
  "giay_tv": 40.1,
  "cut": 0.216,
- "lap": 0.082
+ "lap": 0.082,
+ "co_y": {
+  "so_bai": 36,
+  "han_so_lieu_giao": 57,
+  "bo_sot_han_so_lieu": 0.544,
+  "bai_bo_sot": 0.528,
+  "bai_tu_them": 0.083,
+  "cut": 0.111,
+  "lap": 0.028
+ }
 }

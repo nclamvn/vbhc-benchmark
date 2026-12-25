@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import m21_du_lieu as D, so_ngoai_de as SN
 L, M16, v5, v6 = D.L, D.M16, D.v5, D.v6; SO_PHAN = D.SO_PHAN; MO_Y = '"…"):\n'
 _gon = lambda t: re.sub(r'\s+', ' ', t)
+RA = 'm23'; CHE_THEM = lambda t, u, n: t; RANG_THEM = lambda u, t: None   # chỗ cắm cho m24, m23 giữ nguyên kết quả
 
 def che_so(t, u, n):
     """Để trống mọi số ngoài đầu vào; số hiệu giữ khối chữ ("số …/TTr-UBND") như các tập trước. Ngày đi liền số hiệu bị để trống thì lam_trong() lo tiếp, vì không còn số hiệu che chắn."""
@@ -92,7 +93,7 @@ def bai(c, kieu, rng, n):
         y = '\n'.join(y)
         if len(y) > L.Y_CHI_DAO_TOI_DA: return None, 'y_dai'
         u = L.them_y_chi_dao(u0, L.chuan_y_chi_dao(y))
-    t = che_so(t, u, n); t, ten = che_noi_gui(t, u, n); t = che_ten_co_quan(t, ten); t, _ = M16.lam_trong(t, u)
+    t = che_so(t, u, n); t, ten = che_noi_gui(t, u, n); t = CHE_THEM(che_ten_co_quan(t, ten), u, n); t, _ = M16.lam_trong(t, u)
     a, b = D.con_lai(t, u, c['ngay_ban_hanh'])
     if a: t = che_ten_co_quan(t, a); n['cuu_bang_de_trong'] += 1; a, b = D.con_lai(t, u, c['ngay_ban_hanh'])
     if a or b: return None, 'con_co_ten'
@@ -115,6 +116,7 @@ def rang(r):
     assert t.count('Nơi nhận:') == 1 and t.endswith('[Họ và tên]') and not D.co_lap(t), t[-300:]
     y = u.find(MO_Y); assert y < 0 or not L.kiem_bo_sot(t, u[y + 6:u.find('Viết đủ các thành phần')]), ('ý chỉ đạo có dữ kiện mà bài mẫu không có', L.kiem_bo_sot(t, u[y + 6:u.find('Viết đủ các thành phần')]))
     x = SN.ngoai(u, t); assert not x, ('còn số ngoài đầu vào', x)
+    RANG_THEM(u, t)
     m = khoi_gui(t); a = M16.chuan(_gon(thong_tin(u))); assert 'Kính gửi' not in t[:900] or m and m.group(1).strip(), ('nơi gửi hỏng', t[:600])
     if m: assert all(M16.chuan(M16.loi_ten(z.group(0))) in a or M16.chuan(z.group(0)) in a for z in M16.RE_TU_DIEN.finditer(m.group(1))), ('nơi gửi không được giao', m.group(0))
 
@@ -137,14 +139,14 @@ def main():
     assert not vb['train'] & vb['valid']
     de_y = {re.search(r'Số, ký hiệu: (.+)\n- Ngày ban hành: (.+)', json.loads(l)['de']).groups() for l in open('m21/de_y.jsonl', encoding='utf-8')} if os.path.exists('m21/de_y.jsonl') else set()
     for r in out['train']: assert re.search(r'Số, ký hiệu: (.+)\n- Ngày ban hành: (.+)', r['messages'][1]['content']).groups() not in de_y, 'bài học trùng đề kiểm'
-    os.makedirs('m23', exist_ok=True); random.Random(20261225).shuffle(out['train'])
-    for s, x in out.items(): open(f'm23/{s}.jsonl', 'w', encoding='utf-8').write(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in x))
-    x = open('m23/train.jsonl', encoding='utf-8').read().splitlines(True)
+    os.makedirs(RA, exist_ok=True); random.Random(20261225).shuffle(out['train'])
+    for s, x in out.items(): open(f'{RA}/{s}.jsonl', 'w', encoding='utf-8').write(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in x))
+    x = open(f'{RA}/train.jsonl', encoding='utf-8').read().splitlines(True)
     for p in range(SO_PHAN):
-        os.makedirs(f'm23/phan_{p + 1}', exist_ok=True); open(f'm23/phan_{p + 1}/train.jsonl', 'w', encoding='utf-8').writelines(x[p::SO_PHAN])
-        for f in ('valid', 'test'): open(f'm23/phan_{p + 1}/{f}.jsonl', 'w', encoding='utf-8').write(open('m23/valid.jsonl', encoding='utf-8').read())
+        os.makedirs(f'{RA}/phan_{p + 1}', exist_ok=True); open(f'{RA}/phan_{p + 1}/train.jsonl', 'w', encoding='utf-8').writelines(x[p::SO_PHAN])
+        for f in ('valid', 'test'): open(f'{RA}/phan_{p + 1}/{f}.jsonl', 'w', encoding='utf-8').write(open(f'{RA}/valid.jsonl', encoding='utf-8').read())
     T = [D.so_token(r['messages'][1]['content'] + r['messages'][2]['content']) for r in out['train']]; dich = sum(D.so_token(r['messages'][2]['content']) - 40 for r in out['train'])
     kq = {'nguon': dict(tk), 'van_ban': {s: len(x) for s, x in vb.items()}, 'dong': {s: len(x) for s, x in out.items()}, 'kieu': dict(kd), 'loai': dict(loai), 'bo': dict(ly), 'va': dict(n), 'token_dai_nhat': round(max(T)), 'token_dich': round(dich),
-          'sha_train': hashlib.sha256(open('m23/train.jsonl', 'rb').read()).hexdigest()[:16], 'sha_valid': hashlib.sha256(open('m23/valid.jsonl', 'rb').read()).hexdigest()[:16]}
-    json.dump(kq, open('m23/thong_ke.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(json.dumps(kq, ensure_ascii=False))
+          'sha_train': hashlib.sha256(open(f'{RA}/train.jsonl', 'rb').read()).hexdigest()[:16], 'sha_valid': hashlib.sha256(open(f'{RA}/valid.jsonl', 'rb').read()).hexdigest()[:16]}
+    json.dump(kq, open(f'{RA}/thong_ke.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(json.dumps(kq, ensure_ascii=False))
 if __name__ == '__main__': main()

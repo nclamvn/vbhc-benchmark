@@ -22,13 +22,18 @@ def ngoai(u, t):
             if any(a <= m.start() < b for _, _, a, b in ra): continue
             if not re.search(r'(?<!\d)' + re.escape(loi_so(k, m.group(0))), uu): ra.append((k, m.group(0), m.start(), m.end()))
     return sorted(ra, key=lambda x: x[2])
+chu = lambda t: re.sub(r'\W+', ' ', t.lower()).strip()
+RE_NGOAC = re.compile(r'(?<=[“"])[^”"]{15,200}(?=[”"])'); RE_BAO = re.compile(r'(?i)(?<!\w)báo(?! cáo)(?!\w)|bài (?:viết|báo)|thông tấn xã')
+def bai_bao(uu, t):
+    """QĐ-75 · Tên bài báo trong ngoặc kép mà đầu vào (đã qua chu()) không có: [(đầu, cuối)]."""
+    return [(m.start(), m.end()) for m in RE_NGOAC.finditer(t) if chu(m.group(0)) not in uu and RE_BAO.search(t[max(0, m.start() - 160):m.start()])]
 def tong(L):
-    n = 0; b = collections.Counter(); luot = collections.Counter(); vd = []
+    n = bb = 0; b = collections.Counter(); luot = collections.Counter(); vd = []
     for i, u, t in L:
-        n += 1; x = ngoai(u, t); luot.update(k for k, *_ in x)
+        n += 1; x = ngoai(u, t); bb += bool(bai_bao(chu(u), t)); luot.update(k for k, *_ in x)
         for k in {k for k, *_ in x}: b[k] += 1
         b['bat_ky'] += bool(x); vd += [f"{i}: {x[0][1] if x[0][0] == 'so_hieu' else '(' + x[0][0] + ')'}"] if x else []   # không ghi lại số điện thoại, mã số, thư điện tử
-    return {'so_bai': n, 'bai_co_so_ngoai_de': round(b['bat_ky'] / max(1, n), 3), 'bai': dict(b), 'luot': dict(luot), 'vi_du': vd[:12]}
+    return {'so_bai': n, 'bai_co_ten_bai_bao_bia': round(bb / max(1, n), 3), 'bai_co_so_ngoai_de': round(b['bat_ky'] / max(1, n), 3), 'bai': dict(b), 'luot': dict(luot), 'vi_du': vd[:12]}
 def do(nhan, f3, f12, fy=None):
     os.chdir(G); sys.path[:0] = ['scripts', 'ban_soan_thao']; import do_qd62 as Q; DE = {}
     for f in ('m3/test_de.jsonl', 'm12/de.jsonl'):
@@ -46,8 +51,9 @@ if __name__ == '__main__':
         A, B = (json.load(open(f'{G}/ket_qua/qd74/so_{x}.json', encoding='utf-8')) for x in sys.argv[2:4]); ok = True
         for k in ('chi_trich_yeu', 'co_y'):
             if k not in A: continue
-            x, y = A[k]['bai_co_so_ngoai_de'], B[k]['bai_co_so_ngoai_de'] if k in B else 0.0; d = x <= y + .005 + 1e-9; ok &= d
-            print(f"{'ĐẠT  ' if d else 'TRƯỢT'} số hiệu, mã số, điện thoại ngoài đầu vào ({'chỉ trích yếu' if k == 'chi_trich_yeu' else 'có ý chỉ đạo'})  {sys.argv[2]}={x}   {sys.argv[3]}={y if k in B else 'chưa có, tính là 0'}")
+            for o, ten in (('bai_co_so_ngoai_de', 'số hiệu, mã số, điện thoại ngoài đầu vào'), ('bai_co_ten_bai_bao_bia', 'tên bài báo tự đặt')):
+                x, y = A[k][o], B.get(k, {}).get(o, 0.0); d = x <= y + .005 + 1e-9; ok &= d
+                print(f"{'ĐẠT  ' if d else 'TRƯỢT'} {ten} ({'chỉ trích yếu' if k == 'chi_trich_yeu' else 'có ý chỉ đạo'})  {sys.argv[2]}={x}   {sys.argv[3]}={y if k in B else 'chưa có, tính là 0'}")
         sys.exit(0 if ok else 3)
     else:
         for f in sys.argv[2:]:
