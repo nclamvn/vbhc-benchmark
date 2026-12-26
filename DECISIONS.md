@@ -1645,7 +1645,7 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 
 | Đề | Lần chạy sạch đầu tiên | Vì sao | Mã cuối, dựng lại từ bài đã sinh |
 |---|---|---|---|
-| 1 (đề của đối thủ) | không phải đề sạch | dùng để phát triển | 8/8 |
+| 1 (đề của đối thủ) | không phải đề sạch | dùng để phát triển; mục 2 còn nói ngân hàng không ngay tình quá chắc | 7,5/8 |
 | 2 | trượt | đọc sót quan hệ mẹ con | 7,5/8 |
 | 3 | 7,5/8, đạt | một câu nhầm anh chị em ruột vào hàng thừa kế thứ nhất | 7,5/8 |
 | 4 | trượt | đọc sót người cùng bán | chưa chạy lại phần viết |
