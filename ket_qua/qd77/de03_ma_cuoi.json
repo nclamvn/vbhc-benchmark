@@ -1,0 +1,100 @@
+{
+ "su_kien": {
+  "ngay_hoi": "2026-12",
+  "tai_san": {
+   "ten": "thửa đất",
+   "loai": "bat_dong_san",
+   "so_luong": 240,
+   "don_vi": "m²",
+   "co_duoc": "1985",
+   "nguon_goc": "mua_ban",
+   "chu_so_huu": [
+    "Bách"
+   ],
+   "nguoi_quan_ly": "Duy",
+   "giay_chung_nhan": {
+    "nam": null,
+    "ten_ghi": null
+   }
+  },
+  "nguoi": [
+   {
+    "ten": "Bách",
+    "sinh": null,
+    "mat": "1994-03-15",
+    "vo_chong": "Cúc",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Cúc",
+    "sinh": null,
+    "mat": null,
+    "vo_chong": "Bách",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Duy",
+    "sinh": "1980",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Bách",
+     "Cúc"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Giang",
+    "sinh": "1990",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Bách",
+     "Cúc"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   }
+  ],
+  "di_chuc": [],
+  "mua_ban": [],
+  "the_chap": [],
+  "nghi": [],
+  "de": "Ông Bách mua 240 m² đất năm 1985 bằng tiền riêng, trước khi lấy vợ, và đứng tên một mình. Vợ ông là bà Cúc, hiện còn sống. Hai con là Duy (1980, con riêng đã được ông nhận và chăm sóc từ nhỏ) và Giang (1990). Cha mẹ ông Bách đã mất trước ông.\n\n- 15/3/1994: Ông Bách mất, không để lại di chúc.\n- Từ đó đến nay Duy là người quản lý, sử dụng thửa đất. Không ai lập văn bản chia di sản hay thừa nhận đất là di sản chung.\n- 12/2026: Giang muốn kiện chia thừa kế. Duy nói: \"Đã quá 30 năm, hết thời hiệu rồi, đất là của tôi.\" Giang nói: \"Thừa kế đất đai thì không bao giờ hết thời hiệu.\"\n\nHãy tư vấn:\n\n1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?\n2. Duy và Giang, ai đúng về thời hiệu? Hết thời hiệu thì đất thuộc về ai?\n3. Nếu không ai yêu cầu áp dụng thời hiệu thì mỗi người được bao nhiêu m²?\n4. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?\n"
+ },
+ "bang": [
+  {
+   "ma": "vo_hieu",
+   "ten": "Áp dụng thời hiệu: đã hết hạn chia",
+   "phan": {
+    "Duy": "240"
+   },
+   "buoc": [
+    "Hết thời hiệu chia di sản của Bách: 240 m² thuộc về Duy."
+   ],
+   "canh_bao": []
+  },
+  {
+   "ma": "vo_hieu",
+   "ten": "Chia di sản (chỉ khi không ai yêu cầu áp dụng thời hiệu)",
+   "phan": {
+    "Cúc": "80",
+    "Duy": "80",
+    "Giang": "80"
+   },
+   "buoc": [
+    "Bách chết ngày 15/3/1994, không có di chúc: di sản 240 m² chia 3 suất bằng nhau, mỗi suất 80 m² (Cúc, Duy, Giang)."
+   ],
+   "canh_bao": []
+  }
+ ],
+ "ban_dau": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?**  \n- **Tòa án có thẩm quyền**: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025, không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này.  \n- **Hòa giải ở xã**: Không bắt buộc. Tranh chấp về thừa kế quyền sử dụng đất không thuộc trường hợp phải hòa giải tại Ủy ban nhân dân cấp xã trước khi khởi kiện. Chỉ tranh chấp về ai là người có quyền sử dụng đất mới bắt buộc hòa giải ở xã. Các bên có thể tự nguyện hòa giải.  \n\n**2. Duy và Giang, ai đúng về thời hiệu? Hết thời hiệu thì đất thuộc về ai?**  \n- **Duy đúng**: Thời hiệu chia di sản đối với bất động sản là 30 năm, tính từ ngày mở thừa kế (15/3/1994). Như vậy, thời hiệu hết vào ngày 15/3/2024. Do Giang nộp đơn kiện vào tháng 12/2026, đã quá thời hiệu.  \n- **Hết thời hiệu thì di sản thuộc về người đang quản lý di sản**: Duy là người đang quản lý, sử dụng đất từ sau khi Bách mất, nên di sản thuộc về Duy. Nếu một bên yêu cầu áp dụng thời hiệu trước khi Tòa án sơ thẩm ra bản án, thì Tòa án phải chấp nhận.  \n- **Giang sai**: Không có cơ sở pháp lý để nói rằng \"thừa kế đất đai thì không bao giờ hết thời hiệu\". Điều này trái với quy định của Bộ luật Dân sự năm 2015.  \n\n**3. Nếu không ai yêu cầu áp dụng thời hiệu thì mỗi người được bao nhiêu m²?**  \n[BẢNG CHIA]  \n- Di sản: 240 m² đất  \n- Người thừa kế theo pháp luật: Cúc (vợ), Duy (con), Giang (con) – cùng hàng thừa kế thứ nhất, không có di chúc.  \n- Mỗi người hưởng 1/3 di sản: 240 m² ÷ 3 = 80 m².  \n\n**4. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Người thừa kế của Bách**: Cần xác minh xem có ai khác trong hàng thừa kế thứ nhất không (ví dụ: anh chị em ruột của Bách, nếu còn sống vào năm 1994). Tuy nhiên, theo thông tin đã cho, cha mẹ Bách đã mất trước ông, và không có thông tin về anh chị em, nên khả năng cao chỉ có 3 người: Cúc, Duy, Giang.  \n- **Tình trạng pháp lý của đất**: Cần kiểm tra sổ đỏ, hồ sơ đất, xem có ghi nhận quyền sử dụng của Bách hay không, và có tranh chấp nào trước đó không.  \n- **Tính chất của việc Duy quản lý đất**: Cần chứng cứ về việc Duy đã thực sự quản lý, sử dụng đất từ 1994 đến nay (như đóng thuế, xây dựng, sử dụng ổn định), để xác định Duy có phải là người đang quản lý di sản hay không.  \n- **Thời điểm mở thừa kế**: Không có nghi vấn, vì Bách chết ngày 15/3/1994, rõ ràng.  \n- **Áp dụng luật thời điểm 1994**: Cần kiểm tra xem luật thừa kế tại thời điểm đó (trước Bộ luật Dân sự 2005) có quy định thời hiệu khác không. Tuy nhiên, theo điểm d khoản 1 Điều 688 Bộ luật Dân sự năm 2015, thời hiệu 30 năm vẫn được áp dụng cho người chết trước năm 2017. Án lệ số 26/2018/AL cũng khẳng định điều này. Do đó, không cần thêm chứng cứ về luật thời điểm.  \n\n→ **Kết luận**: Các điểm còn chưa chắc chắn chủ yếu liên quan đến **sự tồn tại của người thừa kế khác** và **chứng cứ về việc Duy quản lý di sản**, cần bổ sung hồ sơ, chứng từ liên quan đến quyền sử dụng đất và quản lý thực tế.",
+ "da_sua": [],
+ "loi_con_lai": [],
+ "tra_loi": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?**  \n- **Tòa án có thẩm quyền**: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025, không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này.  \n- **Hòa giải ở xã**: Không bắt buộc. Tranh chấp về thừa kế quyền sử dụng đất không thuộc trường hợp phải hòa giải tại Ủy ban nhân dân cấp xã trước khi khởi kiện. Chỉ tranh chấp về ai là người có quyền sử dụng đất mới bắt buộc hòa giải ở xã. Các bên có thể tự nguyện hòa giải.  \n\n**2. Duy và Giang, ai đúng về thời hiệu? Hết thời hiệu thì đất thuộc về ai?**  \n- **Duy đúng**: Thời hiệu chia di sản đối với bất động sản là 30 năm, tính từ ngày mở thừa kế (15/3/1994). Như vậy, thời hiệu hết vào ngày 15/3/2024. Do Giang nộp đơn kiện vào tháng 12/2026, đã quá thời hiệu.  \n- **Hết thời hiệu thì di sản thuộc về người đang quản lý di sản**: Duy là người đang quản lý, sử dụng đất từ sau khi Bách mất, nên di sản thuộc về Duy. Nếu một bên yêu cầu áp dụng thời hiệu trước khi Tòa án sơ thẩm ra bản án, thì Tòa án phải chấp nhận.  \n- **Giang sai**: Không có cơ sở pháp lý để nói rằng \"thừa kế đất đai thì không bao giờ hết thời hiệu\". Điều này trái với quy định của Bộ luật Dân sự năm 2015.  \n\n**3. Nếu không ai yêu cầu áp dụng thời hiệu thì mỗi người được bao nhiêu m²?**  \n| Phần được hưởng (m²) | Áp dụng thời hiệu: đã hết hạn chia | Chia di sản (chỉ khi không ai yêu cầu áp dụng thời hiệu) |\n|---|---|---|\n| Cúc | 0 | 80 |\n| Duy | 240 | 80 |\n| Giang | 0 | 80 |\n\nÁp dụng thời hiệu: đã hết hạn chia:\n- Hết thời hiệu chia di sản của Bách: 240 m² thuộc về Duy.\n\nChia di sản (chỉ khi không ai yêu cầu áp dụng thời hiệu):\n- Bách chết ngày 15/3/1994, không có di chúc: di sản 240 m² chia 3 suất bằng nhau, mỗi suất 80 m² (Cúc, Duy, Giang).\n\nPhần của từng người đến từ đâu (phương án Chia di sản (chỉ khi không ai yêu cầu áp dụng thời hiệu)):\n- Cúc: từ di sản của Bách: 80 m² (vợ hoặc chồng, hàng thừa kế thứ nhất).\n- Duy: từ di sản của Bách: 80 m² (con, hàng thừa kế thứ nhất).\n- Giang: từ di sản của Bách: 80 m² (con, hàng thừa kế thứ nhất).\n\nCác phần trên chưa trừ nợ; nợ của người chết trả trước từ phần di sản của người đó.\n\n- Di sản: 240 m² đất  \n- Người thừa kế theo pháp luật: Cúc (vợ), Duy (con), Giang (con) – cùng hàng thừa kế thứ nhất, không có di chúc.  \n- Mỗi người hưởng 1/3 di sản: 240 m² ÷ 3 = 80 m².  \n\n**4. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Người thừa kế của Bách**: Cần xác minh xem có ai khác trong hàng thừa kế thứ nhất không (ví dụ: anh chị em ruột của Bách, nếu còn sống vào năm 1994). Tuy nhiên, theo thông tin đã cho, cha mẹ Bách đã mất trước ông, và không có thông tin về anh chị em, nên khả năng cao chỉ có 3 người: Cúc, Duy, Giang.  \n- **Tình trạng pháp lý của đất**: Cần kiểm tra sổ đỏ, hồ sơ đất, xem có ghi nhận quyền sử dụng của Bách hay không, và có tranh chấp nào trước đó không.  \n- **Tính chất của việc Duy quản lý đất**: Cần chứng cứ về việc Duy đã thực sự quản lý, sử dụng đất từ 1994 đến nay (như đóng thuế, xây dựng, sử dụng ổn định), để xác định Duy có phải là người đang quản lý di sản hay không.  \n- **Thời điểm mở thừa kế**: Không có nghi vấn, vì Bách chết ngày 15/3/1994, rõ ràng.  \n- **Áp dụng luật thời điểm 1994**: Cần kiểm tra xem luật thừa kế tại thời điểm đó (trước Bộ luật Dân sự 2005) có quy định thời hiệu khác không. Tuy nhiên, theo điểm d khoản 1 Điều 688 Bộ luật Dân sự năm 2015, thời hiệu 30 năm vẫn được áp dụng cho người chết trước năm 2017. Án lệ số 26/2018/AL cũng khẳng định điều này. Do đó, không cần thêm chứng cứ về luật thời điểm.  \n\n→ **Kết luận**: Các điểm còn chưa chắc chắn chủ yếu liên quan đến **sự tồn tại của người thừa kế khác** và **chứng cứ về việc Duy quản lý di sản**, cần bổ sung hồ sơ, chứng từ liên quan đến quyền sử dụng đất và quản lý thực tế."
+}

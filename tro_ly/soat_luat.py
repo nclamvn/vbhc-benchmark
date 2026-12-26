@@ -69,18 +69,20 @@ def soat(chu, kho, hoi='2026-12', sk=None):
         r = next((k for k, s in kho.so.items() if k[:2] == 'AL' and int(k[2:]) == int(m[1])), None)
         if not r: loi('an_le_ngoai_kho', 'nhẹ', t[max(0, m.start() - 40):m.end() + 60], f'Án lệ số {m[1]} chưa có trong kho: cần người tra bản gốc')
         elif m[2] and m[2] != kho.so[r]['so'].split('/')[1]: loi('an_le_sai_nam', 'nặng', m[0], f"đúng là {kho.so[r]['ten']}")
+    for m in re.finditer(r'[Áá]n lệ (?:số )?26[^.\n]{0,160}', t):   # án lệ 26 chỉ nói về bất động sản
+        if re.search(r'(?<!bất )động sản|10 năm|tiền gửi', m[0]): loi('an_le_sai_noi_dung', 'nặng', m[0], 'Án lệ số 26/2018/AL chỉ nói về thời hiệu chia di sản là bất động sản, không nói về động sản', '', m.start())
     if sk:
-        van, bang = V.phan_tich(sk, kho); ten = {d['ten'] for d in sk['nguoi']} | {b['ben_mua'] for b in sk.get('mua_ban') or []}; SO = r'(?<![\d/.])(\d+(?:[.,]\d+)?)\s*(?:' + re.escape(sk['tai_san'].get('don_vi', 'm²')) + '|m2)'
+        van, bang = V.phan_tich(sk, kho); ten = {d['ten'] for d in sk['nguoi']} | {b['ben_mua'] for b in sk.get('mua_ban') or []}; SO = r'(?<![\d/.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)\s*(?:' + re.escape(sk['tai_san'].get('don_vi', 'm²')) + '|m2)'
         # số nào được nói về ai: gom từ đề, kết luận của phần mềm và tổng phần được hưởng
         tong = {n: {V.so(b['phan'][n]) for b in bang if n in b['phan']} for n in ten}; cua = {n: {V.so(b['phan'][n]) for b in bang if n in b['phan']} for n in ten}; chung = set()
         for c in re.split(r'(?<=[.;])\s+|\n', ' '.join(v['ket_luan'] for v in van) + '\n' + sk.get('de', '') + '\n' + '\n'.join(x for b in bang if b['ma'] != 'chung' for x in b['buoc'])):
             for x in re.findall(SO, c):
-                chung.add(x.replace('.', ','))
+                chung.add(x)
                 for n in ten:
-                    if re.search(rf'(?<!\w){re.escape(n)}(?!\w)', c): cua[n].add(x.replace('.', ','))
-        gan = lambda x, tap: any(abs(float(x.replace(',', '.')) - float(h.replace(',', '.'))) <= .1 for h in tap); het = chung.union(*cua.values())
+                    if re.search(rf'(?<!\w){re.escape(n)}(?!\w)', c): cua[n].add(x)
+        gan = lambda x, tap: any(abs(V.doc_so(x) - V.doc_so(h)) <= .1 for h in tap); het = chung.union(*cua.values())
         for m in re.finditer(SO, t):
-            x = m[1].replace('.', ','); L = dong(m.start()); a = t[max(t.rfind('\n', 0, m.start()) + 1, m.start() - 60):m.start()]; ai = [(a.rfind(z[0]), n) for n in ten for z in [re.findall(rf'(?<!\w){re.escape(n)}(?!\w)', a)] if z]
+            x = m[1]; L = dong(m.start()); a = t[max(t.rfind('\n', 0, m.start()) + 1, m.start() - 60):m.start()]; ai = [(a.rfind(z[0]), n) for n in ten for z in [re.findall(rf'(?<!\w){re.escape(n)}(?!\w)', a)] if z]
             if not gan(x, het): loi('so_chia_sai', 'nặng', a + m[0], f'{x} {sk["tai_san"].get("don_vi", "m²")} không ra từ phép chia nào', 'xem bảng phần mềm tính', m.start())
             elif (z := re.match(r'^\W*(' + '|'.join(map(re.escape, sorted(ten, key=len, reverse=True))) + r')\W{0,8}[:=→]\W*' + re.escape(m[1]) + r'\s*\S{0,3}\W*(?:\([^)]*\))?\W*$', L)) and not gan(x, tong[z[1]]): loi('so_chia_sai', 'nặng', L, f'tổng phần của {z[1]} không phải {x} {sk["tai_san"].get("don_vi", "m²")}', 'xem bảng phần mềm tính', m.start())
             elif ai and re.fullmatch(r'\w+\W{1,4}(?:[^\d,;.:]{0,30}\s)?(?:chỉ có|có|được|sở hữu|hưởng|nhận)(?!\w)[^\d,;.:]{0,45}', a[max(ai)[0]:]) and not gan(x, cua[max(ai)[1]]): loi('so_chia_sai', 'nặng', a + m[0], f'{max(ai)[1]} không gắn với con số {x} {sk["tai_san"].get("don_vi", "m²")}', 'xem bảng phần mềm tính', m.start())
@@ -100,6 +102,7 @@ def soat(chu, kho, hoi='2026-12', sk=None):
 def va(chu, loi, van, soat_lai=None):
     """Chữa bằng phần mềm, không gọi lại mô hình: dòng sai tòa thì thay bằng kết luận đã kiểm; dòng sai luật, sai số thì bỏ; vấn đề bị bỏ sót thì thêm nguyên kết luận. Trả (bài mới, danh sách việc đã làm)."""
     V_ = {v['ma']: v for v in van}; L = chu.split('\n'); da = []; gon = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_`]{1,3}', '', s)).strip(); toa = False
+    L = [None if re.match(r'\W*(?:\(?Phần mềm sẽ tự (?:điền|gắn)|Kết quả đã kiểm\W)', l) else l for l in L]; L = [l for l in L if l is not None and l.strip() not in ('---', '***')]   # lời nhắc nội bộ lọt ra bài
     if any(re.match(r'\s*\|.*\|\s*$', l) for l in L):   # bảng là việc của phần mềm: mô hình từng tự kẻ bảng sai dù đã dặn (đề 2, 27/12)
         L = [None if re.match(r'\s*\|.*\|\s*$', l) and '[BẢNG CHIA]' not in l else l for l in L]; da.append('bỏ: bảng mô hình tự kẻ')
     for e in loi:

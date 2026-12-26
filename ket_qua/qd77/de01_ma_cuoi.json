@@ -1,0 +1,186 @@
+{
+ "su_kien": {
+  "ngay_hoi": "2026-12",
+  "tai_san": {
+   "ten": "thửa đất ở",
+   "loai": "bat_dong_san",
+   "so_luong": 500,
+   "don_vi": "m²",
+   "co_duoc": "1995",
+   "nguon_goc": "tiền chung",
+   "chu_so_huu": [
+    "An",
+    "Bình"
+   ],
+   "nguoi_quan_ly": "An",
+   "giay_chung_nhan": {
+    "nam": "2001",
+    "ten_ghi": "hộ ông An"
+   }
+  },
+  "nguoi": [
+   {
+    "ten": "An",
+    "sinh": null,
+    "mat": "2024-05-05",
+    "vo_chong": "Bình",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Bình",
+    "sinh": null,
+    "mat": "2012-03-10",
+    "vo_chong": "An",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Cường",
+    "sinh": "1986",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "An",
+     "Bình"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Dung",
+    "sinh": "1990",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "An",
+     "Bình"
+    ],
+    "o_nuoc_ngoai": true,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Em",
+    "sinh": "2006-08-15",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "An",
+     "Bình"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   }
+  ],
+  "di_chuc": [
+   {
+    "nguoi_lap": "An",
+    "ngay": "2024-05-05",
+    "hop_phap": true,
+    "cho": {
+     "Cường": 1.0
+    }
+   }
+  ],
+  "mua_ban": [
+   {
+    "ben_ban": [
+     "An"
+    ],
+    "ben_mua": "Phúc",
+    "so_luong": 200,
+    "ngay": "2016-06",
+    "gia": 400,
+    "da_tra": 360,
+    "cong_chung": false,
+    "da_giao": true,
+    "co_so": false,
+    "biet": [
+     "Cường"
+    ],
+    "khong_biet": [
+     "Dung"
+    ]
+   }
+  ],
+  "the_chap": [
+   {
+    "nguoi_the_chap": "An",
+    "so_luong": 500,
+    "ngay": "2020",
+    "dang_ky": true,
+    "tham_dinh": "Biên bản thẩm định không nhắc đến nhà ông Phúc."
+   }
+  ],
+  "nghi": [],
+  "de": "Năm 1995, vợ chồng ông An và bà Bình dùng tiền chung mua 500 m² đất ở. Năm 2001, Giấy chứng nhận được cấp ghi tên \"Hộ ông An\". Họ có ba con: Cường (1986), Dung (1990) và Em (sinh 15/8/2006). Cha mẹ của ông An và bà Bình đều đã mất trước họ.\n\n- 10/3/2012: Bà Bình mất, không để lại di chúc. Di sản chưa chia.\n- 6/2016: Ông An bán 200 m² cho ông Phúc bằng giấy viết tay, giá 400 triệu, đã nhận 360 triệu và giao đất. Cường ký làm chứng. Dung ở nước ngoài, nói không hề biết. Ông Phúc xây nhà ở từ đó, chưa được cấp sổ.\n- 2020: Ông An một mình thế chấp cả 500 m² để vay ngân hàng 1,5 tỷ, có công chứng và đăng ký. Biên bản thẩm định không nhắc đến nhà ông Phúc.\n- 05/5/2024: Ông An mất, để lại di chúc hợp pháp về hình thức, cho Cường toàn bộ 500 m². Khoản vay chưa trả.\n- 12/2026: Dung và Em muốn kiện chia thừa kế. Ông Phúc đòi công nhận việc mua bán. Ngân hàng đòi xử lý cả thửa đất, lập luận: \"Sổ đứng tên ông An, thế chấp đã đăng ký, nên Điều 133 Bộ luật Dân sự luôn bảo vệ ngân hàng.\" Cường nói: \"Mẹ mất hơn 10 năm, hết thời hiệu rồi. Em đã 20 tuổi nên không được hưởng gì ngoài di chúc.\"\n\nHãy tư vấn:\n\n1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?\n2. Lập luận của Cường và ngân hàng đúng hay sai?\n3. Giao dịch với ông Phúc và hợp đồng thế chấp có hiệu lực không?\n4. Mỗi người được bao nhiêu m²? Tính theo từng phương án, tạm chưa trừ nợ.\n5. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?"
+ },
+ "bang": [
+  {
+   "ma": "vo_hieu",
+   "ten": "Mua bán vô hiệu",
+   "phan": {
+    "Cường": "305,56",
+    "Dung": "62,5",
+    "Em": "131,94"
+   },
+   "buoc": [
+    "500 m² là tài sản chung của An và Bình: An 250 m², Bình 250 m².",
+    "Bình chết ngày 10/3/2012, không có di chúc: di sản 250 m² chia 4 suất bằng nhau, mỗi suất 62,5 m² (An, Cường, Dung, Em).",
+    "An chết ngày 5/5/2024, có di chúc; di chúc chỉ định đoạt được phần của An là 312,5 m², không định đoạt được phần đã thuộc người khác.",
+    "Nếu chia theo pháp luật, mỗi suất là 312,5 : 3 = 104,17 m²; 2/3 suất là 69,44 m². Em (con mới 17 tuổi khi An chết) vẫn được 69,44 m², lấy từ phần người hưởng theo di chúc.",
+    "Chia theo di chúc: Cường 243,06 m², Em 69,44 m²."
+   ],
+   "canh_bao": []
+  },
+  {
+   "ma": "tru_nguoi_ban",
+   "ten": "Công nhận mua bán, trừ phần người bán",
+   "phan": {
+    "Cường": "150",
+    "Dung": "62,5",
+    "Em": "87,5",
+    "Phúc": "200"
+   },
+   "buoc": [
+    "500 m² là tài sản chung của An và Bình: An 250 m², Bình 250 m².",
+    "Bình chết ngày 10/3/2012, không có di chúc: di sản 250 m² chia 4 suất bằng nhau, mỗi suất 62,5 m² (An, Cường, Dung, Em).",
+    "Trừ 200 m² đã bán cho Phúc vào phần của An: 312,5 − 200 = 112,5 m².",
+    "An chết ngày 5/5/2024, có di chúc; di chúc chỉ định đoạt được phần của An là 112,5 m², không định đoạt được phần đã thuộc người khác.",
+    "Nếu chia theo pháp luật, mỗi suất là 112,5 : 3 = 37,5 m²; 2/3 suất là 25 m². Em (con mới 17 tuổi khi An chết) vẫn được 25 m², lấy từ phần người hưởng theo di chúc.",
+    "Chia theo di chúc: Cường 87,5 m², Em 25 m²."
+   ],
+   "canh_bao": []
+  },
+  {
+   "ma": "chung",
+   "ten": "Công nhận theo hướng Án lệ 16",
+   "phan": {
+    "Phúc": "200",
+    "Cường": "183,33",
+    "Dung": "37,5",
+    "Em": "79,17"
+   },
+   "buoc": [
+    "Đã bán 200 m², không còn là di sản; còn 300 m² để chia.",
+    "300 m² là tài sản chung của An và Bình: An 150 m², Bình 150 m².",
+    "Bình chết ngày 10/3/2012, không có di chúc: di sản 150 m² chia 4 suất bằng nhau, mỗi suất 37,5 m² (An, Cường, Dung, Em).",
+    "An chết ngày 5/5/2024, có di chúc; di chúc chỉ định đoạt được phần của An là 187,5 m², không định đoạt được phần đã thuộc người khác.",
+    "Nếu chia theo pháp luật, mỗi suất là 187,5 : 3 = 62,5 m²; 2/3 suất là 41,67 m². Em (con mới 17 tuổi khi An chết) vẫn được 41,67 m², lấy từ phần người hưởng theo di chúc.",
+    "Chia theo di chúc: Cường 145,83 m², Em 41,67 m²."
+   ],
+   "canh_bao": []
+  }
+ ],
+ "ban_dau": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?**  \n- **Tòa án có thẩm quyền**: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025 không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này. Dung ở nước ngoài cũng không làm vụ án chuyển lên cấp tỉnh như trước đây.  \n- **Hòa giải ở xã**: Tranh chấp về thừa kế quyền sử dụng đất và về giao dịch quyền sử dụng đất: hòa giải tại Ủy ban nhân dân cấp xã KHÔNG phải điều kiện để khởi kiện. Chỉ tranh chấp ai là người có quyền sử dụng đất mới bắt buộc hòa giải ở xã trước. Các bên vẫn có thể tự nguyện hòa giải.  \n\n**2. Lập luận của Cường và ngân hàng đúng hay sai?**  \n- **Lập luận của Cường**: Sai. Cường cho rằng “mẹ mất hơn 10 năm, hết thời hiệu rồi” – nhưng thời hiệu chia di sản bất động sản là 30 năm, tính từ ngày mở thừa kế (10/3/2012), nên đến 10/3/2042 vẫn còn hiệu lực. Cường không thể dùng thời hiệu để loại trừ quyền của người thừa kế khác.  \n- **Lập luận của ngân hàng**: Sai. Ngân hàng cho rằng “Sổ đứng tên ông An, thế chấp đã đăng ký, nên Điều 133 luôn bảo vệ ngân hàng” – nhưng Điều 133 chỉ bảo vệ người thứ ba ngay tình nếu giao dịch trước đó vô hiệu và tài sản đã được đăng ký. Ở đây, ngân hàng không chứng minh được việc thẩm định đầy đủ, không có chứng cứ cho thấy họ biết hoặc không biết về nhà ông Phúc, nên không đủ điều kiện là người ngay tình.  \n\n**3. Giao dịch với ông Phúc và hợp đồng thế chấp có hiệu lực không?**  \n- **Giao dịch với ông Phúc**: **Chưa chắc**.  \n  - Hình thức: Giấy bán tháng 6/2016 không công chứng, chứng thực – vi phạm hình thức theo Điều 502 Bộ luật Dân sự năm 2015.  \n  - Tuy nhiên, Phúc đã trả 90% giá (360/400 triệu), vượt 2/3 nghĩa vụ – có thể được công nhận hiệu lực theo Điều 129 nếu có yêu cầu.  \n  - Nhưng: Lúc bán, Bình đã chết, phần đất 200 m² là di sản chung chưa chia, An không có toàn quyền. Án lệ số 16/2017/AL chỉ công nhận khi các đồng thừa kế biết, không phản đối, tiền bán dùng cho họ, và bên mua đã có sổ. Ở đây: Dung nói không biết, bên mua chưa có sổ, chưa rõ tiền bán dùng vào đâu.  \n  → **Kết luận**: Có hai khả năng – Tòa án sẽ xem xét chứng cứ để quyết định. Không thể khẳng định trước.  \n- **Hợp đồng thế chấp**: **Chưa chắc**.  \n  - An chỉ có 312,5 m² (500 m² – 187,5 m² thuộc người thừa kế khác), nhưng thế chấp 500 m² – phần 187,5 m² vượt quyền.  \n  - Điều 133 không “luôn” bảo vệ ngân hàng. Nếu ngân hàng không thẩm định kỹ (biên bản không nhắc nhà ông Phúc), theo Công văn 02/TANDTC-PC, họ không phải người thứ ba ngay tình.  \n  → **Kết luận**: Hợp đồng thế chấp có thể chỉ hiệu lực với phần 312,5 m², hoặc bị tuyên vô hiệu. Tòa án quyết định theo chứng cứ.  \n\n**4. Mỗi người được bao nhiêu m²?**  \n[BẢNG CHIA]  \n\n**5. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Giao dịch với ông Phúc**: Cần chứng cứ về:  \n  - Việc Dung có biết hay không (bản tường trình, email, chứng từ liên lạc);  \n  - Tiền bán 360 triệu được dùng vào việc gì (hóa đơn, sổ sách, xác nhận từ người thân);  \n  - Việc ông Phúc xây nhà có được sự đồng thuận của các đồng thừa kế hay không.  \n- **Hợp đồng thế chấp**: Cần chứng cứ về:  \n  - Biên bản thẩm định có thực sự kiểm tra hiện trạng đất, có ghi nhận nhà ông Phúc hay không;  \n  - Tài liệu chứng minh ngân hàng đã thực hiện thẩm định đầy đủ (bản sao hợp đồng, biên bản kiểm tra, xác nhận từ nhân viên).",
+ "da_sua": [
+  "bỏ: - Hình thức: Giấy bán tháng 6/2016 không công chứng, chứng thực – vi phạm hình thức theo Điều 502 Bộ luật Dân sự năm 201 (Bộ luật Dân sự năm 2015 có hiệu lực từ 01/01/2017, giao dịch lập tháng 6/2016; muốn áp dụng phải qua Điều 688 hoặc Án lệ số 55/2022/AL)",
+  "thêm: Giấy chứng nhận ghi \"hộ ông An\"",
+  "thêm: Phần của Em dù không có tên trong di chúc",
+  "thêm: Giao dịch với Phúc"
+ ],
+ "loi_con_lai": [],
+ "tra_loi": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?**  \n- **Tòa án có thẩm quyền**: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025 không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này. Dung ở nước ngoài cũng không làm vụ án chuyển lên cấp tỉnh như trước đây.  \n- **Hòa giải ở xã**: Tranh chấp về thừa kế quyền sử dụng đất và về giao dịch quyền sử dụng đất: hòa giải tại Ủy ban nhân dân cấp xã KHÔNG phải điều kiện để khởi kiện. Chỉ tranh chấp ai là người có quyền sử dụng đất mới bắt buộc hòa giải ở xã trước. Các bên vẫn có thể tự nguyện hòa giải.  \n\n**2. Lập luận của Cường và ngân hàng đúng hay sai?**  \n- **Lập luận của Cường**: Sai. Cường cho rằng “mẹ mất hơn 10 năm, hết thời hiệu rồi” – nhưng thời hiệu chia di sản bất động sản là 30 năm, tính từ ngày mở thừa kế (10/3/2012), nên đến 10/3/2042 vẫn còn hiệu lực. Cường không thể dùng thời hiệu để loại trừ quyền của người thừa kế khác.  \n- **Lập luận của ngân hàng**: Sai. Ngân hàng cho rằng “Sổ đứng tên ông An, thế chấp đã đăng ký, nên Điều 133 luôn bảo vệ ngân hàng” – nhưng Điều 133 chỉ bảo vệ người thứ ba ngay tình nếu giao dịch trước đó vô hiệu và tài sản đã được đăng ký. Ở đây, ngân hàng không chứng minh được việc thẩm định đầy đủ, không có chứng cứ cho thấy họ biết hoặc không biết về nhà ông Phúc, nên không đủ điều kiện là người ngay tình.  \n\n**3. Giao dịch với ông Phúc và hợp đồng thế chấp có hiệu lực không?**  \n- **Giao dịch với ông Phúc**: **Chưa chắc**.  \n  - Tuy nhiên, Phúc đã trả 90% giá (360/400 triệu), vượt 2/3 nghĩa vụ – có thể được công nhận hiệu lực theo Điều 129 nếu có yêu cầu.  \n  - Nhưng: Lúc bán, Bình đã chết, phần đất 200 m² là di sản chung chưa chia, An không có toàn quyền. Án lệ số 16/2017/AL chỉ công nhận khi các đồng thừa kế biết, không phản đối, tiền bán dùng cho họ, và bên mua đã có sổ. Ở đây: Dung nói không biết, bên mua chưa có sổ, chưa rõ tiền bán dùng vào đâu.  \n  → **Kết luận**: Có hai khả năng – Tòa án sẽ xem xét chứng cứ để quyết định. Không thể khẳng định trước.  \n- **Hợp đồng thế chấp**: **Chưa chắc**.  \n  - An chỉ có 312,5 m² (500 m² – 187,5 m² thuộc người thừa kế khác), nhưng thế chấp 500 m² – phần 187,5 m² vượt quyền.  \n  - Điều 133 không “luôn” bảo vệ ngân hàng. Nếu ngân hàng không thẩm định kỹ (biên bản không nhắc nhà ông Phúc), theo Công văn 02/TANDTC-PC, họ không phải người thứ ba ngay tình.  \n  → **Kết luận**: Hợp đồng thế chấp có thể chỉ hiệu lực với phần 312,5 m², hoặc bị tuyên vô hiệu. Tòa án quyết định theo chứng cứ.  \n\n**4. Mỗi người được bao nhiêu m²?**  \n| Phần được hưởng (m²) | Mua bán vô hiệu | Công nhận mua bán, trừ phần người bán | Công nhận theo hướng Án lệ 16 |\n|---|---|---|---|\n| Cường | 305,56 | 150 | 183,33 |\n| Dung | 62,5 | 62,5 | 37,5 |\n| Em | 131,94 | 87,5 | 79,17 |\n| Phúc | 0 | 200 | 200 |\n\nCách tính:\n- 500 m² là tài sản chung của An và Bình: An 250 m², Bình 250 m².\n- Bình chết ngày 10/3/2012, không có di chúc: di sản 250 m² chia 4 suất bằng nhau, mỗi suất 62,5 m² (An, Cường, Dung, Em).\n\nMua bán vô hiệu:\n- An chết ngày 5/5/2024, có di chúc; di chúc chỉ định đoạt được phần của An là 312,5 m², không định đoạt được phần đã thuộc người khác.\n- Nếu chia theo pháp luật, mỗi suất là 312,5 : 3 = 104,17 m²; 2/3 suất là 69,44 m². Em (con mới 17 tuổi khi An chết) vẫn được 69,44 m², lấy từ phần người hưởng theo di chúc.\n- Chia theo di chúc: Cường 243,06 m², Em 69,44 m².\n\nCông nhận mua bán, trừ phần người bán:\n- Trừ 200 m² đã bán cho Phúc vào phần của An: 312,5 − 200 = 112,5 m².\n- An chết ngày 5/5/2024, có di chúc; di chúc chỉ định đoạt được phần của An là 112,5 m², không định đoạt được phần đã thuộc người khác.\n- Nếu chia theo pháp luật, mỗi suất là 112,5 : 3 = 37,5 m²; 2/3 suất là 25 m². Em (con mới 17 tuổi khi An chết) vẫn được 25 m², lấy từ phần người hưởng theo di chúc.\n- Chia theo di chúc: Cường 87,5 m², Em 25 m².\n\nCông nhận theo hướng Án lệ 16:\n- Đã bán 200 m², không còn là di sản; còn 300 m² để chia.\n- 300 m² là tài sản chung của An và Bình: An 150 m², Bình 150 m².\n- Bình chết ngày 10/3/2012, không có di chúc: di sản 150 m² chia 4 suất bằng nhau, mỗi suất 37,5 m² (An, Cường, Dung, Em).\n- An chết ngày 5/5/2024, có di chúc; di chúc chỉ định đoạt được phần của An là 187,5 m², không định đoạt được phần đã thuộc người khác.\n- Nếu chia theo pháp luật, mỗi suất là 187,5 : 3 = 62,5 m²; 2/3 suất là 41,67 m². Em (con mới 17 tuổi khi An chết) vẫn được 41,67 m², lấy từ phần người hưởng theo di chúc.\n- Chia theo di chúc: Cường 145,83 m², Em 41,67 m².\n\nPhần của từng người đến từ đâu (phương án Mua bán vô hiệu):\n- Cường: từ di sản của Bình: 62,5 m² (con, hàng thừa kế thứ nhất); từ di sản của An: 243,06 m² (theo di chúc 243,06 m²).\n- Dung: từ di sản của Bình: 62,5 m² (con, hàng thừa kế thứ nhất).\n- Em: từ di sản của Bình: 62,5 m² (con, hàng thừa kế thứ nhất); từ di sản của An: 69,44 m² (được bảo đảm hai phần ba suất dù di chúc không cho đủ).\n\nCác phần trên chưa trừ nợ; nợ của người chết trả trước từ phần di sản của người đó.\n\n\n**5. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Giao dịch với ông Phúc**: Cần chứng cứ về:  \n  - Việc Dung có biết hay không (bản tường trình, email, chứng từ liên lạc);  \n  - Tiền bán 360 triệu được dùng vào việc gì (hóa đơn, sổ sách, xác nhận từ người thân);  \n  - Việc ông Phúc xây nhà có được sự đồng thuận của các đồng thừa kế hay không.  \n- **Hợp đồng thế chấp**: Cần chứng cứ về:  \n  - Biên bản thẩm định có thực sự kiểm tra hiện trạng đất, có ghi nhận nhà ông Phúc hay không;  \n  - Tài liệu chứng minh ngân hàng đã thực hiện thẩm định đầy đủ (bản sao hợp đồng, biên bản kiểm tra, xác nhận từ nhân viên).\n\n**Điểm phần mềm bổ sung vì bài viết chưa nêu đủ**\n\n- Giấy chứng nhận ghi \"hộ ông An\": Chữ \"Hộ\" không tự làm các con thành đồng sở hữu. Phải xét nguồn gốc: đất do An và Bình tạo lập năm 1995 bằng tiền chung, nên là tài sản của An và Bình. Em sinh sau năm cấp sổ 2001 nên không thể là thành viên hộ lúc đó. Nên xin hồ sơ cấp giấy để chứng minh. Căn cứ: Điều 3 Luật Đất đai năm 2024; Điều 3 Luật Đất đai năm 2013.\n- Phần của Em dù không có tên trong di chúc: Em là con mới 17 tuổi khi An chết, nên được ít nhất hai phần ba một suất theo pháp luật. Tuổi tính lúc An chết (5/5/2024), không tính lúc khởi kiện (Em nay 20 tuổi cũng không mất quyền này). Căn cứ: Điều 644 Bộ luật Dân sự năm 2015; Điều 611 Bộ luật Dân sự năm 2015.\n- Giao dịch với Phúc: HÌNH THỨC: giấy bán tháng 6/2016 không công chứng, chứng thực là vi phạm hình thức. Lúc đó Bộ luật Dân sự năm 2005 đang có hiệu lực; Bộ luật Dân sự năm 2015 áp dụng được qua điều khoản chuyển tiếp Điều 688 và Án lệ số 55/2022/AL. Phúc đã trả 360/400 = 90% giá, vượt mức hai phần ba (66,67%), nên Tòa án có thể công nhận hiệu lực dù thiếu công chứng, nếu có bên yêu cầu. QUYỀN ĐỊNH ĐOẠT (chỗ vướng nhất): lúc bán, Bình đã chết nên một phần đất là di sản chung chưa chia; An không có toàn quyền với cả thửa. Án lệ số 16/2017/AL chỉ công nhận khi các đồng thừa kế khác biết và không phản đối, tiền bán được lo cho họ, bên mua đã có sổ. Ở đây: biết: Cường; nói không biết: Dung; bên mua chưa có sổ; chưa rõ tiền bán dùng làm gì. Vì vậy chưa thể áp dụng thẳng án lệ này. Lúc bán, Em còn chưa thành niên, không thể coi là đã đồng ý. KẾT LUẬN: có hai khả năng, Tòa án đánh giá chứng cứ rồi quyết định, không được khẳng định trước. Căn cứ: Điều 129 Bộ luật Dân sự năm 2015; Điều 502 Bộ luật Dân sự năm 2015; Điều 688 Bộ luật Dân sự năm 2015; Án lệ số 55/2022/AL; Án lệ số 16/2017/AL; Điều 223 Bộ luật Dân sự năm 2015; Điều 131 Bộ luật Dân sự năm 2015."
+}

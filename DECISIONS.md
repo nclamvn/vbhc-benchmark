@@ -1641,3 +1641,17 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Đề 2 làm lộ lỗi nặng:** mô hình ghi cụ Nhàn vào danh sách nhưng quên nối là mẹ ông Tâm; phần mềm chia rất chính xác trên dữ kiện sai. Sửa thành luật chung: người chưa nối quan hệ thì hỏi lại một câu hẹp, vẫn chưa rõ thì dừng không chia; tên, ngày, con số không thấy trong đề thì sửa theo đề hoặc báo nghi. Vì sửa sau khi thấy đề 2 nên đề 2 không còn là đề kiểm sạch; thêm đề 4 (ghi đáp án trước khi chạy). Đề 3 và đề 4 chạy trên mã đã đóng ở lần ghi này.
 - **Đề 4 (chạy trên mã đã đóng) cũng trượt ở phần đọc đề:** "Ông Lộc và bà Mai cùng bán", mô hình chỉ ghi một người bán, phần chia sai theo. Đề 2 còn thêm một lỗi: mô hình tự kẻ thêm bảng chia sai dù đã dặn không kẻ. Sửa: ghi đủ người cùng bán và đối chiếu câu trong đề; phần mềm bỏ mọi bảng do mô hình kẻ. Hai lần liền lỗi nặng đều nằm ở khâu ĐỌC ĐỀ, không ở luật hay phép tính. Thêm đề 5, ghi đáp án trước; đề 3 và đề 5 chạy trên mã đóng lần hai.
 - **Đề 5 (chạy sạch trên mã đóng lần hai): 6/8, KHÔNG đạt cổng.** Đọc đề đúng hết, bảng chia đúng hết; nhưng lời văn nói bà Oanh không được hưởng gì từ chồng, ngược với chính bảng chia (25 m²), và mô hình tự tính lại sai bảy dòng (phần mềm đã bỏ). Sửa: phần mềm ghi rõ từng người hưởng từ ai, vì sao; bộ soát bắt câu nói ngược với phép chia. Thêm đề 6 (tiền gửi, thời hiệu 10 năm, đã hết hạn), ghi đáp án trước. Đề 3 và đề 6 chạy trên mã đóng lần ba; đây là lần đóng cuối của đợt này, kết quả ra sao ghi vậy.
+- **Kết quả đợt này** (30B gốc, nén 4 bit; AI chấm, mô phỏng, không phải người):
+
+| Đề | Lần chạy sạch đầu tiên | Vì sao | Mã cuối, dựng lại từ bài đã sinh |
+|---|---|---|---|
+| 1 (đề của đối thủ) | không phải đề sạch | dùng để phát triển | 8/8 |
+| 2 | trượt | đọc sót quan hệ mẹ con | 7,5/8 |
+| 3 | 7,5/8, đạt | một câu nhầm anh chị em ruột vào hàng thừa kế thứ nhất | 7,5/8 |
+| 4 | trượt | đọc sót người cùng bán | chưa chạy lại phần viết |
+| 5 | 6/8, trượt | lời văn nói ngược bảng chia | 8/8 |
+| 6 | đủ ý nhưng trượt | gán Án lệ 26 cho động sản; lỗi do chính phần mềm gợi ý | 8/8 |
+
+- **Kết luận: CHƯA đạt cổng.** Chạy sạch chỉ 1/5 đề đạt. Điểm ở cột cuối là sau khi sửa theo đúng lỗi đã thấy, không được dùng để nói hệ thống đã tốt. Phép chia chưa sai lần nào khi dữ kiện đọc đúng; mọi lỗi nặng nằm ở khâu đọc đề và lời văn.
+- **Mô hình 30B gốc không hỗ trợ, đề 1:** khoảng 2,5/8.
+- **Việc tiếp:** bộ 20 đề mới do người khác hoặc quy trình tách biệt ra, chạy một lượt không sửa giữa chừng; chạy trên máy Mac (nhanh hơn nhiều); chạy cả 14B; nhờ luật sư duyệt luật tính và đáp án.

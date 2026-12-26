@@ -1,0 +1,182 @@
+{
+ "su_kien": {
+  "ngay_hoi": "2026-12",
+  "tai_san": {
+   "ten": "thửa đất ở",
+   "loai": "bat_dong_san",
+   "so_luong": 360,
+   "don_vi": "m²",
+   "co_duoc": "2008",
+   "nguon_goc": "mua_ban",
+   "chu_so_huu": [
+    "Tâm",
+    "Hạnh"
+   ],
+   "nguoi_quan_ly": "Hạnh",
+   "giay_chung_nhan": {
+    "nam": "2009",
+    "ten_ghi": "ông Tâm, bà Hạnh"
+   }
+  },
+  "nguoi": [
+   {
+    "ten": "Tâm",
+    "sinh": null,
+    "mat": "2021-09-20",
+    "vo_chong": "Hạnh",
+    "cha_me": [
+     "Nhàn"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Hạnh",
+    "sinh": null,
+    "mat": null,
+    "vo_chong": "Tâm",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Khoa",
+    "sinh": "1985",
+    "mat": "2019-02",
+    "vo_chong": null,
+    "cha_me": [
+     "Tâm",
+     "Hạnh"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Loan",
+    "sinh": "1988",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Tâm",
+     "Hạnh"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Minh",
+    "sinh": "2012",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Khoa"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Ngân",
+    "sinh": "2015",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Khoa"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Nhàn",
+    "sinh": null,
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   }
+  ],
+  "di_chuc": [],
+  "mua_ban": [
+   {
+    "ben_ban": [
+     "Hạnh"
+    ],
+    "ben_mua": "Quý",
+    "so_luong": 100,
+    "ngay": "2022-04",
+    "gia": 1000,
+    "da_tra": 500,
+    "cong_chung": false,
+    "da_giao": true,
+    "co_so": false,
+    "biet": [],
+    "khong_biet": [
+     "Loan"
+    ]
+   }
+  ],
+  "the_chap": [],
+  "nghi": [],
+  "de": "Năm 2008, vợ chồng ông Tâm và bà Hạnh mua chung 360 m² đất ở. Giấy chứng nhận cấp năm 2009 ghi tên cả hai người. Họ có hai con: Khoa (1985) và Loan (1988). Mẹ ông Tâm là cụ Nhàn, hiện vẫn còn sống; cha ông Tâm đã mất từ lâu.\n\n- 2/2019: Khoa mất, để lại hai con là Minh (2012) và Ngân (2015).\n- 20/9/2021: Ông Tâm mất, không để lại di chúc.\n- 4/2022: Bà Hạnh viết tay bán 100 m² cho ông Quý, giá 1.000 triệu, đã nhận 500 triệu, đã giao đất, chưa sang tên. Loan nói không được hỏi ý kiến.\n- 12/2026: Loan muốn kiện chia thừa kế. Ông Quý đòi công nhận việc mua bán. Bà Hạnh nói: \"Khoa mất trước ông Tâm nên hai cháu không được gì. Cụ Nhàn có con cháu lo rồi, không có phần. Ông Quý đã trả một nửa tiền thì phải công nhận cho ông ấy.\"\n\nHãy tư vấn:\n\n1. Kiện ở đâu, có bắt buộc hòa giải ở xã không? Còn thời hiệu không?\n2. Ba lập luận của bà Hạnh đúng hay sai?\n3. Việc bán đất cho ông Quý có hiệu lực không?\n4. Mỗi người được bao nhiêu m²? Tính theo từng phương án.\n5. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?\n"
+ },
+ "bang": [
+  {
+   "ma": "vo_hieu",
+   "ten": "Mua bán vô hiệu",
+   "phan": {
+    "Hạnh": "225",
+    "Nhàn": "45",
+    "Minh": "22,5",
+    "Ngân": "22,5",
+    "Loan": "45"
+   },
+   "buoc": [
+    "360 m² là tài sản chung của Tâm và Hạnh: Tâm 180 m², Hạnh 180 m².",
+    "Tâm chết ngày 20/9/2021, không có di chúc: di sản 180 m² chia 4 suất bằng nhau, mỗi suất 45 m² (Hạnh, Nhàn, con của Khoa (thế vị), Loan)."
+   ],
+   "canh_bao": []
+  },
+  {
+   "ma": "tru_nguoi_ban",
+   "ten": "Công nhận mua bán, trừ phần người bán",
+   "phan": {
+    "Hạnh": "125",
+    "Nhàn": "45",
+    "Minh": "22,5",
+    "Ngân": "22,5",
+    "Loan": "45",
+    "Quý": "100"
+   },
+   "buoc": [
+    "360 m² là tài sản chung của Tâm và Hạnh: Tâm 180 m², Hạnh 180 m².",
+    "Tâm chết ngày 20/9/2021, không có di chúc: di sản 180 m² chia 4 suất bằng nhau, mỗi suất 45 m² (Hạnh, Nhàn, con của Khoa (thế vị), Loan).",
+    "Trừ 100 m² đã bán cho Quý vào phần của Hạnh: 225 − 100 = 125 m²."
+   ],
+   "canh_bao": []
+  },
+  {
+   "ma": "chung",
+   "ten": "Công nhận theo hướng Án lệ 16",
+   "phan": {
+    "Quý": "100",
+    "Hạnh": "162,5",
+    "Nhàn": "32,5",
+    "Minh": "16,25",
+    "Ngân": "16,25",
+    "Loan": "32,5"
+   },
+   "buoc": [
+    "Đã bán 100 m², không còn là di sản; còn 260 m² để chia.",
+    "260 m² là tài sản chung của Tâm và Hạnh: Tâm 130 m², Hạnh 130 m².",
+    "Tâm chết ngày 20/9/2021, không có di chúc: di sản 130 m² chia 4 suất bằng nhau, mỗi suất 32,5 m² (Hạnh, Nhàn, con của Khoa (thế vị), Loan)."
+   ],
+   "canh_bao": []
+  }
+ ],
+ "ban_dau": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không? Còn thời hiệu không?**  \n- **Tòa án có thẩm quyền**: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025, không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này.  \n- **Hòa giải ở xã**: Không bắt buộc. Tranh chấp về thừa kế quyền sử dụng đất và giao dịch liên quan đến quyền sử dụng đất không yêu cầu hòa giải tại UBND cấp xã trước khi khởi kiện.  \n- **Thời hiệu chia di sản của Tâm**: Còn hiệu lực. Tâm chết ngày 20/9/2021, thời hiệu chia di sản bất động sản là 30 năm, tính từ ngày chết → đến 20/9/2051.  \n\n**2. Ba lập luận của bà Hạnh đúng hay sai?**  \n- **Lập luận 1**: “Khoa mất trước ông Tâm nên hai cháu không được gì” → **Sai**. Khoa chết trước ông Tâm, nhưng con của Khoa (Minh, Ngân) được hưởng thay phần cha mình theo nguyên tắc thừa kế thế vị (Điều 652 BLDS).  \n- **Lập luận 2**: “Cụ Nhàn có con cháu lo rồi, không có phần” → **Sai**. Cụ Nhàn là hàng thừa kế thứ nhất, không bị loại trừ vì có người lo. Bà Hạnh, Loan, Minh, Ngân đều là người thừa kế theo pháp luật.  \n- **Lập luận 3**: “Ông Quý đã trả một nửa tiền thì phải công nhận” → **Chưa chắc**. Việc trả 50% giá chưa đủ 2/3 (66,67%) nghĩa vụ, chưa đủ điều kiện để công nhận giao dịch theo Điều 129 BLDS.  \n\n**3. Việc bán đất cho ông Quý có hiệu lực không?**  \n- **Không hiệu lực** theo quy định pháp luật.  \n- **Lý do**:  \n  - Giao dịch bằng văn bản tay, không công chứng, chứng thực → vi phạm hình thức.  \n  - Bà Hạnh không có toàn quyền xử lý phần di sản chung chưa chia (vì ông Tâm chết, di sản chưa chia).  \n  - Ông Quý chưa được cấp sổ đỏ → chưa hoàn thành nghĩa vụ pháp lý.  \n  - Không có bằng chứng cho thấy các đồng thừa kế khác (Loan, Minh, Ngân, cụ Nhàn) biết và không phản đối.  \n- **Án lệ 16/2017/AL không áp dụng được** vì thiếu điều kiện: không rõ tiền bán dùng để lo cho đồng thừa kế, chưa có sổ, không có sự đồng thuận rõ ràng.  \n- **Kết luận**: Giao dịch dân sự vô hiệu theo Điều 131 BLDS. Tòa án sẽ xem xét theo chứng cứ.  \n\n**4. Mỗi người được bao nhiêu m²?**  \n[BẢNG CHIA]  \n\n| Phương án | Hạnh | Nhàn | Loan | Minh | Ngân | Quý |\n|----------|------|------|------|------|------|-----|\n| 1. Mua bán vô hiệu | 90 | 90 | 90 | 90 | 90 | 0 |\n| 2. Công nhận mua bán, trừ phần người bán | 90 | 90 | 90 | 90 | 90 | 100 |\n| 3. Công nhận theo Án lệ 16 | 90 | 90 | 90 | 90 | 90 | 100 |\n\n**5. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Chưa chắc chắn**: Việc có thể công nhận giao dịch theo Án lệ 16/2017/AL hay không.  \n- **Cần thêm chứng cứ**:  \n  - Có tài liệu chứng minh các đồng thừa kế (Loan, Minh, Ngân, cụ Nhàn) biết về việc bán và không phản đối.  \n  - Có chứng cứ về việc sử dụng tiền bán để lo cho các đồng thừa kế.  \n  - Có sổ đỏ hoặc hồ sơ cấp sổ cho ông Quý.  \n- Nếu thiếu một trong các yếu tố này, không thể áp dụng án lệ.",
+ "da_sua": [
+  "bỏ: bảng mô hình tự kẻ"
+ ],
+ "loi_con_lai": [],
+ "tra_loi": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không? Còn thời hiệu không?**  \n- **Tòa án có thẩm quyền**: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025, không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này.  \n- **Hòa giải ở xã**: Không bắt buộc. Tranh chấp về thừa kế quyền sử dụng đất và giao dịch liên quan đến quyền sử dụng đất không yêu cầu hòa giải tại UBND cấp xã trước khi khởi kiện.  \n- **Thời hiệu chia di sản của Tâm**: Còn hiệu lực. Tâm chết ngày 20/9/2021, thời hiệu chia di sản bất động sản là 30 năm, tính từ ngày chết → đến 20/9/2051.  \n\n**2. Ba lập luận của bà Hạnh đúng hay sai?**  \n- **Lập luận 1**: “Khoa mất trước ông Tâm nên hai cháu không được gì” → **Sai**. Khoa chết trước ông Tâm, nhưng con của Khoa (Minh, Ngân) được hưởng thay phần cha mình theo nguyên tắc thừa kế thế vị (Điều 652 BLDS).  \n- **Lập luận 2**: “Cụ Nhàn có con cháu lo rồi, không có phần” → **Sai**. Cụ Nhàn là hàng thừa kế thứ nhất, không bị loại trừ vì có người lo. Bà Hạnh, Loan, Minh, Ngân đều là người thừa kế theo pháp luật.  \n- **Lập luận 3**: “Ông Quý đã trả một nửa tiền thì phải công nhận” → **Chưa chắc**. Việc trả 50% giá chưa đủ 2/3 (66,67%) nghĩa vụ, chưa đủ điều kiện để công nhận giao dịch theo Điều 129 BLDS.  \n\n**3. Việc bán đất cho ông Quý có hiệu lực không?**  \n- **Không hiệu lực** theo quy định pháp luật.  \n- **Lý do**:  \n  - Giao dịch bằng văn bản tay, không công chứng, chứng thực → vi phạm hình thức.  \n  - Bà Hạnh không có toàn quyền xử lý phần di sản chung chưa chia (vì ông Tâm chết, di sản chưa chia).  \n  - Ông Quý chưa được cấp sổ đỏ → chưa hoàn thành nghĩa vụ pháp lý.  \n  - Không có bằng chứng cho thấy các đồng thừa kế khác (Loan, Minh, Ngân, cụ Nhàn) biết và không phản đối.  \n- **Án lệ 16/2017/AL không áp dụng được** vì thiếu điều kiện: không rõ tiền bán dùng để lo cho đồng thừa kế, chưa có sổ, không có sự đồng thuận rõ ràng.  \n- **Kết luận**: Giao dịch dân sự vô hiệu theo Điều 131 BLDS. Tòa án sẽ xem xét theo chứng cứ.  \n\n**4. Mỗi người được bao nhiêu m²?**  \n| Phần được hưởng (m²) | Mua bán vô hiệu | Công nhận mua bán, trừ phần người bán | Công nhận theo hướng Án lệ 16 |\n|---|---|---|---|\n| Hạnh | 225 | 125 | 162,5 |\n| Loan | 45 | 45 | 32,5 |\n| Minh | 22,5 | 22,5 | 16,25 |\n| Ngân | 22,5 | 22,5 | 16,25 |\n| Nhàn | 45 | 45 | 32,5 |\n| Quý | 0 | 100 | 100 |\n\nCách tính:\n- 360 m² là tài sản chung của Tâm và Hạnh: Tâm 180 m², Hạnh 180 m².\n- Tâm chết ngày 20/9/2021, không có di chúc: di sản 180 m² chia 4 suất bằng nhau, mỗi suất 45 m² (Hạnh, Nhàn, con của Khoa (thế vị), Loan).\n\nMua bán vô hiệu:\n- Không trừ gì thêm, giữ nguyên các phần ở trên.\n\nCông nhận mua bán, trừ phần người bán:\n- Trừ 100 m² đã bán cho Quý vào phần của Hạnh: 225 − 100 = 125 m².\n\nCông nhận theo hướng Án lệ 16:\n- Đã bán 100 m², không còn là di sản; còn 260 m² để chia.\n- 260 m² là tài sản chung của Tâm và Hạnh: Tâm 130 m², Hạnh 130 m².\n- Tâm chết ngày 20/9/2021, không có di chúc: di sản 130 m² chia 4 suất bằng nhau, mỗi suất 32,5 m² (Hạnh, Nhàn, con của Khoa (thế vị), Loan).\n\nPhần của từng người đến từ đâu (phương án Mua bán vô hiệu):\n- Hạnh: từ di sản của Tâm: 45 m² (vợ hoặc chồng, hàng thừa kế thứ nhất).\n- Nhàn: từ di sản của Tâm: 45 m² (cha hoặc mẹ, hàng thừa kế thứ nhất).\n- Minh: từ di sản của Tâm: 22,5 m² (cháu thế vị phần của cha hoặc mẹ đã chết trước, hàng thừa kế thứ nhất).\n- Ngân: từ di sản của Tâm: 22,5 m² (cháu thế vị phần của cha hoặc mẹ đã chết trước, hàng thừa kế thứ nhất).\n- Loan: từ di sản của Tâm: 45 m² (con, hàng thừa kế thứ nhất).\n\nCác phần trên chưa trừ nợ; nợ của người chết trả trước từ phần di sản của người đó.\n\n\n**5. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Chưa chắc chắn**: Việc có thể công nhận giao dịch theo Án lệ 16/2017/AL hay không.  \n- **Cần thêm chứng cứ**:  \n  - Có tài liệu chứng minh các đồng thừa kế (Loan, Minh, Ngân, cụ Nhàn) biết về việc bán và không phản đối.  \n  - Có chứng cứ về việc sử dụng tiền bán để lo cho các đồng thừa kế.  \n  - Có sổ đỏ hoặc hồ sơ cấp sổ cho ông Quý.  \n- Nếu thiếu một trong các yếu tố này, không thể áp dụng án lệ."
+}

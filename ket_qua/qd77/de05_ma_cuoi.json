@@ -1,0 +1,156 @@
+{
+ "su_kien": {
+  "ngay_hoi": "2026-12",
+  "tai_san": {
+   "ten": "thửa đất ở",
+   "loai": "bat_dong_san",
+   "so_luong": 600,
+   "don_vi": "m²",
+   "co_duoc": "1979",
+   "nguon_goc": "tai_san_chung",
+   "chu_so_huu": [
+    "Vinh",
+    "Thảo"
+   ],
+   "nguoi_quan_ly": "Hải",
+   "giay_chung_nhan": {
+    "nam": "1998",
+    "ten_ghi": "hộ cụ Vinh"
+   }
+  },
+  "nguoi": [
+   {
+    "ten": "Vinh",
+    "sinh": null,
+    "mat": "2018-02-04",
+    "vo_chong": "Thảo",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Thảo",
+    "sinh": null,
+    "mat": "2005-11-12",
+    "vo_chong": "Vinh",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Lý",
+    "sinh": "1958",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Vinh",
+     "Thảo"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Sơn",
+    "sinh": "1961",
+    "mat": "2010-06",
+    "vo_chong": "Oanh",
+    "cha_me": [
+     "Vinh",
+     "Thảo"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Hải",
+    "sinh": "1965",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Vinh",
+     "Thảo"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Oanh",
+    "sinh": null,
+    "mat": null,
+    "vo_chong": "Sơn",
+    "cha_me": [],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   },
+   {
+    "ten": "Tú",
+    "sinh": "1995",
+    "mat": null,
+    "vo_chong": null,
+    "cha_me": [
+     "Sơn",
+     "Oanh"
+    ],
+    "o_nuoc_ngoai": false,
+    "mat_kha_nang_lao_dong": false
+   }
+  ],
+  "di_chuc": [
+   {
+    "nguoi_lap": "Vinh",
+    "ngay": "2018-02",
+    "hop_phap": true,
+    "cho": {
+     "Tú": 0.5
+    }
+   }
+  ],
+  "mua_ban": [],
+  "the_chap": [
+   {
+    "nguoi_the_chap": "Hải",
+    "so_luong": 600,
+    "ngay": "2020",
+    "dang_ky": true,
+    "tham_dinh": "Năm 2020, ông Hải, người đang ở trên đất, một mình đem thế chấp cả 600 m² cho ngân hàng, có đăng ký; nhân viên thẩm định không hỏi ai khác trong gia đình."
+   }
+  ],
+  "nghi": [],
+  "de": "Cụ Vinh và cụ Thảo là vợ chồng, có ba người con là bà Lý (sinh 1958), ông Sơn (sinh 1961) và ông Hải (sinh 1965). Hai cụ có thửa đất ở 600 m² là tài sản chung, tạo lập năm 1979; sổ cấp năm 1998 ghi \"Hộ cụ Vinh\". Cha mẹ của hai cụ đều mất từ lâu.\n\nCụ Thảo mất ngày 12/11/2005, không để lại di chúc. Ông Sơn mất tháng 6/2010, không để lại di chúc, vợ là bà Oanh, có một con là Tú (sinh 1995). Cụ Vinh mất ngày 04/02/2018, có di chúc hợp pháp để lại cho cháu Tú một nửa phần đất của cụ, phần còn lại di chúc không nói tới.\n\nNăm 2020, ông Hải, người đang ở trên đất, một mình đem thế chấp cả 600 m² cho ngân hàng, có đăng ký; nhân viên thẩm định không hỏi ai khác trong gia đình. Nay tháng 12/2026, bà Lý muốn kiện chia thừa kế. Ông Hải nói: \"Sổ ghi hộ gia đình nên tôi có phần sẵn từ năm 1998, với lại mẹ mất hơn 20 năm rồi, hết hạn chia.\" Bà Oanh hỏi mình là con dâu thì có được gì không.\n\nHãy tư vấn:\n\n1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?\n2. Lập luận của ông Hải đúng hay sai? Còn thời hiệu chia di sản của hai cụ không?\n3. Bà Oanh và Tú được hưởng từ đâu?\n4. Hợp đồng thế chấp của ông Hải có hiệu lực không?\n5. Mỗi người được bao nhiêu m²?\n6. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?\n"
+ },
+ "bang": [
+  {
+   "ma": "vo_hieu",
+   "ten": "Chia di sản",
+   "phan": {
+    "Lý": "141,67",
+    "Hải": "141,67",
+    "Oanh": "25",
+    "Tú": "291,67"
+   },
+   "buoc": [
+    "600 m² là tài sản chung của Vinh và Thảo: Vinh 300 m², Thảo 300 m².",
+    "Thảo chết ngày 12/11/2005, không có di chúc: di sản 300 m² chia 4 suất bằng nhau, mỗi suất 75 m² (Vinh, Lý, Sơn, Hải).",
+    "Sơn chết ngày 6/2010, không có di chúc: di sản 75 m² chia 3 suất bằng nhau, mỗi suất 25 m² (Oanh, Vinh, Tú).",
+    "Di chúc của Vinh chỉ nói tới 200 m²; 200 m² còn lại chia theo pháp luật thành 3 suất (Lý, con của Sơn (thế vị), Hải).",
+    "Vinh chết ngày 4/2/2018, có di chúc; di chúc chỉ định đoạt được phần của Vinh là 400 m², không định đoạt được phần đã thuộc người khác.",
+    "Chia theo di chúc: Tú 266,67 m², Lý 66,67 m², Hải 66,67 m²."
+   ],
+   "canh_bao": []
+  }
+ ],
+ "ban_dau": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?**  \nTòa án có thẩm quyền: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025 không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này.  \nHòa giải ở xã: Không bắt buộc. Tranh chấp về thừa kế quyền sử dụng đất và giao dịch quyền sử dụng đất không phải điều kiện khởi kiện. Các bên có thể tự nguyện hòa giải.  \n\n**2. Lập luận của ông Hải đúng hay sai? Còn thời hiệu chia di sản của hai cụ không?**  \nLập luận của ông Hải **sai**. Sổ ghi \"Hộ cụ Vinh\" không tự động làm các con thành đồng sở hữu. Tài sản là tài sản chung của Vinh và Thảo, mua năm 1979 bằng tài sản chung.  \nThời hiệu chia di sản:  \n- Thảo chết 12/11/2005 → thời hiệu 30 năm, đến 12/11/2035 → **CÒN thời hiệu**.  \n- Vinh chết 04/02/2018 → thời hiệu đến 04/02/2048 → **CÒN thời hiệu**.  \n\n**3. Bà Oanh và Tú được hưởng từ đâu?**  \nBà Oanh là vợ của Sơn, không phải người thừa kế trực tiếp của Sơn theo pháp luật. Tuy nhiên, Tú là con của Sơn, được hưởng phần di sản của Sơn theo pháp luật.  \nSơn chết 6/2010, không di chúc → chia theo pháp luật cho 3 người: Oanh, Vinh, Tú.  \n→ Tú được hưởng 1/3 phần di sản của Sơn.  \nBà Oanh không được hưởng phần di sản từ Sơn nếu không có di chúc hoặc không thuộc nhóm được bảo đảm theo di chúc.  \n\n**4. Hợp đồng thế chấp của ông Hải có hiệu lực không?**  \n**Chưa chắc**.  \n- Hải chỉ có quyền xử lý phần tài sản thuộc về mình (141,67 m²), không có quyền thế chấp phần 458,33 m² thuộc người thừa kế khác.  \n- Ngân hàng không phải là bên ngay tình nếu thẩm định thiếu sót (không xác minh người khác trong gia đình), theo Công văn 02/TANDTC-PC.  \n→ Hợp đồng thế chấp **có thể chỉ có hiệu lực trong phần của Hải**, hoặc **bị tuyên vô hiệu**. Tòa án quyết định theo chứng cứ. Khoản vay vẫn là nợ của Hải, phải trả trong phạm vi di sản nhận được.  \n\n**5. Mỗi người được bao nhiêu m²?**  \n[BẢNG CHIA]  \n- Di sản chung của Vinh và Thảo: 600 m²  \n- Chia theo pháp luật: 4 người (Vinh, Lý, Sơn, Hải) → mỗi người 150 m²  \n- Sau khi Vinh chết (04/02/2018), phần 150 m² của Vinh được chia cho 3 người: Lý, Sơn, Hải → mỗi người 50 m²  \n- Sơn chết (6/2010), phần 150 m² được chia cho 3 người: Oanh, Vinh, Tú → mỗi người 50 m²  \n- Tú được hưởng: 50 m² (từ Sơn) + 75 m² (từ di chúc Vinh) = 125 m²  \n- Lý: 150 m² (từ Thảo) + 50 m² (từ Vinh) = 200 m²  \n- Hải: 150 m² (từ Thảo) + 50 m² (từ Vinh) + 50 m² (từ Sơn) = 250 m²  \n- Oanh: 50 m² (từ Sơn)  \n\n**6. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Người thừa kế của Thảo**: Cần tra lại luật áp dụng năm 2005 (trước Bộ luật Dân sự 2015) để xác định đúng hàng thừa kế và tỷ lệ chia.  \n- **Nguồn gốc tài sản chung**: Cần xin hồ sơ cấp giấy chứng nhận để chứng minh tài sản mua năm 1979 bằng tài sản chung, không phải riêng của Vinh.  \n- **Tình trạng quản lý đất sau năm 2005**: Cần chứng cứ về việc ai quản lý, sử dụng đất từ sau khi Thảo chết để xác định ai là người đang quản lý di sản.",
+ "da_sua": [
+  "bỏ: - Chia theo pháp luật: 4 người (Vinh, Lý, Sơn, Hải) → mỗi người 150 m² (150 m² không ra từ phép chia nào)",
+  "bỏ: - Sau khi Vinh chết (04/02/2018), phần 150 m² của Vinh được chia cho 3 người: Lý, Sơn, Hải → mỗi người 50 m² (150 m² không ra từ phép chia nào)",
+  "bỏ: - Sơn chết (6/2010), phần 150 m² được chia cho 3 người: Oanh, Vinh, Tú → mỗi người 50 m² (150 m² không ra từ phép chia nào)",
+  "bỏ: - Tú được hưởng: 50 m² (từ Sơn) + 75 m² (từ di chúc Vinh) = 125 m² (50 m² không ra từ phép chia nào)",
+  "bỏ: - Lý: 150 m² (từ Thảo) + 50 m² (từ Vinh) = 200 m² (150 m² không ra từ phép chia nào)",
+  "bỏ: - Hải: 150 m² (từ Thảo) + 50 m² (từ Vinh) + 50 m² (từ Sơn) = 250 m² (150 m² không ra từ phép chia nào)",
+  "bỏ: - Oanh: 50 m² (từ Sơn) (50 m² không ra từ phép chia nào)",
+  "bỏ: Bà Oanh là vợ của Sơn, không phải người thừa kế trực tiếp của Sơn theo pháp luật. Tuy nhiên, Tú là con của Sơn, được hưở (Oanh có phần theo phép chia, bài lại nói không có)",
+  "bỏ: Bà Oanh không được hưởng phần di sản từ Sơn nếu không có di chúc hoặc không thuộc nhóm được bảo đảm theo di chúc. (Oanh có phần theo phép chia, bài lại nói không có)"
+ ],
+ "loi_con_lai": [],
+ "tra_loi": "**1. Kiện ở đâu, có bắt buộc hòa giải ở xã không?**  \nTòa án có thẩm quyền: Nộp đơn tại Tòa án nhân dân khu vực nơi có đất. Từ ngày 01/7/2025 không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này.  \nHòa giải ở xã: Không bắt buộc. Tranh chấp về thừa kế quyền sử dụng đất và giao dịch quyền sử dụng đất không phải điều kiện khởi kiện. Các bên có thể tự nguyện hòa giải.  \n\n**2. Lập luận của ông Hải đúng hay sai? Còn thời hiệu chia di sản của hai cụ không?**  \nLập luận của ông Hải **sai**. Sổ ghi \"Hộ cụ Vinh\" không tự động làm các con thành đồng sở hữu. Tài sản là tài sản chung của Vinh và Thảo, mua năm 1979 bằng tài sản chung.  \nThời hiệu chia di sản:  \n- Thảo chết 12/11/2005 → thời hiệu 30 năm, đến 12/11/2035 → **CÒN thời hiệu**.  \n- Vinh chết 04/02/2018 → thời hiệu đến 04/02/2048 → **CÒN thời hiệu**.  \n\n**3. Bà Oanh và Tú được hưởng từ đâu?**  \nSơn chết 6/2010, không di chúc → chia theo pháp luật cho 3 người: Oanh, Vinh, Tú.  \n→ Tú được hưởng 1/3 phần di sản của Sơn.  \n\n**4. Hợp đồng thế chấp của ông Hải có hiệu lực không?**  \n**Chưa chắc**.  \n- Hải chỉ có quyền xử lý phần tài sản thuộc về mình (141,67 m²), không có quyền thế chấp phần 458,33 m² thuộc người thừa kế khác.  \n- Ngân hàng không phải là bên ngay tình nếu thẩm định thiếu sót (không xác minh người khác trong gia đình), theo Công văn 02/TANDTC-PC.  \n→ Hợp đồng thế chấp **có thể chỉ có hiệu lực trong phần của Hải**, hoặc **bị tuyên vô hiệu**. Tòa án quyết định theo chứng cứ. Khoản vay vẫn là nợ của Hải, phải trả trong phạm vi di sản nhận được.  \n\n**5. Mỗi người được bao nhiêu m²?**  \n| Phần được hưởng (m²) | Chia di sản |\n|---|---|\n| Lý | 141,67 |\n| Hải | 141,67 |\n| Oanh | 25 |\n| Tú | 291,67 |\n\nChia di sản:\n- 600 m² là tài sản chung của Vinh và Thảo: Vinh 300 m², Thảo 300 m².\n- Thảo chết ngày 12/11/2005, không có di chúc: di sản 300 m² chia 4 suất bằng nhau, mỗi suất 75 m² (Vinh, Lý, Sơn, Hải).\n- Sơn chết ngày 6/2010, không có di chúc: di sản 75 m² chia 3 suất bằng nhau, mỗi suất 25 m² (Oanh, Vinh, Tú).\n- Di chúc của Vinh chỉ nói tới 200 m²; 200 m² còn lại chia theo pháp luật thành 3 suất (Lý, con của Sơn (thế vị), Hải).\n- Vinh chết ngày 4/2/2018, có di chúc; di chúc chỉ định đoạt được phần của Vinh là 400 m², không định đoạt được phần đã thuộc người khác.\n- Chia theo di chúc: Tú 266,67 m², Lý 66,67 m², Hải 66,67 m².\n\nPhần của từng người đến từ đâu (phương án Chia di sản):\n- Lý: từ di sản của Thảo: 75 m² (con, hàng thừa kế thứ nhất); từ di sản của Vinh: 66,67 m² (phần di chúc không nói tới, chia theo pháp luật (con) 66,67 m²).\n- Hải: từ di sản của Thảo: 75 m² (con, hàng thừa kế thứ nhất); từ di sản của Vinh: 66,67 m² (phần di chúc không nói tới, chia theo pháp luật (con) 66,67 m²).\n- Oanh: từ di sản của Sơn: 25 m² (vợ hoặc chồng, hàng thừa kế thứ nhất).\n- Tú: từ di sản của Sơn: 25 m² (con, hàng thừa kế thứ nhất); từ di sản của Vinh: 266,67 m² (theo di chúc 200 m²; phần di chúc không nói tới, chia theo pháp luật (cháu thế vị phần của cha hoặc mẹ đã chết trước) 66,67 m²).\n\nCác phần trên chưa trừ nợ; nợ của người chết trả trước từ phần di sản của người đó.\n\n- Di sản chung của Vinh và Thảo: 600 m²  \n\n**6. Điểm nào chưa chắc chắn, cần thêm chứng cứ gì?**  \n- **Người thừa kế của Thảo**: Cần tra lại luật áp dụng năm 2005 (trước Bộ luật Dân sự 2015) để xác định đúng hàng thừa kế và tỷ lệ chia.  \n- **Nguồn gốc tài sản chung**: Cần xin hồ sơ cấp giấy chứng nhận để chứng minh tài sản mua năm 1979 bằng tài sản chung, không phải riêng của Vinh.  \n- **Tình trạng quản lý đất sau năm 2005**: Cần chứng cứ về việc ai quản lý, sử dụng đất từ sau khi Thảo chết để xác định ai là người đang quản lý di sản."
+}

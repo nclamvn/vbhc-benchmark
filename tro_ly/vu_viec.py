@@ -23,7 +23,10 @@ def khoa(n):
 def viet_ngay(n): p = str(n).split('-'); return '/'.join(str(int(x)) if i < len(p) - 1 else x for i, x in enumerate(reversed(p)))
 def cong_nam(n, k): p = str(n).split('-'); return '-'.join([str(int(p[0]) + k)] + p[1:])
 def so(x):
-    x = F(x); s = f'{float(x):.2f}'.rstrip('0').rstrip('.') if x.denominator != 1 else str(int(x)); return s.replace('.', ',')
+    x = F(x); s = f'{float(x):.2f}'.rstrip('0').rstrip('.') if x.denominator != 1 else str(int(x)); a, _, b = s.partition('.'); return re.sub(r'(?<=\d)(?=(\d{3})+$)', '.', a) + (',' + b if b else '')
+def doc_so(s):
+    """'1.440' → 1440; '305,56' → 305.56; '62.5' → 62.5."""
+    s = s.strip(); return float(s.replace('.', '').replace(',', '.')) if re.fullmatch(r'\d{1,3}(?:\.\d{3})+(?:,\d+)?', s) else float(s.replace(',', '.'))
 def tuoi(sinh, ngay):
     """(tuổi chắc chắn, có chắc không). Chỉ biết năm sinh thì tính khoảng."""
     a, b = khoa(sinh), khoa(ngay); d = b[0] - a[0]
@@ -100,7 +103,7 @@ def chia(sk, cach, het_han=None):
         if not dc:
             for t, nh in H:
                 for g in nh: cho(g, mot / len(nh), vai(g, t) + ', hàng thừa kế thứ nhất')
-            B.append(f"{x} chết ngày {viet_ngay(ngay)}, không có di chúc: di sản {so(goc)} {dv} chia {len(H)} suất bằng nhau, mỗi suất {so(mot)} {dv} ({', '.join(t for t, _ in H)}).")
+            B.append(f"{x} chết ngày {viet_ngay(ngay)}, không có di chúc: di sản {so(goc)} {dv} " + (f"chia {len(H)} suất bằng nhau, mỗi suất {so(mot)} {dv} ({', '.join(t for t, _ in H)})." if len(H) > 1 else f"thuộc về {H[0][0]}{' là ' + ', '.join(H[0][1]) if len(H[0][1]) > 1 or H[0][1][0] != H[0][0] else ''}."))
         else:
             muc = {t: F(str(v)) for t, v in dc['cho'].items()}; tong = sum(muc.values()); duoc = {t: ds * v / max(tong, 1) for t, v in muc.items()}; con_lai = ds - sum(duoc.values())
             theo_dc = dict(duoc)
@@ -148,7 +151,7 @@ def phan_tich(sk, kho):
         goc = p.mat if khoa(p.mat) >= (1990, 8, 30) else '1990-08-30'; het = cong_nam(goc, han); con = khoa(hoi) <= khoa(het)
         them(f'thoi_hieu_{p.ten}', f'Thời hiệu chia di sản của {p.ten}', f"{p.ten} chết ngày {viet_ngay(p.mat)}. Thời hiệu yêu cầu chia di sản là {han} năm với {'bất động sản' if dat else 'động sản'}, tính từ {'ngày công bố Pháp lệnh Thừa kế 30/8/1990' if goc != p.mat else 'ngày chết'}, nên đến {viet_ngay(het)}: {'CÒN' if con else 'ĐÃ HẾT'} thời hiệu."
              + ('' if con else f" Hết thời hiệu thì di sản thuộc về người thừa kế đang quản lý di sản đó{' (' + ts['nguoi_quan_ly'] + ')' if ts.get('nguoi_quan_ly') else ''}, nếu một bên yêu cầu áp dụng thời hiệu trước khi Tòa án sơ thẩm ra bản án.")
-             + (' Người chết trước năm 2017 vẫn áp dụng mức này vì điểm d khoản 1 Điều 688 cho áp dụng thời hiệu của Bộ luật Dân sự năm 2015; Án lệ số 26/2018/AL cũng theo hướng đó (tình huống gốc của án lệ là người chết trước ngày 30/8/1990).' if khoa(p.mat) < (2017, 1, 1) else ''), 'chắc', [('BLDS2015', '623')] + ([] if con else [('BLDS2015', '149')]) + ([('BLDS2015', '688')] if khoa(p.mat) < (2017, 1, 1) else []) + ([('AL26', '')] if khoa(p.mat) < (2017, 1, 1) else []), rf'{khoa(het)[0]}|30 năm' if con else 'hết thời hiệu')
+             + (' Người chết trước năm 2017 vẫn áp dụng mức này vì điểm d khoản 1 Điều 688 cho áp dụng thời hiệu của Bộ luật Dân sự năm 2015' + ('; Án lệ số 26/2018/AL về bất động sản cũng theo hướng đó (tình huống gốc của án lệ là người chết trước ngày 30/8/1990)' if dat else '') + '.' if khoa(p.mat) < (2017, 1, 1) else ''), 'chắc', [('BLDS2015', '623')] + ([] if con else [('BLDS2015', '149')]) + ([('BLDS2015', '688')] if khoa(p.mat) < (2017, 1, 1) else []) + ([('AL26', '')] if dat and khoa(p.mat) < (2017, 1, 1) else []), rf'{khoa(het)[0]}|30 năm' if con else 'hết thời hiệu')
     g = ts.get('giay_chung_nhan') or {}
     if 'hộ' in str(g.get('ten_ghi', '')).lower():
         sau = [p.ten for p in N.values() if p.sinh and g.get('nam') and khoa(p.sinh) > khoa(g['nam']) and khoa(p.sinh)[0] > khoa(g['nam'])[0]]

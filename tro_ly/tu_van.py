@@ -143,6 +143,6 @@ def chay(sinh, de, kho, bao=lambda b, x: None):
     tin = [{'role': 'system', 'content': HT_VIET}, {'role': 'user', 'content': hs + '\n\nVỤ VIỆC VÀ CÂU HỎI:\n' + de}]; s = sinh(tin, 2200); ra['ban_dau'] = s
     loi = soat_luat.soat(s, kho, sk['ngay_hoi'], sk); ra['loi_ban_dau'] = loi; bao('ban_dau', loi); s, da = soat_luat.va(s, loi, van, lambda x: soat_luat.soat(x, kho, sk['ngay_hoi'], sk)); ra['da_sua'] = da
     k_ = -1 if 'thời hiệu' in bang[0]['ten'] else 0; b = V.viet_bang(sk, bang) + '\n\n' + V.viet_cach_tinh(bang) + '\n\n' + f'Phần của từng người đến từ đâu (phương án {bang[k_]["ten"]}):\n' + '\n'.join(f"- {t}: {'; '.join(v)}." for t, v in V.viet_nguon(sk, bang[k_]).items()) + '\n\nCác phần trên chưa trừ nợ; nợ của người chết trả trước từ phần di sản của người đó.'
-    s = re.sub(r'(?m)^.*\[BẢNG CHIA\].*$', lambda m: b, s, count=1) if '[BẢNG CHIA]' in s else s.strip() + '\n\n**Phần chia do phần mềm tính**\n\n' + b
+    s = re.sub(r'(?m)^.*\[BẢNG CHIA\].*$', lambda m: b + '\n', s, count=1) if '[BẢNG CHIA]' in s else s.strip() + '\n\n**Phần chia do phần mềm tính**\n\n' + b
     if sk['nghi']: s += '\n\n**Cần xem lại dữ kiện:** ' + '; '.join(sk['nghi']) + '.'
     ra['loi_con_lai'] = soat_luat.soat(s.replace(b, ''), kho, sk['ngay_hoi'], sk); ra['tra_loi'] = s.strip(); return ra
