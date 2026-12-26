@@ -197,7 +197,7 @@ def viet_cach_tinh(bang):
     c = [b for b in bang if b['ma'] != 'chung']; n = 0
     while len(c) > 1 and all(len(b['buoc']) > n and b['buoc'][n] == c[0]['buoc'][n] for b in c): n += 1
     d = (['Cách tính:'] + ['- ' + x for x in c[0]['buoc'][:n]] + ['']) if n else []
-    for b in bang: d += [f"{b['ten']}:"] + ['- ' + x for x in (b['buoc'][n:] if b['ma'] != 'chung' else b['buoc']) + b['canh_bao']] + ['']
+    for b in bang: d += [f"{b['ten']}:"] + ['- ' + x for x in (b['buoc'][n:] or ['Không trừ gì thêm, giữ nguyên các phần ở trên.'] if b['ma'] != 'chung' else b['buoc']) + b['canh_bao']] + ['']
     return '\n'.join(d).strip()
 
 

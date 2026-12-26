@@ -92,6 +92,8 @@ def soat(chu, kho, hoi='2026-12', sk=None):
 def va(chu, loi, van, soat_lai=None):
     """Chữa bằng phần mềm, không gọi lại mô hình: dòng sai tòa thì thay bằng kết luận đã kiểm; dòng sai luật, sai số thì bỏ; vấn đề bị bỏ sót thì thêm nguyên kết luận. Trả (bài mới, danh sách việc đã làm)."""
     V_ = {v['ma']: v for v in van}; L = chu.split('\n'); da = []; gon = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_`]{1,3}', '', s)).strip(); toa = False
+    if any(re.match(r'\s*\|.*\|\s*$', l) for l in L):   # bảng là việc của phần mềm: mô hình từng tự kẻ bảng sai dù đã dặn (đề 2, 27/12)
+        L = [None if re.match(r'\s*\|.*\|\s*$', l) and '[BẢNG CHIA]' not in l else l for l in L]; da.append('bỏ: bảng mô hình tự kẻ')
     for e in loi:
         if e['nang'] != 'nặng' or not e.get('dong'): continue
         for i, l in enumerate(L):

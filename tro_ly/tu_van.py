@@ -9,9 +9,9 @@ MAU_DOC = '''Khuôn JSON (ví dụ của một vụ KHÁC, chỉ để xem cách
 {"ngay_hoi": "2025-03", "tai_san": {"ten": "thửa đất vườn", "loai": "bat_dong_san", "so_luong": 900, "don_vi": "m²", "co_duoc": "1988", "nguon_goc": "tiền chung", "chu_so_huu": ["Sáu", "Bảy"], "nguoi_quan_ly": "Lan", "giay_chung_nhan": {"nam": "1999", "ten_ghi": "ông Sáu"}},
 "nguoi": [{"ten": "Sáu", "sinh": null, "mat": "2019-07-21", "vo_chong": "Bảy", "cha_me": [], "o_nuoc_ngoai": false, "mat_kha_nang_lao_dong": false}, {"ten": "Bảy", "sinh": null, "mat": null, "vo_chong": "Sáu", "cha_me": [], "o_nuoc_ngoai": false, "mat_kha_nang_lao_dong": false}, {"ten": "Lan", "sinh": "1990-02-03", "mat": null, "vo_chong": null, "cha_me": ["Sáu", "Bảy"], "o_nuoc_ngoai": false, "mat_kha_nang_lao_dong": true}],
 "di_chuc": [{"nguoi_lap": "Sáu", "ngay": "2018-01", "hop_phap": true, "cho": {"Lan": 1}}],
-"mua_ban": [{"ben_ban": "Bảy", "ben_mua": "Tư", "so_luong": 120, "ngay": "2020-11", "gia": 300, "da_tra": 100, "cong_chung": false, "da_giao": false, "co_so": false, "biet": [], "khong_biet": ["Lan"]}],
+"mua_ban": [{"ben_ban": ["Bảy"], "ben_mua": "Tư", "so_luong": 120, "ngay": "2020-11", "gia": 300, "da_tra": 100, "cong_chung": false, "da_giao": false, "co_so": false, "biet": [], "khong_biet": ["Lan"]}],
 "the_chap": [{"nguoi_the_chap": "Bảy", "so_luong": 900, "ngay": "2021", "dang_ky": true, "tham_dinh": null}]}
-Quy tắc: "ten" chỉ ghi tên, không ghi ông, bà. Ngày ghi năm-tháng-ngày; chỉ biết tháng thì 2016-06, chỉ biết năm thì 2016. "nguoi" gồm vợ chồng, con, cha mẹ, cháu trong gia đình; KHÔNG ghi bên mua, ngân hàng; cha mẹ đã chết trước thì không cần ghi. "chu_so_huu" là người sở hữu ban đầu (vợ chồng mua chung thì ghi cả hai). "nguoi_quan_ly" là người thừa kế đang giữ, sử dụng đất, đề không nói thì null. "cho" là phần di sản của người lập di chúc giao cho từng người: cho toàn bộ thì ghi 1, cho một nửa thì ghi 0.5. "tham_dinh": điểm thiếu sót khi thẩm định, không có thì null. Không có di chúc, mua bán, thế chấp thì ghi []. "gia" và "da_tra" cùng đơn vị.'''
+Quy tắc: "ten" chỉ ghi tên, không ghi ông, bà. Ngày ghi năm-tháng-ngày; chỉ biết tháng thì 2016-06, chỉ biết năm thì 2016. "nguoi" gồm vợ chồng, con, cha mẹ, cháu trong gia đình; KHÔNG ghi bên mua, ngân hàng; cha mẹ đã chết trước thì không cần ghi. "chu_so_huu" là người sở hữu ban đầu (vợ chồng mua chung thì ghi cả hai). "nguoi_quan_ly" là người thừa kế đang giữ, sử dụng đất, đề không nói thì null. "cho" là phần di sản của người lập di chúc giao cho từng người: cho toàn bộ thì ghi 1, cho một nửa thì ghi 0.5. "ben_ban" ghi đủ mọi người cùng bán. "tham_dinh": điểm thiếu sót khi thẩm định, không có thì null. Không có di chúc, mua bán, thế chấp thì ghi []. "gia" và "da_tra" cùng đơn vị.'''
 HT_VIET = ('Bạn là trợ lý pháp lý của cán bộ Việt Nam. Viết bằng tiếng Việt, rõ, đủ, có đề mục theo đúng các câu hỏi. Phần "Kết quả đã kiểm" do phần mềm tính và tra từ kho luật: dùng đúng các kết luận, con số, tên luật, số điều ở đó, không thêm điều luật hay án lệ nào khác, không tự tính lại. '
            'Chỗ ghi "chưa chắc" thì phải nói rõ là chưa chắc và nêu cả hai khả năng. Nói thẳng lập luận nào đúng, lập luận nào sai và vì sao. Án lệ thì diễn đạt bằng lời, không đặt trong ngoặc kép. Với câu hỏi mỗi người được bao nhiêu, chỉ viết đề mục rồi một dòng [BẢNG CHIA], phần mềm sẽ điền; không tự nêu con số chia. Viết gọn, cả bài không quá 900 từ, không lặp lại kết luận, không tóm tắt cuối bài.')
 
@@ -38,16 +38,21 @@ def doi_chieu_de(sk, de):
         if d and re.search(rf'(?<!\d)0?{d}[/.-]0?{m}[/.-]{y}|ngày 0?{d} tháng 0?{m} năm {y}', de): return n
         if m and re.search(rf'(?<![\d/])0?{m}[/.-]{y}|tháng 0?{m}(?: năm |/){y}', de): return f'{y}-{m:02d}'
         if re.search(rf'(?<!\d){y}(?!\d)', de): return y
+        if any(int(str(sk.get('ngay_hoi') or 0)[:4] or 0) - int(a) == int(y) for a in re.findall(r'(\d{1,3}) tuổi', de)): return y   # tính ra từ số tuổi trong đề
         nghi.append(f'ngày {n} không thấy trong đề'); return n
     def so_(x, viec):
         if x is not None and str(x).rstrip('0').rstrip('.') not in {z.rstrip('0').rstrip('.') if '.' in z else z.rstrip('0') or z for z in so_de} | so_de and f'{float(x):g}' not in {f'{float(z):g}' for z in so_de if re.fullmatch(r'\d+(?:\.\d+)?', z)}: nghi.append(f'{viec} {x} không thấy trong đề')
         return x
-    ts = sk['tai_san']; ts['chu_so_huu'] = [ten(x) for x in ts['chu_so_huu']]; ts['nguoi_quan_ly'] = ten(ts.get('nguoi_quan_ly')); ts['co_duoc'] = ngay(ts.get('co_duoc')); so_(ts['so_luong'], 'số lượng')
+    ts = sk['tai_san']; ts['chu_so_huu'] = [ten(x) for x in ts['chu_so_huu']]; ts['nguoi_quan_ly'] = ten(re.sub(r'^(?:ông|bà|anh|chị|em|cụ|cô|chú)\s+', '', ts['nguoi_quan_ly'], flags=re.I)) if isinstance(ts.get('nguoi_quan_ly'), str) else None; ts['co_duoc'] = ngay(ts.get('co_duoc')); so_(ts['so_luong'], 'số lượng')
     for d in sk['nguoi']: d.update(ten=ten(d['ten']), vo_chong=ten(d['vo_chong']), cha_me=[ten(x) for x in d['cha_me']], sinh=ngay(d['sinh']), mat=ngay(d['mat']))
     mat = {d['ten']: d['mat'] for d in sk['nguoi']}; cau = re.split(r'(?<=[.!?])\s+|\n', de)
     for d in sk['di_chuc']: d['nguoi_lap'] = ten(d['nguoi_lap']); d['cho'] = {ten(a): b for a, b in d['cho'].items()}
     for b in sk['mua_ban']:
         b['ben_ban'] = [ten(x) for x in b['ben_ban']]; b['ben_mua'] = ten(b['ben_mua']); b['ngay'] = ngay(b['ngay']); so_(b['so_luong'], 'số lượng bán'); so_(b.get('gia'), 'giá'); so_(b.get('da_tra'), 'số tiền đã trả')
+        TEN = '|'.join(sorted((re.escape(d['ten']) for d in sk['nguoi']), key=len, reverse=True)); XH = r'(?:[Cc]ụ|[ÔôÔ]ng|[Bb]à|[Aa]nh|[Cc]hị|[Ee]m|[Cc]ô|[Cc]hú)?\s*'
+        for c in cau:   # "ông A và bà B cùng bán … cho Y": mô hình hay ghi thiếu người bán thứ hai
+            m = re.search(rf'((?:{XH}(?:{TEN})(?:\s*,\s*|\s+và\s+))+{XH}(?:{TEN}))\s+(?:\w+\s+){{0,3}}?bán(?!\w)', c)
+            if m and b['ben_mua'] in c[m.end():]: b['ben_ban'] = list(dict.fromkeys(b['ben_ban'] + re.findall(rf'(?<!\w)(?:{TEN})(?!\w)', m[1])))
         co = lambda n, r: any(re.search(rf'(?<!\w){re.escape(n)}(?!\w)', c) and re.search(r, c) for c in cau)   # chỉ giữ điều đề có nói, không giữ điều mô hình suy ra
         b['khong_biet'] = [n for n in map(ten, b['khong_biet']) if co(n, r'không (?:hề |được )?(?:biết|hỏi|đồng ý|hay|ký)|phản đối')]; b['biet'] = [n for n in map(ten, b['biet']) if co(n, r'(?<!không )(?<!hề )biết|làm chứng|đồng ý|ký')]
     for c in sk['the_chap']: c['nguoi_the_chap'] = ten(c['nguoi_the_chap']); c['ngay'] = ngay(c['ngay'])
@@ -85,7 +90,8 @@ def sua_du_kien(sk, de=''):
     sk['the_chap'] = [c for c in sk['the_chap'] if c['nguoi_the_chap'] in T and c.get('ngay')]
     td = next((c.strip() for c in re.split(r'(?<=[.!?])\s+|\n', de) if re.search(r'thẩm định', c) and re.search(r'không|chưa|thiếu|sơ sài|bỏ qua', c)), None)
     for c in sk['the_chap']: c['tham_dinh'] = c.get('tham_dinh') or td   # mô hình đọc sót thì lấy nguyên câu trong đề
-    sk['ngay_hoi'] = sk.get('ngay_hoi') or datetime.date.today().isoformat(); sk['nghi'] = doi_chieu_de(sk, de) if de else []; return sk
+    sk['ngay_hoi'] = sk.get('ngay_hoi') or datetime.date.today().isoformat()
+    sk['nghi'] = doi_chieu_de(sk, de) if de else []; return sk
 
 
 def _dieu_ngan(r, chu):
