@@ -61,6 +61,7 @@ def bat_buoc(N, x, ngay):
     return ra
 
 
+def xong(b): return bool(b.get('cong_chung') and b.get('co_so'))   # mua bán có công chứng và bên mua đã có sổ: coi là đã hoàn tất
 def chia(sk, cach, het_han=None):
     """cach: 'vo_hieu' (mua bán không được công nhận), 'tru_nguoi_ban' (công nhận, trừ vào phần người bán), 'chung' (công nhận, coi phần đã bán không còn là di sản của ai).
     het_han: {người chết: người thừa kế đang quản lý di sản} khi thời hiệu chia đã hết (khoản 1 Điều 623).
@@ -72,10 +73,17 @@ def chia(sk, cach, het_han=None):
     chu = ts['chu_so_huu']; phan = ts.get('ty_le') or {c: F(1, len(chu)) for c in chu}
     for c in chu: co[c] = co.get(c, F(0)) + Q * F(phan[c])
     if len(chu) > 1: B.append(f"{so(Q)} {dv} là tài sản chung của " + ' và '.join(chu) + ': ' + ', '.join(f'{c} {so(co[c])} {dv}' for c in chu) + '.')
-    sk_ = [('chet', p.mat, p.ten) for p in N.values() if p.mat] + ([('ban', b['ngay'], b) for b in bans] if cach == 'tru_nguoi_ban' else [])
+    sk_ = [('chet', p.mat, p.ten) for p in N.values() if p.mat] + [('ban', b['ngay'], b) for b in bans if cach == 'tru_nguoi_ban' or (cach == 'vo_hieu' and xong(b))]
     for loai, ngay, x in sorted(sk_, key=lambda e: khoa(e[1])):
         if loai == 'ban':
-            sl = F(str(x['so_luong'])); cua = co.get(x['ben_ban'], F(0)); lay = min(sl, cua); co[x['ben_ban']] = cua - lay; co[x['ben_mua']] = co.get(x['ben_mua'], F(0)) + lay
+            nb = x['ben_ban'] if isinstance(x['ben_ban'], list) else [x['ben_ban']]
+            if len(nb) > 1:
+                sl = F(str(x['so_luong'])); T_ = sum(co.get(n, F(0)) for n in nb); lay = min(sl, T_)
+                for n in nb: co[n] = co.get(n, F(0)) - lay * co.get(n, F(0)) / T_
+                co[x['ben_mua']] = co.get(x['ben_mua'], F(0)) + lay; B.append(f"{' và '.join(nb)} cùng bán {so(lay)} {dv} cho {x['ben_mua']}, trừ đều vào phần của những người bán: " + ', '.join(f'{n} còn {so(co[n])} {dv}' for n in nb) + '.')
+                if sl > T_: cb.append(f"Bán {so(sl)} {dv} là vượt phần của những người bán.")
+                continue
+            x = {**x, 'ben_ban': nb[0]}; sl = F(str(x['so_luong'])); cua = co.get(x['ben_ban'], F(0)); lay = min(sl, cua); co[x['ben_ban']] = cua - lay; co[x['ben_mua']] = co.get(x['ben_mua'], F(0)) + lay
             B.append(f"Trừ {so(lay)} {dv} đã bán cho {x['ben_mua']} vào phần của {x['ben_ban']}: {so(cua)} − {so(lay)} = {so(cua - lay)} {dv}.")
             if sl > cua: cb.append(f"{x['ben_ban']} chỉ có {so(cua)} {dv}, bán {so(sl)} {dv} là vượt phần mình.")
             continue
@@ -146,12 +154,16 @@ def phan_tich(sk, kho):
         kh = [t for t, _ in hang_mot(N, x, N[x].mat) if t not in bb and t not in huong]
         if kh: them(f'ngoai_dc_{x}', f'Người không có tên trong di chúc của {x}', f"{', '.join(kh)} đã thành niên và có khả năng lao động (theo dữ kiện đã cho) nên không được bảo đảm phần trong di sản của {x}, nhưng vẫn giữ phần đã được hưởng từ người chết trước.", 'chắc', [cbb] if cbb else [])
     for b in bans:
-        nb, nm = b['ben_ban'], b['ben_mua']; truoc = khoa(b['ngay']) < (2017, 1, 1); kl = []; cc = []; tl = F(str(b['da_tra'])) / F(str(b['gia'])) if b.get('gia') and b.get('da_tra') is not None else None; l = kho.luat_luc('dan_su', b['ngay'])
+        NB = b['ben_ban'] if isinstance(b['ben_ban'], list) else [b['ben_ban']]; nb, nm = ' và '.join(NB), b['ben_mua']; truoc = khoa(b['ngay']) < (2017, 1, 1); kl = []; cc = []; tl = F(str(b['da_tra'])) / F(str(b['gia'])) if b.get('gia') and b.get('da_tra') is not None else None; l = kho.luat_luc('dan_su', b['ngay'])
+        dck = [p for p in chet if p.ten in ts['chu_so_huu'] and p.ten not in NB and khoa(p.mat) < khoa(b['ngay'])]
+        thieu_ban = [c for c in ts['chu_so_huu'] if c not in NB and _song(N[c], b['ngay'])]
+        if xong(b) and not dck and not thieu_ban:
+            them(f'ban_{nm}', f'Giao dịch với {nm}', f"Hợp đồng có công chứng, bên mua đã được cấp sổ, những người đứng tên lúc đó ({nb}) đều bán khi còn sống: giao dịch đã hoàn tất, phần {so(F(str(b['so_luong'])))} {dv} này không còn là tài sản chung hay di sản, việc chia thừa kế không ảnh hưởng tới {nm}.", 'chắc', [('BLDS2015', '502'), ('BLDS2015', '503')] if not truoc else [], [rf'{re.escape(nm)}[^\n]*(?:không (?:bị )?ảnh hưởng|có hiệu lực|hoàn tất|hợp pháp)|không (?:bị )?ảnh hưởng']); continue
+        if thieu_ban: kl.append(f"{', '.join(thieu_ban)} cũng là chủ thửa đất mà không ký bán: cần xem người này có đồng ý không.")
         if not b.get('cong_chung'):
             kl.append(f"HÌNH THỨC: giấy bán tháng {viet_ngay(b['ngay'])} không công chứng, chứng thực là vi phạm hình thức." + (f" Lúc đó {kho.so[l]['ten']} đang có hiệu lực; Bộ luật Dân sự năm 2015 áp dụng được qua điều khoản chuyển tiếp Điều 688 và Án lệ số 55/2022/AL." if truoc else ''))
             if tl is not None: kl.append(f"{nm} đã trả {so(F(str(b['da_tra'])))}/{so(F(str(b['gia'])))} = {so(tl * 100)}% giá, {'vượt' if tl >= F(2, 3) else 'CHƯA đủ'} mức hai phần ba (66,67%), nên {'Tòa án có thể công nhận hiệu lực dù thiếu công chứng, nếu có bên yêu cầu' if tl >= F(2, 3) else 'chưa đủ điều kiện để được công nhận theo Điều 129'}.")
             cc += [('BLDS2015', '129'), ('BLDS2015', '502')] + ([('BLDS2015', '688'), ('AL55', '')] if truoc else [])
-        dck = [p for p in chet if p.ten in ts['chu_so_huu'] and p.ten != nb and khoa(p.mat) < khoa(b['ngay'])]
         if dck:
             kl.append(f"QUYỀN ĐỊNH ĐOẠT (chỗ vướng nhất): lúc bán, {', '.join(p.ten for p in dck)} đã chết nên một phần đất là di sản chung chưa chia; {nb} không có toàn quyền với cả thửa. Án lệ số 16/2017/AL chỉ công nhận khi các đồng thừa kế khác biết và không phản đối, tiền bán được lo cho họ, bên mua đã có sổ. Ở đây: " + '; '.join(filter(None, [f"biết: {', '.join(b['biet'])}" if b.get('biet') else '', f"nói không biết: {', '.join(b['khong_biet'])}" if b.get('khong_biet') else '', 'bên mua chưa có sổ' if not b.get('co_so') else 'bên mua đã có sổ', 'chưa rõ tiền bán dùng làm gì'])) + '. Vì vậy chưa thể áp dụng thẳng án lệ này.')
             tre = [p.ten for p in N.values() if p.sinh and tuoi(p.sinh, b['ngay'])[0] < 18 and any(c in [q.ten for q in dck] for c in p.cha_me)]
@@ -171,7 +183,8 @@ def phan_tich(sk, kho):
     for p in kdc:
         H = hang_mot(N, p.ten, p.mat); cu = dieu_thua_ke(kho, p.mat, 'hang')
         if H and p.ten in co_phan: them(f'hang_{p.ten}', f'Người thừa kế của {p.ten}', f"{p.ten} không để lại di chúc nên chia theo pháp luật: {len(H)} suất bằng nhau cho {', '.join(t for t, _ in H)} (hàng thừa kế thứ nhất, theo luật có hiệu lực ngày {viet_ngay(p.mat)})." + ('' if cu else ' Luật áp dụng lúc đó có trước Bộ luật Dân sự năm 2005, chưa có toàn văn trong kho: cần tra lại.') + (' Con chết trước thì cháu hưởng thay phần của cha hoặc mẹ mình (thừa kế thế vị).' if any(len(g) != 1 or g[0] != t for t, g in H) else ''), 'chắc' if cu else 'khá chắc', ([cu] if cu else []) + ([dieu_thua_ke(kho, p.mat, 'the_vi')] if cu and any(len(g) != 1 or g[0] != t for t, g in H) else []))
-    PA = [('vo_hieu', 'Mua bán vô hiệu' if bans else 'Chia di sản')] + ([('tru_nguoi_ban', 'Công nhận mua bán, trừ phần người bán'), ('chung', 'Công nhận theo hướng Án lệ 16')] if bans else [])
+    tranh = [b for b in bans if not xong(b)]
+    PA = [('vo_hieu', 'Mua bán vô hiệu' if tranh else 'Chia di sản')] + ([('tru_nguoi_ban', 'Công nhận mua bán, trừ phần người bán'), ('chung', 'Công nhận theo hướng Án lệ 16')] if tranh else [])
     hh = {p.ten: ts.get('nguoi_quan_ly') for p in chet if p.ten in ts['chu_so_huu'] and khoa(hoi) > khoa(cong_nam(p.mat if khoa(p.mat) >= (1990, 8, 30) else '1990-08-30', han))}
     if hh: PA = [(m, t + ' (chỉ khi không ai yêu cầu áp dụng thời hiệu)', None) for m, t in PA]; PA = [(m, 'Áp dụng thời hiệu: đã hết hạn chia', hh) for m, _, _ in PA[:1]] + PA
     else: PA = [(m, t, None) for m, t in PA]

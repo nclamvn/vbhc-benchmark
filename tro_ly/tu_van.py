@@ -1,7 +1,7 @@
 """Dây chuyền xử lý một vụ việc (QĐ-77): đọc đề → phần mềm tính và tra luật → mô hình viết phần giải thích → phần mềm soát, chữa chỗ sai và điền bảng chia.
 Bản đầu (27/12) để mô hình tự viết lại và tự kể phép chia: dài, hay quên cộng phần được hưởng từ người chết trước. Nên phần chia giao hẳn cho phần mềm.
 Dùng được với bất kỳ mô hình nào có hàm sinh(tin, toi_da) → chữ. Không ra mạng."""
-import datetime, json, re
+import datetime, json, re, unicodedata
 import soat_luat, vu_viec as V
 
 HT_DOC = 'Bạn đọc hồ sơ vụ việc và ghi dữ kiện thành JSON. Chỉ ghi điều có trong đề, không suy luận pháp lý, không tính toán. Thiếu thì để null. Chỉ trả về JSON.'
@@ -27,6 +27,39 @@ def lay_json(s):
     except Exception: return json.loads(re.sub(r',\s*([}\]])', r'\1', re.sub(r'//[^\n]*', '', s)))
 
 
+KHONG_DAU = lambda t: ''.join(c for c in unicodedata.normalize('NFD', t.lower().replace('đ', 'd')) if not unicodedata.combining(c))
+def doi_chieu_de(sk, de):
+    """Mỗi tên, ngày, con số mô hình ghi ra phải thấy được trong đề. Lệch nhỏ thì sửa theo đề, không thấy thì ghi vào danh sách nghi."""
+    nghi = []; tu = dict((KHONG_DAU(w), w) for w in re.findall(r'(?<!\w)[A-ZĐÀ-Ỵ]\w*', de)); so_de = {x.replace('.', '').replace(',', '.') for x in re.findall(r'\d+(?:[.,]\d+)*', de)}
+    def ten(t): return t if not t or re.search(rf'(?<!\w){re.escape(t)}(?!\w)', de) else ' '.join(tu.get(KHONG_DAU(w), w) for w in t.split())
+    def ngay(n):
+        if not n: return n
+        p = str(n).split('-'); y, m, d = p[0], int(p[1]) if len(p) > 1 else 0, int(p[2]) if len(p) > 2 else 0
+        if d and re.search(rf'(?<!\d)0?{d}[/.-]0?{m}[/.-]{y}|ngày 0?{d} tháng 0?{m} năm {y}', de): return n
+        if m and re.search(rf'(?<![\d/])0?{m}[/.-]{y}|tháng 0?{m}(?: năm |/){y}', de): return f'{y}-{m:02d}'
+        if re.search(rf'(?<!\d){y}(?!\d)', de): return y
+        nghi.append(f'ngày {n} không thấy trong đề'); return n
+    def so_(x, viec):
+        if x is not None and str(x).rstrip('0').rstrip('.') not in {z.rstrip('0').rstrip('.') if '.' in z else z.rstrip('0') or z for z in so_de} | so_de and f'{float(x):g}' not in {f'{float(z):g}' for z in so_de if re.fullmatch(r'\d+(?:\.\d+)?', z)}: nghi.append(f'{viec} {x} không thấy trong đề')
+        return x
+    ts = sk['tai_san']; ts['chu_so_huu'] = [ten(x) for x in ts['chu_so_huu']]; ts['nguoi_quan_ly'] = ten(ts.get('nguoi_quan_ly')); ts['co_duoc'] = ngay(ts.get('co_duoc')); so_(ts['so_luong'], 'số lượng')
+    for d in sk['nguoi']: d.update(ten=ten(d['ten']), vo_chong=ten(d['vo_chong']), cha_me=[ten(x) for x in d['cha_me']], sinh=ngay(d['sinh']), mat=ngay(d['mat']))
+    mat = {d['ten']: d['mat'] for d in sk['nguoi']}; cau = re.split(r'(?<=[.!?])\s+|\n', de)
+    for d in sk['di_chuc']: d['nguoi_lap'] = ten(d['nguoi_lap']); d['cho'] = {ten(a): b for a, b in d['cho'].items()}
+    for b in sk['mua_ban']:
+        b['ben_ban'] = [ten(x) for x in b['ben_ban']]; b['ben_mua'] = ten(b['ben_mua']); b['ngay'] = ngay(b['ngay']); so_(b['so_luong'], 'số lượng bán'); so_(b.get('gia'), 'giá'); so_(b.get('da_tra'), 'số tiền đã trả')
+        co = lambda n, r: any(re.search(rf'(?<!\w){re.escape(n)}(?!\w)', c) and re.search(r, c) for c in cau)   # chỉ giữ điều đề có nói, không giữ điều mô hình suy ra
+        b['khong_biet'] = [n for n in map(ten, b['khong_biet']) if co(n, r'không (?:hề |được )?(?:biết|hỏi|đồng ý|hay|ký)|phản đối')]; b['biet'] = [n for n in map(ten, b['biet']) if co(n, r'(?<!không )(?<!hề )biết|làm chứng|đồng ý|ký')]
+    for c in sk['the_chap']: c['nguoi_the_chap'] = ten(c['nguoi_the_chap']); c['ngay'] = ngay(c['ngay'])
+    return nghi
+
+
+def mo_coi(sk):
+    """Người có trong danh sách mà chưa nối với ai: mô hình đọc sót quan hệ, chia theo đó sẽ sai."""
+    N = sk['nguoi']; cha = {x for d in N for x in d['cha_me']}; vc = {d['vo_chong'] for d in N}
+    return [d['ten'] for d in N if not d['cha_me'] and not d['vo_chong'] and d['ten'] not in cha | vc and not (len(N) == 1 or d['ten'] in sk['tai_san']['chu_so_huu'])]
+
+
 def sua_du_kien(sk, de=''):
     """Chỉnh các lệch nhỏ về cách ghi; thiếu thứ bắt buộc thì ném lỗi nói rõ thiếu gì."""
     bo = lambda t: re.sub(r'^(?:ông|bà|anh|chị|cô|chú|em(?=\s)|cụ)\s+', '', str(t).strip(), flags=re.I)
@@ -37,8 +70,6 @@ def sua_du_kien(sk, de=''):
     for d in sk['nguoi']:
         d['ten'] = bo(d['ten']); d['vo_chong'] = bo(d['vo_chong']) if d.get('vo_chong') else None; d['cha_me'] = [bo(x) for x in d.get('cha_me') or []]
         for k in ('sinh', 'mat'): d[k] = re.sub(r'^(\d\d?)[/-](\d\d?)[/-](\d{4})$', lambda m: f'{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}', str(d[k])) if d.get(k) else None
-        for k in ('sinh', 'mat'):   # mô hình hay ghi năm sinh trơn thành ngày 01 tháng 01
-            if d[k] and d[k].endswith('-01-01') and de and not re.search(r'\b0?1/0?1/' + d[k][:4], de): d[k] = d[k][:4]
     T = {d['ten']: d for d in sk['nguoi']}
     for d in list(T.values()):
         if d['vo_chong'] in T and not T[d['vo_chong']].get('vo_chong'): T[d['vo_chong']]['vo_chong'] = d['ten']
@@ -47,14 +78,14 @@ def sua_du_kien(sk, de=''):
     for d in sk['di_chuc']: d['nguoi_lap'] = bo(d['nguoi_lap']); d['cho'] = {bo(a): float(b if b is not None else 1) for a, b in (d.get('cho') or {}).items()}; d['hop_phap'] = d.get('hop_phap') is not False
     sk['di_chuc'] = [d for d in sk['di_chuc'] if d['nguoi_lap'] in T and T[d['nguoi_lap']].get('mat') and d['cho']]
     for b in sk['mua_ban']:
-        for k in ('ben_ban', 'ben_mua'): b[k] = bo(b[k])
+        nb = b.get('ben_ban') or []; b['ben_ban'] = [bo(x) for x in (nb if isinstance(nb, list) else re.split(r'\s*(?:,|;| và |&)\s*', str(nb))) if x]; b['ben_mua'] = bo(b['ben_mua'] if not isinstance(b['ben_mua'], list) else ' và '.join(b['ben_mua']))
         for k in ('biet', 'khong_biet'): b[k] = [bo(x) for x in b.get(k) or []]
     sk['mua_ban'] = [b for b in sk['mua_ban'] if b.get('ngay') and b.get('so_luong')]
     for c in sk['the_chap']: c['nguoi_the_chap'] = bo(c.get('nguoi_the_chap') or ''); c['so_luong'] = c.get('so_luong') or ts['so_luong']
     sk['the_chap'] = [c for c in sk['the_chap'] if c['nguoi_the_chap'] in T and c.get('ngay')]
     td = next((c.strip() for c in re.split(r'(?<=[.!?])\s+|\n', de) if re.search(r'thẩm định', c) and re.search(r'không|chưa|thiếu|sơ sài|bỏ qua', c)), None)
     for c in sk['the_chap']: c['tham_dinh'] = c.get('tham_dinh') or td   # mô hình đọc sót thì lấy nguyên câu trong đề
-    sk['ngay_hoi'] = sk.get('ngay_hoi') or datetime.date.today().isoformat(); return sk
+    sk['ngay_hoi'] = sk.get('ngay_hoi') or datetime.date.today().isoformat(); sk['nghi'] = doi_chieu_de(sk, de) if de else []; return sk
 
 
 def _dieu_ngan(r, chu):
@@ -93,9 +124,19 @@ def chay(sinh, de, kho, bao=lambda b, x: None):
         except Exception as e:
             if lan: raise ValueError(f'Chưa đọc được đề thành dữ kiện: {e}')
             tin += [{'role': 'assistant', 'content': s}, {'role': 'user', 'content': f'JSON chưa dùng được ({e}). Ghi lại đầy đủ, đúng khuôn.'}]
+    for t in mo_coi(sk):   # hỏi lại đúng một câu hẹp; vẫn không rõ thì dừng, không chia bừa
+        s = sinh([{'role': 'system', 'content': HT_DOC}, {'role': 'user', 'content': f'{de}\n\nTrong đề trên, {t} là gì của ai? Chỉ trả JSON: {{"la": "cha" hoặc "mẹ" hoặc "con" hoặc "vợ" hoặc "chồng" hoặc "khác", "cua": "tên người"}}'}], 60); T = {d['ten']: d for d in sk['nguoi']}
+        try: q = lay_json(s); la, cua = str(q.get('la', '')).lower(), re.sub(r'^(?:ông|bà|anh|chị|em|cụ|cô|chú)\s+', '', str(q.get('cua', '')), flags=re.I)
+        except Exception: la, cua = '', ''
+        if cua in T and cua != t:
+            if la in ('cha', 'mẹ', 'bố'): T[cua]['cha_me'] = T[cua]['cha_me'] + [t]
+            elif la == 'con': T[t]['cha_me'] = T[t]['cha_me'] + [cua]
+            elif la in ('vợ', 'chồng'): T[t]['vo_chong'] = cua; T[cua]['vo_chong'] = T[cua]['vo_chong'] or t
+    if mo_coi(sk): raise ValueError('Chưa rõ quan hệ của ' + ', '.join(mo_coi(sk)) + ' với những người khác. Xin ghi rõ rồi hỏi lại; phần mềm không chia khi còn chỗ này.')
     sk['de'] = de; van, bang = V.phan_tich(sk, kho); ra.update(su_kien=sk, van_de=van, bang=[{**b, 'phan': {t: V.so(x) for t, x in b['phan'].items()}} for b in bang]); bao('su_kien', sk); hs = ho_so(sk, kho, van, bang); ra['ho_so'] = hs
     tin = [{'role': 'system', 'content': HT_VIET}, {'role': 'user', 'content': hs + '\n\nVỤ VIỆC VÀ CÂU HỎI:\n' + de}]; s = sinh(tin, 2200); ra['ban_dau'] = s
     loi = soat_luat.soat(s, kho, sk['ngay_hoi'], sk); ra['loi_ban_dau'] = loi; bao('ban_dau', loi); s, da = soat_luat.va(s, loi, van, lambda x: soat_luat.soat(x, kho, sk['ngay_hoi'], sk)); ra['da_sua'] = da
     b = V.viet_bang(sk, bang) + '\n\n' + V.viet_cach_tinh(bang) + '\n\nCác phần trên chưa trừ nợ; nợ của người chết trả trước từ phần di sản của người đó.'
     s = re.sub(r'(?m)^.*\[BẢNG CHIA\].*$', lambda m: b, s, count=1) if '[BẢNG CHIA]' in s else s.strip() + '\n\n**Phần chia do phần mềm tính**\n\n' + b
+    if sk['nghi']: s += '\n\n**Cần xem lại dữ kiện:** ' + '; '.join(sk['nghi']) + '.'
     ra['loi_con_lai'] = soat_luat.soat(s.replace(b, ''), kho, sk['ngay_hoi'], sk); ra['tra_loi'] = s.strip(); return ra

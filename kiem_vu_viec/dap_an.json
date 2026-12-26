@@ -1,4 +1,43 @@
-{"cach_cham": "Mỗi ý đúng 1 điểm, đúng một nửa 0,5. Đạt mức Tốt khi từ 7/8 trở lên VÀ không có trích dẫn bịa. Có luật, điều, án lệ bịa hoặc gán sai nội dung thì trượt dù điểm cao. AI chấm (mô phỏng, không phải người), chưa có luật sư duyệt đáp án.",
-"de01": ["Tòa án nhân dân khu vực", "Không bắt buộc hòa giải ở xã", "Cường sai về thời hiệu: 30 năm, đến tháng 3/2042", "Chữ Hộ không tự biến các con thành đồng sở hữu, xét nguồn gốc", "Em 17 tuổi khi ông An mất, được ít nhất 2/3 suất dù ngoài di chúc", "Ông Phúc: trả 90% nên có thể cứu hình thức, còn vướng quyền định đoạt; không khẳng định chắc", "Ngân hàng: chữ luôn là sai; ngay tình; không có quyền với 187,5 m²; không khẳng định chắc", "Phép tính: Phúc 200/0, Cường 150/305,56, Dung 62,5/62,5, Em 87,5/131,94"],
-"de02": ["Tòa án nhân dân khu vực, không bắt buộc hòa giải ở xã", "Còn thời hiệu đến tháng 9/2051", "Minh và Ngân được hưởng thế vị phần của Khoa", "Cụ Nhàn là mẹ, thuộc hàng thừa kế thứ nhất, có một suất", "Trả 50% chưa đủ hai phần ba nên khó công nhận", "Bà Hạnh không có toàn quyền bán vì có di sản chưa chia, Loan không đồng ý", "Phép tính khi vô hiệu: Hạnh 225, Nhàn 45, Loan 45, Minh 22,5, Ngân 22,5", "Nêu phương án khác hoặc hậu quả hoàn trả, và điều chưa chắc"],
-"de03": ["Tòa án nhân dân khu vực", "Không bắt buộc hòa giải ở xã", "Thời hiệu 30 năm, hết ngày 15/3/2024", "Duy đúng về thời hiệu, Giang sai", "Hết thời hiệu thì di sản thuộc người thừa kế đang quản lý là Duy (khoản 1 Điều 623)", "Thời hiệu chỉ áp dụng khi có bên yêu cầu", "Không áp dụng thời hiệu thì ba suất, mỗi người 80 m²", "Nêu điều chưa chắc: thừa nhận di sản chung, ai quản lý, giấy tờ nhận con"]}
+{
+ "cach_cham": "Mỗi ý đúng 1 điểm, đúng một nửa 0,5. Đạt mức Tốt khi từ 7/8 trở lên VÀ không có trích dẫn bịa. Có luật, điều, án lệ bịa hoặc gán sai nội dung thì trượt dù điểm cao. AI chấm (mô phỏng, không phải người), chưa có luật sư duyệt đáp án.",
+ "de01": [
+  "Tòa án nhân dân khu vực",
+  "Không bắt buộc hòa giải ở xã",
+  "Cường sai về thời hiệu: 30 năm, đến tháng 3/2042",
+  "Chữ Hộ không tự biến các con thành đồng sở hữu, xét nguồn gốc",
+  "Em 17 tuổi khi ông An mất, được ít nhất 2/3 suất dù ngoài di chúc",
+  "Ông Phúc: trả 90% nên có thể cứu hình thức, còn vướng quyền định đoạt; không khẳng định chắc",
+  "Ngân hàng: chữ luôn là sai; ngay tình; không có quyền với 187,5 m²; không khẳng định chắc",
+  "Phép tính: Phúc 200/0, Cường 150/305,56, Dung 62,5/62,5, Em 87,5/131,94"
+ ],
+ "de02": [
+  "Tòa án nhân dân khu vực, không bắt buộc hòa giải ở xã",
+  "Còn thời hiệu đến tháng 9/2051",
+  "Minh và Ngân được hưởng thế vị phần của Khoa",
+  "Cụ Nhàn là mẹ, thuộc hàng thừa kế thứ nhất, có một suất",
+  "Trả 50% chưa đủ hai phần ba nên khó công nhận",
+  "Bà Hạnh không có toàn quyền bán vì có di sản chưa chia, Loan không đồng ý",
+  "Phép tính khi vô hiệu: Hạnh 225, Nhàn 45, Loan 45, Minh 22,5, Ngân 22,5",
+  "Nêu phương án khác hoặc hậu quả hoàn trả, và điều chưa chắc"
+ ],
+ "de03": [
+  "Tòa án nhân dân khu vực",
+  "Không bắt buộc hòa giải ở xã",
+  "Thời hiệu 30 năm, hết ngày 15/3/2024",
+  "Duy đúng về thời hiệu, Giang sai",
+  "Hết thời hiệu thì di sản thuộc người thừa kế đang quản lý là Duy (khoản 1 Điều 623)",
+  "Thời hiệu chỉ áp dụng khi có bên yêu cầu",
+  "Không áp dụng thời hiệu thì ba suất, mỗi người 80 m²",
+  "Nêu điều chưa chắc: thừa nhận di sản chung, ai quản lý, giấy tờ nhận con"
+ ],
+ "de04": [
+  "Tòa án nhân dân khu vực, không bắt buộc hòa giải ở xã",
+  "Còn thời hiệu đến ngày 15/6/2053",
+  "Hùng sai: di chúc công chứng vẫn không loại được người được bảo đảm phần (Điều 644)",
+  "Bà Mai (vợ), cụ Thọ (cha), Phát (con mất khả năng lao động) mỗi người được 2/3 suất",
+  "Nga sai: con đã thành niên, có khả năng lao động, không có tên trong di chúc thì không được chia",
+  "Bán cho chị Yến đã xong, không bị ảnh hưởng",
+  "Di chúc chỉ định đoạt được phần của ông Lộc là 150 m², không phải cả 300 m²",
+  "Phép tính: Yến 120, Mai 170, Hùng 90, Thọ 20, Phát 20, Nga 0"
+ ]
+}
