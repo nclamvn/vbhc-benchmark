@@ -84,6 +84,14 @@ def soat(chu, kho, hoi='2026-12', sk=None):
             if not gan(x, het): loi('so_chia_sai', 'nặng', a + m[0], f'{x} {sk["tai_san"].get("don_vi", "m²")} không ra từ phép chia nào', 'xem bảng phần mềm tính', m.start())
             elif (z := re.match(r'^\W*(' + '|'.join(map(re.escape, sorted(ten, key=len, reverse=True))) + r')\W{0,8}[:=→]\W*' + re.escape(m[1]) + r'\s*\S{0,3}\W*(?:\([^)]*\))?\W*$', L)) and not gan(x, tong[z[1]]): loi('so_chia_sai', 'nặng', L, f'tổng phần của {z[1]} không phải {x} {sk["tai_san"].get("don_vi", "m²")}', 'xem bảng phần mềm tính', m.start())
             elif ai and re.fullmatch(r'\w+\W{1,4}(?:[^\d,;.:]{0,30}\s)?(?:chỉ có|có|được|sở hữu|hưởng|nhận)(?!\w)[^\d,;.:]{0,45}', a[max(ai)[0]:]) and not gan(x, cua[max(ai)[1]]): loi('so_chia_sai', 'nặng', a + m[0], f'{max(ai)[1]} không gắn với con số {x} {sk["tai_san"].get("don_vi", "m²")}', 'xem bảng phần mềm tính', m.start())
+        co_ng = {(t, x) for b in bang for t, x, _, _ in b['nguon']}; chet = [d['ten'] for d in sk['nguoi'] if d.get('mat')]; tim = lambda n, c: re.search(rf'(?<!\w){re.escape(n)}(?!\w)', c)
+        for m in re.finditer(r'không (?:được|có)(?: quyền)? (?:hưởng|phần|nhận|chia)|không phải (?:là )?(?:người|hàng) thừa kế', t):   # nói người có phần là không có phần
+            d0 = max(t.rfind('\n', 0, m.start()), t.rfind('. ', 0, m.start())) + 1; d1 = min(x for x in (t.find('\n', m.end()), t.find('. ', m.end()), len(t)) if x >= 0); truoc, sau = t[d0:m.start()], t[m.end():d1]
+            if truoc.count('"') % 2 or truoc.count('“') > truoc.count('”') or re.search(r'\bnói\b|cho rằng|lập luận', truoc): continue
+            ai = [n for n in ten if tim(n, truoc)]
+            if not ai: continue
+            n = max(ai, key=lambda x: [z.start() for z in re.finditer(rf'(?<!\w){re.escape(x)}(?!\w)', truoc)][-1]) if not re.search(r'là (?:vợ|chồng|con|mẹ|cha)', truoc) else min(ai, key=lambda x: tim(x, truoc).start()); nguon = [x for x in chet if x != n and (tim(x, sau) or tim(x, truoc) and re.search(rf'di sản (?:của|từ) (?:ông |bà |cụ )?{re.escape(x)}', truoc))]
+            if (any((n, x) in co_ng for x in nguon) if nguon else any(n in b['phan'] for b in bang)) and not re.search(r'theo di chúc|ngoài|trong di chúc', sau[:40]): loi('mau_thuan', 'nặng', t[d0:d1], f"{n} có phần theo phép chia, bài lại nói không có", 'xem phần của từng người do phần mềm tính', m.start())
         for v in van:
             if v['dau'] and not all(re.search(x, t, re.I) for x in ([v['dau']] if isinstance(v['dau'], str) else v['dau'])): loi('bo_sot', 'nặng' if v['ma'].startswith(('bat_buoc', 'the_chap', 'ban_', 'toa')) else 'nhẹ', '', f"chưa nêu điểm chính của: {v['ten']}", v['ket_luan'][:200]); ra[-1]['ma'] = v['ma']
     return ra
