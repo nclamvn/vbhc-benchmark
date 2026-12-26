@@ -84,6 +84,26 @@ def may_chu_():
     k('máy lạ bị chặn', goi('/api/trang_thai', host='evil.example')[0] == 403); k('trang và kiểu tờ A4 có mặt', goi('/')[0] == 200 and b'.trang' in goi('/giay.css')[1]); k('không trang nào xin tài nguyên ngoài', b'http://' not in goi('/')[1].replace(b'http://www.w3.org', b'') and b'https://' not in goi('/')[1])
 
 
+def de_trong_():
+    import de_trong as DT; u = '- Cơ quan ban hành: Ủy ban nhân dân tỉnh Nghệ An\n- Trích yếu nội dung: tăng cường phòng cháy rừng tại huyện Quỳ Hợp; hạn báo cáo ngày 15/3/2026; hỗ trợ 200 triệu đồng'
+    g = 'Kính gửi: Ủy ban nhân dân tỉnh Đồng Nai.\nNgày 02/9/2025, báo Lao động có bài viết “Rừng bị mất từng ngày”. Theo Công văn số 1234/UBND-NN ngày 05/01/2026, Ủy ban nhân dân tỉnh Nghệ An yêu cầu báo cáo trước ngày 15/3/2026, hỗ trợ 200 triệu đồng, thêm 350 ha. Liên hệ 0912345678. Quần đảo Hoàng Sa, Trường Sa là của Việt Nam.'
+    t, bo, hong = DT.goi(g, u, '2026-02-01'); L_ = {b['loai'] for b in bo}
+    k('để trống: tên cơ quan, số hiệu, tên bài báo, ngày, số liệu, điện thoại máy tự thêm', not hong and {'co_quan', 'so_hieu', 'ten_bai_bao', 'ngay', 'so_lieu', 'dien_thoai'} <= L_ and not any(x in t for x in ('Đồng Nai', '1234', 'mất từng ngày', '05/01/2026', '350', '0912345678')), (t, bo, hong))
+    k('để trống: giữ khung tên cơ quan', 'Ủy ban nhân dân tỉnh …' in t, t)
+    k('để trống: giữ nguyên mọi dữ kiện được giao', all(x in t for x in ('Ủy ban nhân dân tỉnh Nghệ An', 'ngày 15/3/2026', '200 triệu đồng')), t)
+    k('để trống: ngày Quốc khánh, tên biển đảo, tên nước không bị động', all(x in t for x in ('02/9/2025', 'Hoàng Sa', 'Trường Sa', 'Việt Nam')), t)
+    v = 'Kính gửi: Các đơn vị.\nBệnh viện Hữu nghị Việt Đức và Dự án Cơ sở 2 phải xong đúng hạn. Trung tâm Phục vụ hành chính công niêm yết.'; k('để trống: tên bệnh viện được giao và tên loại cơ sở không bị bỏ nhầm', DT.goi(v, '- Trích yếu nội dung: tiến độ Cơ sở 2 Bệnh viện Hữu nghị Việt Đức')[0] == v, DT.goi(v, '- Trích yếu nội dung: tiến độ Cơ sở 2 Bệnh viện Hữu nghị Việt Đức'))
+    w = 'Kính gửi: Các sở.\nGiao Ủy ban nhân dân tỉnh Đồng Nai chủ trì.'; k('để trống: danh sách 34 tỉnh phần mềm chèn không tính là được giao', 'Đồng Nai' not in DT.goi(w, '- Trích yếu nội dung: x\nBộ máy tại ngày ban hành:\n- 34 đơn vị hành chính cấp tỉnh: Hà Nội, Đồng Nai.\n')[0], DT.goi(w, 'x'))
+    w = 'Kính gửi: Các sở.\nGiao Ủy ban nhân dân huyện Đông Hưng chủ trì.'; k('để trống: tên huyện máy tự thêm vẫn bị bỏ dù đầu vào có cụm Ủy ban nhân dân huyện', 'Đông Hưng' not in DT.goi(w, '- Trích yếu nội dung: nhiệm vụ của Ủy ban nhân dân huyện Vũ Thư')[0], DT.goi(w, 'x'))
+    k('để trống: chạy lần hai không đổi gì', DT.goi(t, u, '2026-02-01')[:2] == (t, []), DT.goi(t, u, '2026-02-01'))
+    k('để trống: trục trặc thì giữ bản gốc và báo', DT.goi(g, None)[0] == g and DT.goi(g, None)[2] != '')
+    class M(S.MaySoan):
+        def __init__(self): S.loi.Loi.__init__(self)
+        def _sinh(self, u, n, *a, **kk): return 'ỦY BAN NHÂN DÂN XÃ\n\nKính gửi: Ủy ban nhân dân tỉnh Đồng Nai.\n\nThực hiện Công văn số 1234/UBND-NN, Ủy ban nhân dân xã yêu cầu các thôn tổng vệ sinh./.\n\nNơi nhận:\n- Như trên;\n- Lưu: VT.\n'
+    kq = M().soan_nhap('Công văn', 'Ủy ban nhân dân xã', '12/UBND-VP', '2026-12-24', 'tổng vệ sinh trước Tết')
+    k('đường soạn thật có luật để trống và danh sách chỗ đã bỏ', 'Đồng Nai' not in kq['ban_nhap'] and '1234' not in kq['ban_nhap'] and {b['loai'] for b in kq['da_de_trong']} == {'co_quan', 'so_hieu'} and not any('1234' in c['doi_tuong'] or 'Đồng Nai' in c['doi_tuong'] for c in kq['co']), kq)
+
+
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
     lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
@@ -95,6 +115,6 @@ def smol(m, a):
 
 
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); may_chu_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

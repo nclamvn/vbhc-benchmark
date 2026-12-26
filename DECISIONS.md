@@ -1606,3 +1606,26 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Đổi thứ tự so với QĐ-74, ghi rõ:** QĐ-74 viết "B10 đạt rồi mới cho 14B học". B10 không đạt cổng, nhưng điều cần thử là dữ liệu có hết dạy bịa số hiệu không, và câu trả lời là có. Chỗ B10 còn trượt nặng nhất (tên cơ quan) là thói quen của 30B từ trước m21. 14B đang bỏ sót 54% hạn chót và số liệu được giao, đúng thứ bộ dữ liệu này dạy.
 - **Giới hạn:** B9 học m24 còn B10 học m23, nên so hai bản này không còn hoàn toàn cùng dữ liệu. Muốn so sạch thì 30B phải học m24 (khoảng 5 giờ).
 - **Phỏng đoán ghi trước (Claude; năm lần trước đều đoán quá cao):** B9 bỏ sót hạn, số liệu thấp hơn B4: 85%; xuống ≤ 10%: 10%. Không thua B4 ở tên cơ quan: 40%. Đạt đủ mọi số đo máy: 8%.
+
+## QĐ-76 · Luật cứng "không được giao thì để trống" cho đường soạn của trợ lý
+- **Ngày:** 27/12/2026. Làm trong lúc máy huấn luyện nghỉ; chỉ dùng bài đã sinh, chưa chạy với mô hình thật trong ứng dụng.
+- **Vì sao:** năm bản 30B đổi dữ liệu vẫn tự suy ra tên cơ quan địa phương; số hiệu và tên bài báo tự đặt giảm mạnh nhưng chưa hết. Việc này phần mềm chặn được, không cần chờ mô hình.
+- **Luật** (`tro_ly/de_trong.py`): soạn xong, chỗ nào phần được giao không có thì thay bằng chỗ trống, giữ khung ("Ủy ban nhân dân tỉnh …"). Áp cho tên cơ quan, số hiệu và ngày đi kèm, mã số, điện thoại, thư điện tử, tên bài báo, ngày, số liệu, họ tên sau chức danh. Chỉ bỏ, không thêm chữ. Màn hình liệt kê từng chỗ đã bỏ để cán bộ điền lại nếu đúng. Không động tới tên biển đảo, tên nước, ngày lễ; đếm lại Hoàng Sa, Trường Sa, Biển Đông trước và sau, lệch thì giữ bản gốc và báo.
+- **Đo trên bài đã sinh** (bộ bắt trước và sau là một, nên "sau" thấp là đương nhiên; điều cần xem là cái giá):
+
+| | 30B (B10) trước → sau | 14B (B4) trước → sau |
+|---|---|---|
+| Bài bị bắt có thông tin tự thêm | 28,9% → 14,4% | 21,1% → 6,2% |
+| Bài tự thêm số hiệu, chỉ có trích yếu / có ý chỉ đạo | 2,6% / 8,3% → 0 / 0 | 1,0% / 0 → 0 / 0 |
+| Bài tự đặt tên bài báo | 5,2% → 1,0% | 1,5% → 1,0% |
+| Bài có cơ quan địa phương không được giao | 25 → 0 (trên 194) | 17 → 0 |
+| Chỗ trống mỗi bài | 8,3 → 9,0 | 8,7 → 9,1 |
+| Thể thức; T1 | không đổi | không đổi |
+| Bỏ sót hạn, số liệu được giao | 24,6%, không đổi | 54,4%, không đổi |
+| Bài lặp | 2,1% → 3,1% | 8,2%, không đổi |
+
+- **Phần còn bị bắt, đã xem hết danh sách:** đa số là bắt lố tên bộ có đuôi thừa ("Bộ Công an và Ủy"); còn lại là tên một loại cơ sở ("Bệnh viện Đa khoa") và tên huyện bị nhận nhầm là họ tên người. Những chỗ này để cờ, không tự xoá.
+- **Lỗi của chính luật này, đã chữa trước khi đưa lên:** bản đầu xoá nhầm "Hoàng Sa" vì bộ kiểm nhận là họ tên người, xoá ngày Quốc khánh, xoá tên bệnh viện được giao. Đã thành phép kiểm trong `tro_ly/kiem.py`.
+- **Phát hiện một chỗ mù của cổng đo:** với văn bản từ 7/2025, phần mềm chèn danh sách 34 tỉnh vào đầu vào, nên bộ kiểm coi mọi tên tỉnh là "được giao". Tính chặt thì số bài có cơ quan địa phương không được giao tăng từ 19 lên 25 ở B10, từ 13 lên 17 ở B4 (trên 194). Cổng của B9 giữ nguyên như đã ghi; con số tính chặt báo kèm. Tên các bộ trong danh sách bộ máy cũng được coi là được giao; luật này không xoá tên bộ, ứng dụng vẫn gắn cờ.
+- **Không đổi cách chấm mô hình:** cổng nhận mô hình vẫn đo trên bài CHƯA qua luật này. Luật là lớp bảo vệ của sản phẩm, áp như nhau cho mọi mô hình.
+- **Chưa giải quyết:** bỏ sót hạn chót và số liệu được giao. Luật xoá được chữ thừa, không viết hộ được ý thiếu.
