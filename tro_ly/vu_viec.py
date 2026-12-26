@@ -64,6 +64,9 @@ def bat_buoc(N, x, ngay):
     return ra
 
 
+def huong_chet_truoc(N, dc, ngay):
+    """Người được di chúc cho hưởng nhưng chết trước hoặc cùng lúc với người lập: phần đó không có hiệu lực (khoản 2 Điều 643 Bộ luật Dân sự 2015, khoản 2 Điều 667 Bộ luật Dân sự 2005)."""
+    return [t for t in dc['cho'] if t in N and not _song(N[t], ngay)]
 def xong(b): return bool(b.get('cong_chung') and b.get('co_so'))   # mua bán có công chứng và bên mua đã có sổ: coi là đã hoàn tất
 def chia(sk, cach, het_han=None):
     """cach: 'vo_hieu' (mua bán không được công nhận), 'tru_nguoi_ban' (công nhận, trừ vào phần người bán), 'chung' (công nhận, coi phần đã bán không còn là di sản của ai).
@@ -82,6 +85,7 @@ def chia(sk, cach, het_han=None):
             nb = x['ben_ban'] if isinstance(x['ben_ban'], list) else [x['ben_ban']]
             if len(nb) > 1:
                 sl = F(str(x['so_luong'])); T_ = sum(co.get(n, F(0)) for n in nb); lay = min(sl, T_)
+                if not T_: cb.append(f"Ngày {viet_ngay(ngay)} {' và '.join(nb)} không còn phần nào trong tài sản để bán: kiểm lại ngày bán và ngày chết."); continue
                 for n in nb: co[n] = co.get(n, F(0)) - lay * co.get(n, F(0)) / T_
                 co[x['ben_mua']] = co.get(x['ben_mua'], F(0)) + lay; B.append(f"{' và '.join(nb)} cùng bán {so(lay)} {dv} cho {x['ben_mua']}, trừ đều vào phần của những người bán: " + ', '.join(f'{n} còn {so(co[n])} {dv}' for n in nb) + '.')
                 if sl > T_: cb.append(f"Bán {so(sl)} {dv} là vượt phần của những người bán.")
@@ -105,14 +109,15 @@ def chia(sk, cach, het_han=None):
                 for g in nh: cho(g, mot / len(nh), vai(g, t) + ', hàng thừa kế thứ nhất')
             B.append(f"{x} chết ngày {viet_ngay(ngay)}, không có di chúc: di sản {so(goc)} {dv} " + (f"chia {len(H)} suất bằng nhau, mỗi suất {so(mot)} {dv} ({', '.join(t for t, _ in H)})." if len(H) > 1 else f"thuộc về {H[0][0]}{' là ' + ', '.join(H[0][1]) if len(H[0][1]) > 1 or H[0][1][0] != H[0][0] else ''}."))
         else:
-            muc = {t: F(str(v)) for t, v in dc['cho'].items()}; tong = sum(muc.values()); duoc = {t: ds * v / max(tong, 1) for t, v in muc.items()}; con_lai = ds - sum(duoc.values())
+            muc = {t: F(str(v)) for t, v in dc['cho'].items()}; tong = sum(muc.values()); chet_truoc = huong_chet_truoc(N, dc, ngay); duoc = {t: ds * v / max(tong, 1) for t, v in muc.items() if t not in chet_truoc}; con_lai = ds - sum(duoc.values())
             theo_dc = dict(duoc)
             if con_lai > 0:
                 for t, nh in H:
                     for g in nh: duoc[g] = duoc.get(g, F(0)) + con_lai / len(H) / len(nh)
             san = mot * F(2, 3); bb = bat_buoc(N, x, ngay); thieu = {t: san - duoc.get(t, F(0)) for t in bb if duoc.get(t, F(0)) < san}; T = sum(thieu.values())
             giam = {t: v for t, v in duoc.items() if t not in bb or v > san}; Tg = sum(v - (san if t in bb else 0) for t, v in giam.items())
-            if con_lai > 0: B.append(f"Di chúc của {x} chỉ nói tới {so(sum(theo_dc.values()))} {dv}; {so(con_lai)} {dv} còn lại chia theo pháp luật thành {len(H)} suất ({', '.join(t for t, _ in H)}).")
+            if chet_truoc: B.append(f"{', '.join(chet_truoc)} chết trước {x} nên phần di chúc cho {'những người này' if len(chet_truoc) > 1 else 'người này'} không có hiệu lực; phần đó chia theo pháp luật.")
+            if con_lai > 0: B.append(f"Di chúc của {x} {'chỉ còn hiệu lực với' if chet_truoc else 'chỉ nói tới'} {so(sum(theo_dc.values()))} {dv}; {so(con_lai)} {dv} còn lại chia theo pháp luật thành {len(H)} suất ({', '.join(t for t, _ in H)}).")
             B.append(f"{x} chết ngày {viet_ngay(ngay)}, có di chúc; di chúc chỉ định đoạt được phần của {x} là {so(goc)} {dv}, không định đoạt được phần đã thuộc người khác.")
             if thieu:
                 B.append(f"Nếu chia theo pháp luật, mỗi suất là {so(goc)} : {len(H)} = {so(mot)} {dv}; 2/3 suất là {so(san)} {dv}. " + '; '.join(f'{t} ({bb[t]}) vẫn được {so(san)} {dv}' for t in thieu) + ', lấy từ phần người hưởng theo di chúc.')
@@ -158,6 +163,8 @@ def phan_tich(sk, kho):
         them('ho', f"Giấy chứng nhận ghi \"{g['ten_ghi']}\"", f"Chữ \"Hộ\" không tự làm các con thành đồng sở hữu. Phải xét nguồn gốc: đất do {' và '.join(ts['chu_so_huu'])} tạo lập năm {khoa(ts.get('co_duoc') or 0)[0] or '…'} bằng {(ts.get('nguon_goc') if ' ' in str(ts.get('nguon_goc')) else None) or ('tiền chung' if len(ts['chu_so_huu']) > 1 else 'tiền của mình')}, nên là tài sản của {' và '.join(ts['chu_so_huu'])}." + (f" {', '.join(sau)} sinh sau năm cấp sổ {khoa(g['nam'])[0]} nên không thể là thành viên hộ lúc đó." if sau else '') + ' Nên xin hồ sơ cấp giấy để chứng minh.', 'khá chắc', [('LDD2024', '3'), ('LDD2013', '3')], r'[Hh]ộ')
     for d in sk.get('di_chuc') or []:
         x = d['nguoi_lap']; bb = bat_buoc(N, x, N[x].mat); huong = set(d['cho']); cbb = dieu_thua_ke(kho, N[x].mat, 'bat_buoc')
+        ct = huong_chet_truoc(N, d, N[x].mat); m_ = kho.luat_luc('dan_su', N[x].mat)
+        if ct and d.get('hop_phap', True): them(f'di_chuc_mat_truoc_{x}', f'Di chúc của {x} cho người đã chết trước', f"{', '.join(ct)} chết trước {x}, nên phần di chúc cho {'những người này' if len(ct) > 1 else 'người này'} không có hiệu lực; phần đó chia theo pháp luật, không tự chuyển cho con của người đã chết theo di chúc.", 'chắc', [(m_, {'BLDS2015': '643', 'BLDS2005': '667'}[m_])] if m_ in ('BLDS2015', 'BLDS2005') else [], r'không có hiệu lực|chết trước')
         for t, ly in bb.items():
             if t in huong and len(huong) == 1: continue
             nay = tuoi(N[t].sinh, hoi)[0] if N[t].sinh else None

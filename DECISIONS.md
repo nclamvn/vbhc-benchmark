@@ -1655,3 +1655,11 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Kết luận: CHƯA đạt cổng.** Chạy sạch chỉ 1/5 đề đạt. Điểm ở cột cuối là sau khi sửa theo đúng lỗi đã thấy, không được dùng để nói hệ thống đã tốt. Phép chia chưa sai lần nào khi dữ kiện đọc đúng; mọi lỗi nặng nằm ở khâu đọc đề và lời văn.
 - **Mô hình 30B gốc không hỗ trợ, đề 1:** khoảng 2,5/8.
 - **Việc tiếp:** bộ 20 đề mới do người khác hoặc quy trình tách biệt ra, chạy một lượt không sửa giữa chừng; chạy trên máy Mac (nhanh hơn nhiều); chạy cả 14B; nhờ luật sư duyệt luật tính và đáp án.
+
+## QĐ-78 · Dò máy tính thừa kế bằng vụ ngẫu nhiên và bản tính thứ hai
+- **Ngày:** 27/12/2026. Lâm hỏi có nên thêm lớp kiểm chứng hình thức bằng Lean cho phần trả lời luật.
+- **Đính chính QĐ-77:** câu "phép chia chưa sai lần nào khi dữ kiện đọc đúng" chỉ đúng với sáu đề đã chạy. Dò rộng hơn thì máy tính có lỗi luật thật: người được di chúc cho hưởng nhưng chết trước người lập di chúc vẫn được chia phần, trong khi khoản 2 Điều 643 Bộ luật Dân sự 2015 và khoản 2 Điều 667 Bộ luật Dân sự 2005 nói phần đó không có hiệu lực. Ngoài ra chương trình dừng đột ngột khi ngày bán ghi sau ngày mọi người bán đã chết.
+- **Cách dò** (`tro_ly/kiem_bat_bien.py`): sinh 20.000 vụ ngẫu nhiên; kiểm tổng các phần bằng tài sản, không ai có phần âm, không ai đã chết còn giữ phần; so với bản tính thứ hai viết thẳng từ lời luật, không gọi hàm của bản chính.
+- **Kết quả:** bản cũ vỡ ở 2.034 vụ vì lỗi di chúc và 723 vụ vì dừng đột ngột. Tỷ lệ này là của bộ sinh ngẫu nhiên, không phải của vụ thật. Sau khi sửa: 20.000 vụ không thấy ca vỡ, chạy khoảng 10 giây.
+- **Giới hạn:** đây là dò, không phải chứng minh. Hai bản tính do cùng một AI viết nên có thể hiểu sai luật giống nhau; chưa có luật sư duyệt. Bộ sinh chưa có từ chối nhận di sản, hàng thừa kế thứ hai, con riêng, nhiều di chúc, hết thời hiệu.
+- **Về Lean:** chưa thêm. Lean chỉ bảo đảm phần quy tắc và phép tính; các lỗi nặng còn lại nằm ở khâu đọc đề và lời văn. Làm sau khi có kết quả bộ đề mới và quy tắc đã được luật sư duyệt.

@@ -42,6 +42,11 @@ def doc_de_():
     d4 = open(os.path.join(GOC, 'kiem_vu_viec', 'de04.txt'), encoding='utf-8').read(); sk = T.sua_du_kien({'ngay_hoi': '2026-12', 'tai_san': {'so_luong': 420, 'chu_so_huu': ['Lộc', 'Mai']}, 'nguoi': [P('Lộc', vo_chong='Mai'), P('Mai')], 'mua_ban': [{'ben_ban': ['Lộc'], 'ben_mua': 'chị Yến', 'so_luong': 120, 'ngay': '2018-08'}]}, d4); k('đọc đề: thêm người cùng bán bị ghi sót', sk['mua_ban'][0]['ben_ban'] == ['Lộc', 'Mai'], sk['mua_ban'][0])
     sk = T.sua_du_kien({'ngay_hoi': '2026-12', 'tai_san': {'so_luong': 420, 'co_duoc': '1999', 'chu_so_huu': ['Lộc', 'Mai']}, 'nguoi': [P('Lộc', mat='2023-06-15', vo_chong='Mai', cha_me=['Thọ']), P('Mai'), P('Thọ'), P('Hùng', sinh='1983', cha_me=['Lộc', 'Mai']), P('Nga', sinh='1987', cha_me=['Lộc', 'Mai']), P('Phát', sinh='1992', cha_me=['Lộc', 'Mai'], mat_kha_nang_lao_dong=True)], 'di_chuc': [{'nguoi_lap': 'Lộc', 'cho': {'Hùng': 1}}], 'mua_ban': [{'ben_ban': ['Lộc', 'Mai'], 'ben_mua': 'Yến', 'so_luong': 120, 'ngay': '2018-08', 'gia': 900, 'da_tra': 900, 'cong_chung': True, 'co_so': True}]})
     v, b = V.phan_tich(sk, K); k('vụ 4: bán đã xong, ba người được bảo đảm phần', len(b) == 1 and {t: V.so(x) for t, x in b[0]['phan'].items()} == {'Mai': '170', 'Yến': '120', 'Hùng': '90', 'Thọ': '20', 'Phát': '20'}, [x['phan'] for x in b]); m = {x['ma']: x['ket_luan'] for x in v}; k('vụ 4: nói rõ Nga không được chia, Yến không bị ảnh hưởng', 'Nga đã thành niên' in m['ngoai_dc_Lộc'] and 'không ảnh hưởng tới Yến' in m['ban_Yến'], m)
+def ngau_nhien_():
+    import kiem_bat_bien as B
+    vo = B.do(2000, 78); k('2.000 vụ ngẫu nhiên: không vỡ tính chất nào, khớp bản tính thứ hai', not vo, {t: len(v) for t, v in vo.items()})
+    sk = T.sua_du_kien({'ngay_hoi': '2026-12', 'tai_san': {'so_luong': 300, 'chu_so_huu': ['Ông']}, 'nguoi': [{'ten': 'Ông', 'mat': '2020-01-01'}, {'ten': 'A', 'sinh': '1970', 'mat': '2018-01-01', 'cha_me': ['Ông']}, {'ten': 'B', 'sinh': '1972', 'cha_me': ['Ông']}, {'ten': 'C', 'sinh': '2000', 'cha_me': ['A']}], 'di_chuc': [{'nguoi_lap': 'Ông', 'cho': {'A': 1}}]})
+    v, b = V.phan_tich(sk, K); k('di chúc cho người chết trước: chia theo pháp luật, cháu thế vị', b[0]['phan'] == {'B': 150, 'C': 150} and any(('BLDS2015', '643') in x['can_cu'] for x in v), b[0]['phan'])
 def soat_():
     f = lambda t, sk=None: {e['loai'] for e in S.soat(t, K, '2026-12', sk)}
     k('bắt luật không có thật', 'luat_khong_co' in f('Căn cứ Điều 27 Luật Đất đai năm 2014.')); k('bắt điều không có thật', 'dieu_khong_co' in f('Theo Điều 912 Bộ luật Dân sự năm 2015 thì được.')); k('bắt khoản không có thật', 'khoan_khong_co' in f('Theo khoản 7 Điều 644 Bộ luật Dân sự năm 2015 thì được.'))
@@ -63,4 +68,4 @@ def doc_():
     for n, sk in (('1', SK1), ('2', SK2), ('3', SK3)):
         v, b = V.phan_tich(sk, K); h = T.ho_so(sk, K, v, b); k(f'vụ {n}: mọi căn cứ đều có trong kho', all(K.R.get(f'{m}#Điều {d}') or K.R.get(f'{m}#{d}') or K.R.get(m) for x in v for m, d in x['can_cu'])); k(f'vụ {n}: hồ sơ của phần mềm qua được bộ soát', not [e for e in S.soat(h, K, '2026-12', sk) if e['nang'] == 'nặng'], [e for e in S.soat(h, K, '2026-12', sk) if e['nang'] == 'nặng'])
 if __name__ == '__main__':
-    chia_(); doc_de_(); soat_(); doc_(); print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); sys.exit(1 if HONG else 0)
+    chia_(); ngau_nhien_(); doc_de_(); soat_(); doc_(); print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); sys.exit(1 if HONG else 0)
