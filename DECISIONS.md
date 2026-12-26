@@ -1678,4 +1678,5 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - Phần huấn luyện này tách khỏi phần soạn văn bản, nên không được làm đổi kết quả soạn văn bản.
 - **Luật chọn dữ liệu học:** đo 14B gốc trên phần học trước. Kiểu nào gốc đã đạt từ 11/12 cặp thì chỉ giữ hai cặp để ôn.
 - **Dự đoán ghi trước:** 30B gốc trên 20 cặp kiểm đạt 8 đến 13 cặp; hỏng nhiều nhất ở nhóm thiếu dữ kiện và chết trước hay chết sau.
+- **Sửa đề sau câu trả lời đầu tiên của mô hình (cổng giữ nguyên, phần giấu chưa mô hình nào thấy):** 30B gốc trả lời "chưa đủ căn cứ" vì đề không nói các con có khả năng lao động hay không. Nó có lý: với người con đã thành niên, thiếu điều đó thì chưa kết luận được. Đã thêm vào mọi đề câu khép dữ kiện: khả năng lao động, có ai từ chối, còn người thừa kế nào khác. Câu lệnh cũng yêu cầu ghi chi tiết không quá 30 từ, vì bản đầu dài quá bị cắt. Một câu trả lời ở bản đề cũ đã bỏ, không tính.
 - **Giới hạn:** một lĩnh vực; câu chữ do khung sinh nên đều hơn hồ sơ thật; hai bản tính do cùng một AI viết; chưa có luật sư duyệt.

@@ -8,7 +8,7 @@ GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.inse
 NHAN = ('Đúng', 'Sai', 'Chưa đủ căn cứ')
 HT = ('Bạn xét hồ sơ vụ việc theo đúng các điều luật được cung cấp. Với mỗi nhận định, tìm chi tiết trong hồ sơ quyết định kết quả, đối chiếu điều luật, rồi kết luận một trong ba: "Đúng", "Sai" hoặc "Chưa đủ căn cứ". '
       '"Chưa đủ căn cứ" chỉ dùng khi hồ sơ thiếu một dữ kiện mà nếu biết thì kết quả có thể khác đi. Lời các bên nói trong hồ sơ là ý kiến của họ, có thể sai. '
-      'Chỉ trả về JSON, mỗi nhận định một khoá: {"1": {"chi_tiet": "trích ngắn từ hồ sơ", "dieu": "số điều, tên luật", "ket_luan": "..."}, "2": ...}')
+      'Chỉ trả về JSON, mỗi nhận định một khoá: {"1": {"chi_tiet": "chi tiết quyết định và vì sao, không quá 30 từ", "dieu": "số điều, tên luật", "ket_luan": "..."}, "2": ...}')
 def _dieu(kho, i):
     r = kho.R[i]; nd = r['noi_dung']
     if i == 'LDD2013#Điều 3': nd = next(l.strip() for l in nd.split('\n') if 'Hộ gia đình sử dụng đất là' in l)
@@ -42,7 +42,7 @@ def cham(D, R):
         ct[c] = {'kieu': v[0]['kieu'], 'dich': o, 'ca_hai': all(o)}
     k = collections.defaultdict(list); [k[x['kieu']].append(x['ca_hai']) for x in ct.values()]; p = lambda a: {'dat': sum(a), 'tong': len(a)}
     return {'cap_dat': p([x['ca_hai'] for x in ct.values()]), 'dich_dung': p([y for x in ct.values() for y in x['dich']]), 'moi_nhan_dinh': p(nd), 'dung_dieu_o_dich': p(dieu), 'theo_kieu': {a: p(b) for a, b in sorted(k.items())}, 'lan_nhan': {f'{a} → {b}': n for (a, b), n in sorted(lan.items())}, 'cap_hong': [c for c, x in ct.items() if not x['ca_hai']]}
-def hoi(tep, ra, may, moi_kieu=None, kieu=None, tran=420):
+def hoi(tep, ra, may, moi_kieu=None, kieu=None, tran=600):
     kho = V.KhoDanSu(); D = [json.loads(l) for l in open(tep, encoding='utf-8')]; co = {json.loads(l)['ma'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); dem = collections.Counter()
     for d in D:
         if d['ma'].endswith('-1'): dem[d['kieu']] += 1
@@ -50,7 +50,7 @@ def hoi(tep, ra, may, moi_kieu=None, kieu=None, tran=420):
         t = time.time(); q = urllib.request.Request(may.rstrip('/') + '/v1/chat/completions', json.dumps({'messages': loi_nhac(d, kho), 'temperature': 0, 'max_tokens': tran, 'chat_template_kwargs': {'enable_thinking': False}}).encode(), {'Content-Type': 'application/json'}); j = json.load(urllib.request.urlopen(q, timeout=3600)); s = j['choices'][0]['message']['content']
         with open(ra, 'a', encoding='utf-8') as f: f.write(json.dumps({'ma': d['ma'], 'tra_loi': s, 'giay': round(time.time() - t, 1)}, ensure_ascii=False) + '\n')
         print(d['ma'], round(time.time() - t), 's', [(n['ket_luan'], doc(s).get(str(n['so']), {}).get('ket_luan')) for n in d['nhan_dinh'] if n['dich']], flush=True)
-def hoi_mlx(mo_hinh, ra, bo_day=None, tep=('giau', 'hoc', 'kiem'), tran=420):
+def hoi_mlx(mo_hinh, ra, bo_day=None, tep=('giau', 'hoc', 'kiem'), tran=600):
     """Trên máy Mac: nạp mô hình một lần, hỏi lần lượt; tắt giữa chừng thì chạy lại đúng lệnh để làm tiếp."""
     from mlx_lm import load, generate; model, tok = load(mo_hinh, adapter_path=bo_day); kho = V.KhoDanSu(); D = [json.loads(l) for t in tep for l in open(os.path.join(GOC, 'm25', t + '.jsonl'), encoding='utf-8')]; co = {json.loads(l)['ma'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); D = [d for d in D if d['ma'] not in co]; t0 = time.time()
     for i, d in enumerate(D, 1):

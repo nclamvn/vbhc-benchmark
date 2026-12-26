@@ -66,6 +66,8 @@ class De:
         if self.hon_cau: c('0', None, self.hon_cau + (f'. Hai người có {len(con)} con: {ds}' if con else ''))
         else: c('0', None, r('gd', [f'{G(A)} và {g(Bv)} đăng ký kết hôn năm {self.cuoi}, có {len(con)} con: {ds}', f'Vợ chồng {g(A)}, {g(Bv)} (kết hôn hợp pháp năm {self.cuoi}) sinh được {len(con)} người con là {ds}']))
         if self.cha_me_cau: c('01', None, r('cm', [f'Cha mẹ của {g(A)} đều đã mất trước {N[A]["xh"]}', f'Cha mẹ đẻ của {g(A)} mất từ lâu, trước khi {N[A]["xh"]} mất']))
+        tc = [t for t in N if any(re.search(rf'{t}.*(?:từ chối|nói miệng|nhắn tin)', l) for _, _, l in self.them_dong)]; bv = [t for t in N if any(re.search(rf'{t}.*(?:khả năng lao động|thợ may)', l) for _, _, l in self.them_dong)]; nho = len(con) == 1 and N[con[0]]['xh'] == 'cháu'
+        kl = [] if nho else [('các con còn lại' if bv else 'các con') + r('kn', [' đều khỏe mạnh, có khả năng lao động', ' đều đủ khả năng lao động'])]; kl += [] if tc else [r('tc', ['không ai từ chối nhận di sản', 'không người nào từ chối nhận di sản'])]; kl += [r('het', ['ngoài những người đã nêu, không còn người thừa kế nào khác', 'gia đình không còn ai khác thuộc diện thừa kế'])]; c('09', None, '; '.join(kl))
         if N[Bv]['mat'] and not N[Bv].get('ke_rieng'): c(N[Bv]['mat'], N[Bv]['mat'], f'{g(Bv)} mất' + (', không để lại di chúc; cha mẹ của ' + N[Bv]['xh'] + ' đã mất trước' if self.chung else ''))
         c(self.dA, self.dA, f'{g(A)} mất' + getattr(self, 'cach_mat', '') + ('' if self.di_chuc else ', không để lại di chúc'))
         for x in self.di_chuc: c(x['ngay'], x['ngay'], x['loi'])
