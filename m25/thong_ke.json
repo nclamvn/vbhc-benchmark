@@ -1,0 +1,114 @@
+{
+ "hat": "m25-27122026",
+ "cap": {
+  "hoc": 220,
+  "kiem": 20,
+  "giau": 60
+ },
+ "tong_cap": 300,
+ "kieu": {
+  "hoc": {
+   "tuoi_18": 12,
+   "chet_truoc_sau": 12,
+   "di_chuc_chet_truoc": 12,
+   "thoi_hieu": 12,
+   "tai_san_chung": 12,
+   "cha_me_con_song": 12,
+   "mat_kha_nang": 12,
+   "tu_choi": 12,
+   "hinh_thuc": 12,
+   "ket_hon": 12,
+   "luat_cu_moi": 12,
+   "ho_gia_dinh": 12,
+   "loi_tuyet_doi": 12,
+   "thieu_ngay_sinh": 12,
+   "thieu_ngay_mat": 12,
+   "thieu_khac": 12,
+   "vo_hai": 28
+  },
+  "kiem": {
+   "tuoi_18": 1,
+   "chet_truoc_sau": 1,
+   "di_chuc_chet_truoc": 1,
+   "thoi_hieu": 1,
+   "tai_san_chung": 1,
+   "cha_me_con_song": 1,
+   "mat_kha_nang": 1,
+   "tu_choi": 1,
+   "hinh_thuc": 1,
+   "ket_hon": 1,
+   "luat_cu_moi": 1,
+   "ho_gia_dinh": 1,
+   "loi_tuyet_doi": 1,
+   "thieu_ngay_sinh": 1,
+   "thieu_ngay_mat": 1,
+   "thieu_khac": 1,
+   "vo_hai": 4
+  },
+  "giau": {
+   "tuoi_18": 2,
+   "chet_truoc_sau": 2,
+   "di_chuc_chet_truoc": 2,
+   "thoi_hieu": 2,
+   "tai_san_chung": 2,
+   "cha_me_con_song": 2,
+   "mat_kha_nang": 2,
+   "tu_choi": 2,
+   "hinh_thuc": 2,
+   "ket_hon": 2,
+   "luat_cu_moi": 2,
+   "ho_gia_dinh": 2,
+   "loi_tuyet_doi": 2,
+   "thieu_ngay_sinh": 2,
+   "thieu_ngay_mat": 2,
+   "thieu_khac": 2,
+   "ly_hon": 9,
+   "con_rieng": 9,
+   "vo_hai": 10
+  }
+ },
+ "nhan": {
+  "hoc": {
+   "Đúng": 591,
+   "Sai": 649,
+   "Chưa đủ căn cứ": 54
+  },
+  "kiem": {
+   "Đúng": 57,
+   "Sai": 57,
+   "Chưa đủ căn cứ": 4
+  },
+  "giau": {
+   "Sai": 175,
+   "Đúng": 172,
+   "Chưa đủ căn cứ": 9
+  }
+ },
+ "nhan_dich": {
+  "hoc": {
+   "Đúng": 194,
+   "Sai": 206,
+   "Chưa đủ căn cứ": 40
+  },
+  "kiem": {
+   "Đúng": 21,
+   "Sai": 16,
+   "Chưa đủ căn cứ": 3
+  },
+  "giau": {
+   "Sai": 57,
+   "Đúng": 57,
+   "Chưa đủ căn cứ": 6
+  }
+ },
+ "de_co_bang_du_kien": {
+  "hoc": 288,
+  "kiem": 29,
+  "giau": 60
+ },
+ "sha256": {
+  "hoc": "87c5571bb79f9892ff29fb9774e1d6ede23d6ef4504285b27f061766233541a3",
+  "kiem": "764ba6d2f12bfd6b5e4deb31507413c23dcd37329e35daf3aef9bc2ae2ec7be8",
+  "giau": "db093660924c999f2780bf91efbb1f5ddd3ab7c33375ab17eb33b3a88911f226"
+ }
+}

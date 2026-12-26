@@ -1663,3 +1663,19 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Kết quả:** bản cũ vỡ ở 2.034 vụ vì lỗi di chúc và 723 vụ vì dừng đột ngột. Tỷ lệ này là của bộ sinh ngẫu nhiên, không phải của vụ thật. Sau khi sửa: 20.000 vụ không thấy ca vỡ, chạy khoảng 10 giây.
 - **Giới hạn:** đây là dò, không phải chứng minh. Hai bản tính do cùng một AI viết nên có thể hiểu sai luật giống nhau; chưa có luật sư duyệt. Bộ sinh chưa có từ chối nhận di sản, hàng thừa kế thứ hai, con riêng, nhiều di chúc, hết thời hiệu.
 - **Về Lean:** chưa thêm. Lean chỉ bảo đảm phần quy tắc và phép tính; các lỗi nặng còn lại nằm ở khâu đọc đề và lời văn. Làm sau khi có kết quả bộ đề mới và quy tắc đã được luật sư duyệt.
+
+## QĐ-79 · m25: 300 cặp đề thừa kế có chi tiết gài
+- **Ngày:** 27/12/2026. Lâm duyệt sinh 300 cặp để dạy mô hình nhận ra chi tiết nào làm đổi kết quả.
+- **Cách làm** (`scripts/m25_du_lieu.py`): hai đề trong một cặp chỉ khác một dữ kiện. Mỗi đề kèm hai hoặc ba nhận định, trả lời Đúng, Sai hoặc Chưa đủ căn cứ. **Đáp án do phần mềm tính** từ dữ kiện biết trước, bằng hai bản tính độc lập phải khớp nhau; không mô hình ngôn ngữ nào viết đáp án. Khung câu của đề do Claude soạn. "Chưa đủ căn cứ" cũng là phép tính: thử mọi khả năng còn lại của dữ kiện thiếu, kết quả khác nhau thì chưa đủ.
+- **18 kiểu gài** và một kiểu đối chứng (đổi chi tiết vô hại, kết quả phải giữ nguyên). Chia 220 cặp học, 20 cặp kiểm trong lúc học, 60 cặp giấu. Phần giấu dùng tên, nơi chốn, câu nhiễu, lối kể riêng; hai kiểu (ly hôn chưa có hiệu lực, con riêng) chỉ có ở phần giấu để đo khả năng áp dụng sang chỗ chưa gặp.
+- **Loại bỏ vì thiếu nguồn chắc:** con nuôi chưa đăng ký (kho chưa có Luật Nuôi con nuôi); tòa án theo ngày nộp đơn (kho chỉ có bản sau sửa đổi); ngân hàng có ngay tình hay không (tòa phải đánh giá, chỉ giữ nhận định về nguyên tắc); con riêng thuộc hàng thừa kế nào.
+- **Lỗi đọc tay bắt được trước khi dùng:** kiểu "lời tuyệt đối" bị đảo nhãn; người đã chết đứng đơn; người từ chối nhận di sản có thuộc hàng thứ nhất hay không là câu hai nghĩa. Đều đã sửa. Bộ kiểm `scripts/m25_kiem.py` 21/21.
+- **Cổng cho bản 14B sẽ huấn luyện (ghi TRƯỚC khi hỏi mô hình nào), trên 60 cặp giấu; một cặp đạt khi đúng nhận định đích ở cả hai đề:**
+  - 42 cặp thuộc kiểu đã học và đối chứng: từ 36 trở lên; trong đó 10 cặp đối chứng từ 9 trở lên.
+  - 18 cặp thuộc hai kiểu chưa học: từ 12 trở lên.
+  - Dẫn đúng điều ở nhận định đích: từ 90%. Trả lời "Chưa đủ căn cứ" khi thật ra đủ: không quá 5% nhận định.
+  - Hơn bản gốc trên cùng 60 cặp, kiểm định từng cặp p < 0,05.
+  - Phần huấn luyện này tách khỏi phần soạn văn bản, nên không được làm đổi kết quả soạn văn bản.
+- **Luật chọn dữ liệu học:** đo 14B gốc trên phần học trước. Kiểu nào gốc đã đạt từ 11/12 cặp thì chỉ giữ hai cặp để ôn.
+- **Dự đoán ghi trước:** 30B gốc trên 20 cặp kiểm đạt 8 đến 13 cặp; hỏng nhiều nhất ở nhóm thiếu dữ kiện và chết trước hay chết sau.
+- **Giới hạn:** một lĩnh vực; câu chữ do khung sinh nên đều hơn hồ sơ thật; hai bản tính do cùng một AI viết; chưa có luật sư duyệt.

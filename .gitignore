@@ -71,3 +71,7 @@ m24/phan_*/
 m24/train.jsonl
 m24/valid.jsonl
 ket_qua/qd76/tam/
+# QĐ-79: dựng lại được bằng scripts/m25_du_lieu.py
+m25/hoc.jsonl
+m25/kiem.jsonl
+m25/giau.jsonl
