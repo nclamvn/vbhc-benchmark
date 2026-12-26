@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chong_lap, cong_cu, cong_mang, de_trong, luat_cung as L
+import chong_lap, cong_cu, cong_mang, de_trong, luat_cung as L, tu_van, vu_viec
 import loi, xuat_docx
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -105,10 +105,22 @@ class Ban:
         else: kq = {'da_gui': False, 'loi': 'Cán bộ không cho gửi. Trả lời từ những gì đã biết và nói rõ có thể đã cũ.'}
         v['buoc'].append({'cong_cu': 'tim_mang', 'vao': {'tu_khoa': tu if dong_y else ''}, 'ra': kq}); v['tin'].append({'role': 'tool', 'content': json.dumps(kq, ensure_ascii=False)}); v['tt'] = 'cho'; self.hang.put(i)
     def _luat(self, v):
+        if tu_van.la_vu_viec(v['d']['chu']): return self._vu_viec(v)
         c = L.CHE_DO['luat']; ds = self.kho.tim(v['d']['chu']); v['nguon'] = [{'ten': r['van_ban'], 'vi_tri': r['vi_tri'], 'so': r.get('so', ''), 'chu': r['noi_dung']} for r in ds]
         u = cong_cu.dang_tu_lieu(ds) + '\n\nCâu hỏi: ' + v['d']['chu'] if ds else v['d']['chu']
         s = self.mh.sinh(self._nho(v) + [{'role': 'user', 'content': u}], c['bo_day'], tien_do=self._tien(v))
         s, sua = cong_cu.giu_ba_phan(s, ds, self.kho); self._xong(v, s, nguon=v['nguon'], canh_bao=cong_cu.kiem_trich_dan(s, ds), co_nguon=bool(ds), bo_sung=sua)
+    def _vu_viec(self, v):
+        """Vụ thừa kế, đất đai kể đủ dữ kiện: đi dây chuyền QĐ-77, dùng mô hình gốc (phần huấn luyện tắt vì chỉ học soạn văn bản và chủ quyền)."""
+        self.kho_ds = getattr(self, 'kho_ds', None) or vu_viec.KhoDanSu(); buoc = ['Đang đọc hồ sơ']; tien = self._tien(v); tien(buoc[0] + '…')
+        def bao(b, x): buoc[0] = {'su_kien': 'Đã đọc xong hồ sơ, phần mềm đã tính phần chia. Đang viết', 'ban_dau': 'Đang soát lại căn cứ và con số'}[b]; tien(buoc[0] + '…')
+        def sinh(tin, n): dau = buoc[0]; return self.mh.sinh(tin, False, toi_da=n, tien_do=lambda s: tien((dau + f'… ({len(s)} chữ cái)') if s.lstrip().startswith(('{', '```')) else s))
+        r = tu_van.chay(sinh, v['d']['chu'], self.kho_ds, bao); ng = []
+        for m, d in dict.fromkeys(c for x in r['van_de'] for c in x['can_cu']):
+            q = self.kho_ds.R.get(f'{m}#Điều {d}') or self.kho_ds.R.get(f'{m}#{d}') or self.kho_ds.R.get(m)
+            if q: ng.append({'ten': (f'Điều {d}. ' if d and d[0].isdigit() else '') + q['ten_dieu'], 'vi_tri': 'Tóm tắt, không phải nguyên văn' if q.get('tom_tat') else '', 'so': self.kho_ds.ten(m), 'chu': q['noi_dung']})
+        v['nguon'] = ng; self._xong(v, r['tra_loi'], nguon=ng, co_nguon=True, vu_viec=True, bo_sung=[], canh_bao=[{'loai': e['loai'], 'chu': e['vi_sao']} for e in r['loi_con_lai'] if e['nang'] == 'nặng'],
+            su_kien=[f"{x['ten']}: {x['ket_luan']}" for x in r['van_de']], nguoi=[f"{d['ten']}" + (f", sinh {vu_viec.viet_ngay(d['sinh'])}" if d.get('sinh') else '') + (f", mất {vu_viec.viet_ngay(d['mat'])}" if d.get('mat') else '') for d in r['su_kien']['nguoi']])
     def _van_ban(self, v):
         d = v['d']; self.mh.bat_bo_day(True)
         kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''))

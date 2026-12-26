@@ -120,7 +120,7 @@ def dieu_thua_ke(kho, ngay, viec):
 def phan_tich(sk, kho):
     """Trả danh sách vấn đề: {ma, ten, ket_luan, chac, can_cu: [(mã luật, điều)], dau: biểu thức phải có trong câu trả lời}."""
     N = {d['ten']: Nguoi(d) for d in sk['nguoi']}; ts = sk['tai_san']; dv = ts.get('don_vi', 'm²'); hoi = sk['ngay_hoi']; ra = []; dat = ts.get('loai', 'bat_dong_san') == 'bat_dong_san'
-    def them(ma, ten, kl, chac, cc, dau=''): ra.append({'ma': ma, 'ten': ten, 'ket_luan': kl, 'chac': chac, 'can_cu': cc, 'dau': dau})
+    def them(ma, ten, kl, chac, cc, dau=''): ra.append({'ma': ma, 'ten': ten, 'ket_luan': kl, 'chac': chac, 'can_cu': cc, 'can_cu_ten': '; '.join(('Điều ' + d + ' ' if d and d[0].isdigit() else (d + ' ' if d else '')) + kho.so[m]['ten'] for m, d in cc), 'dau': dau})
     nn = [p.ten for p in N.values() if p.nn and _song(p, hoi)]; chet = sorted((p for p in N.values() if p.mat), key=lambda p: khoa(p.mat)); bans, tc = sk.get('mua_ban') or [], sk.get('the_chap') or []
     if khoa(hoi) >= (2025, 7, 0):
         them('toa', 'Tòa án có thẩm quyền', f"Nộp đơn tại Tòa án nhân dân khu vực{' nơi có đất' if dat else ' nơi bị đơn cư trú'}. Từ ngày 01/7/2025 không còn Tòa án nhân dân cấp huyện; Tòa án nhân dân cấp tỉnh xét xử phúc thẩm, không nhận đơn sơ thẩm vụ này."
@@ -132,7 +132,7 @@ def phan_tich(sk, kho):
         goc = p.mat if khoa(p.mat) >= (1990, 8, 30) else '1990-08-30'; het = cong_nam(goc, han); con = khoa(hoi) <= khoa(het)
         them(f'thoi_hieu_{p.ten}', f'Thời hiệu chia di sản của {p.ten}', f"{p.ten} chết ngày {viet_ngay(p.mat)}. Thời hiệu yêu cầu chia di sản là {han} năm với {'bất động sản' if dat else 'động sản'}, tính từ {'ngày công bố Pháp lệnh Thừa kế 30/8/1990' if goc != p.mat else 'ngày chết'}, nên đến {viet_ngay(het)}: {'CÒN' if con else 'ĐÃ HẾT'} thời hiệu."
              + ('' if con else f" Hết thời hiệu thì di sản thuộc về người thừa kế đang quản lý di sản đó{' (' + ts['nguoi_quan_ly'] + ')' if ts.get('nguoi_quan_ly') else ''}, nếu một bên yêu cầu áp dụng thời hiệu trước khi Tòa án sơ thẩm ra bản án.")
-             + (' Người chết trước năm 2017 vẫn áp dụng mức này vì điểm d khoản 1 Điều 688 cho áp dụng thời hiệu của Bộ luật Dân sự năm 2015.' if khoa(p.mat) < (2017, 1, 1) else ''), 'chắc', [('BLDS2015', '623')] + ([] if con else [('BLDS2015', '149')]) + ([('BLDS2015', '688')] if khoa(p.mat) < (2017, 1, 1) else []) + ([('AL26', '')] if khoa(p.mat) < (2017, 1, 1) else []), rf'{khoa(het)[0]}|30 năm' if con else 'hết thời hiệu')
+             + (' Người chết trước năm 2017 vẫn áp dụng mức này vì điểm d khoản 1 Điều 688 cho áp dụng thời hiệu của Bộ luật Dân sự năm 2015; Án lệ số 26/2018/AL cũng theo hướng đó (tình huống gốc của án lệ là người chết trước ngày 30/8/1990).' if khoa(p.mat) < (2017, 1, 1) else ''), 'chắc', [('BLDS2015', '623')] + ([] if con else [('BLDS2015', '149')]) + ([('BLDS2015', '688')] if khoa(p.mat) < (2017, 1, 1) else []) + ([('AL26', '')] if khoa(p.mat) < (2017, 1, 1) else []), rf'{khoa(het)[0]}|30 năm' if con else 'hết thời hiệu')
     g = ts.get('giay_chung_nhan') or {}
     if 'hộ' in str(g.get('ten_ghi', '')).lower():
         sau = [p.ten for p in N.values() if p.sinh and g.get('nam') and khoa(p.sinh) > khoa(g['nam']) and khoa(p.sinh)[0] > khoa(g['nam'])[0]]
@@ -157,12 +157,12 @@ def phan_tich(sk, kho):
             tre = [p.ten for p in N.values() if p.sinh and tuoi(p.sinh, b['ngay'])[0] < 18 and any(c in [q.ten for q in dck] for c in p.cha_me)]
             if tre: kl.append(f"Lúc bán, {', '.join(tre)} còn chưa thành niên, không thể coi là đã đồng ý.")
             cc += [('AL16', ''), ('BLDS2015', '223')]
-        kl.append('KẾT LUẬN: mới trả chưa đủ hai phần ba nên khó được công nhận; Tòa án quyết định theo chứng cứ.' if not b.get('cong_chung') and tl is not None and tl < F(2, 3) else 'KẾT LUẬN: có hai khả năng, Tòa án đánh giá chứng cứ rồi quyết định, không được khẳng định trước.'); them(f'ban_{nm}', f'Giao dịch với {nm}', ' '.join(kl), 'chưa chắc', cc + [('BLDS2015', '131')], r'hai phần ba|2/3|[Áá]n lệ (?:số )?(?:55|16)|90\s?%')
+        kl.append('KẾT LUẬN: mới trả chưa đủ hai phần ba nên khó được công nhận; Tòa án quyết định theo chứng cứ.' if not b.get('cong_chung') and tl is not None and tl < F(2, 3) else 'KẾT LUẬN: có hai khả năng, Tòa án đánh giá chứng cứ rồi quyết định, không được khẳng định trước.'); them(f'ban_{nm}', f'Giao dịch với {nm}', ' '.join(kl), 'chưa chắc', cc + [('BLDS2015', '131')], ([r'hai phần ba|2/3|án lệ (?:số )?55|66,67'] if not b.get('cong_chung') and tl is not None else []) + ([r'toàn quyền|quyền định đoạt|án lệ (?:số )?16|di sản chung'] if dck else []) + ([r'688|chuyển tiếp|án lệ (?:số )?55'] if truoc and not b.get('cong_chung') else []) or r'hiệu lực')
     for t in tc:
         nt = t['nguoi_the_chap']; truoc = {**sk, 'nguoi': [{**d, 'mat': d.get('mat') if d.get('mat') and khoa(d['mat']) < khoa(t['ngay']) else None} for d in sk['nguoi']], 'mua_ban': [], 'di_chuc': [c for c in sk.get('di_chuc') or [] if N[c['nguoi_lap']].mat and khoa(N[c['nguoi_lap']].mat) < khoa(t['ngay'])]}
         co = chia(truoc, 'vo_hieu')['phan'].get(nt, F(0)); sl = F(str(t['so_luong'])); vuot = sl - co; kl = [f"Lúc thế chấp ({viet_ngay(t['ngay'])}), {nt} chỉ có {so(co)} {dv}; đem thế chấp {so(sl)} {dv}."]
         if vuot > 0: kl.append(f"{so(vuot)} {dv} thuộc người thừa kế khác, {nt} không có quyền thế chấp phần này.")
-        kl.append('Điều 133 không "luôn" bảo vệ bên nhận thế chấp: khoản 2 chỉ bảo vệ người thứ ba NGAY TÌNH, khi một giao dịch trước đó vô hiệu mà tài sản đã được đăng ký.' + (f" Biên bản thẩm định thiếu sót ({t['tham_dinh']}) có thể làm ngân hàng không còn là bên ngay tình, theo cách giải đáp tại Công văn số 02/TANDTC-PC ngày 02/8/2021 (tình huống tương tự, không trùng hẳn)." if t.get('tham_dinh') else ''))
+        kl.append('Điều 133 không "luôn" bảo vệ bên nhận thế chấp: khoản 2 chỉ bảo vệ người thứ ba NGAY TÌNH, khi một giao dịch trước đó vô hiệu mà tài sản đã được đăng ký.' + (f" Thẩm định thiếu sót ({t['tham_dinh'].rstrip('.')}) có thể làm ngân hàng không còn là bên ngay tình, theo cách giải đáp tại Công văn số 02/TANDTC-PC ngày 02/8/2021 (tình huống tương tự, không trùng hẳn)." if t.get('tham_dinh') else ''))
         if bans: kl.append(f"Trên đất có nhà của {', '.join(b['ben_mua'] for b in bans)}; đăng ký thế chấp không làm mất quyền của người này nếu giao dịch mua bán được công nhận.")
         kl.append('KẾT LUẬN: hợp đồng thế chấp có thể chỉ có hiệu lực trong phần của ' + nt + ', hoặc bị tuyên vô hiệu; Tòa án quyết định theo chứng cứ. Khoản vay vẫn là nợ của ' + nt + ', người hưởng di sản trả trong phạm vi di sản nhận được.')
         them('the_chap', 'Hợp đồng thế chấp và lập luận của ngân hàng', ' '.join(kl), 'chưa chắc', [('BLDS2015', '133'), ('CV02_2021', 'mục 1 phần II'), ('BLDS2015', '317'), ('BLDS2015', '615')], r'ngay tình')
@@ -171,12 +171,21 @@ def phan_tich(sk, kho):
     for p in kdc:
         H = hang_mot(N, p.ten, p.mat); cu = dieu_thua_ke(kho, p.mat, 'hang')
         if H and p.ten in co_phan: them(f'hang_{p.ten}', f'Người thừa kế của {p.ten}', f"{p.ten} không để lại di chúc nên chia theo pháp luật: {len(H)} suất bằng nhau cho {', '.join(t for t, _ in H)} (hàng thừa kế thứ nhất, theo luật có hiệu lực ngày {viet_ngay(p.mat)})." + ('' if cu else ' Luật áp dụng lúc đó có trước Bộ luật Dân sự năm 2005, chưa có toàn văn trong kho: cần tra lại.') + (' Con chết trước thì cháu hưởng thay phần của cha hoặc mẹ mình (thừa kế thế vị).' if any(len(g) != 1 or g[0] != t for t, g in H) else ''), 'chắc' if cu else 'khá chắc', ([cu] if cu else []) + ([dieu_thua_ke(kho, p.mat, 'the_vi')] if cu and any(len(g) != 1 or g[0] != t for t, g in H) else []))
-    PA = [('vo_hieu', 'Giao dịch mua bán vô hiệu' if bans else 'Chia di sản')] + ([('tru_nguoi_ban', 'Công nhận mua bán, trừ vào phần người bán'), ('chung', 'Công nhận mua bán theo hướng Án lệ 16, phần đã bán không còn là di sản')] if bans else [])
+    PA = [('vo_hieu', 'Mua bán vô hiệu' if bans else 'Chia di sản')] + ([('tru_nguoi_ban', 'Công nhận mua bán, trừ phần người bán'), ('chung', 'Công nhận theo hướng Án lệ 16')] if bans else [])
     hh = {p.ten: ts.get('nguoi_quan_ly') for p in chet if p.ten in ts['chu_so_huu'] and khoa(hoi) > khoa(cong_nam(p.mat if khoa(p.mat) >= (1990, 8, 30) else '1990-08-30', han))}
     if hh: PA = [(m, t + ' (chỉ khi không ai yêu cầu áp dụng thời hiệu)', None) for m, t in PA]; PA = [(m, 'Áp dụng thời hiệu: đã hết hạn chia', hh) for m, _, _ in PA[:1]] + PA
     else: PA = [(m, t, None) for m, t in PA]
     bang = [{'ma': m, 'ten': t, **chia(sk, m, h)} for m, t, h in PA]
     return ra, bang
+
+
+def viet_cach_tinh(bang):
+    """Các bước chung của mọi phương án kể một lần, phần khác nhau kể riêng."""
+    c = [b for b in bang if b['ma'] != 'chung']; n = 0
+    while len(c) > 1 and all(len(b['buoc']) > n and b['buoc'][n] == c[0]['buoc'][n] for b in c): n += 1
+    d = (['Cách tính:'] + ['- ' + x for x in c[0]['buoc'][:n]] + ['']) if n else []
+    for b in bang: d += [f"{b['ten']}:"] + ['- ' + x for x in (b['buoc'][n:] if b['ma'] != 'chung' else b['buoc']) + b['canh_bao']] + ['']
+    return '\n'.join(d).strip()
 
 
 def viet_bang(sk, bang):

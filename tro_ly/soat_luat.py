@@ -23,8 +23,10 @@ def nhan_luat(m, kho, hoi):
 
 def soat(chu, kho, hoi='2026-12', sk=None):
     ra = []; co = set(); t = re.sub(r'[*_`]{1,3}', '', chu)
-    def loi(loai, nang, doan, vi, dung=''):
-        if (loai, vi) not in co: co.add((loai, vi)); ra.append({'loai': loai, 'nang': nang, 'chu': re.sub(r'\s+', ' ', doan).strip()[:200], 'vi_sao': vi, 'dung_la': dung})
+    def dong(i): return t[t.rfind('\n', 0, i) + 1:(t + '\n').find('\n', i)].strip()
+    def loi(loai, nang, doan, vi, dung='', o=None):
+        d = dong(o) if o is not None else next((x.strip() for x in t.split('\n') if doan and doan.strip()[:60] in x), '')
+        if (loai, vi, d) not in co: co.add((loai, vi, d)); ra.append({'dong': d, 'loai': loai, 'nang': nang, 'chu': re.sub(r'\s+', ' ', doan).strip()[:200], 'vi_sao': vi, 'dung_la': dung})
     for cau in re.split(r'(?<=[.;!?])\s+(?=[A-ZĐÀ-Ỵ•\-"“])|\n+', t):
         L = list(RE_LUAT.finditer(cau)); ma_cuoi = None
         for m in L:
@@ -45,6 +47,11 @@ def soat(chu, kho, hoi='2026-12', sk=None):
                 if len(a) >= 3 and len(a & noi) / len(a) < .62:
                     tot = max((x for x in kho.R.values() if x['ma'] == ma), key=lambda x: (len(a & _cap(x['ten_dieu'])) / len(a), len(a & _cap(x['noi_dung'])))); p = len(a & _cap(tot['ten_dieu'] + ' ' + tot['noi_dung'])) / len(a)
                     loi('sai_noi_dung', 'nặng' if p >= .7 or len(a & noi) / len(a) < .3 else 'nhẹ', cau, f"Điều {m['d']} {ten} là \"{r['ten_dieu']}\", không phải \"{c[1].strip()[:90]}\"", f"nội dung đó ở Điều {tot['dieu']} ({tot['ten_dieu']})" if p >= .7 else '')
+            elif re.search(r'[(\[][^()\[\]]{0,25}$', cau[:m.start()]) and i == 0:   # "… là 30 năm (Điều 620 …)": điều dẫn trong ngoặc phải nói về ý đứng trước nó
+                a = _cap(re.split(r'[:→]\s', cau[:m.start()].rsplit('(', 1)[0])[-1]); noi = _cap(r['ten_dieu'] + ' ' + r['noi_dung'])
+                if len(a) >= 6 and len(a & noi) / len(a) < .3:
+                    tot = max((x for x in kho.R.values() if x['ma'] == ma), key=lambda x: len(a & _cap(x['ten_dieu'] + ' ' + x['noi_dung'])) / len(a) + .5 * len(a & _cap(x['ten_dieu'])) / len(a)); p = len(a & _cap(tot['ten_dieu'] + ' ' + tot['noi_dung'])) / len(a)
+                    if p >= .55: loi('sai_noi_dung', 'nặng', cau, f"Điều {m['d']} {ten} là \"{r['ten_dieu']}\", không nói về ý này", f"xem Điều {tot['dieu']} ({tot['ten_dieu']})")
             if sk:   # luật chưa có hiệu lực lúc giao dịch
                 for b in sk.get('mua_ban') or []:
                     if ma == 'BLDS2015' and V.khoa(b['ngay']) < (2017, 1, 1) and m['d'] in ('117', '122', '129', '500', '501', '502', '503') and not re.search(r'Điều 688|chuyển tiếp|[Áá]n lệ (?:số )?55', t):
@@ -57,18 +64,42 @@ def soat(chu, kho, hoi='2026-12', sk=None):
         if _gon(q) not in kh and len(a & d) < .6 * len(a): loi('trich_sai', 'nặng', q, 'lời đặt trong ngoặc kép không trùng chữ với văn bản nào trong kho')
     if V.khoa(hoi) >= (2025, 7, 0):
         for m in re.finditer(r'(?:Tòa án nhân dân|TAND|Tòa án)\s+(?:cấp\s+)?huyện[^.;\n]{0,90}', t):
-            if not re.search(r'không còn|thôi|bỏ|trước đây|trước ngày|giải thể|kết thúc', t[max(0, m.start() - 60):m.end()]) or 'cấp tỉnh' in m[0]: loi('sai_toa', 'nặng', m[0], 'từ 01/7/2025 không còn Tòa án nhân dân cấp huyện', 'Tòa án nhân dân khu vực (Điều 35 Bộ luật Tố tụng dân sự, sửa bởi Luật số 85/2025/QH15)')
+            if not re.search(r'không còn|thôi|bỏ|trước đây|trước ngày|giải thể|kết thúc', t[max(0, m.start() - 60):m.end()]) or 'cấp tỉnh' in m[0]: loi('sai_toa', 'nặng', m[0], 'từ 01/7/2025 không còn Tòa án nhân dân cấp huyện', 'Tòa án nhân dân khu vực (Điều 35 Bộ luật Tố tụng dân sự, sửa bởi Luật số 85/2025/QH15)', m.start())
     for m in re.finditer(r'[Áá]n lệ (?:số )?(\d+)(?:/(\d{4})/AL)?', t):
         r = next((k for k, s in kho.so.items() if k[:2] == 'AL' and int(k[2:]) == int(m[1])), None)
         if not r: loi('an_le_ngoai_kho', 'nhẹ', t[max(0, m.start() - 40):m.end() + 60], f'Án lệ số {m[1]} chưa có trong kho: cần người tra bản gốc')
         elif m[2] and m[2] != kho.so[r]['so'].split('/')[1]: loi('an_le_sai_nam', 'nặng', m[0], f"đúng là {kho.so[r]['ten']}")
     if sk:
-        van, bang = V.phan_tich(sk, kho); hop = {V.so(v) for b in bang for v in b['phan'].values()} | {x for b in bang for s in b['buoc'] for x in re.findall(r'\d+(?:,\d+)?', s)} | set(re.findall(r'\d+(?:,\d+)?', sk.get('de', '')))
-        for v in van: hop |= set(re.findall(r'\d+(?:,\d+)?', v['ket_luan']))
-        gan = lambda x: any(abs(float(x.replace(',', '.')) - float(h.replace(',', '.'))) <= .1 for h in hop); dv = re.escape(sk['tai_san'].get('don_vi', 'm²')); lech = []
-        for m in re.finditer(rf'(?<![\d/.])(\d+(?:[.,]\d+)?)\s*(?:{dv}|m2)', t):
-            if not gan(m[1].replace('.', ',')): lech.append((m[1], t[max(0, m.start() - 70):m.end()]))
-        for x, d in lech[:6]: loi('so_chia_sai', 'nặng', d, f'{x} {sk["tai_san"].get("don_vi", "m²")} không ra từ phép chia nào', 'xem bảng phần mềm tính')
+        van, bang = V.phan_tich(sk, kho); ten = {d['ten'] for d in sk['nguoi']} | {b['ben_mua'] for b in sk.get('mua_ban') or []}; SO = r'(?<![\d/.])(\d+(?:[.,]\d+)?)\s*(?:' + re.escape(sk['tai_san'].get('don_vi', 'm²')) + '|m2)'
+        # số nào được nói về ai: gom từ đề, kết luận của phần mềm và tổng phần được hưởng
+        tong = {n: {V.so(b['phan'][n]) for b in bang if n in b['phan']} for n in ten}; cua = {n: {V.so(b['phan'][n]) for b in bang if n in b['phan']} for n in ten}; chung = set()
+        for c in re.split(r'(?<=[.;])\s+|\n', ' '.join(v['ket_luan'] for v in van) + '\n' + sk.get('de', '') + '\n' + '\n'.join(x for b in bang if b['ma'] != 'chung' for x in b['buoc'])):
+            for x in re.findall(SO, c):
+                chung.add(x.replace('.', ','))
+                for n in ten:
+                    if re.search(rf'(?<!\w){re.escape(n)}(?!\w)', c): cua[n].add(x.replace('.', ','))
+        gan = lambda x, tap: any(abs(float(x.replace(',', '.')) - float(h.replace(',', '.'))) <= .1 for h in tap); het = chung.union(*cua.values())
+        for m in re.finditer(SO, t):
+            x = m[1].replace('.', ','); L = dong(m.start()); a = t[max(t.rfind('\n', 0, m.start()) + 1, m.start() - 60):m.start()]; ai = [(a.rfind(z[0]), n) for n in ten for z in [re.findall(rf'(?<!\w){re.escape(n)}(?!\w)', a)] if z]
+            if not gan(x, het): loi('so_chia_sai', 'nặng', a + m[0], f'{x} {sk["tai_san"].get("don_vi", "m²")} không ra từ phép chia nào', 'xem bảng phần mềm tính', m.start())
+            elif (z := re.match(r'^\W*(' + '|'.join(map(re.escape, sorted(ten, key=len, reverse=True))) + r')\W{0,8}[:=→]\W*' + re.escape(m[1]) + r'\s*\S{0,3}\W*(?:\([^)]*\))?\W*$', L)) and not gan(x, tong[z[1]]): loi('so_chia_sai', 'nặng', L, f'tổng phần của {z[1]} không phải {x} {sk["tai_san"].get("don_vi", "m²")}', 'xem bảng phần mềm tính', m.start())
+            elif ai and re.fullmatch(r'\w+\W{1,4}(?:[^\d,;.:]{0,30}\s)?(?:chỉ có|có|được|sở hữu|hưởng|nhận)(?!\w)[^\d,;.:]{0,45}', a[max(ai)[0]:]) and not gan(x, cua[max(ai)[1]]): loi('so_chia_sai', 'nặng', a + m[0], f'{max(ai)[1]} không gắn với con số {x} {sk["tai_san"].get("don_vi", "m²")}', 'xem bảng phần mềm tính', m.start())
         for v in van:
-            if v['dau'] and not re.search(v['dau'], t): loi('bo_sot', 'nặng' if v['ma'].startswith(('bat_buoc', 'the_chap', 'ban_', 'toa')) else 'nhẹ', '', f"chưa nói tới: {v['ten']}", v['ket_luan'][:200])
+            if v['dau'] and not all(re.search(x, t, re.I) for x in ([v['dau']] if isinstance(v['dau'], str) else v['dau'])): loi('bo_sot', 'nặng' if v['ma'].startswith(('bat_buoc', 'the_chap', 'ban_', 'toa')) else 'nhẹ', '', f"chưa nêu điểm chính của: {v['ten']}", v['ket_luan'][:200]); ra[-1]['ma'] = v['ma']
     return ra
+
+
+def va(chu, loi, van, soat_lai=None):
+    """Chữa bằng phần mềm, không gọi lại mô hình: dòng sai tòa thì thay bằng kết luận đã kiểm; dòng sai luật, sai số thì bỏ; vấn đề bị bỏ sót thì thêm nguyên kết luận. Trả (bài mới, danh sách việc đã làm)."""
+    V_ = {v['ma']: v for v in van}; L = chu.split('\n'); da = []; gon = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_`]{1,3}', '', s)).strip(); toa = False
+    for e in loi:
+        if e['nang'] != 'nặng' or not e.get('dong'): continue
+        for i, l in enumerate(L):
+            if l is None or gon(l) != gon(e['dong']): continue
+            dau = re.match(r'\s*(?:>\s*)?(?:[-•*]\s+|\d+\.\s+)?', l)[0]
+            if e['loai'] == 'sai_toa' and not toa and 'toa' in V_: L[i] = dau + V_['toa']['ket_luan']; toa = True
+            else: L[i] = None
+            da.append(('thay' if L[i] else 'bỏ') + f": {gon(e['dong'])[:120]} ({e['vi_sao']})"); break
+    s = re.sub(r'\n{3,}', '\n\n', '\n'.join(l for l in L if l is not None)); loi = soat_lai(s) if soat_lai else loi; them = [e for e in loi if e['loai'] == 'bo_sot' and e.get('ma') in V_]
+    if them: s += '\n\n**Điểm phần mềm bổ sung vì bài viết chưa nêu đủ**\n\n' + '\n'.join(f"- {V_[e['ma']]['ten']}: {V_[e['ma']]['ket_luan']} Căn cứ: {V_[e['ma']]['can_cu_ten']}." for e in them); da += [f"thêm: {V_[e['ma']]['ten']}" for e in them]
+    return s, da
