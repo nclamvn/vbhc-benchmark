@@ -1,0 +1,170 @@
+{
+ "BLDS1995": {
+  "ten": "Bộ luật Dân sự năm 1995",
+  "so": "",
+  "ban_hanh": "1995-10-28",
+  "tu": "1996-07-01",
+  "den": "2006-01-01",
+  "linh_vuc": "dan_su"
+ },
+ "BLDS2005": {
+  "ten": "Bộ luật Dân sự năm 2005",
+  "so": "33/2005/QH11",
+  "ban_hanh": "2005-06-14",
+  "tu": "2006-01-01",
+  "den": "2017-01-01",
+  "linh_vuc": "dan_su"
+ },
+ "BLDS2015": {
+  "ten": "Bộ luật Dân sự năm 2015",
+  "so": "91/2015/QH13",
+  "ban_hanh": "2015-11-24",
+  "tu": "2017-01-01",
+  "den": "",
+  "linh_vuc": "dan_su"
+ },
+ "LDD1987": {
+  "ten": "Luật Đất đai năm 1987",
+  "so": "",
+  "ban_hanh": "1987-12-29",
+  "tu": "1988-01-08",
+  "den": "1993-10-15",
+  "linh_vuc": "dat_dai"
+ },
+ "LDD1993": {
+  "ten": "Luật Đất đai năm 1993",
+  "so": "",
+  "ban_hanh": "1993-07-14",
+  "tu": "1993-10-15",
+  "den": "2004-07-01",
+  "linh_vuc": "dat_dai"
+ },
+ "LDD2003": {
+  "ten": "Luật Đất đai năm 2003",
+  "so": "13/2003/QH11",
+  "ban_hanh": "2003-11-26",
+  "tu": "2004-07-01",
+  "den": "2014-07-01",
+  "linh_vuc": "dat_dai"
+ },
+ "LDD2013": {
+  "ten": "Luật Đất đai năm 2013",
+  "so": "45/2013/QH13",
+  "ban_hanh": "2013-11-29",
+  "tu": "2014-07-01",
+  "den": "2024-08-01",
+  "linh_vuc": "dat_dai"
+ },
+ "LDD2024": {
+  "ten": "Luật Đất đai năm 2024",
+  "so": "31/2024/QH15",
+  "ban_hanh": "2024-01-18",
+  "tu": "2024-08-01",
+  "den": "",
+  "linh_vuc": "dat_dai"
+ },
+ "BLTTDS2004": {
+  "ten": "Bộ luật Tố tụng dân sự năm 2004",
+  "so": "24/2004/QH11",
+  "ban_hanh": "2004-06-15",
+  "tu": "2005-01-01",
+  "den": "2016-07-01",
+  "linh_vuc": "to_tung"
+ },
+ "BLTTDS2015": {
+  "ten": "Bộ luật Tố tụng dân sự năm 2015",
+  "so": "92/2015/QH13",
+  "ban_hanh": "2015-11-25",
+  "tu": "2016-07-01",
+  "den": "",
+  "linh_vuc": "to_tung"
+ },
+ "L85_2025": {
+  "ten": "Luật sửa đổi, bổ sung một số điều của Bộ luật Tố tụng dân sự và các luật khác",
+  "so": "85/2025/QH15",
+  "ban_hanh": "2025-06-25",
+  "tu": "2025-07-01",
+  "den": "",
+  "linh_vuc": "to_tung"
+ },
+ "HNGD1959": {
+  "ten": "Luật Hôn nhân và gia đình năm 1959",
+  "so": "",
+  "ban_hanh": "1959-12-29",
+  "tu": "1960-01-13",
+  "den": "1987-01-03",
+  "linh_vuc": "hon_nhan"
+ },
+ "HNGD1986": {
+  "ten": "Luật Hôn nhân và gia đình năm 1986",
+  "so": "",
+  "ban_hanh": "1986-12-29",
+  "tu": "1987-01-03",
+  "den": "2001-01-01",
+  "linh_vuc": "hon_nhan"
+ },
+ "HNGD2000": {
+  "ten": "Luật Hôn nhân và gia đình năm 2000",
+  "so": "22/2000/QH10",
+  "ban_hanh": "2000-06-09",
+  "tu": "2001-01-01",
+  "den": "2015-01-01",
+  "linh_vuc": "hon_nhan"
+ },
+ "HNGD2014": {
+  "ten": "Luật Hôn nhân và gia đình năm 2014",
+  "so": "52/2014/QH13",
+  "ban_hanh": "2014-06-19",
+  "tu": "2015-01-01",
+  "den": "",
+  "linh_vuc": "hon_nhan"
+ },
+ "ND21_2021": {
+  "ten": "Nghị định quy định thi hành Bộ luật Dân sự về bảo đảm thực hiện nghĩa vụ",
+  "so": "21/2021/NĐ-CP",
+  "ban_hanh": "2021-03-19",
+  "tu": "2021-05-15",
+  "den": "",
+  "linh_vuc": "dan_su"
+ },
+ "NQ04_2017": {
+  "ten": "Nghị quyết của Hội đồng Thẩm phán hướng dẫn về trả lại đơn khởi kiện",
+  "so": "04/2017/NQ-HĐTP",
+  "ban_hanh": "2017-05-05",
+  "tu": "2017-07-01",
+  "den": "",
+  "linh_vuc": "to_tung"
+ },
+ "CV02_2021": {
+  "ten": "Công văn của Tòa án nhân dân tối cao giải đáp một số vướng mắc trong xét xử",
+  "so": "02/TANDTC-PC",
+  "ban_hanh": "2021-08-02",
+  "tu": "2021-08-02",
+  "den": "",
+  "linh_vuc": "to_tung"
+ },
+ "AL16": {
+  "ten": "Án lệ số 16/2017/AL",
+  "so": "16/2017/AL",
+  "ban_hanh": "2017-12-28",
+  "tu": "2018-02-15",
+  "den": "",
+  "linh_vuc": "an_le"
+ },
+ "AL26": {
+  "ten": "Án lệ số 26/2018/AL",
+  "so": "26/2018/AL",
+  "ban_hanh": "2018-11-06",
+  "tu": "2018-12-03",
+  "den": "",
+  "linh_vuc": "an_le"
+ },
+ "AL55": {
+  "ten": "Án lệ số 55/2022/AL",
+  "so": "55/2022/AL",
+  "ban_hanh": "2022-10-14",
+  "tu": "",
+  "den": "",
+  "linh_vuc": "an_le"
+ }
+}

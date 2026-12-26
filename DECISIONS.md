@@ -1629,3 +1629,11 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Phát hiện một chỗ mù của cổng đo:** với văn bản từ 7/2025, phần mềm chèn danh sách 34 tỉnh vào đầu vào, nên bộ kiểm coi mọi tên tỉnh là "được giao". Tính chặt thì số bài có cơ quan địa phương không được giao tăng từ 19 lên 25 ở B10, từ 13 lên 17 ở B4 (trên 194). Cổng của B9 giữ nguyên như đã ghi; con số tính chặt báo kèm. Tên các bộ trong danh sách bộ máy cũng được coi là được giao; luật này không xoá tên bộ, ứng dụng vẫn gắn cờ.
 - **Không đổi cách chấm mô hình:** cổng nhận mô hình vẫn đo trên bài CHƯA qua luật này. Luật là lớp bảo vệ của sản phẩm, áp như nhau cho mọi mô hình.
 - **Chưa giải quyết:** bỏ sót hạn chót và số liệu được giao. Luật xoá được chữ thừa, không viết hộ được ý thiếu.
+
+## QĐ-77 · Xử lý vụ việc thừa kế, đất đai: kho luật dân sự, máy tính pháp lý, bộ soát
+- **Ngày:** 27/12/2026. Lâm yêu cầu vượt lỗi của ứng dụng AI Pháp luật (Viettel) trên một vụ giả định.
+- **Lỗi của câu trả lời đó, theo loại:** dẫn luật không có thật ("Luật Đất đai năm 2014"); gán sai nội dung Điều 133 Bộ luật Dân sự (nội dung nêu ra là của Điều 123) rồi bảo ngân hàng nhầm; dùng Bộ luật Dân sự 2015 cho giao dịch 2016 mà không qua điều khoản chuyển tiếp; ghi tòa cấp tỉnh thay tòa huyện; bỏ sót phần của người con 17 tuổi (Điều 644); chia sai cả ba phương án. Không lỗi nào cần mô hình lớn hơn mới tránh được: đều là việc tra và tính.
+- **Cách làm:** mô hình chỉ đọc đề thành bảng dữ kiện và viết lời giải thích. Phần mềm tính phần chia (phân số), thời hiệu, tuổi lúc mở thừa kế, tòa, luật có hiệu lực theo ngày; đưa căn cứ nguyên văn; soát lại câu trả lời; mô hình được sửa một lần.
+- **Kho luật** `sot/phap_luat/dan_su.jsonl`: 2.662 mục từ 8 văn bản và 3 án lệ (án lệ chỉ là tóm tắt bằng lời của hệ thống). Phần có hai bản chép độc lập thì so từng chữ; Luật Đất đai 2024 và Luật Hôn nhân và gia đình 2014 mới có một bản.
+- **Cổng, ghi TRƯỚC khi chạy dây chuyền này với mô hình:** ba đề trong `kiem_vu_viec/`, mỗi đề 8 ý. Đạt khi MỖI đề từ 7/8 trở lên và không có luật, điều, án lệ bịa hoặc gán sai. AI chấm (mô phỏng, không phải người).
+- **Giới hạn ghi trước:** đề 1 là đề đã biết lỗi của đối thủ; đề 2, đề 3 do Claude soạn cùng lúc viết phần mềm nên không phải đề giấu. Đạt cả ba vẫn CHƯA đủ để nói hơn sản phẩm khác: cần đề do người khác ra, hai bên trả lời cùng điều kiện.
