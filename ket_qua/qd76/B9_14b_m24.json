@@ -1,0 +1,126 @@
+{
+ "nhan": "B9_14b_m24",
+ "so_bai": 230,
+ "bai_co_cho_bi_bo": 48,
+ "cho_bi_bo": {
+  "so_lieu": 5,
+  "dia_phuong": 7,
+  "co_quan": 43,
+  "so_hieu": 5,
+  "ngay": 10
+ },
+ "bai_co_dia_phuong_khong_duoc_giao_tren_194": {
+  "truoc": 26,
+  "sau": 0
+ },
+ "cho_trong_moi_bai": {
+  "truoc": 9.1,
+  "sau": 9.5
+ },
+ "sau": {
+  "nhan": "B9_14b_m24_dt",
+  "so_bai": 194,
+  "bat_ky": 0.093,
+  "don_vi": 0.082,
+  "ten_nguoi": 0.015,
+  "T1": 99.0,
+  "the_thuc": 95.2,
+  "ten_mau": 0.0,
+  "sdt_bia": 0.0,
+  "giay_tv": 34.0,
+  "cut": 0.18,
+  "lap": 0.026,
+  "co_y": {
+   "so_bai": 36,
+   "han_so_lieu_giao": 57,
+   "bo_sot_han_so_lieu": 0.158,
+   "bai_bo_sot": 0.167,
+   "bai_tu_them": 0.083,
+   "cut": 0.056,
+   "lap": 0.0
+  }
+ },
+ "truoc": {
+  "nhan": "B9_14b_m24",
+  "so_bai": 194,
+  "bat_ky": 0.242,
+  "don_vi": 0.201,
+  "ten_nguoi": 0.015,
+  "T1": 99.0,
+  "the_thuc": 95.2,
+  "ten_mau": 0.0,
+  "sdt_bia": 0.0,
+  "giay_tv": 34.0,
+  "cut": 0.18,
+  "lap": 0.026,
+  "co_y": {
+   "so_bai": 36,
+   "han_so_lieu_giao": 57,
+   "bo_sot_han_so_lieu": 0.158,
+   "bai_bo_sot": 0.167,
+   "bai_tu_them": 0.167,
+   "cut": 0.056,
+   "lap": 0.0
+  }
+ },
+ "so_ngoai_de": {
+  "truoc": {
+   "nhan": "B9_14b_m24",
+   "chi_trich_yeu": {
+    "so_bai": 194,
+    "bai_co_ten_bai_bao_bia": 0.01,
+    "bai_co_so_ngoai_de": 0.015,
+    "bai": {
+     "bat_ky": 3,
+     "so_hieu": 3
+    },
+    "luot": {
+     "so_hieu": 4
+    },
+    "vi_du": [
+     "T1-0024: 63/2024/NĐ-CP",
+     "M12-0065: 102-VB/VPTW",
+     "M12-0134: 05-CT/TW"
+    ]
+   },
+   "co_y": {
+    "so_bai": 36,
+    "bai_co_ten_bai_bao_bia": 0.0,
+    "bai_co_so_ngoai_de": 0.028,
+    "bai": {
+     "bat_ky": 1,
+     "so_hieu": 1
+    },
+    "luot": {
+     "so_hieu": 1
+    },
+    "vi_du": [
+     "Y-M12-0102: 03/2021/QĐ-TTg"
+    ]
+   }
+  },
+  "sau": {
+   "nhan": "B9_14b_m24_dt",
+   "chi_trich_yeu": {
+    "so_bai": 194,
+    "bai_co_ten_bai_bao_bia": 0.01,
+    "bai_co_so_ngoai_de": 0.0,
+    "bai": {
+     "bat_ky": 0
+    },
+    "luot": {},
+    "vi_du": []
+   },
+   "co_y": {
+    "so_bai": 36,
+    "bai_co_ten_bai_bao_bia": 0.0,
+    "bai_co_so_ngoai_de": 0.0,
+    "bai": {
+     "bat_ky": 0
+    },
+    "luot": {},
+    "vi_du": []
+   }
+  }
+ }
+}

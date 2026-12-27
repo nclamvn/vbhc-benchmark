@@ -40,8 +40,8 @@ Chỉ nói "phương pháp đã được chứng minh" khi qua cả bậc 3 và 
 
 - B8 với B10: cùng mô hình, cùng cấu hình, chỉ khác dữ liệu. Bài bịa số hiệu: 71% → 2,6%.
 
-- B4 với B9: dữ liệu mới giúp được bao nhiêu.
-- B10 với B9: gần cùng dữ liệu (m23 và m24), mô hình nào hơn. So sạch thì 30B phải học m24.
+- B4 với B9: dữ liệu mới giúp được bao nhiêu. **Đã có (27/12):** bỏ sót hạn, số liệu 54,4% → 15,8% (p = 0,002), lặp 8,2% → 2,6%; tên cơ quan tự thêm không giảm (15,5% → 20,1%, p = 0,21). B9 không đạt cổng, xem QĐ-75.
+- B10 với B9: gần cùng dữ liệu (m23 và m24), mô hình nào hơn. So sạch thì 30B phải học m24. **Đã có (27/12):** 14B tốt hơn ở phần lớn chỉ số máy nhưng chưa chỉ số nào đủ rõ (p ≥ 0,10); 30B nhanh gấp đôi.
 - Ba cấu hình học thử của B8: riêng tác dụng của nơi đặt phần học.
 - Giới hạn của phép so: B9 học tiếp từ B4 nên từng thấy cả dữ liệu cũ, còn B10 học từ mô hình gốc. B10 thua sát B9 thì chưa kết luận được là do cỡ mô hình.
 

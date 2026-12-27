@@ -1607,6 +1607,34 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Giới hạn:** B9 học m24 còn B10 học m23, nên so hai bản này không còn hoàn toàn cùng dữ liệu. Muốn so sạch thì 30B phải học m24 (khoảng 5 giờ).
 - **Phỏng đoán ghi trước (Claude; năm lần trước đều đoán quá cao):** B9 bỏ sót hạn, số liệu thấp hơn B4: 85%; xuống ≤ 10%: 10%. Không thua B4 ở tên cơ quan: 40%. Đạt đủ mọi số đo máy: 8%.
 
+**QĐ-75 · kết quả B9 (14B lần 3), học xong 21:11, đo xong 23:39 ngày 27/12.** Đo lại trên máy chứa từ tệp bài gốc: trùng mọi con số. Loss kiểm định 0,694 (B4) → 0,563.
+
+| | B9 (14B, m24) | B4 (14B) | B10 (30B, m23) | Cổng B9 |
+| --- | --- | --- | --- | --- |
+| Có thông tin tự thêm, 194 đề | 24,2% (47) | 21,1% (41) | 28,9% (56) | **trượt** |
+| Tên cơ quan tự thêm | 20,1% (39) | 15,5% (30) | 26,3% (51) | **trượt** |
+| Tên người / tên mẫu / số điện thoại bịa | 1,5% / 0 / 0 | 1,5% / 0 / 0 | 1,5% / 0 / 0 | đạt |
+| Cụt / lặp | 18,0% / 2,6% | 21,6% / 8,2% | 23,7% / 2,1% | đạt |
+| T1 / thể thức / giây | 99,0 / 95,2 / 34,0 | 98,5 / 93,1 / 40,1 | 98,7 / 93,5 / 16,1 | đạt |
+| Số ngoài đầu vào / tên bài báo tự đặt | 1,5% / 1,0% | 1,0% / 1,5% | 2,6% / 5,2% | đạt |
+| 36 đề có ý: bỏ sót hạn, số liệu | 15,8% (9/57) | 54,4% (31/57) | 24,6% (14/57) | **trượt** (≤ 10%) |
+| 36 đề có ý: bài tự thêm / số ngoài đầu vào | 16,7% / 2,8% (1 bài) | 8,3% / 0 | 19,4% / 8,3% | **trượt** |
+
+- **Kết luận theo cổng: B9 KHÔNG ĐẠT.** Theo cổng cũ QĐ-64 (để thay v1.1) cũng không đạt: tên cơ quan 20,1% > 17,8%. v1.1 vẫn là mô hình soạn thảo của sản phẩm. Trượt số đo máy nên không chấm mù 30 cặp.
+- **So từng cặp:**
+  - Hơn B4 đủ rõ: bỏ sót hạn, số liệu (chỉ B9 sót 1 đề, chỉ B4 sót 13 đề, p = 0,002); bài lặp (4 và 15, p = 0,02).
+  - Kém B4 nhưng chưa đủ rõ: thông tin tự thêm (28 và 22, p = 0,48); tên cơ quan (25 và 16, p = 0,21). Tính chặt cơ quan địa phương: 26 so với 17 bài, p = 0,06. Dạy để trống nơi gửi không làm giảm thói quen suy ra tên tỉnh từ địa danh trong trích yếu ("Long Thành" → "tỉnh Đồng Nai").
+  - Hơn v1.1 đủ rõ: bài có thông tin tự thêm (47 so với 76, p = 0,001), bài lặp (5 so với 34, p < 0,001). v1.1 nhanh hơn (22,8 giây).
+  - So với B10 (30B): B9 tốt hơn ở phần lớn chỉ số máy nhưng chưa chỉ số nào đủ rõ (p từ 0,10 trở lên); B10 nhanh gấp đôi.
+- **AI đọc 27 bài** (20 bài chọn vì bị bắt hoặc cụt, 7 bài ngẫu nhiên; vài bài dài chỉ đọc phần đầu):
+  - 4/9 chỗ "bỏ sót" là máy chấm không nhận ra: ba ngày viết "30 tháng 4 năm 1975" thay cho "30/4/1975", một ngày đề gõ nhầm "năm 2920" mà bài sửa thành 2020. Đếm lại cùng một cách cho cả ba bản: B9 5/57, B10 13/57, B4 30/57. **Cổng không đổi, vì đã ghi trước theo máy chấm này**; các chỉ số khác vẫn trượt.
+  - Chỗ sót thật: bỏ hạn 19/12/2025; để trống ngày 18/10/2021 đã được giao; bỏ mức 12% và hai mức công suất.
+  - Bịa tên một bộ trưởng (M12-0151).
+  - **Lỗi mới: ghi địa chỉ một công ty** không có trong đầu vào, 3 bài; một địa chỉ có sẵn trong bài học m24. m23, m24 chưa che địa chỉ, bộ sau phải che. Tệp công khai đã che ba chỗ này.
+- **Bài "cụt" phần lớn do phần mềm sinh, không phải do mô hình:** 29/35 bài cụt của B9 (B4 38/42, B10 39/46, v1.1 30/46) dừng đúng chỗ bộ chặn lặp ngắt. Mô hình bắt đầu lặp một mục thì phần mềm dừng hẳn, nên bài mất luôn phần kết, Nơi nhận và khối ký. Đề có ý chỉ đạo chỉ cụt 2/36. Hướng sửa: bỏ khối lặp rồi cho viết tiếp phần kết. Giao thức đo cũ giữ nguyên để so được với các bản trước.
+- **Thêm luật cứng QĐ-76, tỷ lệ bài còn bị bắt:** v1.1 39,2% → 11,3%; B4 21,1% → 6,2%; B9 24,2% → 9,3%; B10 28,9% → 14,4%. Số này không dùng để xét cổng mô hình.
+- **So với phỏng đoán ghi trước:** bỏ sót thấp hơn B4 (85%): đúng. Xuống ≤ 10% (10%): không. Không thua B4 ở tên cơ quan (40%): không. Đạt đủ số đo máy (8%): không.
+
 ## QĐ-76 · Luật cứng "không được giao thì để trống" cho đường soạn của trợ lý
 - **Ngày:** 27/12/2026. Làm trong lúc máy huấn luyện nghỉ; chỉ dùng bài đã sinh, chưa chạy với mô hình thật trong ứng dụng.
 - **Vì sao:** năm bản 30B đổi dữ liệu vẫn tự suy ra tên cơ quan địa phương; số hiệu và tên bài báo tự đặt giảm mạnh nhưng chưa hết. Việc này phần mềm chặn được, không cần chờ mô hình.
