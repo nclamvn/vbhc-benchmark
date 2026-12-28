@@ -55,8 +55,8 @@ def tu_quyet_ket_qua(loai, trich_yeu, y_chi_dao):
     """Lời cảnh báo khi người soạn chưa cho biết phần quyết định của việc, nên chữ trong bài là do máy tự nghĩ; '' nếu không thuộc diện này.
     Quyết định phân xử quyền lợi của người khác: "chấp thuận", "không công nhận", "xử phạt". Thông báo kết luận, ý kiến chỉ đạo: lời của một người cụ thể trong cuộc họp có thật."""
     if (y_chi_dao or '').strip(): return ''
-    if loai.startswith('Quyết định') and PHAN_XU.search(trich_yeu): return 'đề chưa cho biết kết quả giải quyết, nên kết luận trong các điều là máy tự viết, KHÔNG dùng được; ghi kết quả vào ô ý chỉ đạo rồi soạn lại'
-    if loai == 'Thông báo' and re.search(r'kết\s+luận|ý\s+kiến\s+(?:chỉ\s+đạo|của)', trich_yeu, re.I): return 'đề chưa có nội dung kết luận của cuộc họp, nên các ý giao việc trong bài là máy tự viết, KHÔNG phải lời người chủ trì; ghi các kết luận vào ô ý chỉ đạo rồi soạn lại'
+    if loai.startswith('Quyết định') and PHAN_XU.search(trich_yeu): return 'đề chưa cho biết kết quả giải quyết, nên kết luận trong các điều là máy tự viết; ghi kết quả vào ô Yêu cầu thêm rồi soạn lại'
+    if loai == 'Thông báo' and re.search(r'kết\s+luận|ý\s+kiến\s+(?:chỉ\s+đạo|của)', trich_yeu, re.I): return 'đề chưa có nội dung kết luận của cuộc họp, nên các ý giao việc trong bài là máy tự viết, không phải lời người chủ trì; ghi các kết luận vào ô Yêu cầu thêm rồi soạn lại'
     return ''
 
 

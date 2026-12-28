@@ -87,7 +87,7 @@ class MaySoan(loi.May):
         b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
-        if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính, bài này KHÔNG dùng được; ghi các ý cần nêu vào ô ý chỉ đạo rồi soạn lại')
+        if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính; ghi các ý cần nêu vào ô Yêu cầu thêm rồi soạn lại')
         if self.da_bo: them_co('da_don_duoi', '', f'mô hình bắt đầu chép lại mục cũ nên máy dừng và bỏ {self.da_bo} đoạn cuối viết dở hoặc trùng; xem còn thiếu việc nào cần nêu không')
         if self.noi_than: them_co('da_viet_tiep_than', '', 'các mục cuối do máy viết tiếp sau khi bị dừng giữa chừng; đọc kỹ các mục này')
         if self.thieu_thi_hanh: kq['co'].append({'nhom': 'chua_xong', 'ma': 'thieu_dieu_thi_hanh', 'doi_tuong': '', 'giai_thich': 'quyết định chưa có điều giao trách nhiệm thi hành hoặc hiệu lực; người soạn viết thêm'})
