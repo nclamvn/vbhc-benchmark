@@ -126,6 +126,12 @@ def dat(goc, moi, nen='', muc=''):
     viec = [m[0] for a, b in _VIEC if (m := a.search(moi)) and not b.search(goc) and not (m[0].lower() == 'dự án' and 'dự án' in nen) and not trong_ten(m)]
     ai = [m[0] for m in re.finditer(r'(?<![\wÀ-ỹ])(?:lãnh đạo (?:tỉnh|bộ|thành phố|cơ quan|đơn vị|Chính phủ)|đoàn công tác|đoàn kiểm tra|chủ đầu tư|nhà thầu|cấp ủy)(?![\wÀ-ỹ])', moi, re.I) if m[0].lower() not in G and not (m[0].lower() in muc_ or re.search(r'chủ đầu tư|nhà thầu', m[0], re.I) and m[0].lower() in nen)]
     if ai: return 'tự thêm người làm: ' + ', '.join(ai) + ' (ý gốc không nói ai thì là người chủ trì)'      # "Trước họp: dự lễ khởi công" không được thành "lãnh đạo tỉnh dự"
+    if 'phối hợp với' in M and not re.search(r'(?<![\wÀ-ỹ])(?:cùng|chủ trì|đứng đầu|đứng ra|đầu mối|thường trực|phối hợp(?=\s*(?:[.,;]|$|với|các|bộ|sở|công an|gia đình|địa phương|chính quyền|lực lượng|cơ quan|văn|y |tư|tài|quốc))|(?<!đối )(?<!so )(?<!kịp )(?<!phù hợp )với)(?![\wÀ-ỹ])', G): return 'tự thêm việc phối hợp với cơ quan khác, ý gốc không có'
+    gn = [m[0] for m in re.finditer(r'(?<![\wÀ-ỹ])(?:tương đối|phần nào|hầu hết|khá(?= (?:tốt|chủ động|nhiều|đầy đủ|kịp)))(?![\wÀ-ỹ])', M) if m[0] not in G]
+    if gn: return 'thêm chữ giảm nhẹ: ' + ', '.join(gn)
+    if re.search(r'(?<![\wÀ-ỹ])(?:khen(?! thưởng)|biểu dương|hoan nghênh|đánh giá cao|ghi nhận)(?![\wÀ-ỹ])', G) and not re.search(r'khen|biểu dương|hoan nghênh|đánh giá cao|ghi nhận|cảm ơn', M): return 'mất lời khen: phải viết "biểu dương" hoặc "ghi nhận"'
+    if re.search(r'(?<![\wÀ-ỹ])(?:phê bình|nhắc nhở|kiểm điểm)(?![\wÀ-ỹ])', G) and not re.search(r'phê bình|nhắc nhở|kiểm điểm|chấn chỉnh', M): return 'mất lời phê bình, nhắc nhở'
+    if 'bằng được' in G and not re.search(r'bằng được|bằng mọi|mọi biện pháp|mọi cách|dứt khoát', M): return 'mất mức độ: "bằng được" phải thành "bằng mọi biện pháp"'
     if viec: return 'thêm việc: ' + ', '.join(viec)[:60]
     if 'ủy ban nhân dân' in M and 'ủy ban nhân dân' not in G and not re.search(r'(?<!thuế )(?<!công an )(?<!sở )(?<!thanh tra )(?<!cấp )(?:tỉnh|địa phương|thành phố|huyện|xã|phường|ubnd)', G): return 'thêm cơ quan: Ủy ban nhân dân'
     cqn = re.match(r'\[?((?:Hiệp hội|Tập đoàn|Tổng công ty|Tỉnh|Thành phố|Bộ|Sở|Ngân hàng|Ủy ban|Văn phòng|Xã|Báo chí)(?:\s+[' + HOA + r'][\wÀ-ỹ]*)*)(?=[\s,]*[\w ]{0,12}\]?\s*[:–-]\s)', goc0)
@@ -182,9 +188,13 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         if lb and len(lb.split()) <= 6 and (_MA_NHAN.fullmatch(lb) or not _CO_QUAN.match(lb)): c = re.sub(r'^' + re.escape(lb) + r'\s*(?::|–(?=\s)|-(?=\s)(?!\s+[A-ZĐ]))\s*', '', c, flags=re.I); c = re.sub(r'^(?:Kiến nghị|Kết luận|Ý|Việc|Mục)\s+\d{1,2}\s*[:.–-]\s*', '', c) if _MA_NHAN.fullmatch(lb) else c; c = c[:1].upper() + c[1:]
         if not re.search(r'quy\s+định|luật|kế\s+hoạch|quy\s+chế', g, re.I): c = re.sub(r',?\s+(?:theo\s+(?:đúng\s+)?quy\s+định|theo\s+kế\s+hoạch)(?=\s*[.;]|\s*$)', '', c)
         c = re.sub(r'^((?:Bộ|Ủy ban|Ngân hàng|Văn phòng|Các|Tập đoàn|Tổng công ty|Sở|Cục|Ban|Hiệp hội|Phó Thủ tướng|Chủ tịch|Thanh tra|Công an)[^–:;.]{2,70}?)\s+–\s+([A-ZĐa-zà-ỹđÀ-Ỹ])(?=[a-zà-ỹđ])', lambda m: m[1] + ' ' + m[2].lower(), c)      # "Bộ Y tế – sửa …": bỏ gạch của người ghi
+        if not re.search(r'thực\s+hiện\s+việc', g, re.I):                                   # "Bộ Tư pháp thực hiện việc nhận đầy đủ …": chữ thừa máy thêm
+            c = re.sub(r'^((?:Bộ|Sở|Ủy ban|Ngân hàng|Văn phòng|Các|Cục|Ban|Công an|Hai|Ba|Bốn|Năm|Sáu|Bảy|Tám|Chín)\s[^,;.:]{2,70}?)\s+thực\s+hiện\s+việc\s+(?=((?:Bộ trưởng|Chủ tịch|Giám đốc|Thủ trưởng|Chánh)\s)?)', lambda m: m[1] + (': ' if m[2] else ' '), c); c = re.sub(r'^Thực\s+hiện\s+việc\s+([a-zà-ỹđ])', lambda m: m[1].upper(), c)
         if g.rstrip().endswith(':') and not c.rstrip().endswith(':'): c = c.rstrip(' .;,') + ':'
         if re.search(r'chủ\s+trì|đứng\s+ra|đứng\s+đầu|đầu\s+mối|thường\s+trực|(?<![\wÀ-ỹ])lo(?![\wÀ-ỹ])[^.;]*phối\s+hợp', g, re.I): return c
         if not re.search(r'(?<![\wÀ-ỹ])(?:cùng|phối\s+hợp|với)(?![\wÀ-ỹ])', re.split(r';', g)[0], re.I): c = re.sub(r'^([^,;.]{3,70}?)\s+chủ\s+trì,\s+phối\s+hợp\s+với\s+các\s+(?:cơ\s+quan|đơn\s+vị|bộ|ngành|địa\s+phương)(?:(?:,\s+|\s+và\s+|\s+)(?:cơ\s+quan|đơn\s+vị|bộ|ngành|địa\s+phương|có|liên\s+quan))*\s+(?=[a-zà-ỹđ])', r'\1 ', c)
+        if re.search(r'(?<![\wÀ-ỹ])(?:cùng|phối\s+hợp|với)(?![\wÀ-ỹ])', g, re.I): c = re.sub(r'chủ\s+trì,\s+(?=phối\s+hợp\s+với)', '', c); c = re.sub(r'^Chủ\s+trì,\s+phối\s+hợp\s+với', 'Phối hợp với', c)      # "A cùng B đôn đốc", "Phối hợp với B lập …": đề không nói ai chủ trì
+        c = re.sub(r'chủ\s+trì,\s+phối\s+hợp\s+(?!với|cùng)(?=[a-zà-ỹđ])', '', c)
         return re.sub(r'^([^,;.]{3,70}?)\s+chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', r'\1 ', c)
     gon = lambda c: re.sub(r'^(?:Nhận định|Nhìn nhận|Đánh giá)\s+chung\s+là\s+(?=[^,;.]{3,40}?\slà\s)([a-zà-ỹđ])', lambda m: m[1].upper(), re.sub(r'\s+', ' ', c).strip())
     doc = lambda ra: {int(m[1]): gon(m[2]) for m in re.finditer(r'^\s*(\d+)\s*[.)]\s*(.+)$', ra, re.M)}; doc0 = doc

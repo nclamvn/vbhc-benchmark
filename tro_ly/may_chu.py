@@ -119,10 +119,11 @@ class MaySoan(loi.May):
         if kq.get('cau_chep'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_bo_cau_chep', 'doi_tuong': '', 'giai_thich': f"đã bỏ {len(kq['cau_chep'])} câu mô hình viết lại y nguyên"})
         if yc.get('dan') or yc.get('noi_nhan'):                                      # lời dặn nội bộ: người ký, nơi nhận do phần mềm đặt đúng chỗ
             b, k = chuan_yeu_cau.khoi_ky(kq['ban_nhap'], yc.get('ky')); b, nn = chuan_yeu_cau.them_noi_nhan(b, yc.get('noi_nhan') or [], yc.get('nn_du')); kq['ban_nhap'] = b
-            kq['ban_nhap'] = su_viec.nn_thu_tu(su_viec.nn_bo_trung(su_viec.ten_pcn(kq['ban_nhap'], yc.get('dan') or '')))
+            kq['ban_nhap'] = su_viec.nn_thu_tu(su_viec.nn_bo_trung(su_viec.nn_gon(su_viec.nn_bo_trung(su_viec.ten_pcn(kq['ban_nhap'], yc.get('dan') or '')), cb['truong'][3])))
             kq['ban_nhap'], nl = su_viec.nn_la(kq['ban_nhap'], ' '.join([y or '', getattr(self, 'y_goc', '') or '', yc.get('dan') or '', yc.get('y') or '', *(yc.get('noi_nhan') or []), str(cb['truong'][4]) if len(cb.get('truong') or []) > 4 else ''])); kq['theo_dan'] += ['Nơi nhận: bỏ vì yêu cầu không nhắc: ' + x for x in nl]
             kq['theo_dan'] += (['Khối ký: ' + k] if k else []) + ['Nơi nhận: ' + x for x in nn]
         else: kq['ban_nhap'] = chuan_yeu_cau.khoi_ky(kq['ban_nhap'])[0]
+        if y: kq['ban_nhap'] = su_viec.dau_ket(kq['ban_nhap'])
         if yc.get('chua_ro'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'viet_tat_chua_ro', 'doi_tuong': '', 'giai_thich': 'chữ viết tắt trong yêu cầu mà máy không chắc nghĩa, nên viết đủ: ' + ', '.join(x + (f' ({chuan_yeu_cau.HAI_NGHIA[x]})' if x in chuan_yeu_cau.HAI_NGHIA else '') for x in yc['chua_ro'])})
         if pl: kq['ban_nhap'] = su_viec.than_nhac_phu_luc(kq['ban_nhap'], pl).rstrip() + '\n\n' + pl; kq['theo_dan'].append('Phụ lục dựng nguyên văn từ yêu cầu, đặt sau chữ ký; xem lại cách trình bày')
         kq['da_viet_lai'] = [[x['goc'], x['moi']] for x in getattr(self, 'viet', []) if x['goc'] and not x['giu'] and x['goc'] != x['moi']]
@@ -134,7 +135,7 @@ class MaySoan(loi.May):
         v = phan_ket.NOI_NHAN.search(t); i = v.start() if v else len(t); d = t.find('\n\n', 0, i); d = max(d, 0); return t[:d] + chuan_yeu_cau.mo_viet_tat(t[d:i], than_bai=True) + t[i:]
     def _hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
-        goc = tho; tho, ct = chinh_ta.sua(tho.replace('\x0c', ''), ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); y = (cb.get('y_chi_dao') or '').strip(); tho = self._mo_than(tho) if y else tho; tho, han = do_phu.dien_han(y, tho) if y else (tho, [])
+        goc = tho; tho, ct = chinh_ta.sua(su_viec.sua_chu_cuc(tho.replace('\x0c', '')), ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); y = (cb.get('y_chi_dao') or '').strip(); tho = self._mo_than(tho) if y else tho; tho, han = do_phu.dien_han(y, tho) if y else (tho, [])
         self.bo_thang = []; yc, sv = getattr(self, 'yc', None) or {}, []; self.da_dung = False; lo, ty, dan = cb['truong'][0], cb['truong'][4], chuan_yeu_cau.mo_viet_tat(yc.get('dan') or '')
         if y and self.dung_than_bat:                                                # QĐ-90: thân bài lấy thẳng từ câu đã viết lại và đã soát; mô hình chỉ góp khung
             d_ = dung_than.dung(tho, lo, cb['truong'][1], ty, y, dan)

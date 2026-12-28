@@ -1977,6 +1977,8 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Quyết định vẫn là loại yếu nhất** vì mô hình soạn trọn bài. Sửa bằng luật chung: căn cứ còn "số …" thì điền số đề đã kê hoặc bỏ; thêm báo cáo, tờ trình đề có nhắc mà bài bỏ quên; thêm phần thi hành khi thiếu; bỏ danh sách thi hành lặp; bỏ tên người máy tự nhớ ra ở nơi nhận (M12-0102 ghi tên sáu người không liên quan); "SỞ TRƯỞNG" thành "GIÁM ĐỐC SỞ". Các sửa này mới tính lại, chưa chạy với mô hình thật.
 - 294 phép kiểm đạt.
 
+- **Đọc 18 bài đầu của lượt chạy lại `k3mp_c`** (phần mềm `df3f570`): phần lớn bài đã đọc được như công văn thật. Còn thấy và đã sửa: thêm vai "chủ trì" hoặc thêm việc "phối hợp với Bộ …" đề không giao (M12-0121, 0122), mất lời khen và thêm chữ "tương đối" (M12-0064), "bằng được" bị nhẹ đi, "thực hiện việc" thừa; nơi nhận ghi các Vụ hai lần, tên người ký còn để trống, bộ đã có ở Kính gửi; chữ hoa "CỤ TRƯỞNG"; thiếu dấu "./." cuối bài. 297 phép kiểm đạt.
+
 ## QĐ-91 (29/12/2026, 02:50): mô hình tự soát lại nghĩa câu đã viết. Mốc ghi trước khi đo
 - **Vì sao:** lỗi nặng còn lại phần lớn là câu viết lại trôi chảy nhưng đổi nghĩa. Luật chữ chỉ bắt được kiểu đổi nghĩa đã gặp.
 - **Thử gì:** đưa cặp câu gốc và câu viết lại cho chính mô hình gốc 14B hỏi nghĩa có đổi không (`viet_lai.soat_nghia`), hỏi năm cặp một lần và hỏi từng cặp. Đo trên 90 cặp đã gắn nhãn (`ket_qua/qd90/cap_nghia.jsonl`: 18 sai, 72 đúng; AI gắn nhãn, không phải người).

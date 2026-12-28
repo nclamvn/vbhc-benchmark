@@ -178,6 +178,7 @@ def chuan(y, loai=''):
         for w, n in re.findall(r'([A-ZĐ]{2,6}(?:&[A-ZĐ]+)?)\s+(?:là|=)\s+([^,;()\n]+)', g[1]): y = re.sub(r'(?<![\wÀ-ỹ/&-])' + re.escape(w) + r'(?![\wÀ-ỹ/&-])', n.strip(), y)
     y = re.sub(r'(?m)(^\s*(?:[-–+•*]\s*)?|(?<=[.;])\s+)[Mm]ỗi\s+(?:dòng|mục|đơn\s+vị|người)\s+(?:chỉ\s+)?ghi\s[^.\n]*\.?', lambda m: dan.append(m[0].strip()) or m[1].rstrip(' ') if m[1].strip() == '' and len(m[1]) and m.start() and y[m.start() - 1] != '\n' else dan.append(m[0].strip()) or '', y)      # cách trình bày bảng: "Mỗi dòng ghi người trúng, cơ quan …"
     y = re.sub(r'(?m)^[^\n]*(?:chú\s+thích|ghi\s+chú)\s+(?:ở\s+)?(?:cuối|chân)\s+trang[^\n]*\n?', lambda m: dan.append(m[0].strip()) or '', y)
+    y = re.sub(r'(?m)(^\s*(?:[-–+•*]\s*)?|(?<=[.;])[ \t]+)Người\s+(?:chỉ\s+đạo|cho\s+ý\s+kiến|kết\s+luận)\s*:\s*([^.;\n]{6,70})[.;]?', lambda m: dan.append('Truyền đạt ý kiến của ' + m[2].strip()) or m[1].rstrip(' '), y)      # siêu dữ liệu của người giao việc, không phải câu trong bài
     dan0, dan = dan, []
     for i, d in enumerate(y.split('\n')):
         if (i == 0 or dan and len(con) == 0) and DAN.match(d) and (i == 0 or loi_dan.la_dan(d) in ('giao soạn', 'người ký', 'nơi nhận') or len(d.split()) <= 14): dan.append(d.strip())      # dòng thứ hai trở đi phải đúng là lời dặn: "… không dám tham mưu, không dám quyết …" là nội dung
