@@ -27,6 +27,7 @@ RE_THOI_HAN = re.compile(r'thời\s+hạn\s+(?:sử\s+dụng|thuê|giao|cho\s+th
 RE_SO_NAM = re.compile(r'(?<![\w/.,-])(\d+)(\s*(?:\([^)\n]{2,20}\)\s*)?(năm|tháng)(?!\s*(?:\d|…))(?!\w))')
 RE_SO_LUAT = re.compile(r'\d+\s?/\s?[\dA-ZĐ][^\s,;]*|(?:Điều|Khoản|khoản|điểm|Mục|mục|ngày|tháng|năm)\s+\d+')
 RE_GO_MAY = re.compile(r'^[ \t]*[A-Za-zÀ-ỹ]{2,14}\s?/\s?\d{1,2}\s?/\s?(?:20)?\d{2}[ \t]*$', re.M)
+RE_LUU = re.compile(r'^([ \t]*[-–•]?[ \t]*Lưu\s*:\s*VT(?:\s*[,;]\s*(?:Vụ\s+|Phòng\s+)?[A-ZĐ][A-ZĐa-z&.\-]{0,13}(?![\wÀ-ỹ]))*(?:\s*\(\s*\d{1,2}\s*b?\s*\))?)((?:(?!\s{3}|\[)[^\n])*)', re.M)   # "Lưu: VT, KGVX (2).vt. 4": phần sau nơi soạn, số bản là ký hiệu người gõ máy và rác quét ảnh
 def _thay(t, x, moi):
     return re.sub(r'(?<![\wÀ-ỹ])' + r'\s+'.join(map(re.escape, x.split())) + r'(?![\wà-ỹ])', lambda m: moi, t)
 def de_trong(bai, dau_vao, ngay=''):
@@ -87,7 +88,11 @@ def de_trong(bai, dau_vao, ngay=''):
     def go(m):
         if gon(m.group(0)).strip() in dv: return m.group(0)
         ghi('nguoi_go_may', m.group(0)); return ''
-    t = RE_THOI_HAN.sub(th, RE_DIEN_TICH.sub(dt, t)); i = t.rfind('Nơi nhận'); t = t if i < 0 else t[:i] + RE_GO_MAY.sub(go, t[i:])
+    def luu(m):
+        d = m.group(2).strip()
+        if not re.search(r'\w|@|[#+£§]', d) or d in dv: return m.group(0)
+        ghi('nguoi_go_may', d); return m.group(1).rstrip(' .;,') + '.'
+    t = RE_THOI_HAN.sub(th, RE_DIEN_TICH.sub(dt, t)); i = t.rfind('Nơi nhận'); t = t if i < 0 else t[:i] + RE_LUU.sub(luu, RE_GO_MAY.sub(go, t[i:]))
     t = dau + t; dem = lambda z: sorted(gon(m.group(0)) for m in re.finditer(r'Hoàng\s+Sa|Trường\s+Sa|Biển\s+Đông', z))
     if dem(t) != dem(bai): raise AssertionError('luật để trống vừa động tới tên biển đảo')   # chốt cuối: hỏng thì trả bản gốc, xem goi()
     return t, bo[::-1]

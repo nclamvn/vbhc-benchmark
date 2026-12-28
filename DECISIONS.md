@@ -1758,3 +1758,4 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - *Mặc định chọn A.* Chỉ chọn B nếu, trên cả hai nửa: năm điều không kém A; tỷ lệ mục gần trùng không hơn A quá 5 điểm phần trăm; số chỗ phải để trống mỗi bài không quá 1,25 lần A; và AI đọc mù 20 cặp chọn B ở ít nhất 12 cặp. Lý do nghiêng về A: B viết thêm việc mà không ai giao.
   - *30 đề có ý chỉ đạo:* mọi bài đủ năm điều trừ bài mà chính mô hình viết trọn từ đầu; số bài còn sót ý không nhiều hơn khi tắt bước 3.
   - *B9:* chỉ báo cáo cách A, không dùng để chọn.
+- **Thêm khi đọc các bài đầu của lượt chạy thật (28/12, không ảnh hưởng mốc đã ghi):** dòng "Lưu: VT, KGVX (2).vt. 4", "CN. pvc" còn dính ký hiệu người gõ máy và rác quét ảnh chép từ dữ liệu học: v1.1 95/194 bài, B4 137/194, B9 và B10 không bài nào. Nay phần sau nơi soạn và số bản bị bỏ ở bước để trống.
