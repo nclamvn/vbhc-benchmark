@@ -109,7 +109,7 @@ class MaySoan(loi.May):
         if kq.get('cau_chep'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_bo_cau_chep', 'doi_tuong': '', 'giai_thich': f"đã bỏ {len(kq['cau_chep'])} câu mô hình viết lại y nguyên"})
         if yc.get('dan') or yc.get('noi_nhan'):                                      # lời dặn nội bộ: người ký, nơi nhận do phần mềm đặt đúng chỗ
             b, k = chuan_yeu_cau.khoi_ky(kq['ban_nhap'], yc.get('ky')); b, nn = chuan_yeu_cau.them_noi_nhan(b, yc.get('noi_nhan') or [], yc.get('nn_du')); kq['ban_nhap'] = b
-            kq['ban_nhap'] = su_viec.nn_bo_trung(su_viec.ten_pcn(kq['ban_nhap'], yc.get('dan') or ''))
+            kq['ban_nhap'] = su_viec.nn_thu_tu(su_viec.nn_bo_trung(su_viec.ten_pcn(kq['ban_nhap'], yc.get('dan') or '')))
             kq['theo_dan'] += (['Khối ký: ' + k] if k else []) + ['Nơi nhận: ' + x for x in nn]
         else: kq['ban_nhap'] = chuan_yeu_cau.khoi_ky(kq['ban_nhap'])[0]
         if yc.get('chua_ro'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'viet_tat_chua_ro', 'doi_tuong': '', 'giai_thich': 'chữ viết tắt trong yêu cầu mà máy không chắc nghĩa, nên viết đủ: ' + ', '.join(x + (f' ({chuan_yeu_cau.HAI_NGHIA[x]})' if x in chuan_yeu_cau.HAI_NGHIA else '') for x in yc['chua_ro'])})

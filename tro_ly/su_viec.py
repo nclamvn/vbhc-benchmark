@@ -540,11 +540,11 @@ def bo_cau_noi_them(bai, y):
         k = next((t for t in Y if len(t) >= 45 and t in g), None)
         if not k: return d
         i = g.index(k) + len(k); sau = g[i:].lstrip('.; ')
-        if len(sau.split()) < 8 or g[i:i + 1] not in '.;': return d
+        if len(sau.split()) < 8 or g[i:i + 1] != '.' or not re.match(r'[' + _HOA_ + r']', sau): return d      # chỉ bỏ câu mới hẳn, không bỏ vế nối tiếp
         C = re.split(r'(?<=[a-zà-ỹđ)\d][.;])\s+(?=[' + _HOA_ + r'])', sau); giu = []
         for c in C:
             w = W(c)
-            if len(c.split()) < 8 or re.search(r'\d', c) or _KHUON.search(c) or max(len(w & a) for a in WY) >= 0.5 * len(w): giu.append(c)
+            if len(c.split()) < 8 or re.search(r'\d', c) or c.rstrip().endswith(':') or _KHUON.search(c) or max(len(w & a) for a in WY) >= 0.5 * len(w): giu.append(c)
             else: da.append(c.strip())
         if len(giu) == len(C): return d
         return (g[:i] + '. ' + ' '.join(giu)).rstrip(' ').rstrip('.;') + '.'
@@ -561,7 +561,7 @@ def phu_luc(bai, y, loai, so, ngay, cq):
         L.append(d)
     ra = []
     for d in L:
-        d = re.sub(r'^\s*[-–+•*]\s*(?:Phụ\s+lục(?:\s+(?:gồm\s+)?\d+\s+mục)?\s*[.:]?\s*)?', '', d)
+        d = re.sub(r'^\s*[-–+•*]\s*(?:Phụ\s+lục(?:\s+(?:gồm\s+)?\d+\s+mục)?\s*[.,:]?\s*)?', '', d); d = d[:1].upper() + d[1:]
         for c in re.split(r'(?<=\.)\s+(?=Mục\s+\d)', d):
             P = re.split(r'\s*\((\d{1,2})\)\s+', c)
             if len(P) < 5: ra.append(c.strip()); continue
@@ -630,7 +630,7 @@ def trich_yeu_that(bai, I, chuan):
     return re.sub(r'(?m)^[ \t]*Căn\s+cứ\s[^\n]*\n+', f, bai[:i]) + bai[i:], da
 
 
-_VP = [(r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
+_VP = [(r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
        (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+tái\s+định\s+cư', 'bảo đảm tái định cư'), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
 _VP = [(re.compile(('' if a.startswith(r'\s') else r'(?<![\wÀ-ỹ])') + a + r'(?![\wÀ-ỹ])'), b) for a, b in _VP]
 def van_phong(bai, ty=''):
@@ -678,3 +678,13 @@ def dan_y_kien(bai, loai, dan, y):
     if len(P) < 3 or not re.match(r'\s*(?:Xét|Bộ|Ủy ban|Công ty|Tập đoàn|Về|Tại|Ngày|Sở|Ngân hàng|Văn phòng)\s', P[0]): return bai, ''
     ai = m[1] if m[1].endswith('Chính phủ') else m[1] + ' Chính phủ'; cau = f"Về việc này, {ai}{' ' + m[2].strip() if m[2] else ''} có ý kiến như sau:"
     return bai[:a] + '\n\n' + P[0].strip() + '\n\n' + cau + '\n\n' + '\n\n'.join(p.strip('\n') for p in P[1:]) + '\n\n' + bai[v.start():].lstrip('\n'), cau
+
+
+def nn_thu_tu(bai):
+    """Dòng "(để b/c)" đứng ngay sau "Như trên", "Như Điều …", trước mọi nơi nhận khác."""
+    v = list(NOI_NHAN.finditer(bai))
+    if not v: return bai
+    m = re.compile(r'((?:[ \t]*-[^\n]*\n)+)').search(bai, v[-1].end())
+    if not m or m.start() - v[-1].end() > 3: return bai
+    L = m[1].splitlines(True); nhu = [x for x in L if re.match(r'\s*-\s*Như\b', x)]; bc = [x for x in L if '(để b/c)' in x and x not in nhu]
+    moi = nhu + bc + [x for x in L if x not in nhu and x not in bc]; return bai[:m.start()] + ''.join(moi) + bai[m.end():] if moi != L else bai

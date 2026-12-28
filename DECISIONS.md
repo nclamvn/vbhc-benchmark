@@ -1896,3 +1896,11 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - Quyết định mở như thông báo ("… có ý kiến như sau:") và thiếu dòng "QUYẾT ĐỊNH:" thì phần mềm dựng lại. Bài tự kể nội dung một điều luật mà đề không cho thì cắm cờ để đối chiếu.
 - Cách A (QĐ-81) đo thêm trên B9, chỉ để biết: đủ phần kết 17/18 và 21/21; bài hỏng duy nhất (khối ký nằm trên Nơi nhận) đã sửa bằng phần mềm.
 - Sáu cổng chọn mô hình ở QĐ-86 giữ nguyên, sẽ áp trên bộ đề thứ ba chưa ai đọc.
+
+## QĐ-88 (28/12/2026, viết TRƯỚC khi đo): lượt xác nhận để chọn mô hình soạn thảo
+- **Kết luận của lượt thử QĐ-87** (AI kiểm, mô phỏng, không phải người): 15 bài đã đọc. Giọng ghi chú gần như mất hẳn, không bài nào lọt câu dặn nội bộ, không còn bịa nguyên nhân hay lời khen, mọi ý được giao đều có mặt sau khi tính lại bằng phần mềm mới (trừ một dòng dặn chú thích cuối trang). Cách viết lại được giữ.
+- **Phần mềm thêm sau khi đọc** (212 phép kiểm đạt): trích yếu thật cho căn cứ khi số và ngày khớp chỉ mục công khai; phụ lục dựng nguyên văn từ yêu cầu; bỏ câu máy nối thêm sau ý của đề; bỏ quan hệ với văn bản không số; thêm câu hiệu lực, câu dẫn người cho ý kiến khi thiếu; nơi nhận lấy theo đề; gọi đủ tên thay cho "Bộ cũng", "2 phường"; đổi khẩu ngữ còn sót.
+- **Vì sao phải thử lại 8 đề trước khi đo:** các phần trên mới kiểm bằng cách tính lại từ bài cũ, chưa chạy với mô hình thật. Bộ xác nhận chỉ dùng được một lần, nên lỗi phần mềm phải lộ ra ở đề thử trước.
+- **Bộ xác nhận:** 30 đề từ 30 văn bản chưa từng dùng (11 công văn, 10 thông báo, 8 công điện, 1 quyết định), do một AI khác viết. Người sửa phần mềm không đọc trước khi đo. Mã SHA-256 của tệp: `fa23112068ee0110cc46fea7ae58b3c181e04db03805dcb5fd5eaede2275a180`. Tệp chỉ lên kho sau khi đo và che thông tin cá nhân. Hạn chế: chỉ có một quyết định, nên kết quả không nói được nhiều về loại này.
+- **Đóng băng:** phần mềm được lấy một lần khi nhận lệnh "chay", ghi mã bản vào `qd88/da_dong_bang.txt`; từ đó không đổi. Hai mô hình dùng cùng phần mềm, mỗi mô hình tự viết lại yêu cầu bằng phần gốc của mình.
+- **Sáu cổng: giữ nguyên chữ của QĐ-86**, áp trên bộ này. Đạt cả sáu: B9 thay v1.1. Đạt 1 đến 5, hỏng 6: B9 thay v1.1 trong ứng dụng thử nhưng chưa coi là dùng được cho cán bộ. Hỏng bất kỳ cổng nào từ 1 đến 5: giữ v1.1. Người nghiệm thu cuối cùng là anh Lâm.

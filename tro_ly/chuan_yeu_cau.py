@@ -183,6 +183,7 @@ _NHAN = [(re.compile(r'(?m)^(\s*[-–+•*]\s*)' + a, re.I), b) for a, b in _NHA
 def doi_nhan(t):
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,80}?),\s*((?:văn bản|công văn|tờ trình)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?)', r'\1Xét \3 của \2', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,60}?)\s+(báo cáo|đề nghị|kiến nghị)\s+tại\s+(?=(?:văn bản|công văn|tờ trình))', r'\1Xét \3 của \2 tại ', t)
+    t = re.sub(r'(?<![\wÀ-ỹ])(l|L)àm\s+((?:ngay|gấp|xong)\s+)?(?=(?:kế\s+hoạch|đề\s+án|quy\s+hoạch|phương\s+án|dự\s+thảo)(?![\wÀ-ỹ]))', lambda m: ('x' if m[1] == 'l' else 'X') + 'ây dựng ' + (m[2] or ''), t)
     t = re.sub(r'\.\s+Xin\s+([^,;.\d]{4,40}?)\s+ngày\s+(?=\d{1,2}/\d{1,2}/\d{4})', r'; có văn bản đề nghị \1 ngày ', t)
     t = re.sub(r'(?<=[.;,] )[Ss]ao\s+gửi\s+kèm(?:\s+theo)?(?=\s*[.;\n]|$)', 'Bản sao gửi kèm theo', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Mốc\s+(?:cho|của)\s+([^:\n]{4,120}?)\s*:\s*((?:trước|chậm\s+nhất|trong)\s+(?:ngày\s+)?[\d/]+)\s*[,;]\s*đầu\s+mối\s+là\s+([^.\n]+)', lambda m: f'{m[1]}{m[2][:1].upper()}{m[2][1:]} thực hiện {m[3]}; {m[4]} là cơ quan đầu mối', t)
@@ -203,7 +204,7 @@ def _tach_mot(c):
     if ld:
         ra.append(', '.join(ld) + ' (để b/c)'); c = _LANH_DAO.sub('\x00', c); c = re.sub(r'(?:\s*(?:,|và)?\s*\x00\s*)+(?:,|và)?\s*', ' | ', c).strip(' |,')
     for d in [x.strip(' ,') for x in c.split('|') if x.strip(' ,')]:
-        P = re.split(r',\s+(?=' + _DAU_CQ + r')|\s+và\s+(?=Công ty)', d) if not re.match(r'(?:các|\d+)\s+(?:[Bb]ộ|tỉnh|cơ quan)', d) else [d]
+        P = re.split(r',\s+(?=' + _DAU_CQ + r')|\s+và\s+(?=Công ty)', d) if not re.match(r'(?:(?:các|\d+)\s+(?:[Bb]ộ|tỉnh|cơ quan)|(?:các\s+)?(?:Tỉnh|Thành)\s+ủy,\s)', d) else [d]
         ra += [x.strip()[:1].upper() + x.strip()[1:] for x in P if x.strip()]
     ra = ['Các Bộ: ' + x if re.fullmatch(r'(?:' + _TB + r')(?:, (?:' + _TB + r'))+', x) else x for x in ra]
     return [re.sub(r'^Ủy ban nhân dân (?=[A-ZĐ][^,]{2,20}, [A-ZĐ])', 'Ủy ban nhân dân các tỉnh, thành phố: ', re.sub(r'^Các bộ (?=[A-ZĐ])', 'Các Bộ: ', x)) for x in ra]
