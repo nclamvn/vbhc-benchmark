@@ -90,6 +90,13 @@ def truoc_bo(t):
     L = re.findall(r'Bộ\s+(?:' + _TB + r')', t); return L[-1] if L else 'Bộ'
 
 
+def tach_ho_so(t):
+    """Quyết định: "Quyết định số X ngày … là quyết định về Y" nằm lẫn trong dòng dự án → dòng căn cứ; "Sở A trình: N/TTr-… ngày …" → dòng theo đề nghị."""
+    t = re.sub(r'(?m)(?:(?<=[^\s])[.;][ \t]+|(?<=^)\s*[-–+•*]\s*)(Quyết định số \d+/QĐ-[\w&Đ-]+ ngày \d{1,2}/\d{1,2}/\d{4}) là quyết định (về [^.;\n]+)[.;]?', r'.\n- Căn cứ \1 \2.', t)
+    t = re.sub(r'(?m)(?:(?<=[^\s])[.;]?[ \t]+|^\s*[-–+•*]\s*)(Sở [A-ZĐ][^.:;\n]{2,50}?) trình:?\s+(?:Tờ trình số\s+)?(\d+/TTr[\w&Đ-]*)( ngày \d{1,2}/\d{1,2}/\d{4})?[.;]?', r'\n- Theo đề nghị tại Tờ trình số \2\3 của \1.', t)
+    return re.sub(r'(?m)^\.\n|^\s*\n', '', t)
+
+
 def du_chu_the(t):
     """"Bộ cũng chỉ đạo …" → tên bộ ở dòng trên; "2 phường" mà yêu cầu có đúng một danh sách hai phường → gọi tên."""
     D = t.split('\n'); truoc = ''
@@ -135,7 +142,8 @@ def chuan(y, loai=''):
     ra = re.sub(r'(?m)^(\s*[-–+•*]\s*Thi\s+hành\s*:[^\n]*?)\.\s+((?:Đồng\s+gửi|Gửi)\s+[^\n]+)$', r'\1.\n- \2', ra)      # "Thi hành: …. Gửi Bộ …": phần sau là nơi nhận
     ra = mo_viet_tat(ra, bao)
     for _ in range(3): ra = tach(ra)
-    ra, nn = tach_noi_nhan(du_chu_the(doi_nhan(so_hieu_gon(ra))))
+    ra = so_hieu_gon(ra); ra = tach_ho_so(ra) if loai.startswith('Quyết định') else ra; ra = re.sub(r'(?<=tính, )báo(?=, thu\b)', 'thông báo', ra)
+    ra, nn = tach_noi_nhan(du_chu_the(doi_nhan(ra)))
     du = bool(re.search(r'(?mi)^\s*[-–+•*]\s*Nơi\s+nhận\s*:', y))
     if not nn and re.search(r'gửi\s+(?:các\s+)?[^.;\n]{0,30}?(?:cơ quan|đơn vị|thành phần)\s+dự\s+họp', ' '.join(dan), re.I):      # "gửi các bộ, cơ quan dự họp": lấy đúng danh sách dự họp
         d = re.search(r'(?:^|[.;]\s+|[-–+•*]\s*)(?:Dự(?:\s+họp)?|Thành\s+phần)\s*:\s*([^\n]+?)(?:\.\s|\.?$)', ra, re.M)
@@ -154,6 +162,7 @@ def so_hieu_gon(t):
     ra = []
     for d in t.split('\n'):
         if re.search(r'Nghị định', d):
+            d = re.sub(r'(?<![\w/.])(\d{1,3}/\d{4})\s+(và|,)\s*(\d{1,3}/\d{4})\s*\(\s*' + _NGN + r'\s*\)', lambda m: f'{m[1]} ({m[4]}){"," if m[2] == "," else " và"} {m[3]} ({m[4]})', d)      # "102/2024 và 103/2024 (30/7/2024)": hai số chung một ngày
             i = d.index('Nghị định'); dau, sau = d[:i], d[i:]
             sau = re.sub(r'(?:(?:các\s+)?(?:Nghị định|nghị định)\s+(?:số\s+)?)?(?<![\w/.])(\d{1,3}/\d{4})(?:/NĐ-CP)?\s*\(\s*' + _NGN + r'\s*([,)])', lambda m: f'Nghị định số {m[1]}/NĐ-CP ngày {m[2]}' + (' (' if m[3] == ',' else ''), sau); sau = re.sub(r'\( +', '(', sau); sau = re.sub(r'(?<![\w/.])(\d{1,3}/20\d\d) và (?=Nghị định số)', r'Nghị định số \1/NĐ-CP và ', sau); sau = re.sub(r'(Nghị định số )Nghị định số ', r'\1', sau)
             sau = re.sub(r'(Nghị định số )(\d{1,3}/\d{4})(?=[\s,;.]|$)(?!/)', r'\1\2/NĐ-CP', sau); d = dau + sau

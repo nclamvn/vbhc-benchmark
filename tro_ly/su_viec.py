@@ -179,7 +179,7 @@ def them_can_cu(bai, loai, y, dan=''):
         if not re.match(r'\s*[-–+•*]\s*(?:Căn\s+cứ|Hồ\s+sơ|Quyết\s+định\s+(?:gốc|của\s+(?:tỉnh|UBND|Ủy\s+ban)[^:]{0,30})\s*:)', d, re.I): continue
         for m in _VB.finditer(re.sub(r'(?<!\w)kết luận', 'Kết luận', d)):
             if gon(m[2]) in co or re.match(r'\s*[-–+•*]\s*Căn\s+cứ:?\s+Điều', d, re.I): continue
-            ten = _gon(m[1]); ten = ten[0].upper() + ten[1:]; them.append(f'{ten} số {m[2]}' + (' ' + _ND(m[3], m[4], m[5]) if m[3] else '')); co += gon(m[2])
+            ten = _gon(m[1]); ten = ten[0].upper() + ten[1:]; ve = re.match(r'\s*\(?(về\s+[^;.()\n]{6,200}|quy\s+định\s+[^;.()\n]{6,200})', re.sub(r'(?<!\w)kết luận', 'Kết luận', d)[m.end():]); them.append(f'{ten} số {m[2]}' + (' ' + _ND(m[3], m[4], m[5]) if m[3] else '') + (' ' + _gon(ve[1]) if ve else '')); co += gon(m[2])
     i = C[-1].end()
     if them:
         cuoi = dau[:i].rstrip(); cuoi = cuoi if cuoi.endswith(';') else cuoi.rstrip('.,') + ';'; dau = cuoi + ''.join(f'\n\nCăn cứ {x};' for x in them) + dau[i:]; da += ['Căn cứ: ' + x for x in them]
@@ -760,3 +760,35 @@ def than_nhac_phu_luc(bai, pl):
     v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); W = lambda t: set(re.findall(r'[\wÀ-ỹ,]+', t.lower())); wp = W(pl)
     def f(m): w = W(m[0]); return 'Chi tiết tại Phụ lục kèm theo Quyết định này.' if len(w) >= 12 and len(w & wp) >= 0.8 * len(w) else m[0]
     return re.sub(r'(?m)^[ \t]*Phụ\s+lục\b(?!\s+kèm)[^\n]{40,}$', f, bai[:i]) + bai[i:]
+
+
+def dien_so_theo_dieu(bai, y):
+    """"khoản 3 Điều 18 Nghị định số …/…/NĐ-CP" mà đề ghi đúng khoản, điều ấy của một văn bản có số: điền số."""
+    V = {}; da = []
+    for k, d, lo, so in re.findall(r'(?:khoản\s+(\d+)\s+)?Điều\s+(\d+[a-z]?)\s+(Nghị định|Luật|Thông tư|Quyết định|Nghị quyết)\s+số\s+(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)', y): V.setdefault((k, d, lo), set()).add(so)
+    def f(m):
+        S = V.get((m['k'] or '', m['d'], _gon(m['lo'])))
+        if not S or len(S) != 1: return m[0]
+        so = next(iter(S)); da.append((so, f"{_gon(m['dau'])} số {so}")); n = re.search(re.escape(so) + r'\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4})', y); return f"{m['dau']} số {so}" + (f' ngày {n[1]}' if m['ng'] and n else '')
+    return re.sub(r'(?P<dau>(?:khoản\s+(?P<k>\d+)\s+)?Điều\s+(?P<d>\d+[a-z]?)\s+(?P<lo>Nghị\s+định|Luật|Thông\s+tư|Quyết\s+định|Nghị\s+quyết))\s+số\s+…\s*/\s*(?:…\s*/\s*)?[A-ZĐ][\w&Đ-]*(?P<ng>' + _NGAY_TRONG[:-1] + ')?', f, bai), da
+
+
+_LAN = [('thuế sử dụng đất', 'tiền sử dụng đất'), ('phí sử dụng đất', 'tiền sử dụng đất'), ('giá đất được miễn', 'tiền sử dụng đất được miễn')]
+def khai_niem(bai, y):
+    """Cặp khái niệm dễ lẫn mà đề đã nói rõ một bên: "thuế sử dụng đất" trong khi đề chỉ có "tiền sử dụng đất"."""
+    yl = y.lower(); da = []
+    for sai, dung in _LAN:
+        if sai in yl or dung not in yl: continue
+        def f(m): da.append(f'{sai} → {dung}'); return dung[0].upper() + dung[1:] if m[0][0].isupper() else dung
+        bai = re.sub(re.escape(sai).replace(r'\ ', r'\s+'), f, bai, flags=re.I)
+    return bai, list(dict.fromkeys(da))
+
+
+def bo_ve_them(bai, de):
+    """Vế "theo hướng …", "bao gồm …", "nhằm …", "góp phần …" nối vào cuối câu mà hầu hết chữ không có trong đề: bỏ vế, giữ câu."""
+    v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); doi = lambda t: list(zip(w := re.findall(r'[a-zà-ỹđ]+', t.lower()), w[1:])); co = set(doi(de)); da = []
+    def f(m):
+        C = doi(m[2])[1:]
+        if len(C) < 8 or re.search(r'\d', m[2]) or sum(x not in co for x in C) < 0.6 * len(C) or re.match(r'\s*(?:Căn\s+cứ|Điều\s+\d)', m[1]): return m[0]
+        da.append(_gon(m[2])); return m[1].rstrip(' ,') + m[3]
+    return re.sub(r'(?m)^([^\n]{40,}?),?\s+((?:theo\s+hướng|trong\s+đó\s+bao\s+gồm|bao\s+gồm\s+cả|góp\s+phần|nhằm)\s+[^.;\n]+)([.;]|$)', f, bai[:i]) + bai[i:], da
