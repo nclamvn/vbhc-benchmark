@@ -170,11 +170,17 @@ def de_muc(t):
 KHONG_NEU = re.compile(r'(?:(?<=^)|(?<=[.;]\s)|(?<=[-–+•*]\s))((?:(?:Ý\s+)?(?:PTTg|TTg|Phó Thủ tướng|Thủ tướng)[^.;,\n]{0,40}\s)?[Kk]hông\s+(?:kèm|nêu|ấn\s+định|ghi|có|đặt)\s+(?:thêm\s+)?(?:hạn|mốc|thời\s+hạn)[^.;\n]*)[.;]?[ \t]*', re.M)
 def chuan(y, loai=''):
     y = (y or '').strip(); dan, ky, bao, con = [], None, [], []
+    for g in list(re.finditer(r'\s*\(((?:[A-ZĐ]{2,6}(?:&[A-ZĐ]+)?\s+(?:là|=)\s+[^,;()\n]{4,50}[,;]?\s*)+)\)', y)):      # "(CCT là Chi cục Thuế, KV là khu vực)": lời giải chữ tắt cho người soạn, dùng để viết đủ rồi bỏ
+        y = y.replace(g[0], ''); 
+        for w, n in re.findall(r'([A-ZĐ]{2,6}(?:&[A-ZĐ]+)?)\s+(?:là|=)\s+([^,;()\n]+)', g[1]): y = re.sub(r'(?<![\wÀ-ỹ/&-])' + re.escape(w) + r'(?![\wÀ-ỹ/&-])', n.strip(), y)
+    y = re.sub(r'(?m)(^\s*(?:[-–+•*]\s*)?|(?<=[.;])\s+)[Mm]ỗi\s+(?:dòng|mục|đơn\s+vị|người)\s+(?:chỉ\s+)?ghi\s[^.\n]*\.?', lambda m: dan.append(m[0].strip()) or m[1].rstrip(' ') if m[1].strip() == '' and len(m[1]) and m.start() and y[m.start() - 1] != '\n' else dan.append(m[0].strip()) or '', y)      # cách trình bày bảng: "Mỗi dòng ghi người trúng, cơ quan …"
+    dan0, dan = dan, []
     for i, d in enumerate(y.split('\n')):
         if (i == 0 or dan and len(con) == 0) and DAN.match(d) and (i == 0 or loi_dan.la_dan(d) in ('giao soạn', 'người ký', 'nơi nhận') or len(d.split()) <= 14): dan.append(d.strip())      # dòng thứ hai trở đi phải đúng là lời dặn: "… không dám tham mưu, không dám quyết …" là nội dung
         else: con.append(d)
     con2, bo = loi_dan.tach(re.sub(r'(?m)^(\s*(?:[-–+•*]\s*)?)(?:\[[^\]\n]{1,20}\]|[A-Z]{1,2}\d{1,2})\s*[–:-]\s*(?=(?:Nơi\s+nhận|Đồng\s+gửi)[^\n]*)', r'\1', '\n'.join(con)), 0 if dan else 2); con = con2.split('\n'); dan += bo      # QĐ-89: lời dặn viết kiểu khác, hoặc lẫn giữa câu
     con = '\n'.join(con); con = re.sub(r'(?m)^\s*(?:[-–+•*]\s*)?Kết\s*[:–>-]\s*(?:VPCP|Văn\s+phòng\s+Chính\s+phủ|UBND|Ủy\s+ban)[^\n]{0,60}?\s(?:thông\s+)?báo\s[^\n]*(?:biết|làm|thực\s+hiện)[^\n]*\n?', lambda m: dan.append(m[0].strip()) or '', con).split('\n')      # "Kết: VPCP báo … biết, làm": câu kết đã có khuôn, để lại thì bài kết hai lần
+    dan += dan0
     for d in dan:
         m = KY.search(d)
         if m: ky = {'chuc': re.sub(r'\s+', ' ', m[1]), 'ten': (m[2] or '').strip()}

@@ -928,3 +928,44 @@ def soat_dien(bai, y, han):
         if on or not N or re.match(r'\s*(?:[-–+•*]\s*)?(?:Căn cứ|Theo đề nghị)', c): giu.append(h); continue
         trong = '…/' + m[1].split('/', 1)[1] + re.sub(r'\d+', '…', m[2]); bai = bai.replace(moi, trong, 1); tra.append((moi, _gon(c)[:160]))
     return bai, giu, tra
+
+
+def don_can_cu(bai, loai):
+    """QĐ-90 · Phần căn cứ của quyết định: bỏ dòng tên cơ quan lặp lại, đề mục "Căn cứ các Quyết định …:", mỗi căn cứ một dòng, không nêu hai lần một số hiệu. → (bài, [ghi chú])"""
+    m = re.search(r'(?m)^[ \t]*Căn\s+cứ\s', bai); q = re.search(r'(?m)^[ \t]*QUYẾT\s+ĐỊNH\s*:', bai)
+    if not loai.startswith('Quyết định') or not m or not q or q.start() < m.start(): return bai, []
+    dau, khoi, sau = bai[:m.start()], bai[m.start():q.start()], bai[q.start():]; gc = []
+    t = re.search(r'(?m)^[ \t]*QUYẾT\s+ĐỊNH[ \t]*$', dau)
+    if t:
+        d2 = re.sub(r'(?m)^[^\n]*CỘNG\s+H(?:ÒA|OÀ)\s+XÃ\s+HỘI\s+CHỦ\s+NGHĨA[^\n]*\n(?:[^\n]*Độc\s+lập[^\n]*\n)?\n*', '', dau[t.end():])
+        if d2 != dau[t.end():]: dau = dau[:t.end()] + d2; gc.append('Bỏ phần quốc hiệu lặp lại')
+    so = lambda s: set(re.findall(r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*', s)); D = []; hong = False
+    for d in [x.strip() for x in khoi.split('\n') if x.strip()]:
+        if re.fullmatch(r'Căn\s+cứ\s+(?:các\s+)?[^\d]{3,80}:', d): hong = True; continue
+        hong |= bool(re.match(r'(?:Quyết\s+định|Nghị\s+định|Thông\s+tư|Nghị\s+quyết|Luật)\s', d))
+        D += [x.strip(' ;.') for x in re.split(r';\s+(?=(?:Căn\s+cứ\s+)?(?:Quyết\s+định|Nghị\s+định|Thông\s+tư|Nghị\s+quyết|Luật)\s)', d)]
+    ra = []
+    for d in D:
+        if not re.match(r'(?:Căn\s+cứ|Theo|Xét|Thực\s+hiện|Trên\s+cơ\s+sở)\s', d): d = 'Căn cứ ' + d if re.match(r'(?:Quyết\s+định|Nghị\s+định|Thông\s+tư|Nghị\s+quyết|Luật|Văn\s+bản|Công\s+văn)\s', d) else d
+        ra.append(d)
+    LOAI = r'(?:Quyết\s+định|Nghị\s+định|Thông\s+tư|Nghị\s+quyết|Chỉ\s+thị|Kế\s+hoạch|Luật|Công\s+văn|Văn\s+bản|Kết\s+luận[^\d]{0,14})'
+    def chinh(d):                                                                       # số hiệu của chính căn cứ, không tính số nằm trong lời tả ("… quy định chi tiết Nghị quyết số 254")
+        g = re.match(r'Căn\s+cứ\s+(?:các\s+)?' + LOAI + r'\s+(?:số\s+)?(?=\d)', d)
+        return so(re.split(r'\s(?:của|quy\s+định|hướng\s+dẫn|về|sửa|công\s+bố|phê\s+duyệt|ủy\s+quyền|giao|ban\s+hành)\s', d[g.start():])[0]) if g else set()
+    rieng = {next(iter(chinh(d))) for d in ra if len(chinh(d)) == 1}
+    for i, d in enumerate(ra):                                                         # "Quyết định số A và Quyết định số B …" mà B đã có dòng riêng: chỉ để A
+        S = chinh(d)
+        if len(S) > 1:
+            for x in S & rieng: d = re.sub(r'(?:,|\s+và)\s+(?:' + LOAI + r'\s+)?(?:số\s+)?' + re.escape(x) + r'(?:\s+ngày\s+[\d/]+)?', '', d, count=1)
+            ra[i] = d
+    giu, thay = [], {}
+    for d in ra:
+        k = tuple(sorted(chinh(d))) or re.sub(r'\W+', ' ', d.lower()).strip()
+        if k in thay:
+            gc.append('Bỏ căn cứ lặp: ' + min(d, giu[thay[k]], key=len)[:90]); giu[thay[k]] = max(giu[thay[k]], d, key=len); continue
+        thay[k] = len(giu); giu.append(d)
+    if not giu: return bai, []
+    if not hong and not any(x.startswith('Bỏ căn cứ') for x in gc): giu = [x.strip(' ;.') for x in khoi.split('\n') if x.strip()]      # khối vốn đã gọn: giữ nguyên cách nhóm của bài
+    giu = [d + (';' if k < len(giu) - 1 else '.') for k, d in enumerate(giu)]
+    dau = re.sub(r'(?m)(^[ \t]*QUYẾT\s+ĐỊNH[ \t]*\n+[ \t]*)([a-zà-ỹđ])', lambda g: g[1] + g[2].upper(), dau, count=1)
+    return dau.rstrip() + '\n\n' + '\n\n'.join(giu) + '\n\n' + sau, gc

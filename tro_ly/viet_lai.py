@@ -69,6 +69,7 @@ def con_noi(moi):
 def dat(goc, moi, nen='', muc=''):
     """→ '' nếu câu viết lại dùng được, ngược lại là lý do giữ câu gốc."""
     if not moi: return 'thiếu dòng'
+    muc_ = (muc or '').lower()
     if re.fullmatch(r'BỎ[ .]*', moi): return '' if loi_dan.la_dan(goc) else 'máy định bỏ cả ý'
     n = _NHAN.match(goc); goc0 = goc
     if n and _MA_NHAN.fullmatch((n[1] or n[2] or n[3] or '').strip()): goc = goc[n.end():] or goc      # "KN1, …", "Tỉnh, việc 2: …", "KL 3: …"
@@ -89,7 +90,7 @@ def dat(goc, moi, nen='', muc=''):
     G, M = goc.lower(), moi.lower(); goc_t = re.sub(r'^(?:Phó\s+)?Thủ\s+tướng(?:\s+Chính\s+phủ)?(?=\s+(?:nói|dặn|nêu|yêu\s+cầu|nhấn|cho\s+rằng|nhắc))', ' ', goc); mat = [x for x in _rieng(goc_t) if x.lower() not in M and not chu_tat.da_mo(x, moi)]
     if mat: return 'mất tên: ' + ', '.join(mat)[:60]
     nen = nen.lower(); m2 = _CHUNG.sub(lambda m: ' ' if m[0].lower() in nen else m[0], moi)      # "Hội đồng", "Dự án" mà cả bản giao việc đang nói tới thì không phải thêm tên
-    co_tat = {w for w in chu_tat.TAT.findall(goc)}; duoc = lambda x: x.lower() in G or x in _CHO_THEM or (re.search(r'(?<![\wÀ-ỹ])(?:Tỉnh|tỉnh|Bộ|Công ty|Dự án|dự án|Đề án|Quy chế|Luật|Kế hoạch|Thành phố|địa phương|này|nói trên|(?:Phó )?Thủ tướng|Chủ tịch)(?![\wÀ-ỹ])', goc0) and x.lower() in nen.lower()) or (x == 'Nguyên' and 'tết' in G) or any(chu_tat._dau(x.lower()) in w for w in co_tat)
+    co_tat = {w for w in chu_tat.TAT.findall(goc)}; duoc = lambda x: x.lower() in G or x in _CHO_THEM or bool(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x.lower()) + r'(?![\wÀ-ỹ])', muc_)) or (re.search(r'(?<![\wÀ-ỹ])(?:Tỉnh|tỉnh|Bộ|Công ty|Dự án|dự án|Đề án|Quy chế|Luật|Kế hoạch|Thành phố|địa phương|này|nói trên|(?:Phó )?Thủ tướng|Chủ tịch)(?![\wÀ-ỹ])', goc0) and x.lower() in nen.lower()) or (x == 'Nguyên' and 'tết' in G) or any(chu_tat._dau(x.lower()) in w for w in co_tat)
     them = [x for x in _rieng(_CUM_CHO.sub(' ', m2)) if not duoc(x)]
     dau = re.match(r'[' + HOA + r'][\wÀ-ỹ]*(?:\s+[' + HOA + r'][\wÀ-ỹ]*)+', moi); them += [x for x in (dau[0].split() if dau and not _CUM_CHO.match(moi) else []) if not duoc(x)]
     if them: return 'thêm tên: ' + ', '.join(them)[:60]
@@ -110,7 +111,9 @@ def dat(goc, moi, nen='', muc=''):
     if muc(goc) - muc(moi): return 'mất chữ: ' + ', '.join(muc(goc) - muc(moi))
     nhe = [a for a, b in (('cố', 'cố|phấn đấu'), ('phấn đấu', 'phấn đấu|cố gắng'), ('nên', 'nên|cần'), ('có thể', 'có thể'), ('dự kiến', 'dự kiến'), ('khuyến khích', 'khuyến khích'), ('đề nghị', 'đề nghị')) if re.search(r'(?<![\wÀ-ỹ])' + a + r'(?![\wÀ-ỹ])', G) and not re.search(r'(?<![\wÀ-ỹ])(?:' + b + r')(?![\wÀ-ỹ])', M) and not (a == 'cố' and re.search(r'sự cố|củng cố|cố tình|cố ý|cố vấn', G)) and not (a == 'nên' and re.search(r'nên\s+(?:phải|cần)|trở nên|,\s+nên', G))]
     if nhe: return 'mất mức độ: ' + ', '.join(nhe)      # "cố có ít nhất 02 dự án" không được thành "phải có"
-    viec = [m[0] for a, b in _VIEC if (m := a.search(moi)) and not b.search(goc)]
+    viec = [m[0] for a, b in _VIEC if (m := a.search(moi)) and not b.search(goc) and not (m[0].lower() == 'dự án' and 'dự án' in nen)]
+    ai = [m[0] for m in re.finditer(r'(?<![\wÀ-ỹ])(?:lãnh đạo (?:tỉnh|bộ|thành phố|cơ quan|đơn vị|Chính phủ)|đoàn công tác|đoàn kiểm tra|chủ đầu tư|nhà thầu|cấp ủy)(?![\wÀ-ỹ])', moi, re.I) if m[0].lower() not in G and not (m[0].lower() in muc_ or re.search(r'chủ đầu tư|nhà thầu', m[0], re.I) and m[0].lower() in nen)]
+    if ai: return 'tự thêm người làm: ' + ', '.join(ai) + ' (ý gốc không nói ai thì là người chủ trì)'      # "Trước họp: dự lễ khởi công" không được thành "lãnh đạo tỉnh dự"
     if viec: return 'thêm việc: ' + ', '.join(viec)[:60]
     if 'ủy ban nhân dân' in M and 'ủy ban nhân dân' not in G and not re.search(r'tỉnh|địa phương|thành phố|huyện|xã|phường|ubnd', G): return 'thêm cơ quan: Ủy ban nhân dân'
     cqn = re.match(r'\[?((?:Hiệp hội|Tập đoàn|Tổng công ty|Tỉnh|Thành phố|Bộ|Sở|Ngân hàng|Ủy ban|Văn phòng|Xã|Báo chí)(?:\s+[' + HOA + r'][\wÀ-ỹ]*)*)(?=[\s,]*[\w ]{0,12}\]?\s*[:–-]\s)', goc0)
