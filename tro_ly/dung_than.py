@@ -37,7 +37,11 @@ def doc(y):
         N.append({'t': t, 'cap': c, 'con': [], 'mo': t.endswith(':')})
     # cả yêu cầu gạch đầu dòng cùng cấp: đề mục "- KL 2, giao Bộ A:" nhận các dòng "+"
     return N
-def _bo_nhan(t): return _hoa(re.sub(r'^(?:(?:Phó\s+)?Thủ\s+tướng\s+nói\s+(?:trước\s+hết\s+|thêm\s+)?(?:là|rằng)|(?:[Rr]ồi|[Xx]ong|[Cc]òn\s+lại)(?=\s+(?:thì\s+)?(?:giao|yêu\s+cầu|đề\s+nghị|dặn)))\s*,?\s+|^(?:Kết\s+luận|KL|Kiến\s+nghị|Việc|Mục|Ý)\s+\d{1,2}\s*[,:.–-]\s*|^Việc\s+(?:mới|chính|cần\s+làm|giao)\s*[:–-]\s*|^(?:Các\s+việc\s+cần\s+giao|Phân\s+việc|Yêu\s+cầu|Dặn|Biện\s+pháp)\s*:\s*$', '', t))
+def _loi_ghi(t):
+    """Lời ghi chú còn sót ở dòng giữ nguyên gốc: "Chung – khen Bộ X", "bớt được thiệt hại", "Khen: …" → lời văn bản."""
+    t = re.sub(r'^(?:Nhận\s+xét\s+)?[Cc]hung\s*[–:>-]\s*(?=\S)', '', t); t = re.sub(r'^[Kk]hen\s*:\s*(?=\S)', 'Ghi nhận kết quả đạt được: ', t); t = re.sub(r'^[Kk]hen\s+(?!thưởng|ngợi)(?=\S)', 'Biểu dương ', t)
+    t = re.sub(r'và\s+các\s+nơi(?=\s+(?:đã|đang)\s)', 'và các địa phương', t); t = re.sub(r'(?<![\wÀ-ỹ])bớt\s+được(?=\s+thiệt\s+hại)', 'giảm được', t); return _hoa(t)
+def _bo_nhan(t): t = _loi_ghi(t); return _hoa(re.sub(r'^(?:(?:Phó\s+)?Thủ\s+tướng\s+nói\s+(?:trước\s+hết\s+|thêm\s+)?(?:là|rằng)|(?:[Rr]ồi|[Xx]ong|[Cc]òn\s+lại)(?=\s+(?:thì\s+)?(?:giao|yêu\s+cầu|đề\s+nghị|dặn)))\s*,?\s+|^(?:Kết\s+luận|KL|Kiến\s+nghị|Việc|Mục|Ý)\s+\d{1,2}\s*[,:.–-]\s*|^Việc\s+(?:mới|chính|cần\s+làm|giao)\s*[:–-]\s*|^(?:Các\s+việc\s+cần\s+giao|Phân\s+việc|Yêu\s+cầu|Dặn|Biện\s+pháp)\s*:\s*$', '', t))
 _TINH = set("""An Giang|Bà Rịa - Vũng Tàu|Bạc Liêu|Bắc Giang|Bắc Kạn|Bắc Ninh|Bến Tre|Bình Dương|Bình Định|Bình Phước|Bình Thuận|Cà Mau|Cao Bằng|Cần Thơ|Đà Nẵng|Đắk Lắk|Đắk Nông|Điện Biên|Đồng Nai|Đồng Tháp|Gia Lai|Hà Giang|Hà Nam|Hà Nội|Hà Tĩnh|Hải Dương|Hải Phòng|Hậu Giang|Hòa Bình|Hồ Chí Minh|Huế|Hưng Yên|Khánh Hòa|Kiên Giang|Kon Tum|Lai Châu|Lạng Sơn|Lào Cai|Lâm Đồng|Long An|Nam Định|Nghệ An|Ninh Bình|Ninh Thuận|Phú Thọ|Phú Yên|Quảng Bình|Quảng Nam|Quảng Ngãi|Quảng Ninh|Quảng Trị|Sóc Trăng|Sơn La|Tây Ninh|Thái Bình|Thái Nguyên|Thanh Hóa|Thừa Thiên Huế|Tiền Giang|Trà Vinh|Tuyên Quang|Vĩnh Long|Vĩnh Phúc|Yên Bái""".split('|'))
 def _ten_rieng(bai, trich_yeu, dan):
     """ "Tỉnh", "Ủy ban nhân dân tỉnh" đứng một mình → tên tỉnh, khi văn bản chỉ nói tới một tỉnh."""
@@ -100,6 +104,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         if g and M and not M[-1]['con'] and not n['con'] and not re.search(r',', g[1].split(' thì ')[0]) or g and M and re.match(r'Cốt', n['t']): M[-1]['t'] = M[-1]['t'].rstrip(' .;,') + ', nhằm ' + g[1]; continue
         M.append(n)
     N = M
+    for n in N: n['t'] = re.sub(r'(?:^|(?<=[.]\s))Sự\s+việc\s+là\s+(\w)', lambda m: m[1].upper(), n['t']) if not re.match(r'Nguồn\s+tin', N[0]['t']) else n['t']
     for n in N: n['t'] = re.sub(r'(?:^|(?<=[.!]\s))(?:(?:Công\s+điện|Công\s+văn|Văn\s+bản|Bài)(?:\s+này)?\s+mở\s+đầu\s+(?:có|bằng)\s+(?:lời\s+)?|Mở\s+đầu\s+(?:có|bằng)\s+(?:lời\s+)?|Có\s+lời\s+|Gửi\s+lời\s+)((?:thăm\s+hỏi|chia\s+buồn)(?:,\s+(?:thăm\s+hỏi|chia\s+buồn))?)\s+(?:với|đến|tới)\s+', lambda m: (cq if 'Thủ tướng' in cq else ten_goc(dan) or cq) + ' gửi lời ' + m[1] + ' đến ', n['t'])      # "Mở đầu có lời thăm hỏi, chia buồn với gia đình nạn nhân"
     N2 = []
     for n in N:                                                                      # "Thành viên Chính phủ đã cho ý kiến, …; Bộ trưởng Bộ X tiếp thu ý kiến, hoàn thiện Báo cáo": vế sau là việc giao, không phải bối cảnh
@@ -145,9 +150,16 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         if not g or not s.strip(): return re.sub(r'^Yêu\s+cầu\s*,\s+(trong|khi|sau|trước)(?=\s)', lambda m: m[1].capitalize(), t) if not g else ''
         s = re.sub(r'^(?:chỉ\s+đạo|yêu\s+cầu|giao)\s*:\s+', '', s, flags=re.I); s = re.sub(r'^yêu\s+cầu\s*[,:]?\s+(?=' + _CQ + r'(?![\wÀ-ỹ]))', '', s, flags=re.I); s = re.sub(r'^(?:dặn\s+thêm\s+là|lưu\s+ý)\s+', '', s); s = re.sub(r'^yêu\s+cầu\s*,\s+(?=trong|khi|sau|trước)', '', s, flags=re.I); return _hoa(s)
     dan_ai = next((k for k, n in enumerate(N) if AI.match(n['t']) and re.search(r'ý\s+kiến|giao|yêu\s+cầu|đồng\s+ý|chỉ\s+đạo\s*(?::|như|thực|giao)', n['t'][:160]) and not re.search(r'thay\s+mặt|đã\s+(?:chỉ\s+đạo|ký)', n['t'][:90])), None); ket = [p.strip() for p in re.split(r'\n[ \t]*\n+', dau[a:]) if p.strip()]; ket = ket[-1] if ket and re.search(r'thông\s+báo\s+(?:để|kết\s+quả)|Trên\s+đây', ket[-1]) and len(ket[-1]) < 420 and not re.match(r'\d', ket[-1]) else ''
-    P = []
+    P = []; truoc_hop = []
     if loai == 'Thông báo':
         t = re.sub(r'^(?:V/v|Về\s+việc|Thông\s+báo)\s+', '', _gon(trich_yeu)).strip(' .'); kl = re.match(r'(?:ý\s+kiến\s+)?kết\s+luận\s+của\s+(.+?),?\s+(?:tại|về)\s', t, re.I)
+        if kl:                                                                       # "Trước họp: dự lễ khởi công …": việc của người chủ trì trước cuộc họp, thuộc phần mở đầu, không phải nội dung kết luận
+            N3 = []
+            for n in N:
+                g = re.match(r'Trước\s+(?:khi\s+)?(?:buổi\s+|cuộc\s+|hội\s+)?(họp|làm\s+việc|nghị)\s*[,:]\s+(?:đã\s+)?((?:dự|thăm|dâng|viếng|khảo\s+sát|kiểm\s+tra|đi)\s.+)$', n['t']) if not n['con'] else None
+                if g: truoc_hop.append(f"Trước buổi làm việc, {kl[1]} đã {g[2]}")
+                else: N3.append(n)
+            if truoc_hop and N3: N = N3; P += [_cau(x) for x in truoc_hop]
         P.append(f'{kl[1]} kết luận như sau:' if kl else f'{cq} thông báo {t[:1].lower() + t[1:]} như sau:'); 
         g = next((k for k, n in enumerate(N) if n['con'] or la_viec(n['t']) or re.search(r'(?<![\wÀ-ỹ])(?:giao|yêu\s+cầu|cần|phải)(?![\wÀ-ỹ])', n['t'], re.I) and not re.search(r'(?<![\wÀ-ỹ])(?:đã|không)\s+(?:giao|phải)', n['t'])), len(N))
         if 2 <= g < len(N) and sum(len(n['t']) for n in N[:g]) < 1500: N = [{'t': ' '.join(_cau(n['t']) for n in N[:g]), 'con': [], 'mo': False, 'cap': 0}] + N[g:]
@@ -168,6 +180,8 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
             while j < len(N) and not N[j]['con'] and not la_viec(N[j]['t']) and re.search(r'(?<![\wÀ-ỹ])(?:đã|ra|ban\s+hành|xảy\s+ra)(?![\wÀ-ỹ])', N[j]['t']): j += 1
             if i + 1 < j < len(N): i = j
         nen, viec = N[:i], N[i:]
+        if len(nen) > 1 and not nen[0]['con'] and re.match(r'Nguồn\s+tin\s+(?:bao\s+gồm|gồm|là|từ|lấy\s+từ)\s+\S', nen[0]['t']):      # "Nguồn tin gồm một số báo. Sự việc là nhiều doanh nghiệp …" → "Theo thông tin từ một số báo, nhiều doanh nghiệp …"
+            s = re.sub(r'^Sự\s+việc\s*(?:là|:)\s+', '', nen[1]['t']); nen = [dict(nen[1], t='Theo thông tin từ ' + re.sub(r'^Nguồn\s+tin\s+(?:bao\s+gồm|gồm|là|từ|lấy\s+từ)\s+', '', nen[0]['t']).rstrip(' .;') + ', ' + (s if re.match(r'(?:Bộ|Sở|Ủy|Công\s+ty|[' + HOA + r']\w*\s+[' + HOA + r'])', s) else s[:1].lower() + s[1:]))] + nen[2:]
         for n in nen: P.append(doan(n)) if n['con'] or not P or P[-1].count('\n') or len(P[-1]) > 700 else P.__setitem__(-1, P[-1] + ' ' + _cau(n['t']))
         viec = [dict(n, t=bo_ai(n['t'])) for n in viec] if loai == 'Công văn' else [dict(n, t=n['t']) for n in viec]; v2 = []
         for n in viec: v2 += [n] if re.search(r'[\wÀ-ỹ]', n['t']) and not re.fullmatch(r'như\s+sau\s*:|(?:gồm\s+)?(?:\d{1,2}|hai|ba|bốn|năm|các)\s+(?:điểm|việc|ý|nội\s+dung|yêu\s+cầu)(?:\s+(?:sau|như\s+sau))?\s*[:.]?', n['t'], re.I) else [{'t': c, 'con': [], 'mo': False, 'cap': 1} for c in n['con']]

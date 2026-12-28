@@ -2033,3 +2033,7 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - Hai người đọc còn chỉ ra lỗi chung của cả hai bản, đều do phần mềm chưa đọc hết câu dặn. Đã sửa: số tờ trình, "(lần 01)", nơi lưu theo phòng soạn, "TM. ỦY BAN NHÂN DÂN", nơi nhận "UBND tỉnh (để b/c)"; nghị định sửa đổi ghi nhầm văn bản được sửa.
 - Đây là AI đọc, mô phỏng, không phải người; bảy đề này đã dùng để sửa phần mềm. Kết quả chỉ nói bản dựng tốt hơn bản cũ, chưa nói quyết định đã dùng được ngay.
 - Kết quả từng cặp và khóa: `ket_qua/qd93/doc_mu/`. 312 phép kiểm đạt.
+
+### QĐ-93 · Đọc lượt chạy thật `k3mp_c` lần 3 (phần mềm `78c3cb0`, xong 05:31, trước khi có QĐ-93)
+- 30 đề: rơi 1/145; ý vắng 29/471; 94 giây mỗi bài. So từng câu viết lại với lượt trước: 22 câu khác, đọc cả 22. Hai câu sai nghĩa mà phần soát để lọt: "Làm sau > xử lý trong thẩm quyền" thành "các việc **vượt** thẩm quyền"; "thiếu thì báo Bộ Tài chính" (thiếu xe) thành "thiếu **kinh phí**". Đã thêm vào phần soát; trên toàn bộ câu viết lại đã ghi được chỉ báo đúng hai câu này.
+- Sửa chỗ còn giọng ghi chú ở dòng giữ nguyên gốc: "Chung – khen …", "Khen: …", "bớt được", "Nguồn tin …. Sự việc là …", việc trước cuộc họp nằm nhầm trong phần kết luận (nay vào phần mở đầu), mũi tên. 314 phép kiểm đạt.

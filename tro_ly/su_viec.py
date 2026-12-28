@@ -78,6 +78,8 @@ def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
     b = re.search(r'(?:báo\s+cáo|văn\s+bản|tờ\s+trình)\s+(?:của\s+)?((?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Sở)\s[^\d(),.;\n]{2,60}?)\s*(?:\(?\s*(?:tại\s+)?(?:văn\s+bản|báo\s+cáo)?\s*(?:số\s+)?)(\d+/[A-ZĐ][\w&Đ-]*)(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}))?', y, re.I)   # "Căn cứ báo cáo BGTVT 10277/BC-BGTVT ngày …"
     bc = f"{_gon(b[1])} báo cáo (văn bản số {b[2]}{' ngày ' + b[3] if b[3] else ''}) và " if b else 'báo cáo và '
     mo = f"{ngay or 'Ngày … tháng … năm …'}{', tại ' + noi if noi else ''}, {ai} đã {'thực hiện' if viec.startswith('chuyến') else 'chủ trì'} {viec}." + (f' {_cau_du(du)}.' if du else '') + f'\n\nSau khi nghe {bc}ý kiến phát biểu của các đại biểu {'cùng đi' if viec.startswith('chuyến') else 'dự họp'}, {ngan} kết luận như sau:'
+    th = re.search(r'(?m)^[ \t]*(Trước buổi làm việc, [^\n]{20,})$', bai[dau:dau + k.start()])      # việc của người chủ trì trước cuộc họp (dung_than đặt ở đây): giữ, đứng sau câu họp
+    if th: mo = mo.replace('\n\nSau khi nghe', '\n\n' + th[1].strip() + '\n\nSau khi nghe', 1)
     sau = bai[dau + k.end():]; h = re.match(r'\s*1\s*[.)]\s*Họp\s[^\n]*\n+', sau)                       # mô hình chép dòng "Họp …; dự: …" thành mục 1: đã nằm ở đoạn mở đầu
     if h:
         n = [1]; sau = '\n\n' + sau[h.end():]; i = NOI_NHAN.search(sau); i = i.start() if i else len(sau)
