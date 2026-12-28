@@ -36,8 +36,8 @@ def du_kien(t):
     return ra
 
 
-_HANH_CHINH = re.compile(r'^(?:đồng\s+)?gửi\b|^người\s+ký|^(?:trình|báo\s+cáo)\s+(?:TTg|PTTg|BT|CT|PCT|PCN)|phụ\s+trách:|^kèm\b|^nơi\s+nhận', re.I)   # dặn về gửi, ký: nằm ở phần Nơi nhận, không phải ý của thân bài
-_DV = re.compile(r'^(?:Giao\s+)?((?:Bộ|Sở|Ban|Cục|Vụ|UBND|HĐND|Ủy\s+ban|Hội\s+đồng|Công\s+an|Thanh\s+tra|Ngân\s+hàng|Văn\s+phòng|Tổng\s+cục|Tập\s+đoàn|CT\s+UBND|Chủ\s+tịch\s+UBND)(?:\s+(?:[A-ZĐÀ-Ỹ][\wÀ-ỹ&]*|và|các|tỉnh|xã|huyện|phường|thành|phố|cán|sự|nhân|dân|tế|dựng|chính|vận|tải)\b)*|B[A-ZĐ&]{1,9}(?:,\s*B[A-ZĐ&]{1,9})*|EVN|PVN|VPCP|NHNN|Hà\s+Nội|TP\.?HCM|TP\.\s*HCM)(?=[\s,])')
+_HANH_CHINH = re.compile(r'^kính\s+gửi|^(?:đồng\s+)?gửi\b|^người\s+ký|^(?:trình|báo\s+cáo)\s+(?:TTg|PTTg|BT|CT|PCT|PCN)|phụ\s+trách:|^kèm\b|^nơi\s+nhận', re.I)   # dặn về gửi, ký: nằm ở phần Nơi nhận, không phải ý của thân bài
+_DV = re.compile(r'^(?:Giao\s+)?((?:Bộ|Sở|Ban|Cục|Vụ|UBND|HĐND|Ủy\s+ban|Hội\s+đồng|Công\s+an|Thanh\s+tra|Ngân\s+hàng|Văn\s+phòng|Tổng\s+cục|Tập\s+đoàn|CT\s+UBND|Chủ\s+tịch\s+UBND)(?:\s+(?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][\wÀ-ỹ&]*|và|các|tỉnh|xã|huyện|phường|thành|phố|cán|sự|nhân|dân|tế|dựng|chính|vận|tải)\b)*|B[A-ZĐ&]{1,9}(?:,\s*B[A-ZĐ&]{1,9})*|EVN|PVN|VPCP|NHNN|Hà\s+Nội|TP\.?HCM|TP\.\s*HCM)(?=[\s,])')
 def _don_vi(d):
     m = _DV.match(d); return m[1] if m else ''
 def cac_y(y):
@@ -47,14 +47,19 @@ def cac_y(y):
         d = re.sub(r'^\s*[-–+•*]\s*', '', d).strip()
         if not d or re.search(r'dự thảo|(?:trình|để)\s+[^.;]{0,40}\bký\b|soạn\s+(?:công|thông|quyết|văn)', d, re.I) and len(d) < 260 and not ra: continue
         dau = re.match(r'([^:;.]{2,60}):\s+', d); goc = dau[1] if dau else _don_vi(d)
-        for i, c in enumerate(re.split(r';\s+|(?<=[^\d.][^\d.])\.\s+(?=[A-ZÀ-ỸĐ])', d)):
+        for i, c in enumerate(re.split(r';\s+|(?<=[^\d.][^\d.])\.\s+(?=[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])', d)):
             c = c.strip(' .;')
             if len(_tieng(c)) >= 4 and not (_HANH_CHINH.search(c) and not _NG.search(c)) or _NG.search(c) and re.match(r'(?:báo\s+cáo|trình|hoàn\s+thành|xong|gửi)\b', c, re.I): ra.append((goc + ': ' if i and goc else '') + c)
     return ra
 
 
-_TEN_CQ = re.compile(r'(?:hai |các |ba )?(?:Bộ trưởng |Thứ trưởng )?\b(?:Bộ|Sở|Vụ|Cục|Ban|Ủy ban nhân dân|UBND|Ngân hàng)\s+(?:[A-ZĐÀ-Ỹ][\wÀ-ỹ&]*(?:\s+(?:và\s+)?[a-zà-ỹđ]+){0,3}(?:,\s+|\s+và\s+|\s+-\s+|\s+)?){1,4}|\bB[A-ZĐ&]{1,9}\b|\b(?:P?TTg|VPCP|UBND|HĐND)\b')
+_TEN_CQ = re.compile(r'(?:hai |các |ba )?(?:Bộ trưởng |Thứ trưởng )?\b(?:Bộ|Sở|Vụ|Cục|Ban|Ủy ban nhân dân|UBND|Ngân hàng)\s+(?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][\wÀ-ỹ&]*(?:\s+(?:và\s+)?[a-zà-ỹđ]+){0,3}(?:,\s+|\s+và\s+|\s+-\s+|\s+)?){1,4}|\bB[A-ZĐ&]{1,9}\b|\b(?:P?TTg|VPCP|UBND|HĐND)\b')
 _TEN_CHUNG = set('thủ tướng chính phủ phó bộ trưởng ủy ban nhân dân tỉnh thành phố địa phương cơ quan'.split())
+_KQ = [(re.compile(x, re.I), re.compile(z, re.I)) for x, z in (      # kết luận người soạn đã giao: bài phải nói đúng ý ấy, không chỉ có các chữ rời
+    (r'không\s+có\s+(?:căn\s+cứ|cơ\s+sở)', r'không\s+(?:có\s+)?(?:đủ\s+)?(?:căn\s+cứ|cơ\s+sở)|không\s+đúng|không\s+(?:công|chấp)\s+nhận|bác\s+(?:nội\s+dung|đơn|khiếu)'),
+    (r'(?<!không )(?<!chưa )\bcó\s+(?:căn\s+cứ|cơ\s+sở)', r'(?<!không )(?<!chưa )\bcó\s+(?:căn\s+cứ|cơ\s+sở)|khiếu\s+nại\s+(?:là\s+)?đúng|đúng\s+một\s+phần|công\s+nhận'),
+    (r'(?:không|chưa)\s+(?:đồng\s+ý|chấp\s+thuận|thống\s+nhất)', r'(?:không|chưa)\s+(?:đồng\s+ý|chấp\s+thuận|thống\s+nhất|có\s+cơ\s+sở|xem\s+xét)'))]
+_SOHIEU = re.compile(r'(?<![\w/])\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*(?:-[\w&Đ]+)?')
 def thieu(y, bai, nguong=0.45, tach_viec=True):
     """tach_viec=False, nguong=0.5 là thước đã ghi trước cho mốc QĐ-82, QĐ-83; thước mới (28/12) xét riêng phần việc, không tính tên cơ quan."""
     v = re.search(r'^\s*N[ơo]i\s+nh[ậa]n\s*:', bai, re.M); than = bo_dia_danh(bai[:v.start()] if v else bai); D = [d for d in re.split(r'\n\s*\n|\n(?=\s*(?:\d+\s*[.)]|[a-zđ]\)|[-–+•]))', than) if d.strip()]
@@ -65,6 +70,9 @@ def thieu(y, bai, nguong=0.45, tach_viec=True):
         viec = _tieng(_TEN_CQ.sub(' ', c)) - _TEN_CHUNG; viec = {x for x in viec if not x.isdigit()}       # tên cơ quan có thể nằm ở câu kết: phần việc phải thấy riêng
         if tach_viec and len(viec) >= 3: phu = min(phu, max((len(viec & t) / len(viec) for t in T), default=0.0))
         dk = [g for k, g in du_kien(c).items() if (k[1], k[2]) not in ngay and k[0] == 'ngay' or k[0] == 'thang' and (k[1], k[2]) not in thang or k[0] == 'so' and k not in co]
+        if tach_viec:
+            gb = _gon_so(than); dk += [m[0] for m in _SOHIEU.finditer(c) if _gon_so(m[0]).rstrip('.,;') not in gb and _gon_so(m[0]).rstrip('.,;') not in _gon_so(' '.join(dk))]
+            dk += [f'kết luận “{re.search(a, c)[0]}”' for a, b in _KQ if re.search(a, c) and not re.search(b, than)]
         if phu < nguong or dk: ra.append({'y': c, 'phu': round(phu, 2), 'du_kien': dk, 'mat': phu < nguong})
     return ra
 

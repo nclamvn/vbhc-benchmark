@@ -88,14 +88,23 @@ def gan_trung(a, b, nguong=0.9):
     m = difflib.SequenceMatcher(None, a, b, autojunk=False); return m.real_quick_ratio() >= nguong and m.quick_ratio() >= nguong and m.ratio() >= nguong
 
 
+def chay_lan(t, giu=None):
+    """Ba mục dài liền nhau gần như y hệt, chỉ đổi tên đơn vị ("Phối hợp với Sở … trong việc …"): mô hình đang chạy lan. → vị trí cuối mục đầu tiên của chuỗi, hoặc None. giu(mục) đúng thì là việc người soạn giao, không tính."""
+    if not t.endswith('\n'): return None
+    M = [d for d in cac_doan(t)[-8:]][-3:]
+    if len(M) < 3 or not all(MO_MUC.match(d[2]) and XONG_CAU.search(d[2]) for d in M) or not (gan_trung(M[0][2], M[1][2]) and gan_trung(M[1][2], M[2][2])): return None
+    return None if giu and giu(M[2][2]) else M[0][1]
+
+
 def don_duoi(t, bo_gan_trung=True):
-    """Bài bị cắt: bỏ các đoạn cuối viết dở, tiêu đề không còn ý nào bên dưới và mục cuối gần như chép lại mục trước. Trả (bài đã dọn, số đoạn đã bỏ).
+    """bo_gan_trung: đúng/sai, hoặc hàm(mục) → có được bỏ không.
+    Bài bị cắt: bỏ các đoạn cuối viết dở, tiêu đề không còn ý nào bên dưới và mục cuối gần như chép lại mục trước. Trả (bài đã dọn, số đoạn đã bỏ).
     Không bao giờ bỏ câu mở đầu "… như sau:"; thân bài không còn gì thì trả nguyên bài (None)."""
     D = cac_doan(t); n = len(D)
     while D:
         x = D[-1][2]; mo = MO_MUC.match(x)
         if x.endswith(':') and not mo: return None, 0                                    # chỉ còn câu mở đầu
-        if not XONG_CAU.search(x) or bo_gan_trung and mo and any(gan_trung(x, y[2]) for y in D[:-1]): D.pop(); continue
+        if not XONG_CAU.search(x) or bo_gan_trung and mo and any(gan_trung(x, y[2]) for y in D[:-1]) and (bo_gan_trung is True or bo_gan_trung(x)): D.pop(); continue
         break
     if not D or not any(XONG_CAU.search(y[2]) for y in D): return None, 0
     return t[:D[-1][1]].rstrip(), n - len(D)

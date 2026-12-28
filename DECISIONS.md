@@ -1811,3 +1811,17 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Kiểm:** 133 phép kiểm đạt. Trên 30 đề bút phê không mất hạn hay số liệu nào khi chuẩn hóa. Lưu ý: bảng chữ viết tắt được soát trên chính 30 đề này, nên số "chữ chưa rõ" ở đề mới sẽ cao hơn.
 - **Mốc ghi trước khi đo** (`scripts/do_qd83_mac.sh`): giữ nguyên bốn điều kiện chọn B9 của QĐ-82, thêm điều kiện thứ năm cho bản được chọn: không quá 1/30 bài lọt câu dặn hoặc nhãn ghi chú, không quá 1/30 bài còn chữ viết tắt bút phê trong thân bài. Cùng lượt đo lại cách A của QĐ-81, mốc 95% trên cả hai nửa giữ nguyên.
 - **Vá phần đối chiếu yêu cầu khi đọc 5 bài đầu của lượt đo (28/12, 15:20):** ở M12-0014 mô hình bỏ mất câu "Thủ tướng giao hai Bộ nghiên cứu…" mà máy không báo, vì tên hai bộ có ở câu kết. Nay phần việc phải thấy riêng, không tính tên cơ quan; ngưỡng 45%. Trên văn bản thật: báo nhầm khoảng 2% số ý, nhận ra khoảng 71% ý vắng (trước là 0,8% và 62%). **Mốc QĐ-82, QĐ-83 vẫn chấm bằng thước cũ đã ghi trước;** thước mới báo cáo kèm.
+
+## QĐ-84 · Chuyện đã xảy ra, căn cứ, hiệu lực lấy từ đề, không để mô hình tự kể
+- **Ngày:** 28/12/2026. Người đặt việc: Lâm ("Kiểm tra tiến độ để phát hiện sớm những lỗi cần sửa giống như lần trước").
+- **Vì sao:** AI đọc hết 24 bài đầu của B9 trong lượt đo QĐ-83 (AI kiểm, mô phỏng, không phải người). Thước tự động cho 23/24 bài đạt về khung, nhưng đọc nội dung thấy lỗi thước không bắt:
+  1. *Kể sự việc không có trong đề:* "Sáng nay, Thủ tướng Chính phủ đi kiểm tra công trường" (M12-0078), "các nạn nhân bị thương" (M12-0083).
+  2. *Thêm cơ quan vào danh sách dự họp* (M12-0112, 0120, 0141); *ghi sai người cho ý kiến* (M12-0030, 0046).
+  3. *Quyết định rơi căn cứ và tờ trình đã giao* (M12-0106: tám văn bản), *đổi ngày hiệu lực đã giao thành "từ ngày ký"* (M12-0103, 0104), *để trống số hiệu đề đã cho*.
+  4. *Chạy lan:* "Phối hợp với Sở A…", "Phối hợp với Sở B…" từ a) tới o) (M12-0100, 234 giây).
+  5. *Rơi kết luận người soạn đã giao* ("không có căn cứ", M12-0097) mà máy không báo.
+- **Cách sửa** (`tro_ly/su_viec.py`, `phan_ket.chay_lan`, `do_phu.thieu`; tất định, không cần huấn luyện lại): đoạn mở đầu thông báo kết luận dựng lại từ trích yếu và dòng họp trong đề; người cho ý kiến, căn cứ, tờ trình, ngày hiệu lực, số hiệu lấy từ đề; ba mục liền nhau chỉ đổi tên đơn vị thì dừng sinh, trừ đơn vị có trong đề; câu kể sự việc ngoài đề hiện trong khung đỏ để cán bộ xóa hoặc xác nhận; kết luận và số hiệu bị rơi thì báo.
+- **Kiểm:** 151 phép kiểm và 66 phép kiểm vụ việc đạt. Cho phần mềm chạy trên 30 văn bản thật: không thêm căn cứ, không đổi hiệu lực, không điền nhầm chỗ nào. Dấu hiệu "chạy lan" không bắt nhầm bài nào trong 1.500 văn bản thật. Thêm kiểm kết luận và số hiệu làm tăng đúng một chỗ báo nhầm trên 30 văn bản thật.
+- **Tính lại 24 bài B9 từ bản thô (không sinh lại,** `scripts/qd84_tinh_lai.py`**):** hạn, số liệu bị rơi 22/102 còn 8/102; ý thiếu 9 còn 7 trên 279. Sáu số hiệu điền lại đều đúng (AI đọc).
+- **Mốc không đổi.** Mốc chọn B9 của QĐ-82, QĐ-83 giữ nguyên. Kết quả sẽ báo cả hai con số: đúng phần mềm lúc chạy và tính lại bằng phần mềm mới, áp như nhau cho cả v1.1 lẫn B9.
+- **Chưa sửa được:** số liệu bị nói giảm ("trên 60 xã" thành "60 xã", M12-0079); quyết định giải quyết khiếu nại vẫn yếu, chỉ nên coi là khung (M12-0097).
