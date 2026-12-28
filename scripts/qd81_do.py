@@ -113,8 +113,8 @@ def cham(tep, ra=None):
                 'viet_tiep_than': sum(r['noi_than'] for r in X), 'chua_co_noi_dung': sum(r['qua_ngan'] for r in X), 'giay_tb': round(statistics.mean(r['giay'] for r in X), 1), 'hong': [r['id'] for r, s in zip(X, S) if not all(s[d] for d in dung)]}
             if c == 'y':
                 import do_phu
-                T = [do_phu.thieu(r['y'], r['moi']) for r in X]; Y = [do_phu.cac_y(r['y']) for r in X]
-                kq[f'{c}_{n}'].update(bi_cat=[r['id'] for r in X if not PK.NOI_NHAN.search(r['tho'])], y_tong=sum(map(len, Y)), y_vang=sum(x['mat'] for t in T for x in t), du_kien_tong=sum(len(do_phu.du_kien(x)) for y in Y for x in y),
+                T = [do_phu.thieu(r['y'], r['moi'], 0.5, False) for r in X]; T2 = [do_phu.thieu(r['y'], r['moi']) for r in X]; Y = [do_phu.cac_y(r['y']) for r in X]
+                kq[f'{c}_{n}'].update(bi_cat=[r['id'] for r in X if not PK.NOI_NHAN.search(r['tho'])], y_tong=sum(map(len, Y)), y_vang=sum(x['mat'] for t in T for x in t), y_vang_thuoc_moi=sum(x['mat'] for t in T2 for x in t), du_kien_tong=sum(len(do_phu.du_kien(x)) for y in Y for x in y),
                     du_kien_roi=sum(len(x['du_kien']) for t in T for x in t), lot_cau_dan=[r['id'] for r in X if LOT.search(than_(r['moi']))], viet_tat_trong_than=[r['id'] for r in X if VT.search(than_(r['moi']))], han_da_dien=sum(len(r.get('da_dien_han') or []) for r in X), bai_con_thieu=sum(bool(t) for t in T))
     kq['tu_choi'] = sorted({r['id'] for r in R if r.get('tu_choi')}); print(json.dumps(kq, ensure_ascii=False, indent=1))
     if ra: json.dump(kq, open(ra, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

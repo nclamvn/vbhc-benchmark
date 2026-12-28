@@ -53,12 +53,17 @@ def cac_y(y):
     return ra
 
 
-def thieu(y, bai, nguong=0.5):
+_TEN_CQ = re.compile(r'(?:hai |các |ba )?(?:Bộ trưởng |Thứ trưởng )?\b(?:Bộ|Sở|Vụ|Cục|Ban|Ủy ban nhân dân|UBND|Ngân hàng)\s+(?:[A-ZĐÀ-Ỹ][\wÀ-ỹ&]*(?:\s+(?:và\s+)?[a-zà-ỹđ]+){0,3}(?:,\s+|\s+và\s+|\s+-\s+|\s+)?){1,4}|\bB[A-ZĐ&]{1,9}\b|\b(?:P?TTg|VPCP|UBND|HĐND)\b')
+_TEN_CHUNG = set('thủ tướng chính phủ phó bộ trưởng ủy ban nhân dân tỉnh thành phố địa phương cơ quan'.split())
+def thieu(y, bai, nguong=0.45, tach_viec=True):
+    """tach_viec=False, nguong=0.5 là thước đã ghi trước cho mốc QĐ-82, QĐ-83; thước mới (28/12) xét riêng phần việc, không tính tên cơ quan."""
     v = re.search(r'^\s*N[ơo]i\s+nh[ậa]n\s*:', bai, re.M); than = bo_dia_danh(bai[:v.start()] if v else bai); D = [d for d in re.split(r'\n\s*\n|\n(?=\s*(?:\d+\s*[.)]|[a-zđ]\)|[-–+•]))', than) if d.strip()]
     co = du_kien(than); ngay = {(k[1], k[2]) for k in co if k[0] == 'ngay'}; thang = {(k[1], k[2]) for k in co if k[0] == 'thang'} | {(int(m[2]), int(m[3])) for m in _NG.finditer(_KH.sub(' ', re.sub(r'\s+', ' ', than))) if m[3]}; T = [_tieng(d) for d in D]; T += [a | b for a, b in zip(T, T[1:])]; ra = []
     for c in cac_y(y):
         w = _tieng(c); chu = {x for x in w if not x.isdigit()}
         phu = max((len(chu & t) / max(1, len(chu)) for t in T), default=0.0)
+        viec = _tieng(_TEN_CQ.sub(' ', c)) - _TEN_CHUNG; viec = {x for x in viec if not x.isdigit()}       # tên cơ quan có thể nằm ở câu kết: phần việc phải thấy riêng
+        if tach_viec and len(viec) >= 3: phu = min(phu, max((len(viec & t) / len(viec) for t in T), default=0.0))
         dk = [g for k, g in du_kien(c).items() if (k[1], k[2]) not in ngay and k[0] == 'ngay' or k[0] == 'thang' and (k[1], k[2]) not in thang or k[0] == 'so' and k not in co]
         if phu < nguong or dk: ra.append({'y': c, 'phu': round(phu, 2), 'du_kien': dk, 'mat': phu < nguong})
     return ra

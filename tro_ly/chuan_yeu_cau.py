@@ -98,7 +98,7 @@ def tach_noi_nhan(t):
         for c in re.split(r';\s*', m[1].strip(' .')):
             c = c.strip(); bc = re.match(r'báo cáo\s+(.+)', c, re.I); g = re.match(r'(?:đồng\s+)?gửi\s+(?:thêm\s+)?(.+)', c, re.I)
             if bc: nn.append(bc[1].strip() + ' (để b/c)')
-            elif g: nn.append(g[1].strip())
+            elif g and not re.match(r'một số', g[1].strip()): nn.append(g[1].strip()[:1].upper() + g[1].strip()[1:])
     return '\n'.join(con), nn
 
 
