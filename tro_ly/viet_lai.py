@@ -207,6 +207,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         if not re.search(r'(?<![\wÀ-ỹ])(?:cùng|phối\s+hợp|với)(?![\wÀ-ỹ])', re.split(r';', g)[0], re.I): c = re.sub(r'^([^,;.]{3,70}?)\s+chủ\s+trì,\s+phối\s+hợp\s+với\s+các\s+(?:cơ\s+quan|đơn\s+vị|bộ|ngành|địa\s+phương)(?:(?:,\s+|\s+và\s+|\s+)(?:cơ\s+quan|đơn\s+vị|bộ|ngành|địa\s+phương|có|liên\s+quan))*\s+(?=[a-zà-ỹđ])', r'\1 ', c)
         if re.search(r'(?<![\wÀ-ỹ])(?:cùng|phối\s+hợp|với)(?![\wÀ-ỹ])', g, re.I): c = re.sub(r'chủ\s+trì,\s+(?=phối\s+hợp\s+với)', '', c); c = re.sub(r'^Chủ\s+trì,\s+phối\s+hợp\s+với', 'Phối hợp với', c)      # "A cùng B đôn đốc", "Phối hợp với B lập …": đề không nói ai chủ trì
         c = re.sub(r'chủ\s+trì,\s+phối\s+hợp\s+(?!với|cùng)(?=[a-zà-ỹđ])', '', c)
+        c = re.sub(r'(?<=[\wÀ-ỹ])\s+chủ\s+trì,\s+(?!phối\s+hợp)(?=[a-zà-ỹđ])', ' ', c)      # "Giá điện: Bộ A, Bộ B chủ trì, chuẩn bị phương án"
         return re.sub(r'^([^,;.]{3,70}?)\s+chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', r'\1 ', c)
     gon = lambda c: re.sub(r'^(?:Nhận định|Nhìn nhận|Đánh giá)\s+chung\s+là\s+(?=[^,;.]{3,40}?\slà\s)([a-zà-ỹđ])', lambda m: m[1].upper(), re.sub(r'\s+', ' ', c).strip())
     doc = lambda ra: {int(m[1]): gon(m[2]) for m in re.finditer(r'^\s*(\d+)\s*[.)]\s*(.+)$', ra, re.M)}; doc0 = doc

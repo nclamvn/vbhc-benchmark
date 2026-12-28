@@ -769,6 +769,8 @@ def theo_dan_quyet_dinh(bai, loai, dan):
     if not v: return bai, ra
     p = re.match(r'\s*Phòng\s+([A-ZĐ][A-ZĐ&]{1,7})\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết|tham\s+mưu)', dan); m = re.search(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)\b[^\n]*$', bai[v.start():])
     if p and m and p[1] not in m[0]: i = v.start(); bai = bai[:i + m.start()] + f'{m[1]}, {p[1]}.' + bai[i + m.end():]; ra.append('Nơi nhận: lưu ' + p[1])
+    pc = re.match(r'\s*Chi\s+cục\s+([A-ZĐ][^,.;\n]{3,40}?)\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết|tham\s+mưu)', dan); m = re.search(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)\b[^\n]*$', bai[v.start():])
+    if pc and m: tat = ''.join(w[0].upper() for w in re.findall(r'[^\W\d_]+', pc[1])); i = v.start(); bai = bai if tat in m[0] else bai[:i + m.start()] + f'{m[1]}, CC{tat}.' + bai[i + m.end():]
     b = re.search(r'báo\s+cáo\s+(?:lên\s+)?(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+tỉnh', d2); k = re.search(r'\n[ \t]*\n', bai[v.start():]); j = v.start() + k.start() if k else len(bai)
     if b and not re.search(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+tỉnh', bai[v.start():j]):
         n = re.search(r'(?m)^[ \t]*-[ \t]*Như[^\n]*\n', bai[v.start():j]); i = v.start() + n.end() if n else v.end(); bai = bai[:i] + '- UBND tỉnh (để b/c);\n' + bai[i:]; ra.append('Nơi nhận: UBND tỉnh (để báo cáo)')
@@ -1213,6 +1215,8 @@ def can_cu_theo_de(bai, loai, y, co_quan=''):
         if g and kh in SUA and g[2] != SUA[kh][1]: ta = ''                             # đề nói văn bản này sửa văn bản A, mô hình lại viết là sửa văn bản khác
         if not ta and kh in SUA: x = dict(x, ten='sửa đổi, bổ sung một số điều của {} số {}'.format(*SUA[kh]) + (f' ngày {SUA[kh][2]}' if SUA[kh][2] else ''))
         cq = 'của Chính phủ' if kh.endswith('NĐ-CP') or kh.endswith('NQ-CP') else 'của Quốc hội' if re.search(r'/(?:NQ-)?QH\d+$|/NQ-UBTVQH', kh) else 'của Thủ tướng Chính phủ' if kh.endswith('-TTg') else 'của Bộ trưởng Bộ ' + CY.BO[bo[1]] if bo and CY.BO.get(bo[1]) else 'của ' + re.sub(r'^UBND', 'Ủy ban nhân dân', _gon(co_quan)) if kh.endswith('QĐ-UBND') and re.match(r'(?:UBND|Ủy\s+ban)\s+\S', _gon(co_quan)) else ''
+        am = lambda s: set(re.findall(r'[a-zà-ỹđ]+', s.lower())) - {'về', 'của', 'việc', 'và', 'các', 'theo', 'cho', 'tỉnh', 'năm', 'giai', 'đoạn', 'tại'}
+        if ta and x['loai'] != 'Luật' and len(am(x['ten'])) >= 4 and len(ta.split()) > 8 and len(am(x['ten']) & am(ta)) < 0.45 * len(am(x['ten'])): ta = ''      # đề nói "về điều chỉnh quy hoạch sử dụng đất", mô hình tả thành "chấp thuận chủ trương đầu tư": theo đề
         if ta and x['ten'] and x['loai'] != 'Luật' and re.fullmatch(r'của\s+(?:Bộ|Ủy\s+ban|UBND|Chính\s+phủ|Thủ\s+tướng|Quốc\s+hội|Chủ\s+tịch)[^,;]{0,70}', ta) and not re.search(r'\s(?:về|quy\s+định|ban\s+hành|công\s+bố|phê\s+duyệt|sửa)\s', ta): ta += ' ' + re.sub(r'^của\s+(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+tỉnh\s+', '', x['ten'])      # mô hình chỉ ghi cơ quan ban hành, đề có nói văn bản về việc gì
         if not ta: ta = (cq + ' ' if cq and not x['ten'].startswith('của ') else '') + x['ten'] if x['loai'] != 'Luật' else ''
         ra.append(_gon(f"Căn cứ {x['ten'] if x['loai'] == 'Luật' else x['loai']}" + (f" số {kh}" if kh else '') + (f" ngày {x['ngay']}" if x['ngay'] else '') + ' ' + ta))

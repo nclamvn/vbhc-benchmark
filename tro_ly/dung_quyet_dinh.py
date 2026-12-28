@@ -3,7 +3,7 @@ Vì sao: ở quyết định mô hình hay thêm điều khoản không ai giao,
 Bố cục: Điều 1 (việc chính, lấy từ trích yếu), điều về nhiệm vụ của hội đồng hoặc tổ chức thực hiện, điều cuối (hiệu lực, thi hành). Không dựng quyết định giải quyết khiếu nại, tố cáo.
 dung(bài nháp, cơ quan, trích yếu, yêu cầu đã viết lại, câu dặn) → bài mới, hoặc '' nếu không đủ chắc. Tất định."""
 import re
-from dung_than import doc, _gon, _hoa, _cau, NN, HOA
+from dung_than import doc, _gon, _hoa, _cau, _loi_ghi, NN, HOA
 import do_phu
 _BO = re.compile(r'(?:Căn\s+cứ|Kính\s+gửi|Nơi\s+nhận|Đồng\s+gửi|Quyết\s+định\s+(?:của\s+tỉnh|gốc)|Quyết\s+định\s+số\s[^;]+;\s+Quyết\s+định\s+số|Hồ\s+sơ\s*:|Tên\s+dự\s+án|Xét\s)', re.I)
 _CUOI = re.compile(r'^(?:Có\s+)?[Hh]iệu\s+lực|(?:^|[.;]\s+)Thi\s+hành\s*:|(?:chịu\s+trách\s+nhiệm|có\s+trách\s+nhiệm)\s+thi\s+hành(?:\s+[Qq]uyết\s+định)?|^Quyết\s+định\s+(?:này\s+)?có\s+hiệu\s+lực')
@@ -84,7 +84,7 @@ def dung(bai, cq, trich_yeu, y, dan='', phu_luc=False):
             return p + _cau(t) if not con else p + _hoa(t).rstrip(' :.') + ':\n\n' + '\n\n'.join(f'{chu[i]}) ' + _cau(c) for i, c in enumerate(con[:len(chu)]))
         return '\n\n'.join(mot(t, con, k if len(L) > 1 else 0) for k, (t, con) in enumerate(L, 1))
     lap = lambda t: len(do_phu._tieng(t) & do_phu._tieng(mo)) >= 0.85 * max(1, len(do_phu._tieng(t))) and not _so(t) and len(t.split()) > 5      # câu chỉ nhắc lại trích yếu
-    chinh = [x for x in chinh if x[1] or not lap(x[0])]
+    chinh = [x for x in chinh if x[1] or not lap(x[0])]; tv = [(_loi_ghi(c), con) for c, con in tv]
     moi = [c for c, con in tv if re.match(r'Mời\s', c) and not con]; tv = [x for x in tv if x[0] not in moi]                 # khách mời không phải thành viên
     nv = [(re.sub(r'^Hội\s+đồng\s+thẩm\s+định\s+(?=(?:Báo\s+cáo|hồ\s+sơ|dự\s+án|đề\s+án)\s)', 'Hội đồng có nhiệm vụ thẩm định ', c), con) for c, con in nv]
     if hd:
