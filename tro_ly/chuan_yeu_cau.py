@@ -198,6 +198,7 @@ def doi_nhan(t):
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,80}?),\s*((?:văn bản|công văn|tờ trình)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?)', r'\1Xét \3 của \2', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,60}?)\s+(báo cáo|đề nghị|kiến nghị)\s+tại\s+(?=(?:văn bản|công văn|tờ trình))', r'\1Xét \3 của \2 tại ', t)
     t = re.sub(r'(?<![\wÀ-ỹ])(l|L)àm\s+((?:ngay|gấp|xong)\s+)?(?=(?:kế\s+hoạch|đề\s+án|quy\s+hoạch|phương\s+án|dự\s+thảo)(?![\wÀ-ỹ]))', lambda m: ('x' if m[1] == 'l' else 'X') + 'ây dựng ' + (m[2] or ''), t)
+    t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Đề\s+nghị\s+của\s+([^:;\n]{4,80}):\s*((?:[Vv]ăn bản|[Cc]ông văn|[Tt]ờ trình)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?),?\s*', lambda m: f'{m[1]}Xét đề nghị của {m[2]} tại {m[3][0].lower() + m[3][1:]} ', t)
     t = re.sub(r'(?<![\wÀ-ỹ])cố\s+(?=(?:có|xong|hoàn\s+thành|đạt|làm)\s)', 'phấn đấu ', t); t = re.sub(r'(?m)^(\s*[-–+•*]\s*)(?:Ghi\s+rõ\s*:\s*)?[Tt]hay\s+thế\s+(?=(?:Thông báo|Công điện|Công văn|Quyết định)\s+số)', r'\1Văn bản này thay thế ', t)
     t = re.sub(r'\.\s+Xin\s+([^,;.\d]{4,40}?)\s+ngày\s+(?=\d{1,2}/\d{1,2}/\d{4})', r'; có văn bản đề nghị \1 ngày ', t)
     t = re.sub(r'(?<=[.;,] )[Ss]ao\s+gửi\s+kèm(?:\s+theo)?(?=\s*[.;\n]|$)', 'Bản sao gửi kèm theo', t)
