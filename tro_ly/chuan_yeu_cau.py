@@ -153,6 +153,7 @@ _NHAN = [(re.compile(r'(?m)^(\s*[-–+•*]\s*)' + a, re.I), b) for a, b in _NHA
 def doi_nhan(t):
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,80}?),\s*((?:văn bản|công văn|tờ trình)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?)', r'\1Xét \3 của \2', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,60}?)\s+(báo cáo|đề nghị|kiến nghị)\s+tại\s+(?=(?:văn bản|công văn|tờ trình))', r'\1Xét \3 của \2 tại ', t)
+    t = re.sub(r'(?<=[.;,] )[Ss]ao\s+gửi\s+kèm(?:\s+theo)?(?=\s*[.;\n]|$)', 'Bản sao gửi kèm theo', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Mốc\s+(?:cho|của)\s+([^:\n]{4,120}?)\s*:\s*((?:trước|chậm\s+nhất|trong)\s+(?:ngày\s+)?[\d/]+)\s*[,;]\s*đầu\s+mối\s+là\s+([^.\n]+)', lambda m: f'{m[1]}{m[2][:1].upper()}{m[2][1:]} thực hiện {m[3]}; {m[4]} là cơ quan đầu mối', t)
     for rx, b in _NHAN: t = rx.sub(lambda m, b=b, rx=rx: m[1] + (b.replace(r'\1', m[2]) if r'\1' in b else b), t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*Thi hành):\s*([^\n]+?)\.?$', lambda m: m[1].replace('Thi hành', '') + m[2] + ' chịu trách nhiệm thi hành.', t)

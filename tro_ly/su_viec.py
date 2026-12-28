@@ -424,3 +424,14 @@ def ten_truong(bai, ty):
     if not m or d < 0 or m[1].split()[0] in bai[d:v.start() if v else len(bai)]: return bai, ''
     loai = m[1].split()[0].lower(); k = re.compile(r'(?<=của )' + loai + r'(?=[\s,.;])').search(bai, d, v.start() if v else len(bai))
     return (bai[:k.start()] + _gon(m[1]) + bai[k.end():], _gon(m[1])) if k else (bai, '')
+
+
+def kem_theo(bai, y):
+    """"Quy chế làm việc của Chính phủ: kèm Nghị định số 39/2022/NĐ-CP ngày 18/6/2022": lần đầu nhắc tới quy chế thì ghi "(ban hành kèm theo Nghị định số …)"."""
+    v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); da = []
+    for m in re.finditer(r'(?m)^\s*[-–+•*]\s*((?:Quy chế|Quy định|Chương trình|Kế hoạch|Đề án|Điều lệ|Quy trình)[^:;\n]{4,90}?)\s*:?\s+(?:ban\s+hành\s+)?kèm(?:\s+theo)?\s+((?:Nghị định|Quyết định|Thông tư|Nghị quyết)\s+số\s+[\w/&-]+\s+ngày\s+[\d/]+)', y):
+        ten, vb = _gon(m[1]), _gon(m[2]); so = re.search(r'số\s+(\S+)', vb)[1]
+        if so in bai[:het]: continue
+        k = re.compile(re.escape(ten).replace(r'\ ', r'\s+') + r'(?!\s*(?:\(|ban\s+hành|kèm))', re.I).search(bai, max(bai.find('\n\n'), 0), het)
+        if k: bai = bai[:k.end()] + f' (ban hành kèm theo {vb})' + bai[k.end():]; het += len(vb) + 25; da.append(f'{ten} (ban hành kèm theo {vb})')
+    return bai, da

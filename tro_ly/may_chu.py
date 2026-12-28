@@ -126,7 +126,7 @@ class MaySoan(loi.May):
             tho, mo = su_viec.mo_dau_hop(tho, lo, ty, y, yc.get('dan') or ''); tho, ng = su_viec.nguoi_cho_y_kien(tho, lo, y, dan); tho, sh = su_viec.dien_so_hieu(y, tho); han = han + sh
             tho, lq = su_viec.lenh_quyet_dinh(tho, lo); tho, cc = su_viec.them_can_cu(tho, lo, y, dan); tho, hl = su_viec.dung_hieu_luc(tho, y); tho, vp = su_viec.dung_van_phong_minh(tho, lo, cb['truong'][1])
             sv = (['Đoạn mở đầu dựng lại từ trích yếu và dòng họp trong yêu cầu'] if mo else []) + (['Người cho ý kiến: ' + ng.split(' có ý')[0].split(' đã có')[0]] if ng else []) + cc + (['Hiệu lực: từ ' + hl] if hl else []) + ([lq] if lq else []) + ['Cơ quan ban hành: ' + x for x in vp]
-            tho, tt = su_viec.ten_truong(tho, ty); sv += ['Ghi đủ tên: ' + tt] if tt else []
+            tho, kt = su_viec.kem_theo(tho, y); sv += kt; tho, tt = su_viec.ten_truong(tho, ty); sv += ['Ghi đủ tên: ' + tt] if tt else []
         tho, chep = su_viec.bo_cau_chep(tho)
         tho, _ = su_viec.bo_chu_ky_tren(tho)
         i = phan_ket.NOI_NHAN.search(tho); i = i.start() if i else len(tho); tho = re.sub(r'\.[ \t]+\.(?=\s)', '.', chuan_yeu_cau.TU_NHAC.sub('', tho[:i])) + tho[i:]      # lời tự nhắc mô hình chép vào thân bài
