@@ -98,7 +98,9 @@ def du_chu_the(t):
         if m and m[2] != 'Bộ': truoc = m[2]
         elif m and truoc and re.match(r'\s+(?!(?:tiêu\s+chí|luật|thủ\s+tục|câu\s+hỏi|hồ\s+sơ|phận|đội|chỉ\s+số|dữ\s+liệu|tài\s+liệu|máy|quy|nào|trưởng|ngành))[a-zà-ỹđ]', d[m.end():]): D[i] = m[1] + truoc + re.sub(r'^\s+này', '', d[m.end():])
         elif not m and re.match(r'\s*[-–+•*]\s*(?:Sở|Ủy ban|Văn phòng|Ngân hàng|Đề nghị|Các)\s', d): truoc = ''
-    t = '\n'.join(D); t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Ý(?:\s+kiến)?(?:\s+của)?\s+(?:Phó\s+)?Thủ\s+tướng(?:\s+Chính\s+phủ)?(?:\s+' + _TEN + r'){0,4}\s*:\s*(?:Bộ(?=\s+[a-zà-ỹđ]))?', lambda m: m[1] + (truoc_bo(t[:m.start()]) if m[0].endswith('Bộ') else ''), t)      # "Ý PTTg: Bộ làm khẩn trương": lời dẫn đã có ở câu mở đầu
+    t = '\n'.join(D); kg = re.search(r'(?m)^\s*-\s*Kính gửi:\s*(?:Bộ trưởng\s+)?(Bộ\s+(?:' + _TB + r'))\.?\s*$', t)      # công văn gửi đúng một bộ: "Bộ" đứng một mình là bộ ấy
+    t = re.sub(r'(?<=[.;:] )Bộ(?=\s+(?!tiêu\s+chí|luật|thủ\s+tục|câu\s+hỏi|hồ\s+sơ|phận|đội|chỉ\s+số|dữ\s+liệu|tài\s+liệu|máy|quy|nào|trưởng|ngành)[a-zà-ỹđ])', lambda m: kg[1] if kg else truoc_bo(t[:m.start()]), t)
+    t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Ý(?:\s+kiến)?(?:\s+của)?\s+(?:Phó\s+)?Thủ\s+tướng(?:\s+Chính\s+phủ)?(?:\s+' + _TEN + r'){0,4}\s*:\s*(?:Bộ(?=\s+[a-zà-ỹđ]))?', lambda m: m[1] + (truoc_bo(t[:m.start()]) if m[0].endswith('Bộ') else ''), t)      # "Ý PTTg: Bộ làm khẩn trương": lời dẫn đã có ở câu mở đầu
     for loai in ('phường', 'xã', 'tỉnh', 'huyện'):
         L = {tuple(re.split(r',\s*|\s+và\s+', m[1])) for m in re.finditer(loai + r'\s+(' + _TEN + r'(?:\s' + _TEN + r')*(?:(?:,\s*|\s+và\s+)' + _TEN + r'(?:\s' + _TEN + r')*)+)(?=[\s.;:,])', t)}
         if len(L) == 1:

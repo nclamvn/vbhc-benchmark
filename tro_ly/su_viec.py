@@ -597,12 +597,12 @@ def nn_cac_bo(bai, loai, y, vao):
     """Thông báo kết luận: dòng "Các Bộ: CT, KHĐT, GTVT" chỉ giữ bộ đề có nhắc, thêm bộ được giao việc còn thiếu."""
     import chuan_yeu_cau as CY
     v = list(NOI_NHAN.finditer(bai)); da = []
-    if not loai.startswith('Thông báo') or not v: return bai, da
+    if loai.startswith('Quyết định') or not v: return bai, da
     i = v[-1].start(); m = re.compile(r'(?m)^([ \t]*-[ \t]*Các [Bb]ộ(?:, cơ quan)?:?\s+)([A-ZĐ&]{2,}(?:,\s*[A-ZĐ&]{2,})*)([ \t]*[;,.]?[ \t]*)$').search(bai, i)
     if not m: return bai, da
     g = _gon(vao).lower(); T = [x.strip() for x in m[2].split(',')]; giu = [x for x in T if x not in CY.BO or 'bộ ' + CY.BO[x].lower() in g or re.search(r'bộ[^.;\n]{0,160}' + re.escape(CY.BO[x].lower()), g)]
-    ten = {CY.BO[x] for x in giu if x in CY.BO}; giao = [t for t in dict.fromkeys(re.findall(r'(?m)^\s*[-–+•*]\s*Bộ\s+(' + CY._TB + r')(?=[\s,:])', y)) if t not in ten]
-    for k in re.findall(r'gửi\s+(?:các\s+)?([^.;\n]{4,240})', vao): giao += [t for t in re.findall(CY._TB, k) if t not in ten and t not in giao]      # "gửi các bộ Y tế, Công an …" trong câu dặn
+    ten = {CY.BO[x] for x in giu if x in CY.BO}; giao = [t for t in dict.fromkeys(re.findall(r'(?m)^\s*[-–+•*]\s*Bộ\s+(' + CY._TB + r')(?=[\s,:])', y)) if t not in ten] if loai.startswith('Thông báo') else []      # công văn, công điện: nơi được giao đã ở "Như trên"
+    for k in re.findall(r'gửi\s+(?:các\s+)?([^.;\n]{4,240})', vao) if loai.startswith('Thông báo') else []: giao += [t for t in re.findall(CY._TB, k) if t not in ten and t not in giao]      # "gửi các bộ Y tế, Công an …" trong câu dặn
     nguoc = {}; [nguoc.setdefault(b, a) for a, b in CY.BO.items()]; moi = giu + [nguoc[t] for t in giao if t in nguoc]
     if moi == T: return bai, da
     if not moi: return bai[:m.start()] + bai[m.end():].lstrip('\n'), [CY.BO.get(x, x) for x in T]
@@ -675,7 +675,12 @@ def dan_y_kien(bai, loai, dan, y):
     if loai != 'Công văn' or not m or not kg or not v: return bai, ''
     a = bai.find('\n\n', kg.end()); than = bai[a:v.start()]
     if a < 0 or re.search(r'(?:có|cho)\s+ý\s+kiến|Thủ\s+tướng[^.;\n]{0,60}(?:giao|yêu\s+cầu|đồng\s+ý|chỉ\s+đạo)[^.;\n]{0,200}như\s+sau|(?:ý\s+kiến|chỉ\s+đạo)[^.\n]{0,60}như\s+sau', than) or (m[2] and m[2].strip() in than): return bai, ''
-    P = [p for p in re.split(r'\n[ \t]*\n+', than) if p.strip()]
+    P = [p for p in re.split(r'\n[ \t]*\n+', than) if p.strip()]; ai0 = m[1] if m[1].endswith('Chính phủ') else m[1] + ' Chính phủ'
+    for k, p in enumerate(P):                                                        # "Về việc …, Thủ tướng Chính phủ giao Bộ X …" mà đề nói rõ người khác cho ý kiến: thay lời dẫn
+        g = re.match(r'\s*(?:Về\s+[^.;\n]{5,200}?,\s*)?(?:Phó\s+)?Thủ\s+tướng(?:\s+Thường\s+trực)?(?:\s+Chính\s+phủ)?\s+(?:giao|yêu\s+cầu)\s+(?=(?:Bộ|Ủy ban|Văn phòng|Ngân hàng|các)\s)', p)
+        if g:
+            cau = f"Về việc này, {ai0}{' ' + m[2].strip() if m[2] else ''} có ý kiến như sau:"; sau = p[g.end():]; P[k] = cau + '\n\n' + sau[:1].upper() + sau[1:]
+            return bai[:a] + '\n\n' + '\n\n'.join(x.strip('\n') for x in P) + '\n\n' + bai[v.start():].lstrip('\n'), cau
     if len(P) < 3 or not re.match(r'\s*(?:Xét|Bộ|Ủy ban|Công ty|Tập đoàn|Về|Tại|Ngày|Sở|Ngân hàng|Văn phòng)\s', P[0]): return bai, ''
     ai = m[1] if m[1].endswith('Chính phủ') else m[1] + ' Chính phủ'; cau = f"Về việc này, {ai}{' ' + m[2].strip() if m[2] else ''} có ý kiến như sau:"
     return bai[:a] + '\n\n' + P[0].strip() + '\n\n' + cau + '\n\n' + '\n\n'.join(p.strip('\n') for p in P[1:]) + '\n\n' + bai[v.start():].lstrip('\n'), cau
