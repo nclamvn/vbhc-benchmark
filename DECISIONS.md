@@ -1926,3 +1926,13 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Bài học về cách làm:** thêm từng chữ, từng mẫu câu vào phần mềm sau mỗi bộ đề thì bộ sau lại lộ kiểu khác. Lượt sửa sau phải xử lý mọi cách ghi bằng một cơ chế chung, và thước đo phải tự phát hiện được giọng ghi chú chưa từng gặp.
 - **Đọc mù cho thấy:** B9 thắng nhờ đủ việc, đúng số; v1.1 văn trơn hơn nhưng bịa và bỏ việc nhiều. Lỗi nặng còn lại của B9: đảo vai chủ trì (M12-0082, 0138), căn cứ tự đặt (M12-0074, 0096), kể thêm bối cảnh khi đề quá ngắn (M12-0072), hiểu sai "GĐ" (gia đình) thành Giám đốc (M12-0075).
 - Bộ `k3mp_c` từ đây là đề để sửa lỗi. Lượt xác nhận sau phải dùng bộ khác.
+
+## QĐ-89 (28/12/2026, 22:40): đọc được mọi kiểu giao việc, không vá từng chữ nữa
+- **Vì sao:** QĐ-88 cho thấy phần mềm chỉ hiểu những kiểu ghi đã gặp. Ba thay đổi dưới đây là cơ chế chung, không phải danh sách thêm chữ.
+- **1. Viết lại mọi dòng** (`tro_ly/viet_lai.py`): không còn chỉ xét dòng gạch đầu dòng; nhận nhãn mọi kiểu ("KN1,", "[Vì sao]", "Chung –", "B2 – …"), dòng đánh số, lời nói liền; lời dặn người soạn thì bước này trả chữ BỎ và phần mềm kiểm lại trước khi bỏ. Câu bị trả về được viết lại riêng từng câu lần cuối.
+- **2. Chữ viết tắt chưa có trong bảng** (`tro_ly/chu_tat.py`, từ viễn `cum_tu.json.xz` rút từ 65.867 dòng văn bản trong phần dạy, không lấy văn bản của các bộ đề): đoán theo chữ đứng cạnh. Chắc thì viết đủ; chưa chắc thì đưa các nghĩa có thể cho mô hình chọn theo cả câu; vẫn không rõ thì để nguyên và báo người soạn. "GĐ" không còn mặc định là Giám đốc.
+- **3. Lời dặn lẫn giữa câu** (`tro_ly/loi_dan.py`): nhận theo việc (ai soạn, ai ký, cách trình bày, không có hạn), không theo vị trí dòng. Thử trên 1.353 văn bản thật: không bỏ nhầm câu nào.
+- **Thước mới "giọng ghi chú"** (`tro_ly/giong.py`): lời dặn, chữ viết tắt, nhãn, lời nói thường còn trong thân bài. Trên 30 bài B9 của QĐ-88, thước này thấy 5 bài lọt lời dặn, 8 bài có chữ viết tắt lạ, **18 bài còn nhãn**, 12 bài còn lời nói thường; thước cũ báo 0. Trên 153 văn bản thật: 0 lời dặn, 0 nhãn, 1 bài báo nhầm lời nói thường. Các lỗi còn sót hiện cờ cho người soạn.
+- **Soát chỗ phần mềm điền** (`su_viec.soat_dien`): số hiệu điền vào câu nói việc khác thì trả lại chỗ trống. Trên 31 chỗ đã điền của v1.1 ở QĐ-88: trả lại đúng một chỗ sai, giữ 30 chỗ đúng.
+- **Chưa biết:** các phần trên mới kiểm bằng phép thử và tính lại; bước viết lại chưa chạy với mô hình thật trên kiểu ghi mới. Thử bằng `scripts/do_qd89_mac.sh` trên hai bộ đề đã dùng (`k3mp_b`, `k3mp_c`).
+- **Lượt xác nhận sau** (ghi trước): bộ đề mới, sáu cổng giữ nguyên chữ; riêng cổng 5 đếm bằng thước mới **và** đọc bằng mắt, lấy số lớn hơn. Đây là siết chặt, không phải nới.

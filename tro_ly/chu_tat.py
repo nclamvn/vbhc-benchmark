@@ -57,7 +57,7 @@ def mo(y, nen='', loai_tru=(), ep=False):
         T, S = _tieng(d), _tieng(s); so = lambda x: '1' if x.isdigit() else x.lower(); L = doan(w, so(T[-1]) if T else '^', so(S[0]) if S else '$', nho)
         if not L: return w
         g, p = L[0]; cum = _D()[0]; tr, sa = (so(T[-1]) if T else '^'), (so(S[0]) if S else '$'); chung = lambda x, B: x[:1].isalpha() and B.get(x, 0) >= max(2, 0.015 * sum(B.values())); thay = chung(tr, cum[g][1]) or chung(sa, cum[g][2]) or len(re.findall(r'(?<![\wÀ-ỹ])' + g + r'(?!\s+[' + HOA + r'])', y + ' ' + nen))      # có bằng chứng: chữ đứng cạnh vẫn hay đi với cụm ấy, hoặc cụm ấy đã viết đủ ở chỗ khác
-        chac = p >= 0.85 and (thay or len(w) >= 3 or len(L) == 1)
+        chac = p >= 0.85 and (thay or len(w) >= 3 or len(L) == 1 or p >= 0.9 and tr[:1].isalpha() and cum[g][1].get(tr, 0) >= 3)
         if not chac and not ep: ngo.setdefault(w, []); ngo[w] += [x for x, q in L[:5] if x not in ngo[w] and q > 0.004]; return w
         if not chac and not (p >= 0.7 and thay): ngo.setdefault(w, [x for x, _ in L[:5]]); return w      # ép mà không có bằng chứng thì để nguyên và báo, viết sai nghĩa còn hại hơn
         da[w] = g; dau_cau = not d.strip(' -–+•*') or re.search(r'[.!?:]\s*$', d); return g[0].upper() + g[1:] if dau_cau else g

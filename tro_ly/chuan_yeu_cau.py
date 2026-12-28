@@ -124,6 +124,7 @@ def chuan(y, loai=''):
         if (i == 0 or dan and len(con) == 0) and DAN.match(d): dan.append(d.strip())
         else: con.append(d)
     con2, bo = loi_dan.tach(re.sub(r'(?m)^(\s*(?:[-–+•*]\s*)?)(?:\[[^\]\n]{1,20}\]|[A-Z]{1,2}\d{1,2})\s*[–:-]\s*(?=(?:Nơi\s+nhận|Đồng\s+gửi)[^\n]*)', r'\1', '\n'.join(con)), 0 if dan else 2); con = con2.split('\n'); dan += bo      # QĐ-89: lời dặn viết kiểu khác, hoặc lẫn giữa câu
+    con = '\n'.join(con); con = re.sub(r'(?m)^\s*(?:[-–+•*]\s*)?Kết\s*[:–>-]\s*(?:VPCP|Văn\s+phòng\s+Chính\s+phủ|UBND|Ủy\s+ban)[^\n]{0,60}?\s(?:thông\s+)?báo\s[^\n]*(?:biết|làm|thực\s+hiện)[^\n]*\n?', lambda m: dan.append(m[0].strip()) or '', con).split('\n')      # "Kết: VPCP báo … biết, làm": câu kết đã có khuôn, để lại thì bài kết hai lần
     for d in dan:
         m = KY.search(d)
         if m: ky = {'chuc': re.sub(r'\s+', ' ', m[1]), 'ten': (m[2] or '').strip()}

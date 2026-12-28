@@ -356,6 +356,31 @@ def ket_khac_(S):
     k('cấm chép: tới mã thứ 30 của đoạn chép thì chặn đúng mã đó', set(c.cam()) == {29}, c.cam())
 
 
+def qd89_():
+    """Đọc mọi kiểu ghi; chữ viết tắt chưa có trong bảng; lời dặn lẫn giữa câu; thước giọng; soát chỗ phần mềm điền."""
+    import re, chu_tat as T, chuan_yeu_cau as C, giong as G, loi_dan as L, su_viec as SV, viet_lai as V
+    y, da, ngo = T.mo('Vượt TQ thì b/c Thủ tướng. Làm đúng PL. Rà d/mục, gỡ k/nghị của đ/phương. Ko sót.')
+    k('viết tắt lạ: đoán theo chữ đứng cạnh', 'Vượt thẩm quyền thì báo cáo' in y and 'đúng pháp luật' in y and 'danh mục' in y and 'kiến nghị của địa phương' in y and 'Không sót' in y, y)
+    y, da, ngo = T.mo('Hỗ trợ GĐ nạn nhân. LP khoảng 4%.'); k('viết tắt lạ: chưa chắc thì để nguyên, đưa các nghĩa', 'GĐ' in y and 'gia đình' in ngo.get('GĐ', []) and 'LP' in y, (y, ngo))
+    k('viết tắt lạ: không đụng tên riêng, số hiệu, tên vụ', T.mo('Vụ KTTH xem văn bản số 908/BTC-PTHT của EVN, Vụ NC.')[0] == 'Vụ KTTH xem văn bản số 908/BTC-PTHT của EVN, Vụ NC.', T.mo('Vụ KTTH xem văn bản số 908/BTC-PTHT của EVN, Vụ NC.')[0])
+    r = C.chuan('Anh Nam (Phó Chủ nhiệm) sẽ ký thay Bộ trưởng, Chủ nhiệm cái thông báo kết luận họp, Vụ I viết giúp, gửi các bộ.\nBộ Y tế lo thuốc trước 05/3/2025, lần này không đặt thêm hạn nào.', 'Thông báo')
+    k('lời dặn kiểu nói thường: tách khỏi nội dung', 'viết giúp' not in r['y'] and 'không đặt' not in r['y'] and 'trước 05/3/2025' in r['y'] and 'viết giúp' in r['dan'], r)
+    r = C.chuan('Vụ NN thảo CV. Trình PCN ký.\n- Tỉnh làm đúng luật.\n- Kết: VPCP báo Bộ, tỉnh, CQ liên quan biết, làm.', 'Công văn'); k('dòng "Kết: …" không vào thân bài', 'Kết' not in r['y'] and 'làm đúng luật' in r['y'], r['y'])
+    k('lời dặn: không nhầm câu thật', not any(map(L.la_dan, ['Quyết định này có hiệu lực kể từ ngày ký.', 'Bộ Giáo dục và Đào tạo đã biên soạn, thẩm định xong sách giáo khoa.', 'Bộ Tư pháp ký kết thỏa thuận hợp tác.', 'Ủy ban nhân dân tỉnh ban hành văn bản hướng dẫn.'])))
+    def sinh(tin, n):
+        D = [x for x in tin[-1]['content'].split('Ý ghi nhanh:\n')[-1].split('\n') if re.match(r'\d+\. ', x)]; TL = {'[Vì sao]': 'Một số địa phương còn yếu trong khâu kiểm soát nguyên liệu.', 'KN1': 'Bộ Tài chính phối hợp với Bộ Y tế tổng hợp, báo cáo cấp trên về bệnh án điện tử.', 'Xử nghiêm': 'Xử lý nghiêm theo quy định của pháp luật đối với các trường hợp vi phạm.', 'Nhớ nói': 'BỎ'}
+        return '\n'.join(f"{x.split('.')[0]}. " + next((v for q, v in TL.items() if q in x), 'sai 999') for x in D)
+    m, nk = V.viet_lai(sinh, '[Vì sao] Một số địa phương còn yếu ở khâu kiểm soát nguyên liệu.\nKN1, bệnh án điện tử: Bộ Tài chính cùng Bộ Y tế tổng hợp, báo cáo cấp trên.\nXử nghiêm theo PL các trường hợp vi phạm.\nNhớ nói gọn trong công văn thôi nhé.\n1. Bộ Công an rà lại 12 hồ sơ cũ.', 'Công điện')
+    k('viết lại: chạy với dòng không gạch đầu dòng, nhãn, đánh số', m.startswith('- Một số địa phương còn yếu trong khâu') and '- Bộ Tài chính phối hợp' in m and '- Xử lý nghiêm theo quy định của pháp luật' in m and 'KN1' not in m and 'Nhớ nói' not in m and '1. Bộ Công an rà lại 12 hồ sơ cũ.' in m, (m, [x['giu'] for x in nk]))
+    k('viết lại: danh mục số liệu thì để yên', V.viet_lai(lambda *a: 1 / 0, '- [HỌ TÊN], huyện Đông Hưng: 2740, 1C22TDV, 09/9/2022', 'Thông báo')[1] == [])
+    bai = 'VĂN PHÒNG CHÍNH PHỦ\n\nKính gửi:\n- Bộ Y tế;\n- Ủy ban nhân dân tỉnh A và gửi luôn cho Công ty B.\n\nKN1, Bộ Y tế rà soát danh mục. Ko ấn định hạn.\n\nKhen: tỉnh làm tốt.\n\nVăn phòng Chính phủ thông báo để Bộ Y tế biết, thực hiện./.\n\nNơi nhận:\n- Như trên;\n- Vụ KGVX.'
+    b, gh = G.don(bai, 'KN1, Bộ Y tế rà danh mục. Ko ấn định hạn.\nKhen: tỉnh làm tốt.'); s = G.soi(b, 'Khen: tỉnh làm tốt.')
+    k('dọn bài: bỏ nhãn mã, lời dặn; giữ nơi gửi, nơi nhận, câu kết', '\nBộ Y tế rà soát danh mục.' in b and 'ấn định' not in b and '; Công ty B' in b and 'Vụ KGVX' in b and 'thông báo để Bộ Y tế biết' in b, b); k('thước giọng: thấy nhãn còn sót', s['nhan'] and not s['tat'] and not s['dan'], s)
+    y = '5. Theo hướng dẫn của Bộ Tài chính (văn bản số 908/BTC-PTHT ngày 23/01/2026: danh mục dự án vướng; văn bản số 1244/BTC-PTHT ngày 30/01/2026: danh mục dự án đề xuất), địa phương tự xử lý hết phần thẩm quyền mình.'
+    b1 = 'Theo báo cáo, có ý kiến của Bộ Tài chính (văn bản số 908/BTC-PTHT ngày 23 tháng 01 năm 2026) về kết quả thực hiện Nghị quyết số 17/NQ-CP.'; b2 = 'Địa phương tự xử lý các dự án vướng theo danh mục tại văn bản số 908/BTC-PTHT ngày 23 tháng 01 năm 2026.'; h = [['908/BTC-PTHT ngày 23 tháng 01 năm 2026', '908/BTC-PTHT ngày 23/01/2026']]
+    k('soát chỗ phần mềm điền: số đi với việc khác thì trả lại chỗ trống', '…/BTC-PTHT ngày … tháng … năm …' in SV.soat_dien(b1, y, h)[0] and '908/BTC' in SV.soat_dien(b2, y, h)[0], (SV.soat_dien(b1, y, h), SV.soat_dien(b2, y, h)))
+
+
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
     lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
@@ -367,6 +392,6 @@ def smol(m, a):
 
 
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

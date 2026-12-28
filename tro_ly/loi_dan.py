@@ -8,7 +8,7 @@ KIEU = [
     ('giao soạn', re.compile(r'(?:^|(?:đề\s+nghị|giao|nhờ|phiền|chuyển|;|,)\s+)' + _DV + r'(?![\wÀ-ỹ])[^.;:\n]{0,60}?\s' + _SOAN + r'\s+(?:giúp\s+|gấp\s+|cho\s+(?:tôi|xong)\s+)?(?:(?:cái|một|bản|dự\s+thảo)\s+){0,2}' + _LOAI + r'(?![\wÀ-ỹ])(?!\s+(?:hướng\s+dẫn|quy\s+phạm|chi\s+tiết))')),
     ('giao soạn', re.compile(r'(?<!biên )(?<!hội )(?<!dự )(?:soạn|thảo|chắp\s+bút|viết\s+giúp|làm\s+giúp|soạn\s+giúp|viết\s+hộ)\s*(?:[.;,]|$|\s+(?:giúp|nhé|nha|gấp|hộ))')),
     ('người ký', re.compile(r'(?<![\wÀ-ỹ])(?:trình|để|xong\s+trình|sẽ|do)?\s*[^.;\n]{0,60}?\bký(?:\s+(?:thay|thừa\s+lệnh|thừa\s+ủy\s+quyền|ban\s+hành))?\s*(?:Bộ\s+trưởng|Chủ\s+nhiệm|Thủ\s+tướng|BTCN|TTg|Chủ\s+tịch|Giám\s+đốc|[.;,]|$)(?![^.;\n]{0,40}(?:hợp\s+đồng|kết\s+hiệp|cam\s+kết))')),
-    ('cách trình bày', re.compile(r'(?:trong\s+)?' + _LOAI + r'\s+(?:này\s+)?(?:chỉ\s+|cần\s+|nhớ\s+)?(?:nói|nêu|viết|nhắc)\s+(?:rõ\s+|đủ\s+|lại\s+|gọn\s+)?(?:tên|là|thôi|một|ngắn|gọn)|gọi\s+tắt\s+là\s+[^.;,\n]{2,20}$|(?:chỉ\s+cần|nhớ|cứ)\s+(?:nói|ghi|nêu|viết)\s')),
+    ('cách trình bày', re.compile(r'(?:trong\s+)?' + _LOAI + r'\s+(?:này\s+)?(?:chỉ\s+|cần\s+|nhớ\s+)?(?:nói|nêu|viết|nhắc)\s+(?:rõ\s+|đủ\s+|lại\s+|gọn\s+)?(?:tên|là|thôi|một|ngắn|gọn)|gọi\s+tắt\s+là\s+[^.;,\n]{2,20}$|(?:[Cc]hỉ\s+cần|[Nn]hớ|[Cc]ứ)\s+(?:nói|ghi|nêu|viết)\s')),
     ('nơi nhận', re.compile(r'(?:nơi\s+nhận\s+(?:nhớ|thêm|có|gồm|ghi|như)|(?:đồng\s+)?gửi\s+luôn\s+cho|cc\s+cho)', re.I)),
     ('không có hạn', re.compile(r'(?<![\wÀ-ỹ])(?:[Kk]hông|[Kk]o|[Cc]hưa)\s+(?:thấy\s+)?(?:đặt|ấn\s+định|định|kèm|nêu|ghi|có|cho|chốt|giao|quy\s+định)\s+(?:thêm\s+|cụ\s+thể\s+)?(?:thời\s+)?(?:hạn|mốc)(?![\wÀ-ỹ]*\s+(?:chế|mức|ngạch|mặn))')),
     ('không có hạn', re.compile(r'(?:chỉ\s+đạo|văn\s+bản|công\s+thư|ý\s+kiến)\s+không\s+(?:ấn\s+định|nêu|đặt|ghi)\s+(?:thời\s+)?hạn')),
@@ -28,7 +28,8 @@ def tach(y, dau=2):
         for c in C:
             l = la_dan(c)
             if not l or re.match(r'(?:kính\s+gửi|nơi\s+nhận|đồng\s+gửi|căn\s+cứ)', c, re.I): giu.append(c); continue
-            if i < dau and l in ('giao soạn', 'người ký') or len(c.split()) <= 14 and l in ('giao soạn', 'người ký', 'không có hạn', 'cách trình bày'): bo.append(c.strip()); continue
+            le = [v for v in re.split(r',\s+|;\s+|:\s+', c) if not la_dan(v) and len(v.split()) >= 4]      # còn vế là nội dung thật
+            if i < dau and l in ('giao soạn', 'người ký') or len(c.split()) <= 14 and not le and l in ('giao soạn', 'người ký', 'không có hạn', 'cách trình bày'): bo.append(c.strip()); continue
             V = re.split(r'(,\s+|;\s+)', c); W = []; k = 0                                   # câu dài nói liền: bỏ đúng vế dặn
             while k < len(V):
                 if V[k].strip(' ,;') and la_dan(V[k]) in ('không có hạn', 'cách trình bày', 'nơi nhận') and len(V[k].split()) <= 24: bo.append(V[k].strip()); W = W[:-1] if W and re.fullmatch(r'[,;]\s+', W[-1]) else W; k += 1; continue
