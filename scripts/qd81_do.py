@@ -49,7 +49,7 @@ def _ghi(ra, r):
 
 
 def _kq(kq, m, t0): return {'moi': kq['ban_nhap'], 'co': [[c['nhom'], c['ma'], c['doi_tuong'], c['giai_thich'][:60]] for c in kq['co']], 'bo': [[b['loai'], b['da_bo']] for b in kq.get('da_de_trong', [])],
-    'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'da_bo': m.da_bo, 'noi_than': m.noi_than, 'co_ket': m.co_ket, 'qua_ngan': m.qua_ngan, 'noi_dieu': m.noi_dieu, 'giay': round(time.time() - t0, 1)}
+    'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'da_bo': m.da_bo, 'noi_than': m.noi_than, 'co_ket': m.co_ket, 'qua_ngan': m.qua_ngan, 'noi_dieu': m.noi_dieu, 'giay': round(time.time() - t0, 1)}
 
 
 def chay_ket(m, ten, ra, TuChoi, cach='AB'):
@@ -86,6 +86,11 @@ def chay_y(m, ra, TuChoi):
     m._sinh = goc
 
 
+than_ = lambda t: t[t.find('\n\n'):(PK.NOI_NHAN.search(t).start() if PK.NOI_NHAN.search(t) else len(t))]
+LOT = re.compile(r'^[^\n]{0,40}\b(?:soạn|dự thảo|hoàn thiện)\b[^\n]{0,200}(?:công văn|công điện|thông báo|QĐ|quyết định)[^\n]*|\b(?:Trình|trình)\b[^\n.]{2,60}\bký\b|^\s*(?:Văn bản đến|Nguồn|Việc cần làm|Hạn báo cáo|Người ký|Nội dung bài)\b[^\n]{0,30}:', re.M)      # câu dặn, nhãn ghi chú lọt vào thân bài
+VT = re.compile(r'(?<![\w/&-])(?:P?TTg|B(?:YT|TC|QP|CA|XD|NG|TP|NV|CT|GTVT|TNMT|KHĐT|KHCN|TTTT)|P?CN(?=\s+VPCP)|PCN|BTCN|DN|PCCC|TTHC|GPMB|ATTP)(?![\w/&]|-[A-ZĐ])')
+
+
 def mot(r):
     """Các số đo tất định của một bài."""
     t = r['moi']; v = PK.NOI_NHAN.search(t); than = (t[:v.start()] if v else t).rstrip(); D = PK.cac_doan(than); M = [d[2] for d in D if PK.MO_MUC.match(d[2]) and len(PK._tu(d[2])) >= 15]
@@ -110,7 +115,7 @@ def cham(tep, ra=None):
                 import do_phu
                 T = [do_phu.thieu(r['y'], r['moi']) for r in X]; Y = [do_phu.cac_y(r['y']) for r in X]
                 kq[f'{c}_{n}'].update(bi_cat=[r['id'] for r in X if not PK.NOI_NHAN.search(r['tho'])], y_tong=sum(map(len, Y)), y_vang=sum(x['mat'] for t in T for x in t), du_kien_tong=sum(len(do_phu.du_kien(x)) for y in Y for x in y),
-                    du_kien_roi=sum(len(x['du_kien']) for t in T for x in t), han_da_dien=sum(len(r.get('da_dien_han') or []) for r in X), bai_con_thieu=sum(bool(t) for t in T))
+                    du_kien_roi=sum(len(x['du_kien']) for t in T for x in t), lot_cau_dan=[r['id'] for r in X if LOT.search(than_(r['moi']))], viet_tat_trong_than=[r['id'] for r in X if VT.search(than_(r['moi']))], han_da_dien=sum(len(r.get('da_dien_han') or []) for r in X), bai_con_thieu=sum(bool(t) for t in T))
     kq['tu_choi'] = sorted({r['id'] for r in R if r.get('tu_choi')}); print(json.dumps(kq, ensure_ascii=False, indent=1))
     if ra: json.dump(kq, open(ra, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return kq

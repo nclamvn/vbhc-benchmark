@@ -1790,3 +1790,23 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   4. AI đọc mù 30 cặp: B9 thắng ở ít nhất 60% số cặp phân thắng bại, và không có hạn nào bị điền sai chỗ ở cả hai bản.
   - Cổng mô hình QĐ-75 của B9 vẫn là không đạt; quyết định này là về cả sản phẩm (mô hình cộng phần mềm). Thiếu một điều thì giữ v1.1.
   - Cùng lượt đo lại cách A của QĐ-81 trên 58 bài, mốc 95% giữ nguyên.
+- **Đọc sớm 18 bài đầu của B9 (28/12, 14:54, `ket_qua/qd82/B9_14b_m24_y_18de.jsonl`), cùng 18 đề, cùng phần mềm:**
+
+| | v1.1, bản thô | v1.1 + phần mềm | B9 + phần mềm | văn bản thật |
+|---|---|---|---|---|
+| Hạn, số liệu rơi | 80,0% | 50,8% | 13,8% | 4,6% |
+| Ý vắng | 15,2% | 15,7% | 3,3% | 0% |
+| Bài còn cờ ngoài đề hoặc phải để trống | | 18/18 | 10/18 | |
+
+  - **Nhưng thước này khen B9 quá mức:** B9 giữ đủ ý vì chép sát yêu cầu, nên 10/18 bài lọt cả câu dặn nội bộ ("Vụ NC soạn gấp công điện… ký") hoặc nhãn ghi chú ("Văn bản đến:"), 16/18 bài để chữ viết tắt kiểu bút phê trong thân bài. Văn bản như vậy chưa gửi được. Phải sửa trước khi so (QĐ-83); lượt QĐ-82 dừng để khỏi đo bản đã biết là hỏng.
+
+## QĐ-83 · Chuẩn hóa ô "Yêu cầu thêm" trước khi đưa cho mô hình
+- **Ngày:** 28/12/2026.
+- **Cách làm** (`tro_ly/chuan_yeu_cau.py`, tất định):
+  1. *Tách câu dặn nội bộ* ("Vụ CN soạn… Trình PCN … ký") khỏi yêu cầu. Nơi gửi trong câu dặn thành dòng "Kính gửi" (công văn, công điện). Người ký lấy ra để đặt đúng khối ký.
+  2. *Mở chữ viết tắt* của bút phê; số hiệu văn bản giữ nguyên. Chữ hai nghĩa thì không đoán: "xin ý kiến BCT" giữ nguyên và hỏi lại người soạn (Bộ Công Thương hay Bộ Chính trị).
+  3. *Đổi nhãn ghi chú thành câu* ("Hạn báo cáo TTg: trước …" thành "Báo cáo Thủ tướng Chính phủ kết quả thực hiện trước ngày …").
+  4. *Dặn về nơi nhận* ("Báo cáo TTg và PTTg …; đồng gửi …") đưa vào phần Nơi nhận, không để lẫn thành việc phải làm (B9 đã hiểu nhầm ở M12-0030).
+  5. *Sau khi soạn:* chữ viết tắt còn sót trong thân bài thì viết đủ; cặp chức danh vô lý ("KT. THỦ TƯỚNG" rồi "PHÓ CHỦ NHIỆM") được sửa.
+- **Kiểm:** 133 phép kiểm đạt. Trên 30 đề bút phê không mất hạn hay số liệu nào khi chuẩn hóa. Lưu ý: bảng chữ viết tắt được soát trên chính 30 đề này, nên số "chữ chưa rõ" ở đề mới sẽ cao hơn.
+- **Mốc ghi trước khi đo** (`scripts/do_qd83_mac.sh`): giữ nguyên bốn điều kiện chọn B9 của QĐ-82, thêm điều kiện thứ năm cho bản được chọn: không quá 1/30 bài lọt câu dặn hoặc nhãn ghi chú, không quá 1/30 bài còn chữ viết tắt bút phê trong thân bài. Cùng lượt đo lại cách A của QĐ-81, mốc 95% trên cả hai nửa giữ nguyên.
