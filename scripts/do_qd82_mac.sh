@@ -1,5 +1,5 @@
 #!/bin/bash
-# QĐ-82 · Đo lần cuối đường soạn: 30 đề có yêu cầu kiểu bút phê (B9 rồi v1.1), sau đó 58 đề bị cắt của v1.1. Chỉ soạn thử, không huấn luyện gì.
+# QĐ-82 · Đo lần cuối đường soạn: 30 đề có yêu cầu kiểu bút phê (B9 rồi v1.1), sau đó các đề bị cắt của v1.1 và B9. Chỉ soạn thử, không huấn luyện gì.
 #   curl -fsSL https://raw.githubusercontent.com/nclamvn/vbhc-benchmark/main/scripts/do_qd82_mac.sh | bash
 # Đóng trợ lý trước khi chạy. Ngắt giữa chừng thì dán lại lệnh để làm tiếp.
 set -u
@@ -27,4 +27,5 @@ V11="$R/qd62/tot_nhat_B1_8b_l13"; Q8="mlx-community/Qwen3-8B-4bit"
 thu B9_y "mlx-community/Qwen3-14B-4bit" "$R/m24_14b/tot_nhat" y
 thu v1.1_y "$Q8" "$V11" y
 thu v1.1_ket "$Q8" "$V11" ket --ten B1_8b_l13 --cach A
+thu B9_ket "mlx-community/Qwen3-14B-4bit" "$R/m24_14b/tot_nhat" ket --ten B9_14b_m24 --cach A
 echo "=== THỬ QĐ-82 XONG $(date '+%F %T'). Báo Claude: \"thử QĐ-82 xong\"."
