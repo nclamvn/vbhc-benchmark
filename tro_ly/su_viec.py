@@ -544,7 +544,7 @@ def bo_cau_noi_them(bai, y):
         C = re.split(r'(?<=[a-zà-ỹđ)\d][.;])\s+(?=[' + _HOA_ + r'])', sau); giu = []
         for c in C:
             w = W(c)
-            if len(c.split()) < 8 or re.search(r'\d', c) or c.rstrip().endswith(':') or _KHUON.search(c) or max(len(w & a) for a in WY) >= 0.5 * len(w): giu.append(c)
+            if len(c.split()) < 8 or re.search(r'\d', c) or c.rstrip().endswith(':') or _KHUON.search(c) or max(len(w & a) for a in WY) >= 0.5 * len(w) or any(len(w & a) >= 0.5 * len(a) for a in WY): giu.append(c)      # câu chứa quá nửa một ý khác của đề: là ý ấy, viết dài ra
             else: da.append(c.strip())
         if len(giu) == len(C): return d
         return (g[:i] + '. ' + ' '.join(giu)).rstrip(' ').rstrip('.;') + '.'
@@ -632,7 +632,7 @@ def trich_yeu_that(bai, I, chuan):
 
 
 _VP = [(r'thực\s+hiện\s+phải(?=\s)', 'phải'), (r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
-       (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+tái\s+định\s+cư', 'bảo đảm tái định cư'), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
+       (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+(?=(?:tái\s+định\s+cư|thuốc|kinh\s+phí|nhân\s+lực|chỗ\s+ở|nguồn\s|đủ\s))', 'bảo đảm '), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
 _VP = [(re.compile(('' if a.startswith(r'\s') else r'(?<![\wÀ-ỹ])') + a + r'(?![\wÀ-ỹ])'), b) for a, b in _VP]
 def van_phong(bai, ty=''):
     """Khẩu ngữ còn sót trong thân bài → chữ hành chính (chỉ những chữ không gặp trong 107 văn bản thật); chữ trong ngoặc kép giữ nguyên."""
@@ -738,12 +738,12 @@ def bu_y_thieu(bai, loai, cq, trich_yeu, y):
 
 def bo_muc_lap(bai):
     """Mục đánh số chỉ nhắc lại gần trọn một câu đã viết ở trên (cùng chủ thể, cùng việc): bỏ mục sau, đánh số lại trong điều ấy."""
-    v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); W = lambda t: set(re.findall(r'[a-zà-ỹđ\d]+', t.lower())); da = []
+    v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); W = lambda t: set(re.findall(r'[a-zà-ỹđ\d]+', t.lower())); dau2 = lambda t: ' '.join(t.lower().split()[:2]); da = []
     D = re.split(r'(\n[ \t]*\n+)', bai[:i]); truoc = []
     for k in range(0, len(D), 2):
-        p = _gon(D[k]); m = re.match(r'(\d+)\.\s+(.*)$', p); C = [W(c) for c in re.split(r'(?<=[a-zà-ỹđ)])[.]\s+', m[2])] if m else []
-        if m and len(m[2].split()) >= 14 and all(any(len(w & t) >= 0.95 * len(w) for t in truoc) for w in C): da.append(m[2]); D[k] = None
-        else: truoc += [W(c) for c in re.split(r'(?<=[a-zà-ỹđ)])[.]\s+', re.sub(r'^(?:Điều\s+\d+\.|\d+\.)\s+', '', p)) if len(c.split()) >= 14]
+        p = _gon(D[k]); m = re.match(r'(\d+)\.\s+(.*)$', p); C = [(dau2(c), W(c)) for c in re.split(r'(?<=[a-zà-ỹđ)])[.]\s+', m[2])] if m else []
+        if m and len(m[2].split()) >= 14 and all(any(a_ == b_ and len(w & t) >= 0.95 * len(w) for b_, t in truoc) for a_, w in C): da.append(m[2]); D[k] = None      # cùng chủ thể mở câu mới là nhắc lại
+        else: truoc += [(dau2(c), W(c)) for c in re.split(r'(?<=[a-zà-ỹđ)])[.]\s+', re.sub(r'^(?:Điều\s+\d+\.|\d+\.)\s+', '', p)) if len(c.split()) >= 14]
     if not da: return bai, []
     ra = ''; n = None
     for k in range(0, len(D), 2):

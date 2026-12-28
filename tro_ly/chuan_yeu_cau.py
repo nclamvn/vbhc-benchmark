@@ -128,7 +128,7 @@ def chuan(y, loai=''):
         if g and not (ky and ky['ten']): ky = {'chuc': (ky or {}).get('chuc') or '', 'ten': g[1].strip()}
         dan.append(m[1].strip()); return ''
     ra = re.sub(r'(?m)^\s*[-–+•*]\s*$\n?', '', KHONG_NEU.sub(lambda m: dan.append(m[1].strip()) or '', ra))
-    tach = lambda t: re.sub(r'(?m)^(\s*[-–+•*]\s*[^\n]*?[^\d.\n][^\d.\n])\.[ \t]+(?=(?:Bộ|Sở|Ủy ban|UBND|Thuế|Công an|Công ty|Thanh tra|Văn phòng|Ngân hàng|Chủ tịch|Kho bạc|Cục|Chi cục|Tập đoàn|Trung tâm|EVN|PVN)(?:\s+[^:.;,\n]{1,60})?:\s)', r'\1.\n- ', t)      # "Sở A: …. Thuế tỉnh: …": mỗi cơ quan một dòng
+    tach = lambda t: re.sub(r'(?m)^(\s*[-–+•*]\s*[^\n]*?[^\s.])\.[ \t]+(?=(?:Bộ|Sở|Ủy ban|UBND|Thuế|Công an|Công ty|Thanh tra|Văn phòng|Ngân hàng|Chủ tịch|Kho bạc|Cục|Chi cục|Tập đoàn|Trung tâm|EVN|PVN)(?:\s+[^:.;,\n]{1,60})?:\s)', r'\1.\n- ', t)      # "Sở A: …. Thuế tỉnh: …": mỗi cơ quan một dòng
     kiem_lai = []                                                                  # "(số đọc từ bản chụp, đối chiếu …)": lời tự nhắc, không phải nội dung
     ra = TU_NHAC.sub(lambda m: kiem_lai.append(m[1].strip()) or '', ra)
     ra = re.sub(r'(?im)^\s*[-–+•*]\s*((?:người\s+ký|(?:PCN|PCT|PGĐ|phó\s+\S+(?:\s+\S+)?)\s+phụ\s+trách)\s*:[^\n]*)\n?', rieng, ra)
