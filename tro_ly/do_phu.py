@@ -153,3 +153,38 @@ def dien_han(y, bai, chac=0.6, hon=0.15):
         if goc_m[:1] == 'N' and moi[:1] == 'n': moi = 'N' + moi[1:]
         bai = bai[:m.start()] + moi + bai[m.end():]; da.append((moi, c))
     return bai, da[::-1]
+
+
+# ---------- số liệu còn nguyên con số mà đổi nghĩa ("kiểm đếm 93%" thành "đã giải phóng 93%"), hoặc mất chữ "trên", "khoảng"
+_SO2 = re.compile(r'(?<![\w/.,-])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s*(%|MW|kWh|ha|km|m2|m²|tỷ|triệu|nghìn|người|hộ|ca|liều|tấn|dự án|căn|đồng|xã|phường|huyện|tỉnh|con|gia cầm|thôn|bản|trường|thẻ|hồ sơ|doanh nghiệp|cơ sở|vụ|lượt|công trình|chuyến)(?![\wÀ-ỹ])', re.I)   # thêm đơn vị đếm; thước của mốc QĐ-82 vẫn dùng _SO
+_MUC = re.compile(r'(?:^|[\s(])(trên|hơn|khoảng|gần|dưới|tối đa|tối thiểu|ít nhất|không quá|chưa tới|chưa đến)\s*$', re.I)
+_BO_QUA = _DUNG | set('đạt còn tổng số lượng mức tỷ lệ gồm có được trên hơn khoảng gần dưới tối đa thiểu ít nhất không quá chưa tới đến hiện nay đến mới giao làm'.split())
+def _canh(t, m):
+    """Chữ đứng cạnh con số: (3 chữ có nghĩa gần nhất bên trái trong cùng vế, 3 chữ bên phải)."""
+    tr = re.split(r'[,;:.()\n](?=\s|$)|\s[-–]\s', t[max(0, m.start() - 90):m.start()])[-1]; sa = re.split(r'[,;:.()\n](?=\s|$)|\s[-–]\s', t[m.end():m.end() + 60])[0]; w = lambda x: [z for z in (y.lower() for y in _CHU.findall(x)) if z not in _BO_QUA and not z.isdigit()]
+    return w(tr)[-3:], w(sa)[:3]
+def so_lech(y, bai):
+    """→ [(chữ trong yêu cầu, câu trong bài)]: con số người soạn đưa vẫn có trong bài nhưng mọi chỗ đều đi với việc khác."""
+    v = re.search(r'^\s*N[ơo]i\s+nh[ậa]n\s*:', bai, re.M); than = bai[:v.start()] if v else bai; ra = []; khoa = lambda m: (m[1].lstrip('0') or '0', m[2].lower().replace('²', '2'))
+    B = [(khoa(m), m) for m in _SO2.finditer(than)]
+    for c in y.split('\n'):
+        for m in _SO2.finditer(c):
+            a, b = _canh(c, m); X = [k for q, k in B if q == khoa(m)]
+            if not X or len(a + b) < 2: continue
+            def khop(k):
+                quanh = {z.lower() for z in _CHU.findall(than[max(0, k.start() - 130):k.end() + 110])}
+                return (not a or bool(set(a) & quanh)) and (not b or a or bool(set(b) & quanh))
+            if not any(khop(k) for k in X):
+                k = X[0]; d = max(than.rfind(z, 0, k.start()) + len(z) for z in ('. ', '\n', '; ', ', ')); ra.append((' '.join(c[max(0, m.start() - 40):m.end()].split(' ')[1 if m.start() > 40 else 0:]).strip(' -'), than[d:k.end()].strip()))
+    return ra
+def giu_muc(y, bai):
+    """Đề ghi "trên 60 xã", bài ghi "60 xã" (chỉ một chỗ, không có chữ chỉ mức nào): trả lại chữ "trên"."""
+    v = re.search(r'^\s*N[ơo]i\s+nh[ậa]n\s*:', bai, re.M); het = v.start() if v else len(bai); da = []; khoa = lambda m: (m[1].lstrip('0') or '0', m[2].lower().replace('²', '2'))
+    for c in y.split('\n'):
+        for m in _SO2.finditer(c):
+            q = _MUC.search(c[:m.start()])
+            if not q or sum(khoa(z) == khoa(m) for z in _SO2.finditer(y)) != 1: continue
+            X = [k for k in _SO2.finditer(bai[:het]) if khoa(k) == khoa(m)]
+            if len(X) != 1 or _MUC.search(bai[:X[0].start()]) or re.search(r'(?:cả|đủ|tất cả|đúng)\s*$', bai[:X[0].start()]): continue
+            i = X[0].start(); bai = bai[:i] + q[1].lower() + ' ' + bai[i:]; het += len(q[1]) + 1; da.append(f'{q[1].lower()} {m[0].strip()}')
+    return bai, da

@@ -1825,3 +1825,14 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Tính lại 24 bài B9 từ bản thô (không sinh lại,** `scripts/qd84_tinh_lai.py`**):** hạn, số liệu bị rơi 22/102 còn 8/102; ý thiếu 9 còn 7 trên 279. Sáu số hiệu điền lại đều đúng (AI đọc).
 - **Mốc không đổi.** Mốc chọn B9 của QĐ-82, QĐ-83 giữ nguyên. Kết quả sẽ báo cả hai con số: đúng phần mềm lúc chạy và tính lại bằng phần mềm mới, áp như nhau cho cả v1.1 lẫn B9.
 - **Chưa sửa được:** số liệu bị nói giảm ("trên 60 xã" thành "60 xã", M12-0079); quyết định giải quyết khiếu nại vẫn yếu, chỉ nên coi là khung (M12-0097).
+
+## QĐ-85 · Con số đúng mà nghĩa sai, và các lỗi còn lại của 30 bài B9
+- **Ngày:** 28/12/2026, 16:10. AI đọc nốt 6 bài cuối của B9 (AI kiểm, mô phỏng, không phải người).
+- **Lỗi thấy khi đọc:**
+  1. *Con số đúng, đi với việc khác:* đề ghi "kiểm đếm 93%", bài ghi "đã giải phóng mặt bằng được 93%" (M12-0127). Đây là loại nguy hiểm nhất vì cán bộ thấy số quen sẽ không soát.
+  2. *Mất chữ chỉ mức:* "trên 60 xã" thành "60 xã" (M12-0079).
+  3. *Tự đoán danh sách tỉnh nhận văn bản* (M12-0127, có tỉnh dự án không đi qua); *dòng "Trợ lý TTg" trong quyết định của tỉnh* (M12-0106); *hạn "trong tháng 10 năm 2024" không có trong đề* (M12-0081).
+  4. **Lỗi của phần mềm, không phải của mô hình:** bảng chữ viết tắt mở "ĐKKD" thành "đăng ký kinh doanh" trong khi đề nói về cắt giảm thủ tục, tức "điều kiện kinh doanh" (M12-0061); "PTTg TT" không mở thành "Phó Thủ tướng Thường trực" (M12-0081); "(kèm bản chụp)" lọt vào bài.
+- **Sửa** (tất định): báo con số đi với việc khác; trả lại chữ "trên", "khoảng"; đổi danh sách tỉnh tự đoán thành "có liên quan"; bỏ dòng nơi nhận của cơ quan khác; để trống hạn theo tháng máy tự đặt; "ĐKKD" xét theo ngữ cảnh, không rõ thì hỏi lại; báo cụm lời đệm lặp từ bốn lần.
+- **Kiểm:** 162 phép kiểm đạt. Trên 30 văn bản thật: 45 số liệu, báo nhầm 1.
+- **Chưa sửa được bằng phần mềm:** B9 giữ nguyên giọng ghi chú của đề thành văn bản ("Bộ Quốc phòng: đất quốc phòng."), chưa viết thành câu giao việc đầy đủ. Phần này phải sửa ở dữ liệu huấn luyện lượt sau.
