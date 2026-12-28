@@ -18,7 +18,7 @@ def _rx(s):
     a, b = TRUOC.get(s), SAU.get(s); tr = ''.join(f'(?<!{x} )(?<!{x}\\n)' for x in a.split('|')) if a else ''
     return re.compile(_dau + tr + r'(\s+)'.join(f'({re.escape(y)})' for y in s.split()) + _cuoi + (rf'(?!\s+(?:{b}){_cuoi})' if b else ''), re.I)
 LUAT = [(_rx(s), s, d) for s, d in CAP]
-RIENG = [(re.compile(_dau + r'(' + _TEN_VB.replace(' ', r'\s+') + r'\s+)(sô)' + _cuoi, re.I), 'số'), (re.compile(r'(?<!liên )(?<!quan )' + _dau + r'(hệ\s+)(thông)(?=\s+(?:văn\s+bản|chính\s+trị|pháp\s+luật|tổ\s+chức|giao\s+thông|đường|điện|cơ\s+quan|hành\s+chính))', re.I), 'thống'),
+RIENG = [(re.compile(_dau + r'(thông\s+báo\s+)(đề)(?=\s+(?:các|bộ|ủy\s+ban|cơ\s+quan|quý|văn\s+phòng)' + _cuoi + ')', re.I), 'để'), (re.compile(_dau + r'(thực\s+)(hiệc)' + _cuoi, re.I), 'hiện'), (re.compile(_dau + r'(' + _TEN_VB.replace(' ', r'\s+') + r'\s+)(sô)' + _cuoi, re.I), 'số'), (re.compile(r'(?<!liên )(?<!quan )' + _dau + r'(hệ\s+)(thông)(?=\s+(?:văn\s+bản|chính\s+trị|pháp\s+luật|tổ\s+chức|giao\s+thông|đường|điện|cơ\s+quan|hành\s+chính))', re.I), 'thống'),
          (re.compile(_dau + r'(các\s+)(tình)(?=,\s+thành\s+phố)', re.I), 'tỉnh'), (re.compile(_dau + r'((?:giáo\s+dục\s+và|công\s+tác|chương\s+trình|kinh\s+phí|cơ\s+sở)\s+)(đảo)(?=\s+tạo' + _cuoi + r'(?!\s+(?:điều|thành|ra|nên|lập)' + _cuoi + '))', re.I), 'đào')]
 def _kieu(mau, moi): return moi.upper() if len(mau) > 1 and mau.isupper() else moi[0].upper() + moi[1:] if mau[:1].isupper() else moi
 

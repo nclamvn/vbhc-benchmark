@@ -72,8 +72,8 @@ class MaySoan(loi.May):
         if trong: return tho
         k = phan_ket.khung_ket(loai, cq, ty, than)
         if k:
-            c = phan_ket.cau_ket(k, self._sinh(u, 110, tien_do, tien_to=than + '\n\n' + k))
-            if c: than = re.sub(r'\s*(?:;|,|\./\.)$', '.', than) + '\n\n' + c; self.co_ket = True
+            c = None if k.startswith('Trên đây') else phan_ket.cau_ket(k, self._sinh(u, 110, tien_do, tien_to=than + '\n\n' + k)); c = c or phan_ket.cau_ket_san(k, cq, ty)
+            than = re.sub(r'\s*(?:;|,|\./\.)$', '.', than) + '\n\n' + c; self.co_ket = True
         return than
     def hau_xu_ly(self, tho, cb):
         kq = self._hau_xu_ly(tho, cb)
@@ -82,11 +82,12 @@ class MaySoan(loi.May):
         return kq
     def _hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
-        goc = tho; tho, ct = chinh_ta.sua(tho, ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
+        goc = tho; tho, ct = chinh_ta.sua(tho.replace('\x0c', ''), ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
         b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
+        for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')
         if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính; ghi các ý cần nêu vào ô Yêu cầu thêm rồi soạn lại')
         if self.da_bo: them_co('da_don_duoi', '', f'mô hình bắt đầu chép lại mục cũ nên máy dừng và bỏ {self.da_bo} đoạn cuối viết dở hoặc trùng; xem còn thiếu việc nào cần nêu không')
         if self.noi_than: them_co('da_viet_tiep_than', '', 'các mục cuối do máy viết tiếp sau khi bị dừng giữa chừng; đọc kỹ các mục này')

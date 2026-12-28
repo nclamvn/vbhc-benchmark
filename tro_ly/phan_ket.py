@@ -117,6 +117,22 @@ def khung_ket(loai, co_quan, trich_yeu, t):
     return cq + (' thông báo để' if cq == 'Văn phòng Chính phủ' else ' đề nghị')
 
 
+def cau_ket_san(khung_, co_quan, trich_yeu):
+    """Câu kết viết sẵn, chỉ dùng chữ của đề. Thông báo kết quả điều hành: nhắc lại đúng trích yếu như văn bản thật. Loại khác: dùng khi câu mô hình viết không đạt."""
+    if khung_.startswith('Trên đây'):
+        x = re.sub(r'^\s*(?:(?:V/v|Về việc)\s+)?(?:Thông báo\s+)?', '', re.sub(r'\s+', ' ', trich_yeu), flags=re.I).strip(' .;,'); return f'Trên đây là {x[:1].lower() + x[1:]}. {' '.join(co_quan.split())} trân trọng thông báo./.'
+    return khung_ + (' các cơ quan, đơn vị liên quan biết, thực hiện./.' if khung_.endswith('thông báo để') else ' các cơ quan, đơn vị liên quan phối hợp thực hiện./.')
+
+
+def muc_giong_nhau(t):
+    """[(mục trước, mục sau)] các mục trong thân bài giống nhau từ 90%: không tự bỏ vì có thể cố ý giao cùng việc cho hai nơi, chỉ báo người soạn."""
+    v = NOI_NHAN.search(t); M = [d[2] for d in cac_doan(t[:v.start()] if v else t) if MO_MUC.match(d[2]) and len(_tu(d[2])) >= 15 and not d[2].endswith(':')]; ra = []
+    for j, x in enumerate(M):
+        y = next((y for y in M[:j] if gan_trung(x, y)), None)
+        if y: ra.append((' '.join(y.split()[:7]), ' '.join(x.split()[:7])))
+    return ra
+
+
 def cau_ket(khung_, them):
     """Lấy đúng một câu mô hình viết nối vào khung. Câu kết là câu khuôn mẫu: có chữ số, tên người để trống, xuống mục mới hoặc quá dài thì không nhận."""
     m = re.match(r'\s*(.{3,420}?)(?:\s*\./\.|\.(?=\s|$))', them, re.S)
