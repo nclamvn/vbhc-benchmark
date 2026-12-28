@@ -137,6 +137,7 @@ def dien_han(y, bai, chac=0.6, hon=0.15):
             if so or s2 or re.search(r'…\s*/\s*[…A-ZĐ][^\s]*\s*$|số\s+…\s*$', tr):   # ngày của một văn bản: chỉ nhận khi trùng số hiệu
                 if so and s2 and _gon_so(so) == _gon_so(s2): cho.append((2.0, m))
                 continue
+            if re.search(r'(?:Luật|Bộ luật|Pháp lệnh|Hiến pháp)\s[^;,.\n]{0,120}\s*$', bai[max(0, m.start() - 140):m.start()]): continue      # ngày của một luật: su_viec.dung_ngay_luat lo, không đoán theo câu (M12-0099)
             a, b = _ve(bai, m.start(), m.end()); ctx = bai[a:b]; w = {x for x in _tieng(_KH.sub(' ', c)) if not x.isdigit()}; w1 = _tieng(ctx); w2 = w1 | _tieng(_dau_muc(bai, a))
             la_han = bool(_HAN.search(c[max(0, i - 30):i]))
             if not w or la_han != bool(_HAN.search(bai[max(a, m.start() - 30):m.start()])): continue

@@ -79,7 +79,7 @@ def de_trong(bai, dau_vao, ngay=''):
     # 5. QĐ-80: diện tích và thời hạn đất (bộ bắt đóng băng của loi.py chưa có m2, năm); dòng ký hiệu người gõ máy chép từ văn bản cũ
     dat = {(m.group(1).rstrip('.,'), m.group(2)[0]) for m in RE_DIEN_TICH.finditer(dg)}; nam = {(int(m.group(1)), m.group(3)) for m in RE_SO_NAM.finditer(dg)}   # so cả số lẫn đơn vị: "30" trong "Nghị định 30/2020" không phải là 30 m2 được giao
     def dt(m):
-        if (m.group(1).rstrip('.,'), m.group(2)[0]) in dat: return m.group(0)
+        if (m.group(1).rstrip('.,'), m.group(2)[0]) in dat or re.search(r'\d[.,]\d', m.group(1)) and re.search(r'(?<![\d.,])' + re.escape(m.group(1).rstrip('.,')) + r'(?!\d)', dg): return m.group(0)      # "giao thông 534,76": đề cho số lẻ mà không ghi đơn vị
         ghi('so_lieu', m.group(0)); return '…' + m.group(0)[len(m.group(1)):]
     def so_nam(m):
         if (int(m.group(1)), m.group(3)) in nam: return m.group(0)

@@ -107,10 +107,28 @@ def chuan(y, loai=''):
     kiem_lai = []                                                                  # "(số đọc từ bản chụp, đối chiếu …)": lời tự nhắc, không phải nội dung
     ra = TU_NHAC.sub(lambda m: kiem_lai.append(m[1].strip()) or '', ra)
     ra = re.sub(r'(?im)^\s*[-–+•*]\s*((?:người\s+ký|(?:PCN|PCT|PGĐ|phó\s+\S+(?:\s+\S+)?)\s+phụ\s+trách)\s*:[^\n]*)\n?', rieng, ra)
-    ra, nn = tach_noi_nhan(doi_nhan(mo_viet_tat(ra, bao)))
+    ra, nn = tach_noi_nhan(doi_nhan(so_hieu_gon(mo_viet_tat(ra, bao))))
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
         if w not in DUOC_GIU and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and not re.search(r'[A-ZĐ]{2,}\s+' + re.escape(w) + r'|' + re.escape(w) + r'\s+[A-ZĐ]{3,}', ra): bao.append(w)
     return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': bool(re.search(r'(?mi)^\s*[-–+•*]\s*Nơi\s+nhận\s*:', y)), 'kiem_lai': kiem_lai, 'chua_ro': bao}
+
+
+_HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
+_NGN = r'(\d{1,2}/\d{1,2}/\d{4})'
+def so_hieu_gon(t):
+    """Căn cứ ghi gọn → ghi đủ: "Nghị định số 102/2024 (30/7/2024), 151/2025 (12/6/2025)" → "…/NĐ-CP ngày …"; "Luật Đất đai 18/01/2024" → "Luật Đất đai ngày …"; "Quyết định của tỉnh: 1300 (28/4/2021)" → "Quyết định số 1300/QĐ-UBND ngày …". Ngày trong ngoặc sau số hiệu đủ cũng thành "ngày …"."""
+    ra = []
+    for d in t.split('\n'):
+        if re.search(r'Nghị định', d):
+            i = d.index('Nghị định'); dau, sau = d[:i], d[i:]
+            sau = re.sub(r'(?:(?:các\s+)?(?:Nghị định|nghị định)\s+(?:số\s+)?)?(?<![\w/.])(\d{1,3}/\d{4})(?:/NĐ-CP)?\s*\(\s*' + _NGN + r'\s*([,)])', lambda m: f'Nghị định số {m[1]}/NĐ-CP ngày {m[2]}' + (' (' if m[3] == ',' else ''), sau); sau = re.sub(r'\( +', '(', sau); sau = re.sub(r'(?<![\w/.])(\d{1,3}/20\d\d) và (?=Nghị định số)', r'Nghị định số \1/NĐ-CP và ', sau); sau = re.sub(r'(Nghị định số )Nghị định số ', r'\1', sau)
+            sau = re.sub(r'(Nghị định số )(\d{1,3}/\d{4})(?=[\s,;.]|$)(?!/)', r'\1\2/NĐ-CP', sau); d = dau + sau
+        d = re.sub(r'(?<![\w])(Luật (?:sửa đổi(?:, bổ sung)?(?: Luật)?|[%s][^,;.()\d]{2,70}?))\s+(?:\(\s*)?' % _HOA + _NGN + r'\)?', r'\1 ngày \2', d)
+        if re.match(r'\s*[-–+•*]\s*(?:Quyết định|QĐ)\s+(?:của tỉnh|gốc|của UBND(?: tỉnh)?)\s*:', d): d = re.sub(r'(?<![\w/.,-])(\d{1,5})\s*\(\s*' + _NGN + r'\s*\)', r'Quyết định số \1/QĐ-UBND ngày \2', d)
+        d = re.sub(r'(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)\s*\(\s*' + _NGN + r'\s*\)', r'\1 ngày \2', d)
+        if re.match(r'\s*[-–+•*]\s*Luật\s*:', d): d = re.sub(r'(?<=[:;]\s)(?!Luật|Nghị|Quyết|Thông|Bộ luật)([^;:\d]{3,60}?)\s+(?:ngày\s+)?' + _NGN, lambda m: 'Luật ' + m[1][:1].upper() + m[1][1:] + ' ngày ' + m[2], d); d = re.sub(r'Luật\s*:\s*(?=Luật)', 'Căn cứ ', d, count=1)
+        d = re.sub(r'\b([A-ZĐ]?[a-zà-ỹđ]+(?: [a-zà-ỹđ]+){1,6}) \((\1)\)', r'\1', d, flags=re.I); ra.append(d)
+    return '\n'.join(ra)
 
 
 # ---------- nhãn ghi chú → câu; dặn về nơi nhận → đúng phần Nơi nhận

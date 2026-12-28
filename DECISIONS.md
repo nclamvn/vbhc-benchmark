@@ -1880,3 +1880,9 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Điểm 5, `tro_ly/viet_lai.py`:** trước khi soạn, chính mô hình gốc trên máy (tắt phần huấn luyện) viết từng ý thành câu văn hành chính đủ. Phần mềm soát từng câu: đủ mọi con số, tên riêng, chữ phủ định, chữ "trên", "trước", kết luận của ý gốc; không thêm số, tên cơ quan nào; không đạt thì giữ nguyên ý gốc. Màn hình cho xem câu gốc và câu viết lại. Không cần huấn luyện lại, không gọi mạng.
 - **Kiểm:** 178 phép kiểm đạt. 30 đề mới: chữ viết tắt chưa rõ còn ở 9 đề (trước 26). Phần viết lại chưa thử được trên mô hình thật trong kho này; lượt thử 16 đề (`scripts/do_qd87_mac.sh`) là để đọc xem câu viết lại có đúng ý không, **không phải để chấm mốc**.
 - **Sau lượt thử:** nếu dùng được thì viết bộ 30 đề thứ ba từ văn bản chưa đụng tới, chạy xác nhận B9 với v1.1 theo sáu mốc của QĐ-86, giữ nguyên.
+- **Đọc nốt 14 bài sau của lượt đã hỏng (18:30), sửa thêm trước khi thử QĐ-87:**
+  1. **M12-0094, công điện vụ cháy trường học: B9 bịa nguyên nhân** "do học sinh … tự đốt nến gây cháy", bịa lời "biểu dương tinh thần dũng cảm". Lỗi nặng nhất từ trước tới nay. Nay nguyên nhân sự cố mà đề không nêu thì **bỏ hẳn**, có ghi lại; lời khen tự thêm hiện khung đỏ.
+  2. **Phần mềm điền sai:** ngày của Nghị định 102 (30/7/2024) điền vào Luật Tổ chức chính quyền địa phương (M12-0099). Nay ngày của luật chỉ điền khi đề ghi ngày của đúng luật ấy.
+  3. Căn cứ ghi gọn ("NĐ 102/2024 (30/7/2024), 151/2025 (…)", "QĐ của tỉnh: 1300 (28/4/2021)") nay mở thành số hiệu đủ; số lẻ đề cho mà không ghi đơn vị ("giao thông 534,76") không bị xóa nữa.
+  - 182 phép kiểm đạt.
+- **Bộ đề xác nhận thứ ba** đang do một AI khác viết từ 30 văn bản chưa đụng tới (hạt giống 20261230), yêu cầu nhiều giọng ghi khác nhau. Người sửa phần mềm **không đọc** bộ này trước khi đo, chỉ chạy kiểm máy.

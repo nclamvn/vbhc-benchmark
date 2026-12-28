@@ -83,9 +83,9 @@ def nguoi_cho_y_kien(bai, loai, y, dan=''):
 
 
 class _Tat:
-    "Lần nhắc gọi tắt: chỉ có số, không kèm ngày."
+    'Lần nhắc gọi tắt ("quyết định 1630"): đề có đúng một văn bản mang số ấy nên dùng được cả đuôi và ngày của nó.'
     def __init__(s, m): s.m = m
-    def __getitem__(s, i): return None if i in (3, 4, 5) else s.m[i]
+    def __getitem__(s, i): return s.m[i]
 
 
 def dien_theo_cau(y, bai, n=6):
@@ -176,7 +176,7 @@ def them_can_cu(bai, loai, y, dan=''):
     if not C: return bai, []
     them = []
     for d in y.split('\n'):
-        if not re.match(r'\s*[-–+•*]\s*(?:Căn\s+cứ|Hồ\s+sơ)\b', d, re.I): continue
+        if not re.match(r'\s*[-–+•*]\s*(?:Căn\s+cứ|Hồ\s+sơ|Quyết\s+định\s+(?:gốc|của\s+(?:tỉnh|UBND|Ủy\s+ban)[^:]{0,30})\s*:)', d, re.I): continue
         for m in _VB.finditer(re.sub(r'(?<!\w)kết luận', 'Kết luận', d)):
             if gon(m[2]) in co or re.match(r'\s*[-–+•*]\s*Căn\s+cứ:?\s+Điều', d, re.I): continue
             ten = _gon(m[1]); ten = ten[0].upper() + ten[1:]; them.append(f'{ten} số {m[2]}' + (' ' + _ND(m[3], m[4], m[5]) if m[3] else '')); co += gon(m[2])
@@ -335,3 +335,39 @@ def don_nn(bai):
     if not v: return bai
     d = re.sub(r';[ \t]+-[ \t]+(?=[' + _HOA + r'])', ';\n- ', bai[v.start():])
     return bai[:v.start()] + re.sub(r'(?m)^([ \t]*-[^\n]*?;)[ \t]+(?:(?:KT|TM|TL)\.\s*)?(?:PHÓ |THỨ )?(?:CHỦ NHIỆM|CHỦ TỊCH|THỦ TƯỚNG|BỘ TRƯỞNG|GIÁM ĐỐC|THƯỜNG TRỰC)[^\n]*$', r'\1', d)
+
+
+def dung_ngay_luat(bai, y):
+    """"Luật Tổ chức chính quyền địa phương ngày …/…/…": đề có ghi ngày của đúng luật ấy thì điền; bài ghi ngày khác đề thì sửa theo đề."""
+    da = []
+    for m in re.finditer(r'(Luật (?!sửa)[' + _HOA + r'][^,;.()\d\n]{2,80}?) ngày (\d{1,2})/(\d{1,2})/(\d{4})', y):
+        ng = f'{int(m[2]):02d}/{int(m[3])}/{m[4]}'; ng = ng if int(m[3]) > 2 else f'{int(m[2]):02d}/{int(m[3]):02d}/{m[4]}'
+        def f(k):
+            if re.fullmatch(r'0?%d\s*(?:/|\s+tháng\s+)\s*0?%d\s*(?:/|\s+năm\s+)\s*%s' % (int(m[2]), int(m[3]), m[4]), k[2].strip()): return k[0]
+            da.append((ng, _gon(m[1]))); return k[1] + ng
+        bai = re.sub(r'(' + re.sub(r'\s+', r'\\s+', re.escape(m[1]).replace('\\ ', ' ')) + r'\s+ngày\s+)((?:\d{1,2}|…)(?:\s*/\s*|\s+tháng\s+)(?:\d{1,2}|…)(?:\s*/\s*|\s+năm\s+)(?:\d{4}|…))', f, bai, flags=re.I)
+    return bai, da
+
+
+_NHAN = re.compile(r',?\s+(?:do|vì|bởi)\s+(?!(?:đó|vậy|thế|lẽ)\b)([^,;.\n]{10,200})(?=[,;.\n])|(?<=[.;]\s)Nguyên\s+nhân(?:\s+ban\s+đầu)?(?:\s+được\s+xác\s+định)?(?:\s+là)?(?:\s+do)?\s+([^;.\n]{10,200})(?=[;.\n])', re.I)
+_TAI_NAN = re.compile(r'cháy|nổ|tai\s+nạn|sập|lật|đuối\s+nước|chết|tử\s+vong|thương\s+vong|sự\s+cố|sạt\s+lở', re.I)
+def bo_nguyen_nhan(bai, de):
+    """Vụ cháy, tai nạn: "do học sinh tự đốt nến gây cháy" mà đề không nêu nguyên nhân nào như thế. Quy trách nhiệm bằng chuyện bịa là lỗi nặng nhất, nên bỏ hẳn chứ không chỉ báo."""
+    v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); y1 = re.search(r'\n\s*1\s*[.)]', bai[:het]); het = min(het, y1.start() if y1 else het); da = []; co = do_phu._tieng(de)
+    def f(m):
+        c = m[1] or m[2]; moi = {x for x in do_phu._tieng(c) if not x.isdigit()} - co
+        if len(moi) < 2 or not _TAI_NAN.search(bai[max(0, m.start() - 400):m.end()]): return m[0]
+        da.append(_gon(m[0]).strip(' ,')); return ''
+    return _NHAN.sub(f, bai[:het]) + bai[het:], da
+
+
+def dien_ngay_so_hieu(bai, y):
+    """"3001/QĐ-UBND ngày … tháng … năm …": đề có ngày của đúng số hiệu ấy thì điền ở mọi chỗ, kể cả khi ngày đó đã có ở chỗ khác trong bài."""
+    V = {}; da = []
+    for m in re.finditer(r'(\d+[a-z]?)\s*/\s*((?:\d{4}\s*/\s*)?[A-ZĐ][\w&Đ-]*)\s+ngày\s+(\d{1,2})/(\d{1,2})/(\d{4})', y): V.setdefault(re.sub(r'\s', '', m[1] + '/' + m[2]).upper(), set()).add((int(m[3]), int(m[4]), m[5]))
+    def f(m):
+        D = V.get(re.sub(r'\s', '', m[1]).upper())
+        if not D or len(D) != 1: return m[0]
+        d, t, n = next(iter(D)); ng = f'{d:02d} tháng {t:02d} năm {n}' if t < 3 and 'tháng' in m[3] else f'{d:02d} tháng {t} năm {n}' if 'tháng' in m[3] else f'{d:02d}/{t:02d}/{n}'
+        da.append((f'{m[1]} ngày {ng}', f'{m[1]} ngày {d}/{t}/{n}')); return m[1] + m[2] + ng
+    return re.sub(r'(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)(\s+ngày\s+)(…\s+tháng\s+…\s+năm\s+…|…\s*/\s*…\s*/\s*…)', f, bai), da
