@@ -479,6 +479,21 @@ def qd90_():
     k('đọc ngày họp viết nhiều kiểu', [SV_._ngay_hop(a, b) for SV_ in [__import__('su_viec')] for a, b in (('Cuộc họp diễn ra ngày 02/01/2024 tại trụ sở Chính phủ.', ''), ('Khen: tốt.', 'Phó Thủ tướng làm việc với tỉnh trong hai ngày 08 và 09/11/2025'), ('Hội nghị ngày 14/10/2021, Phó Thủ tướng chủ trì.', ''))] == ['Ngày 02 tháng 01 năm 2024', 'Trong hai ngày 08 và 09 tháng 11 năm 2025', 'Ngày 14 tháng 10 năm 2021'])
 
 
+def qd93_():
+    import chuan_yeu_cau as C, dung_quyet_dinh as Q, su_viec as SV
+    y = C.chuan('- Gỡ khó cho SXKD, giải ngân ĐT công, vốn CSH của DN.\n- Chia buồn với GĐ nạn nhân; KP từ ngân sách tỉnh.\n- CS tiền tệ linh hoạt, kiểm soát LP dưới 4%.', 'Công văn')['y']
+    k('chữ viết tắt thường gặp được viết đủ', all(x in y for x in ('sản xuất, kinh doanh', 'đầu tư công', 'vốn chủ sở hữu', 'gia đình nạn nhân', 'kinh phí từ ngân sách', 'Chính sách tiền tệ', 'lạm phát dưới 4%')), y)
+    y = C.chuan('- Nâng chất lượng trợ giúp pháp lý (TGPL), TGPL lưu động ở vùng cao.\n- Đại tá Lê Công A, công an xã ĐT công tác.', 'Công văn')['y']; k('chữ đã giải nghĩa trong ngoặc thì để nguyên', 'trợ giúp pháp lý (TGPL), TGPL lưu động' in y and 'đầu tư công tác' not in y, y)
+    khung = 'QUYẾT ĐỊNH\nVề việc giao đất\n\nCăn cứ Luật Đất đai ngày 18/01/2024;\n\nTheo đề nghị của Giám đốc Sở Tài chính.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Máy viết.\n\nĐiều 2. Máy thêm việc không ai giao.\n\nNơi nhận:\n- Như Điều 2;\n- Lưu: VT.\n\nCHỦ TỊCH'
+    yq = '- Căn cứ Luật Đất đai ngày 18/01/2024.\n- Đất giao có diện tích 4.306 m2, thời hạn 50 năm.\n- Việc giao đất thực hiện không qua đấu giá.\n- Sở Nông nghiệp và Môi trường giao mốc ngoài thực địa.\n- Thuế tỉnh: thông báo, thu phí, lệ phí.\n- Hiệu lực từ ngày ký. Thi hành: Chánh Văn phòng, Giám đốc các sở.'
+    b = Q.dung(khung, 'UBND tỉnh A', 'Về việc giao đất cho Công ty B để thực hiện dự án nhà ở', yq)
+    k('thân quyết định dựng đúng điều, đúng cơ quan, không giữ việc máy thêm', 'Máy thêm việc' not in b and 'Điều 1. Giao đất cho Công ty B' in b and '2. Thuế tỉnh thông báo, thu phí, lệ phí.' in b and '2. Chánh Văn phòng, Giám đốc các sở chịu trách nhiệm thi hành Quyết định này./.' in b and '- Như Điều 3;' in b, b)
+    k('quyết định giải quyết khiếu nại hoặc thiếu hiệu lực thì không dựng', Q.dung(khung, 'UBND tỉnh A', 'Về việc giải quyết khiếu nại của ông C', yq) == '' and Q.dung(khung.replace('ngày ký', ''), 'UBND tỉnh A', 'Về việc giao đất cho Công ty B', '- Đất giao có diện tích 4.306 m2.') == '')
+    yh = '- Hội đồng gồm 3 thành viên:\n- Chủ tịch: Phó Giám đốc Sở.\n- Thành viên: đại diện Sở Xây dựng.\n- Mời lãnh đạo Chi cục cùng tham dự.\n- Hội đồng thẩm định báo cáo, tự giải thể sau khi xong việc.\n- Chủ dự án là Công ty An Bình, đề nghị thẩm định theo Văn bản số 60/2026/CV-XY ngày 06/4/2026.\n- Hiệu lực từ ngày ký; các thành viên thi hành.'
+    b = Q.dung(khung, 'Sở A', 'Về việc thành lập Hội đồng thẩm định báo cáo tác động môi trường của dự án Z', yh); k('quyết định lập hội đồng: thành viên là khoản, văn bản đề nghị không thành điều', '1. Chủ tịch: Phó Giám đốc Sở.' in b and 'Điều 3. Hiệu lực' in b and '60/2026' not in b and '3. Mời' not in b, b)
+    b2, g = SV.xet_van_ban_de_nghi(b, 'Quyết định (cá biệt)', yh); k('văn bản đề nghị vào phần căn cứ', 'Xét đề nghị của Công ty An Bình tại văn bản số 60/2026/CV-XY ngày 06/4/2026;' in b2 and b2.find('Xét đề nghị') < b2.find('QUYẾT ĐỊNH:'), (g, b2[:400]))
+
+
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
     lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
@@ -490,6 +505,6 @@ def smol(m, a):
 
 
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

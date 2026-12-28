@@ -99,7 +99,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         if g and M and not M[-1]['con'] and not n['con'] and not re.search(r',', g[1].split(' thì ')[0]) or g and M and re.match(r'Cốt', n['t']): M[-1]['t'] = M[-1]['t'].rstrip(' .;,') + ', nhằm ' + g[1]; continue
         M.append(n)
     N = M
-    for n in N: n['t'] = re.sub(r'^(?:Mở\s+đầu\s+(?:có|bằng)\s+(?:lời\s+)?|Có\s+lời\s+|Gửi\s+lời\s+)((?:thăm\s+hỏi|chia\s+buồn)(?:,\s+(?:thăm\s+hỏi|chia\s+buồn))?)\s+(?:với|đến|tới)\s+', lambda m: (cq if 'Thủ tướng' in cq else ten_goc(dan) or cq) + ' gửi lời ' + m[1] + ' đến ', n['t'])      # "Mở đầu có lời thăm hỏi, chia buồn với gia đình nạn nhân"
+    for n in N: n['t'] = re.sub(r'(?:^|(?<=[.!]\s))(?:(?:Công\s+điện|Công\s+văn|Văn\s+bản|Bài)(?:\s+này)?\s+mở\s+đầu\s+(?:có|bằng)\s+(?:lời\s+)?|Mở\s+đầu\s+(?:có|bằng)\s+(?:lời\s+)?|Có\s+lời\s+|Gửi\s+lời\s+)((?:thăm\s+hỏi|chia\s+buồn)(?:,\s+(?:thăm\s+hỏi|chia\s+buồn))?)\s+(?:với|đến|tới)\s+', lambda m: (cq if 'Thủ tướng' in cq else ten_goc(dan) or cq) + ' gửi lời ' + m[1] + ' đến ', n['t'])      # "Mở đầu có lời thăm hỏi, chia buồn với gia đình nạn nhân"
     N2 = []
     for n in N:                                                                      # "Thành viên Chính phủ đã cho ý kiến, …; Bộ trưởng Bộ X tiếp thu ý kiến, hoàn thiện Báo cáo": vế sau là việc giao, không phải bối cảnh
         g = re.match(r'([^;]*?(?<![\wÀ-ỹ])đã\s[^;]*);\s+((?:Bộ\s+trưởng\s+|Chủ\s+tịch\s+)?(?:Bộ|Sở|Ủy\s+ban\s+nhân\s+dân)\s+(?!đã\s|có\s)[^;,]{3,60}?\s(?:tiếp\s+thu|hoàn\s+thiện|rà\s+soát|khẩn\s+trương|nghiên\s+cứu)\s[^;]+)$', n['t']) if not n['con'] and loai == 'Công văn' else None

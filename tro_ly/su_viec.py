@@ -670,7 +670,7 @@ def trich_yeu_that(bai, I, chuan):
     return re.sub(r'(?m)^[ \t]*Căn\s+cứ\s[^\n]*\n+', f, bai[:i]) + bai[i:], da
 
 
-_VP = [(r'(?<!việc )thực\s+hiện\s+phải(?=\s)', 'phải'), (r'phải\s+ra\s+được', 'phải xác định được'), (r'bám\s+(?:luật|pháp\s+luật)\s+hiện\s+hành', 'bám sát quy định của pháp luật hiện hành'), (r'cốt\s+(?:là\s+)?để', 'để'), (r'còn\s+phải(?=\s+(?:tổ\s+chức|xây\s+dựng|thực\s+hiện|rà\s+soát|báo\s+cáo))', 'phải'), (r'(?<=tai nạn )kiểu\s+này', 'tương tự'), (r'(?<=sự cố )kiểu\s+này', 'tương tự'), (r'nêu\s+(?:ở|tại)\s+phần\s+(?:kính\s+)?gửi(?:\s+văn\s+bản)?', 'nêu trên'), (r'báo\s+cáo\s+((?:tiến\s+độ|kết\s+quả|tình\s+hình)\s+)?(?=cho\s+(?:người\s+)?dân)', r'thông báo \1'), (r'nhờ(?=\s+(?:Hiệp\s+hội|Bộ|Sở|Ủy\s+ban|Báo|Đài|Hội|Ban|Công\s+an|Liên\s+đoàn))', 'đề nghị'), (r'hàng\s+(?:hóa\s+)?nhà\s+nước(?:\s+do\s+[Nn]hà\s+nước)?\s+định\s+giá', 'hàng hóa do Nhà nước định giá'), (r'lo\s+(?=hàng\s+(?:dự\s+trữ|hóa|thiết\s+yếu))', 'bảo đảm '), (r'(?<!kêu )gọi(?=\s+(?:xã\s+hội\s+hóa|vốn|đầu\s+tư)(?![\wÀ-ỹ]))', 'kêu gọi'), (r'sửa\s+đỗi', 'sửa đổi'), (r'xin\s+(?=(?:ban\s+hành|điều\s+chỉnh|lùi|gia\s+hạn|bổ\s+sung|hỗ\s+trợ|chủ\s+trương)\s)', 'đề nghị '), (r'hỏi\s+thêm\s+ý\s+kiến', 'lấy thêm ý kiến'), (r'(?:bảo\s+đảm|đảm\s+bảo)\s+khớp\s+với', 'bảo đảm phù hợp với'), (r'(?<!phê )(?<!xét )(?<!kiểm )duyệt(?=\s+(?:Đề\s+án|Kế\s+hoạch|Quy\s+hoạch|[Dd]ự\s+án|Chiến\s+lược|Chương\s+trình))', 'phê duyệt'), (r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
+_VP = [(r'(?<!việc )thực\s+hiện\s+phải(?=\s)', 'phải'), (r'phải\s+ra\s+được', 'phải xác định được'), (r'bám\s+(?:luật|pháp\s+luật)\s+hiện\s+hành', 'bám sát quy định của pháp luật hiện hành'), (r'cốt\s+(?:là\s+)?để', 'để'), (r'có\s+học\s+hàm(?=\s+(?:ThS|TS|[Tt]hạc\s+sĩ|[Tt]iến\s+sĩ))', 'có học vị'), (r'ThS(?=[,:;.\s]|$)', 'Thạc sĩ'), (r'(?<=\], )TS(?=,)', 'Tiến sĩ'), (r'còn\s+phải(?=\s+(?:tổ\s+chức|xây\s+dựng|thực\s+hiện|rà\s+soát|báo\s+cáo))', 'phải'), (r'(?<=tai nạn )kiểu\s+này', 'tương tự'), (r'(?<=sự cố )kiểu\s+này', 'tương tự'), (r'nêu\s+(?:ở|tại)\s+phần\s+(?:kính\s+)?gửi(?:\s+văn\s+bản)?', 'nêu trên'), (r'báo\s+cáo\s+((?:tiến\s+độ|kết\s+quả|tình\s+hình)\s+)?(?=cho\s+(?:người\s+)?dân)', r'thông báo \1'), (r'nhờ(?=\s+(?:Hiệp\s+hội|Bộ|Sở|Ủy\s+ban|Báo|Đài|Hội|Ban|Công\s+an|Liên\s+đoàn))', 'đề nghị'), (r'hàng\s+(?:hóa\s+)?nhà\s+nước(?:\s+do\s+[Nn]hà\s+nước)?\s+định\s+giá', 'hàng hóa do Nhà nước định giá'), (r'lo\s+(?=hàng\s+(?:dự\s+trữ|hóa|thiết\s+yếu))', 'bảo đảm '), (r'(?<!kêu )gọi(?=\s+(?:xã\s+hội\s+hóa|vốn|đầu\s+tư)(?![\wÀ-ỹ]))', 'kêu gọi'), (r'sửa\s+đỗi', 'sửa đổi'), (r'xin\s+(?=(?:ban\s+hành|điều\s+chỉnh|lùi|gia\s+hạn|bổ\s+sung|hỗ\s+trợ|chủ\s+trương)\s)', 'đề nghị '), (r'hỏi\s+thêm\s+ý\s+kiến', 'lấy thêm ý kiến'), (r'(?:bảo\s+đảm|đảm\s+bảo)\s+khớp\s+với', 'bảo đảm phù hợp với'), (r'(?<!phê )(?<!xét )(?<!kiểm )duyệt(?=\s+(?:Đề\s+án|Kế\s+hoạch|Quy\s+hoạch|[Dd]ự\s+án|Chiến\s+lược|Chương\s+trình))', 'phê duyệt'), (r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
        (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+(?=(?:tái\s+định\s+cư|thuốc|kinh\s+phí|nhân\s+lực|chỗ\s+ở|nguồn\s|đủ\s))', 'bảo đảm '), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'gom(?=\s+(?:các|vướng|những|ý\s+kiến|đủ))', 'tổng hợp'), (r'vá\s+(?:các\s+)?(?:sơ|kẽ|lỗ)\s+h(?:ở|ổng)', 'khắc phục các sơ hở'), (r'rà(?=\s+(?:các|việc|quy|lại|từng|toàn|ngay|chính|điều|văn|tổ|luật|danh|bãi|thuế|đất)(?![\wÀ-ỹ]))', 'rà soát'), (r'bàn\s+việc(?=\s+(?:năm\s+)?20\d\d)', 'bàn nhiệm vụ năm'), (r'nhiệm\s+vụ\s+năm\s+năm', 'nhiệm vụ năm'), (r'ngày\s+mùng\s+(?=\d(?!\d))', 'ngày 0'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
 _VP = [(re.compile(('' if a.startswith(r'\s') else r'(?<![\wÀ-ỹ])') + a + ('' if re.search(r'\(\?=.*\)$', a) else r'(?![\wÀ-ỹ])')), b) for a, b in _VP]
 def van_phong(bai, ty=''):
@@ -749,6 +749,14 @@ def sua_chu_cuc(bai):
     """"CỤ TRƯỞNG", "CỤ THUẾ": mô hình rơi mất chữ C ở dòng chữ hoa; tên loại đã là "THÔNG BÁO" thì dòng dưới không bắt đầu bằng "Thông báo" nữa."""
     bai = re.sub(r'(?<![A-ZĐÀ-Ỹ])CỤ(?=\s+(?:TRƯỞNG|THUẾ|HẢI|QUẢN|ĐĂNG|CẢNH)(?![A-ZĐÀ-Ỹ]))', 'CỤC', bai)
     return re.sub(r'(?m)^([ \t]*THÔNG\s+BÁO[ \t]*\n+[ \t]*)Thông\s+báo\s+([a-zà-ỹđ])', lambda m: m[1] + m[2].upper(), bai, count=1)
+
+
+def nn_pcn(bai):
+    """Nơi nhận còn "PCN [Họ và tên]" mà yêu cầu không nói Phó Chủ nhiệm nào: ghi "các PCN" như thông lệ, không bắt người soạn điền một chỗ trống không cần."""
+    v = NOI_NHAN.search(bai)
+    if not v: return bai
+    k = re.search(r'\n[ \t]*\n', bai[v.start():]); j = v.start() + k.start() if k else len(bai)
+    return bai[:v.start()] + re.sub(r'(?<![\wÀ-ỹ])(?:các\s+)?PCN\s+\[Họ\s+(?:và\s+)?tên\]', 'các PCN', bai[v.start():j]) + bai[j:]
 
 
 def nn_gon(bai, ngay=''):
@@ -850,8 +858,8 @@ def bo_muc_lap(bai):
 def than_nhac_phu_luc(bai, pl):
     """Thân bài chép luôn dòng "Phụ lục, đất ở: …" trong khi phụ lục đã dựng riêng: thay bằng câu dẫn sang phụ lục."""
     v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); W = lambda t: set(re.findall(r'[\wÀ-ỹ,]+', t.lower())); wp = W(pl)
-    def f(m): w = W(m[0]); return 'Chi tiết tại Phụ lục kèm theo Quyết định này.' if len(w) >= 12 and len(w & wp) >= 0.8 * len(w) else m[0]
-    return re.sub(r'(?m)^[ \t]*Phụ\s+lục\b(?!\s+kèm)[^\n]{40,}$', f, bai[:i]) + bai[i:]
+    def f(m): w = W(m[0]); return (m[1] or '') + 'Chi tiết tại Phụ lục kèm theo Quyết định này.' if len(w) >= 12 and len(w & wp) >= 0.8 * len(w) else m[0]
+    return re.sub(r'(?m)^[ \t]*(\d+\.\s+)?Phụ\s+lục\b(?!\s+kèm)[^\n]{40,}$', f, bai[:i]) + bai[i:]
 
 
 def dien_so_theo_dieu(bai, y):
@@ -1001,6 +1009,23 @@ def them_van_ban_can_cu(bai, loai, y):
     if not ra: return bai, []
     k = re.search(r'(?m)^[ \t]*Theo\s+đề\s+nghị\b', bai[:g.start()]); j = k.start() if k else g.start()
     return bai[:j].rstrip() + '\n\n' + 'Căn cứ ' + '; '.join(x if a == 0 else x for a, x in enumerate(ra)) + ';\n\n' + bai[j:], ra
+
+
+def xet_van_ban_de_nghi(bai, loai, y):
+    """Quyết định: văn bản đề nghị của công ty, địa phương ("Chủ dự án là Công ty X, đề nghị thẩm định theo Văn bản số … ngày …") mà bài chưa nhắc thì thêm dòng "Xét đề nghị của …" vào phần căn cứ."""
+    import dung_quyet_dinh as DQ
+    g = re.search(r'(?m)^[ \t]*QUYẾT\s+ĐỊNH\s*:', bai)
+    if not loai.startswith('Quyết định') or not g: return bai, []
+    nn = lambda s: re.sub(r'(?<!\d)0(?=\d/)', '', re.sub(r'(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', r'\1/\2/\3', s)); v = NOI_NHAN.search(bai); co = nn(bai[:v.start()] if v else bai); ra = []
+    for d in y.split('\n'):
+        d = _gon(re.sub(r'^\s*[-–+•*]\s*', '', d))
+        if re.match(r'(?:Căn\s+cứ|Theo\s+đề\s+nghị|Sở\s|Kính\s+gửi)', d) or not DQ.de_nghi(d): continue
+        o = re.search(r'((?:Công\s+ty|Tập\s+đoàn|Hợp\s+tác\s+xã|Ủy\s+ban\s+nhân\s+dân|Ban\s+[Qq]uản\s+lý|Trường|Bệnh\s+viện)\s[^,;.]{4,110}?)(?=[,;.]|\s+(?:đề\s+nghị|có\s+văn\s+bản|xin|đã)\s)', d); VB = re.findall(r'((?:[Vv]ăn\s+bản|[Cc]ông\s+văn|[Đđ]ơn|[Tt]ờ\s+trình)(?:\s+đề\s+nghị(?:\s+(?!ngày)\S+){0,4})?(?:\s+số\s+\S+)?\s+ngày\s+\d{1,2}/\d{1,2}/\d{4})', d)
+        thieu = [x for x in VB if nn(re.search(r'\d{1,2}/\d{1,2}/\d{4}$', x)[0]) not in co or (re.search(r'số\s+(\S+)', x) and nn(re.search(r'số\s+(\S+)', x)[1]) not in co)]
+        if o and thieu: ra.append(f"Xét đề nghị của {o[1]} tại {', '.join(x[0].lower() + x[1:] for x in VB)}")
+    if not ra: return bai, []
+    k = re.search(r'(?m)^[ \t]*Theo\s+đề\s+nghị\b', bai[:g.start()]); j = k.start() if k else g.start()
+    return re.sub(r'\.\s*$', ';', bai[:j].rstrip()) + '\n\n' + ';\n\n'.join(ra) + (';' if k else '.') + '\n\n' + bai[j:], ra
 
 
 def xet_de_nghi_cua(bai, loai, y):
@@ -1153,6 +1178,8 @@ def can_cu_theo_de(bai, loai, y, co_quan=''):
                 if g and (chuan_ng(x['ngay']) == chuan_ng(g[2] if g[2] and '…' not in g[2] else '') and x['ngay'] and _gon(g[1]).lower()[:12] == x['ten'].lower()[:12] or _gon(g[1]).lower() == x['ten'].lower()): hop = (i, ''); break
         if hop: dung.add(hop[0])
         ta = _gon(hop[1]).strip(' ,;.') if hop else ''
+        g = re.match(r'(?:và|,)\s+' + _LOAI_SO + r'\s+số\s+(' + _SO_HIEU + r')(?:\s+ngày\s+\d{1,2}/\d{1,2}/\d{4})?\s*', ta)
+        if g and any(z['so'] == g[1] for z in L): ta = ta[g.end():]                      # "số A và Quyết định số B …": B đã có dòng riêng
         if '…' in ta or '[' in ta or any(s not in yg for s in so(ta)): ta = ''
         kh = x['so']; bo = re.search(r'/(?:TT|QĐ)-B([A-ZĐ&]+)$', kh)
         cq = 'của Chính phủ' if kh.endswith('NĐ-CP') or kh.endswith('NQ-CP') else 'của Quốc hội' if re.search(r'/(?:NQ-)?QH\d+$|/NQ-UBTVQH', kh) else 'của Thủ tướng Chính phủ' if kh.endswith('-TTg') else 'của Bộ trưởng Bộ ' + CY.BO[bo[1]] if bo and CY.BO.get(bo[1]) else 'của ' + re.sub(r'^UBND', 'Ủy ban nhân dân', _gon(co_quan)) if kh.endswith('QĐ-UBND') and re.match(r'(?:UBND|Ủy\s+ban)\s+\S', _gon(co_quan)) else ''
