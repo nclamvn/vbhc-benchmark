@@ -1985,3 +1985,18 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Mốc dùng:** (a) được quyền **trả câu về** khi bắt ít nhất 9/18 câu sai và báo nhầm không quá 3/72 câu đúng; (b) chỉ được **hiện cờ** cho người soạn khi bắt ít nhất 9/18 và báo nhầm không quá 11/72; (c) không đạt thì không dùng, chỉ giữ nhật ký.
 - **Điều phải nhớ khi đọc kết quả:** 90 cặp lấy từ các bộ đề đã dùng để sửa lỗi và người viết câu hỏi đã thấy chúng, nên con số sẽ đẹp hơn thực tế. Nếu đạt, phải thấy nó bắt được lỗi mới ở lượt viết lại sau thì mới bật.
 
+### QĐ-91 · Kết quả (29/12/2026, 03:18): không đạt, không dùng
+| Cách hỏi | Bắt câu sai | Báo nhầm câu đúng | Mốc trả câu | Mốc hiện cờ |
+|---|---|---|---|---|
+| Năm cặp một lần | 3/18 | 8/72 | cần ≥ 9/18 và ≤ 3/72 | cần ≥ 9/18 và ≤ 11/72 |
+| Từng cặp | 1/18 | 3/72 | như trên | như trên |
+
+- **Mô hình 14B không tự thấy lỗi nghĩa của chính nó.** Theo mốc đã ghi trước, phép soát này không được dùng để trả câu, cũng không được hiện cờ. Mã đo chuyển sang `scripts/qd91_soat_nghia.py` để ai cũng chạy lại được; bỏ khỏi sản phẩm. Kết quả từng cặp: `ket_qua/qd91/soat_90_cap.jsonl`.
+- **Đã thử thêm một cách bằng phần mềm:** báo khi từ ghép hành chính của ý gốc biến mất (5.922 từ ghép rút từ kho văn bản thật). Trên cùng 90 cặp: bắt 0/18, báo nhầm 9/72. Bỏ.
+- **Cách có ích:** một danh sách ngắn các việc phải giữ ("kiểm tra", "hỗ trợ", "thông quan" …). Trên 492 cặp của các lượt chạy đêm chỉ báo 2 cặp, cả 2 mất việc thật. Nhận.
+- **Kết luận cho bước sau:** lỗi nghĩa còn lại thuộc năng lực của mô hình ở bước đọc ghi chú và viết thành câu. Muốn giảm hẳn phải dạy đúng việc ấy, không thêm luật chữ.
+
+### QĐ-90 · Chạy lại `k3mp_c` với mô hình thật (phần mềm `df3f570`, xong 03:12)
+- 30 đề: rơi 1/145 hạn và số liệu; ý vắng 26/471; còn lời nói thường 2 bài, nhãn 2 bài; 87 giây mỗi bài (bản trước 105).
+- Đọc cả 30 bài: công văn, thông báo, công điện phần lớn dùng được sau khi sửa nhẹ. Lỗi mới sửa: dòng thẩm quyền ban hành của quyết định viết sai chữ (M12-0096 ghi "STNMT TỈCH THÁI NGUYÊN"), "báo cáo tiến độ cho người dân", "làm cơ quan chủ quản" thành "xác định cơ quan chủ quản", bốn kiểu trả câu về nhầm. 299 phép kiểm đạt.
+

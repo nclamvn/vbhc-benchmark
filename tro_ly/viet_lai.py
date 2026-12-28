@@ -49,10 +49,13 @@ _PHU = re.compile(r'(?<![\wÀ-ỹ])(không|chưa|chẳng|cấm|tuyệt đối|ch
 _CHU_SO = dict(zip('1 2 3 4 5 6 7 8 9 10'.split(), 'một hai ba bốn năm sáu bảy tám chín mười'.split()))
 _SH = re.compile(r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*(?: ngày \d{1,2}/\d{1,2}/\d{4})?')
 _VIEC = [(re.compile(r'(?<![\wÀ-ỹ])(?:' + a + r')(?![\wÀ-ỹ])', re.I), re.compile(r'(?<![\wÀ-ỹ])(?:' + b + r')(?![\wÀ-ỹ])', re.I)) for a, b in [      # việc mới xuất hiện trong câu viết lại → chữ phải có ở ý gốc
-    ('đạo đức', 'đạo đức'), ('chuẩn bị', 'chuẩn|soạn|sẵn'), ('hồ sơ', 'hồ sơ|giấy tờ'), ('theo dõi', 'dõi|bám|nắm|soi|canh|sát|để ý'), ('đôn đốc', 'đốc|thúc|nhắc'), ('chịu trách nhiệm', 'trách nhiệm|chịu|lo'), ('báo cáo', 'báo'), ('kiểm tra', 'kiểm|soát|rà|xem'),
+    ('đạo đức', 'đạo đức'), ('chuẩn bị', 'chuẩn|soạn|sẵn'), ('hồ sơ', 'hồ sơ|giấy tờ'), ('theo dõi', 'dõi|bám|nắm|soi|canh|sát|để ý'), ('đôn đốc', 'đốc|thúc|nhắc'), (r'chịu trách nhiệm(?=\s*(?:về|trước|toàn diện|cá nhân|chính|[,.;]|$))', 'trách nhiệm|chịu|lo'), ('báo cáo', 'báo'), ('kiểm tra', 'kiểm|soát|rà|xem'),
     ('giám sát', 'giám|soát|sát'), ('tổng hợp', 'tổng hợp|gom|gộp|tập hợp'), ('ban hành', 'ban hành|ra|ký|sửa'), ('đề xuất', 'đề xuất|xin|nêu|kiến nghị|trình|đề nghị|tính|cách|phương án'), ('phê duyệt', 'duyệt|quyết'), ('thẩm định', 'thẩm'),
     ('thanh tra', 'thanh tra|thanh,'), ('dự án', 'dự án|công trình|cao tốc|đường|xây|cầu|đầu tư|đề án'), ('mua sắm', 'mua'), ('xử lý', 'xử|lý|gỡ|giải quyết|phạt'), ('công khai', 'công khai|công bố|minh bạch'), ('tuyên truyền', 'tuyên truyền|truyền thông|phổ biến|dân biết|vận động'), ('khen thưởng', 'khen|thưởng'), ('kỷ luật', 'kỷ luật'),
     ('định kỳ|hằng tháng|hàng tháng|hằng quý|hàng quý|hằng năm|hàng năm', 'định kỳ|tháng|quý|năm|tuần'), ('thường xuyên', 'thường xuyên|liên tục|đều'), ('thời gian thực hiện|tiến độ', 'thời gian|tiến độ|hạn|chậm|kịp|xong|quý|năm'), ('tạm dừng|chấm dứt|thu hồi', 'dừng|chấm dứt|thu hồi|thôi|bỏ|ngừng')]]
+_GIU_VIEC = [('kiểm tra', 'kiểm tra|thanh tra|soát'), ('hỗ trợ', 'hỗ trợ|giúp'), ('xử lý', 'xử lý|giải quyết|chấn chỉnh'), ('báo cáo', 'báo cáo|trình|báo'), ('thanh tra', 'thanh tra'), ('giám sát', 'giám sát|theo dõi'), ('đôn đốc', 'đôn đốc'), ('công khai', 'công khai'), ('tập huấn', 'tập huấn|đào tạo'),      # việc có ở ý gốc → phải còn trong câu viết lại (đo trên 492 cặp của QĐ-89: báo 2, cả 2 đều mất việc thật)
+    ('thẩm định', 'thẩm định'), ('phê duyệt', 'duyệt'), ('nghiệm thu', 'nghiệm thu'), ('bàn giao', 'bàn giao'), ('khắc phục', 'khắc phục'), ('điều tra', 'điều tra|xác minh'), ('thăm hỏi', 'thăm'), ('chia buồn', 'chia buồn'), ('tuyên truyền', 'tuyên truyền|truyền thông|thông tin'), ('đình chỉ', 'đình chỉ'), ('tổng hợp', 'tổng hợp'), ('rà soát', 'rà soát'),
+    ('thống kê', 'thống kê'), ('phân loại', 'phân loại'), ('kiểm điểm', 'kiểm điểm'), ('khởi công', 'khởi công'), ('khánh thành', 'khánh thành'), ('hướng dẫn', 'hướng dẫn'), ('thu hồi', 'thu hồi'), ('khen thưởng', 'khen'), ('thông quan', 'thông quan'), ('cập nhật', 'cập nhật'), ('giải ngân', 'giải ngân'), ('đấu thầu', 'thầu'), ('lấy ý kiến', 'ý kiến'), ('công bố', 'công bố'), ('tháo gỡ', 'gỡ')]
 _CHUNG = re.compile(r'(?<![\wÀ-ỹ])(?:Hội đồng|Tổ công tác|Ban Chỉ đạo|Dự án|Đề án|Kế hoạch|Chương trình|Quyết định|Thông báo|Công điện|Nghị quyết|Quy chế)(?![\wÀ-ỹ])', re.I)
 _NHAN_DAU = re.compile(r'^[^:;.]{2,32}:\s+')
 _MA_NHAN = re.compile(r'(?:[^\d%:]{0,24}(?<![\wÀ-ỹ]))?(?:KN|KL|B|M|Ý|ý|Việc|việc|Mục|mục|Phần|Bước|Kiến nghị|Kết luận|Khoản|–|a|b)\s?\d{1,2}', re.I)
@@ -78,6 +81,7 @@ def dat(goc, moi, nen='', muc=''):
     if b > 2.3 * a + 12: return 'dài quá'
     if b < 0.6 * a: return 'ngắn quá'
     m1 = _SH.sub(lambda m: ' ' if m[0].split(' ngày')[0] in nen and m[0].split(' ngày')[0] not in goc and re.search(r'nghị định|thông tư|quyết định|nghị quyết|công văn|văn bản|tờ trình', goc, re.I) else m[0], moi)      # "nghị định này" viết rõ thành số hiệu đề có cho
+    m1 = re.sub(r'(?<![\w/])(\d+)/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*', lambda m: m[1] if m[0] in nen and m[0] not in goc and re.search(r'(?<!\d)' + m[1] + r'(?![\d/])', goc) else m[0], m1)      # "Kế hoạch 119" viết đủ thành "119/KH-BCĐ389"
     m1 = re.sub(r'(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)( ngày \d{1,2}/\d{1,2}/\d{4})', lambda m: m[1] if m[0] in nen and m[0] not in goc else m[0], m1)
     nam = re.findall(r'(?<!\d)20\d\d(?!\d)', nen); nam = max(set(nam), key=nam.count) if nam else ''
     if nam and not re.search(r'20\d\d', goc) and re.search(r'(?<![\wÀ-ỹ])năm(?![\wÀ-ỹ])', goc): m1 = m1.replace('năm ' + nam, 'năm')
@@ -92,7 +96,7 @@ def dat(goc, moi, nen='', muc=''):
     G, M = goc.lower(), moi.lower(); goc_t = re.sub(r'^(?:Phó\s+)?Thủ\s+tướng(?:\s+Chính\s+phủ)?(?=\s+(?:nói|dặn|nêu|yêu\s+cầu|nhấn|cho\s+rằng|nhắc))', ' ', goc); mat = [x for x in _rieng(goc_t) if x.lower() not in M and not chu_tat.da_mo(x, moi)]
     if mat: return 'mất tên: ' + ', '.join(mat)[:60]
     nen = nen.lower(); m2 = _CHUNG.sub(lambda m: ' ' if m[0].lower() in nen else m[0], moi)      # "Hội đồng", "Dự án" mà cả bản giao việc đang nói tới thì không phải thêm tên
-    co_tat = {w for w in chu_tat.TAT.findall(goc)}; duoc = lambda x: x.lower() in G or x in _CHO_THEM or bool(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x.lower()) + r'(?![\wÀ-ỹ])', muc_)) or (re.search(r'(?<![\wÀ-ỹ])(?:Tỉnh|tỉnh|Trường|trường|Bộ|Công ty|Dự án|dự án|Đề án|Quy chế|Luật|Kế hoạch|Thành phố|địa phương|này|nói trên|(?:Phó )?Thủ tướng|Chủ tịch)(?![\wÀ-ỹ])', goc0) and x.lower() in nen.lower()) or (x == 'Nguyên' and 'tết' in G) or any(chu_tat._dau(x.lower()) in w for w in co_tat)
+    co_tat = {w for w in chu_tat.TAT.findall(goc)}; duoc = lambda x: x.lower() in G or x in _CHO_THEM or bool(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x.lower()) + r'(?![\wÀ-ỹ])', muc_)) or (re.search(r'(?<![\wÀ-ỹ])(?:Tỉnh|tỉnh|Trường|trường|Bộ|Công ty|Dự án|dự án|Đề án|Quy chế|Luật|Kế hoạch|Thành phố|địa phương|này|nói trên|(?:Phó )?Thủ tướng|Chủ tịch|Ủy ban|Hội đồng)(?![\wÀ-ỹ])', goc0) and x.lower() in nen.lower()) or (x == 'Nguyên' and 'tết' in G) or any(chu_tat._dau(x.lower()) in w for w in co_tat)
     kd = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('đ', 'd')) if not unicodedata.combining(c)); trang = [kd(x) for x in re.findall(r'[\w-]+(?=\.(?:vn|com|net))', G)]      # "tuoitre.vn" viết thành báo "Tuổi Trẻ"
     them = [x for x in _rieng(_CUM_CHO.sub(' ', m2)) if not duoc(x) and not any(kd(x) in w for w in trang)]
     dau = re.match(r'[' + HOA + r'][\wÀ-ỹ]*(?:\s+[' + HOA + r'][\wÀ-ỹ]*)+', moi); them += [x for x in (dau[0].split() if dau and not _CUM_CHO.match(moi) else []) if not duoc(x)]
@@ -132,6 +136,10 @@ def dat(goc, moi, nen='', muc=''):
     if re.search(r'(?<![\wÀ-ỹ])(?:khen(?! thưởng)|biểu dương|hoan nghênh|đánh giá cao|ghi nhận)(?![\wÀ-ỹ])', G) and not re.search(r'khen|biểu dương|hoan nghênh|đánh giá cao|ghi nhận|cảm ơn', M): return 'mất lời khen: phải viết "biểu dương" hoặc "ghi nhận"'
     if re.search(r'(?<![\wÀ-ỹ])(?:phê bình|nhắc nhở|kiểm điểm)(?![\wÀ-ỹ])', G) and not re.search(r'phê bình|nhắc nhở|kiểm điểm|chấn chỉnh', M): return 'mất lời phê bình, nhắc nhở'
     if 'bằng được' in G and not re.search(r'bằng được|bằng mọi|mọi biện pháp|mọi cách|dứt khoát', M): return 'mất mức độ: "bằng được" phải thành "bằng mọi biện pháp"'
+    mv = [a for a, b in _GIU_VIEC if re.search(r'(?<![\wÀ-ỹ])' + a + r'(?![\wÀ-ỹ])', G) and not re.search(b, M)]
+    if mv: return 'mất việc: ' + ', '.join(mv) + ' (đề có ghi, phải giữ)'
+    if re.search(r'(?<![\wÀ-ỹ])làm\s+cơ\s+quan\s+(?:chủ\s+quản|chủ\s+trì|thường\s+trực|đầu\s+mối)', G) and re.search(r'xác\s+định\s+cơ\s+quan', M): return 'đổi ý: đề ghi làm cơ quan ấy, không phải xác định cơ quan nào'
+    if 'trực tiếp chỉ đạo của' in M and 'trực tiếp chỉ đạo của' not in G: return 'đổi ý: đề ghi người trực tiếp chỉ đạo là ai thì viết đúng như thế'
     if viec: return 'thêm việc: ' + ', '.join(viec)[:60]
     if 'ủy ban nhân dân' in M and 'ủy ban nhân dân' not in G and not re.search(r'(?<!thuế )(?<!công an )(?<!sở )(?<!thanh tra )(?<!cấp )(?:tỉnh|địa phương|thành phố|huyện|xã|phường|ubnd)', G): return 'thêm cơ quan: Ủy ban nhân dân'
     cqn = re.match(r'\[?((?:Hiệp hội|Tập đoàn|Tổng công ty|Tỉnh|Thành phố|Bộ|Sở|Ngân hàng|Ủy ban|Văn phòng|Xã|Báo chí)(?:\s+[' + HOA + r'][\wÀ-ỹ]*)*)(?=[\s,]*[\w ]{0,12}\]?\s*[:–-]\s)', goc0)
@@ -201,7 +209,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     def bo_chu(k, c):                                                                    # dưới đề mục "Bộ Xây dựng:" thì không nhắc lại tên ở từng ý
         m = re.sub(r'\s*(?:\([^)]*\))?\s*:$', '', muc.get(chon[k - 1], '')).strip()
         if not m or not _CO_QUAN.match(m) or m.lower() in goc[k - 1].lower(): return c
-        c2 = re.sub('^' + re.escape(m) + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c, flags=re.I); c2 = c2 if re.search(r'chủ\s+trì|cùng|phối\s+hợp', goc[k - 1], re.I) else re.sub(r'^chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', '', c2, flags=re.I); return c2[:1].upper() + c2[1:]
+        c2 = re.sub('^' + re.escape(m) + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c, flags=re.I); c2 = c2 if re.search(r'chủ\s+trì|cùng|phối\s+hợp', goc[k - 1], re.I) else re.sub(r'^chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', '', c2, flags=re.I); c2 = re.sub(r'^thực\s+hiện\s+việc\s+(?=[a-zà-ỹđ])', '', c2, flags=re.I) if not re.search(r'thực\s+hiện\s+việc', goc[k - 1], re.I) else c2; return c2[:1].upper() + c2[1:]
     doc = lambda ra: {k: bo_chu(k, bot(goc[k - 1], c)) for k, c in doc0(ra).items() if 0 < k <= len(goc)}
     L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), nen_, muc.get(chon[k - 1], '')) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k] or con_noi(L.get(k, ''))]
     if hong:                                                                             # câu bị giữ gốc: nhờ viết lại riêng những câu ấy một lần nữa, nói rõ sai gì
@@ -233,26 +241,3 @@ def ap(y, nk):
     lan_cap = any(re.match(r'\s*[-–+•*▪●]\s', d) and not re.match(r'\s*-\s*(?:Kính gửi|Nơi nhận)', d) for d in y.split('\n'))
     ra = [((_GACH.match(d)[0] if _GACH.match(d)[0].strip() else '' if lan_cap else '- ') + T[g] if not re.fullmatch(r'BỎ[ .]*', T[g]) else '') if (g := _GACH.sub('', d).strip()) in T else d for d in y.split('\n')]
     return '\n'.join(d for d in ra if d.strip())
-
-
-LOI_SOAT = '''Dưới đây là từng cặp: GỐC là ý ghi nhanh của lãnh đạo, VIẾT LẠI là câu văn hành chính do người khác viết từ ý đó. Hãy soát xem câu viết lại có đổi nghĩa không.
-
-Coi là ĐỔI NGHĨA khi: đổi người hoặc cơ quan làm việc đó; tự thêm người làm hoặc vai "chủ trì"; đổi việc này thành việc khác; "phải làm" thành "đã làm"; đổi hạn hoặc đổi "vào", "trong" thành "trước"; bỏ mất một việc, một nhận xét; hiểu sai chữ của ý gốc.
-KHÔNG coi là đổi nghĩa khi chỉ: viết đủ chữ, thêm từ nối, đổi lời nói thường sang văn hành chính ("rà" thành "rà soát", "gỡ" thành "tháo gỡ", "xong" thành "hoàn thành").
-
-Trả lời mỗi cặp đúng một dòng: số thứ tự, dấu chấm, rồi ĐÚNG hoặc SAI. Nếu SAI thì thêm dấu hai chấm và nói ngắn chỗ sai.
-
-{cap}
-
-Trả lời:
-'''
-def soat_nghia(sinh, cap, moi_lan=5):
-    """Nhờ chính mô hình gốc soát lại nghĩa từng cặp (ý gốc, câu viết lại). → {thứ tự trong cap: lý do}. QĐ-91: mới ghi nhật ký để đo, chưa dùng để trả câu."""
-    ra = {}
-    for a in range(0, len(cap), moi_lan):
-        N = cap[a:a + moi_lan]; s = '\n\n'.join(f'{k}. GỐC: {g}\n   VIẾT LẠI: {m}' for k, (g, m) in enumerate(N, 1))
-        kq = sinh([{'role': 'system', 'content': HE_THONG}, {'role': 'user', 'content': LOI_SOAT.format(cap=s)}], 60 * len(N) + 40)
-        for m in re.finditer(r'(?m)^[ \t]*(\d+)[ \t]*[.):-][ \t]*\**(ĐÚNG|SAI)\**[ \t]*[:.–-]?[ \t]*(.*)$', kq, re.I):
-            k = int(m[1])
-            if 1 <= k <= len(N) and m[2].upper() == 'SAI': ra[a + k - 1] = m[3].strip()[:160] or 'đổi nghĩa'
-    return ra
