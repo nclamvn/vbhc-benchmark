@@ -1,0 +1,78 @@
+"""QĐ-87 · Bút phê viết cộc ("Tiền: BTC chủ trì", "Giữ chắc QP, AN.") mà mô hình soạn thảo thì chép sát đề, nên văn bản ra cũng cộc. Trước khi soạn, nhờ chính mô hình gốc (tắt phần huấn luyện) viết từng ý thành câu văn hành chính đủ chủ ngữ, vị ngữ.
+Phần mềm soát từng câu: đủ mọi con số, tên riêng, chữ phủ định của ý gốc và không thêm số, tên nào; không đạt thì giữ nguyên ý gốc. Không gọi mạng, không dùng mô hình ngoài."""
+import re
+import do_phu
+HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
+_GACH = re.compile(r'^\s*[-–+•*]\s*')
+_BO_QUA = re.compile(r'^(?:kính\s+gửi|căn\s+cứ|theo\s+đề\s+nghị\s+tại|phụ\s+lục|hiệu\s+lực|thi\s+hành|họp\b)', re.I)       # đã có phần mềm đặt đúng chỗ, hoặc là danh mục số liệu
+HE_THONG = 'Bạn là chuyên viên văn phòng cơ quan nhà nước Việt Nam, viết văn bản hành chính chuẩn mực, ngắn gọn.'
+LOI = '''Dưới đây là các ý ghi nhanh của lãnh đạo. Viết lại từng ý thành câu văn hành chính hoàn chỉnh để đưa thẳng vào {loai}.
+
+Quy tắc bắt buộc:
+- Giữ nguyên mọi con số, ngày tháng, số hiệu văn bản, tên cơ quan, tên người, tên dự án. Không đổi, không thêm, không bớt.
+- Không thêm việc, thêm căn cứ, thêm nhận xét, thêm lời khen. Không bỏ việc nào. Giữ nguyên các chữ "không", "chưa", "trước", "trên", "khoảng".
+- Nhãn đầu dòng như "Tiền:", "Chốt:", "Việc mới:" thì bỏ, diễn đạt thành câu.
+- Chữ nói tắt thì viết đủ: "rà" là "rà soát", "đốc" là "đôn đốc", "xử nghiêm" là "xử lý nghiêm", "báo" là "báo cáo", "gỡ" là "tháo gỡ".
+- Việc giao cho cơ quan nào thì câu bắt đầu bằng tên cơ quan đó.
+- Mỗi ý viết trên đúng một dòng, giữ đúng số thứ tự. Không viết gì ngoài các dòng đó.
+
+Ví dụ:
+Ý ghi nhanh:
+1. Tiền: Sở Tài chính lo, Sở Y tế phối hợp; thiếu thì báo UBND tỉnh trước 15/3/2024.
+2. Sở Xây dựng: rà lại 12 chung cư cũ, chỗ nào nguy hiểm thì di dời ngay, không để dân ở.
+3. Đánh giá: làm chậm, còn đùn đẩy.
+Viết lại:
+1. Sở Tài chính chủ trì, phối hợp với Sở Y tế bố trí kinh phí thực hiện; trường hợp thiếu kinh phí thì báo cáo Ủy ban nhân dân tỉnh trước ngày 15/3/2024.
+2. Sở Xây dựng rà soát lại 12 chung cư cũ; đối với những nơi nguy hiểm, thực hiện di dời ngay, không để người dân tiếp tục ở.
+3. Việc triển khai thực hiện còn chậm, còn tình trạng đùn đẩy trách nhiệm.
+
+Ý ghi nhanh:
+{y}
+Viết lại:
+'''
+_SO = re.compile(r'\d+(?:[.,]\d+)*')
+_so = lambda t: {re.sub(r'^0+(?=\d)', '', x) for x in _SO.findall(t)}
+_CHO_THEM = set('Bộ Các Giao Yêu Đề Việc Trong Đối Trường Đồng Về Khi Nếu Riêng Căn Theo Trước Sau'.split())
+_CUM_CHO = re.compile(r'(?:Phó\s+)?Thủ\s+tướng\s+Chính\s+phủ|Ủy\s+ban\s+nhân\s+dân|Văn\s+phòng\s+Chính\s+phủ|Chính\s+phủ|Nhà\s+nước')      # viết đủ tên chung thì không phải thêm cơ quan
+def _rieng(t):
+    """Chữ viết hoa không đứng đầu câu: tên cơ quan, tên người, tên dự án."""
+    return {m[0] for m in re.finditer(r'(?<=[\w,:(“"] )[' + HOA + r'][\wÀ-ỹ&-]*', re.sub(r'(?<=[.;:])\s+(?=[' + HOA + r'])', ' ', t))}
+_PHU = re.compile(r'(?<![\wÀ-ỹ])(không|chưa|chẳng|cấm|tuyệt đối|chỉ)(?![\wÀ-ỹ])', re.I)
+def dat(goc, moi):
+    """→ '' nếu câu viết lại dùng được, ngược lại là lý do giữ câu gốc."""
+    if not moi: return 'thiếu dòng'
+    a, b = len(goc.split()), len(moi.split())
+    if b > 2.3 * a + 12: return 'dài quá'
+    if b < 0.6 * a: return 'ngắn quá'
+    if _so(goc) != _so(moi): return 'khác con số: ' + ', '.join(sorted(_so(goc) ^ _so(moi)))[:60]
+    G, M = goc.lower(), moi.lower(); mat = [x for x in _rieng(goc) if x.lower() not in M]
+    if mat: return 'mất tên: ' + ', '.join(mat)[:60]
+    them = [x for x in _rieng(_CUM_CHO.sub(' ', moi)) if x.lower() not in G and x not in _CHO_THEM]
+    dau = re.match(r'[' + HOA + r'][\wÀ-ỹ]*(?:\s+[' + HOA + r'][\wÀ-ỹ]*)+', moi); them += [x for x in (dau[0].split() if dau and not _CUM_CHO.match(moi) else []) if x.lower() not in G and x not in _CHO_THEM]
+    if them: return 'thêm tên: ' + ', '.join(them)[:60]
+    if {x.lower() for x in _PHU.findall(goc)} - {'chỉ', 'tuyệt đối'} != {x.lower() for x in _PHU.findall(moi)} - {'chỉ', 'tuyệt đối'}: return 'khác chữ phủ định'
+    if any(re.search(x, goc) and not re.search(z, moi) for x, z in do_phu._KQ): return 'mất kết luận'
+    w = {x for x in do_phu._tieng(goc) if not x.isdigit()}
+    if w and len(w & do_phu._tieng(moi)) < 0.55 * len(w): return 'đổi chữ nhiều quá'
+    muc = lambda t: {x.lower() for x in re.findall(r'(?<![\wÀ-ỹ])(trên|hơn|khoảng|gần|dưới|tối đa|tối thiểu|ít nhất|không quá|trước|sau|chậm nhất)\s+(?=(?:ngày\s+)?\d)', t, re.I)}
+    if muc(goc) - muc(moi): return 'mất chữ: ' + ', '.join(muc(goc) - muc(moi))
+    if re.search(r'[\u3400-\u9fff]|```|\*\*', moi): return 'ký tự lạ'
+    return ''
+
+
+def viet_lai(sinh, y, loai, toi_da=2900):
+    """sinh(tin nhắn, số mã tối đa) → chữ. Trả (yêu cầu đã viết lại, [{'goc','moi','giu'}])."""
+    D = y.split('\n'); chon = [i for i, d in enumerate(D) if _GACH.match(d) and not _BO_QUA.match(_GACH.sub('', d)) and len(d.split()) >= 5]
+    if not chon: return y, []
+    goc = [_GACH.sub('', D[i]).strip() for i in chon]; de = '\n'.join(f'{k}. {g}' for k, g in enumerate(goc, 1))
+    ra = sinh([{'role': 'system', 'content': HE_THONG}, {'role': 'user', 'content': LOI.format(loai=loai.lower().split(' (')[0], y=de)}], int(len(de) * 0.9) + 300)
+    L = {int(m[1]): re.sub(r'\s+', ' ', m[2]).strip() for m in re.finditer(r'^\s*(\d+)\s*[.)]\s*(.+)$', ra, re.M)}; nk = []
+    for k, i in enumerate(chon, 1):
+        moi = L.get(k, ''); ly = dat(goc[k - 1], moi)
+        nk.append({'goc': goc[k - 1], 'moi': moi, 'giu': ly})
+        if not ly: D[i] = '- ' + moi
+    while len('\n'.join(D)) > toi_da:                                                    # đường soạn nhận tối đa 3.000 ký tự: trả câu dài thêm nhiều nhất về nguyên gốc
+        X = [(len(D[i]) - len(g) - 2, k) for k, (i, g) in enumerate(zip(chon, goc)) if not nk[k]['giu']]
+        if not X or max(X)[0] <= 0: break
+        k = max(X)[1]; D[chon[k]] = '- ' + goc[k]; nk[k]['giu'] = 'quá độ dài'
+    return '\n'.join(D), nk

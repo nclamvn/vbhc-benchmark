@@ -1866,3 +1866,17 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - Nghiệm thu cuối là của Lâm.
 - **Trước khi đo, chạy khô phần mềm trên 30 văn bản thật của bộ mới:** thấy phần "bỏ văn bản không số" bỏ nhầm căn cứ của đề ghi kiểu "QĐ 1300 (28/4/2021)"; đã sửa (ngày có trong đề thì giữ). Thước đếm ý bỏ dòng dặn nơi nhận và câu "không nêu hạn". Ngoài hai điểm này, phần mềm giữ nguyên, kể cả bảng chữ viết tắt, để bộ đề mới còn là đề chưa thấy.
 - **Đo lại cách A của QĐ-81 trên v1.1 (28/12, 16:52), 58 bài bị cắt giữa chừng, một đề máy từ chối:** nửa chọn 27/28 (96,4%), nửa kiểm 30/30 (100%); mốc 95% trên cả hai nửa: **đạt** (lượt đầu 24/28 và 30/30). Bài hỏng duy nhất M12-0069: công điện có hai mục chép nhau. Mục gần trùng 4,4% và 1,8%. Cách A được giữ. Đây là kết quả về khung bài, chưa phải về nội dung: các đề này chỉ có trích yếu, thân bài do máy tự viết.
+- **Lượt xác nhận QĐ-86 (28/12, 17:32): dừng giữa chừng, không đạt mốc 5.** Đọc 14 bài B9 đầu: 2 bài lọt câu dặn nội bộ ("Vụ CN làm công văn… Trình Phó Chủ nhiệm ký"), mốc cho tối đa 1. Lỗi ở phần mềm đọc bút phê: bộ đề mới viết khác bộ cũ. Bộ `k3mp_b` từ đây là **đề để sửa lỗi, không còn là đề xác nhận**; lượt xác nhận sau phải dùng đề khác.
+
+## QĐ-87 · Hiểu bút phê viết cộc: chuẩn hóa rộng hơn và viết lại thành câu đủ trước khi soạn
+- **Ngày:** 28/12/2026, 18:05.
+- **Lỗi thấy trên 14 bài đầu của đề mới:**
+  1. *Câu dặn không nhận ra* khi viết "làm công văn", "chuyển văn bản… cho BXD xử lý"; dòng "Kính gửi" dính cả "báo ý kiến PTTg Vũ Đức Đam".
+  2. *Tên người ở câu dặn bị phần mềm tự xóa* ("Phó Thủ tướng [Họ và tên] có ý kiến"), vì bước để trống chỗ máy đoán không coi câu dặn là thông tin đã cho.
+  3. *Chữ viết tắt chưa có trong bảng* (DA, XHH, VB, HĐ, QH, NN, BV…): 25/30 đề còn chữ chưa rõ.
+  4. *Nơi nhận ghi trọn trong đề* không được dùng; mô hình tự thêm bộ, ngành.
+  5. **Giọng ghi chú đi thẳng vào văn bản:** "3. Chốt: chỉ còn một app cho dân.", "Giữ chắc QP, AN.", "Tiền: Bộ Tài chính chủ trì". Mô hình soạn chép sát đề, nên đề cộc thì văn bản cộc. Đây là lý do lớn nhất khiến bài chưa trình ký được.
+- **Sửa** (tất định, trừ điểm 5): nhận câu dặn theo đơn vị soạn và "Trình … ký"; tách đúng nơi gửi, nơi nhận; khoảng 80 chữ viết tắt thêm vào bảng, chữ nhiều nghĩa xét theo chữ đứng cạnh; người đi cùng, ngày kiểm tra vào đoạn mở đầu.
+- **Điểm 5, `tro_ly/viet_lai.py`:** trước khi soạn, chính mô hình gốc trên máy (tắt phần huấn luyện) viết từng ý thành câu văn hành chính đủ. Phần mềm soát từng câu: đủ mọi con số, tên riêng, chữ phủ định, chữ "trên", "trước", kết luận của ý gốc; không thêm số, tên cơ quan nào; không đạt thì giữ nguyên ý gốc. Màn hình cho xem câu gốc và câu viết lại. Không cần huấn luyện lại, không gọi mạng.
+- **Kiểm:** 178 phép kiểm đạt. 30 đề mới: chữ viết tắt chưa rõ còn ở 8 đề (trước 25). Phần viết lại chưa thử được trên mô hình thật trong kho này; lượt thử 16 đề (`scripts/do_qd87_mac.sh`) là để đọc xem câu viết lại có đúng ý không, **không phải để chấm mốc**.
+- **Sau lượt thử:** nếu dùng được thì viết bộ 30 đề thứ ba từ văn bản chưa đụng tới, chạy xác nhận B9 với v1.1 theo sáu mốc của QĐ-86, giữ nguyên.

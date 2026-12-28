@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, luat_cung as L, phan_ket, su_viec, tu_van, vu_viec
+import chinh_ta, chong_lap, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, luat_cung as L, phan_ket, su_viec, viet_lai, tu_van, vu_viec
 import loi, xuat_docx
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -23,7 +23,7 @@ class MaySoan(loi.May):
     """Đường soạn thảo đã đo của Bàn soạn thảo, dùng lại mô hình đang có trong bộ nhớ."""
     def __init__(self, mh):
         loi.Loi.__init__(self); from mlx_lm.sample_utils import make_logits_processors
-        self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
+        self.mh = mh; self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
 
 
     def _sinh(self, loi_yeu_cau, max_tokens, tien_do=None, tien_to='', nhiet_do=0.0, hat=0, chong_chep=False):
@@ -52,6 +52,13 @@ class MaySoan(loi.May):
         if phan_ket.NOI_NHAN.search(tho): return tho, False
         qd = cb['truong'][0].startswith('Quyết định'); tho = (self._cac_dieu if qd else self._than_va_ket)(cb, tho, tien_do)
         kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return phan_ket.cat_sau_ky(kq), True
+    viet_lai_bat = True   # QĐ-87: viết bút phê thành câu đủ trước khi soạn
+    def _sinh_goc(self, tin, toi_da):
+        "Mô hình gốc, tắt phần huấn luyện, không suy nghĩ thành lời: chỉ để viết lại câu chữ của yêu cầu."
+        from mlx_lm import stream_generate
+        self.mh.bat_bo_day(False)
+        try: return re.sub(r'<think>.*?</think>\s*', '', ''.join(r.text for r in stream_generate(self.model, self.tok, self.tok.apply_chat_template(tin, add_generation_prompt=True, tokenize=False, enable_thinking=False), max_tokens=toi_da, logits_processors=[self.mh.chan_chu])), flags=re.S)
+        finally: self.mh.bat_bo_day(True)
     def _viec_giao(self, muc):
         "Mục này nói tới đơn vị người soạn có nhắc trong yêu cầu: là việc được giao, giống nhau cũng giữ."
         y = (getattr(self, 'yc', None) or {}).get('y') or ''; m = do_phu._TEN_CQ.search(muc); w = do_phu._ten_dv(m[0]) if m else set()
@@ -86,7 +93,7 @@ class MaySoan(loi.May):
         return than
     def hau_xu_ly(self, tho, cb):
         kq = self._hau_xu_ly(tho, cb)
-        y = (cb.get('y_chi_dao') or '').strip(); kq['chua_dua_vao'] = do_phu.thieu(y, kq['ban_nhap']) if y else []; kq['co'] = [c for c in kq['co'] if c['nhom'] != 'bo_sot']   # danh sách từng ý thay cho cờ đếm cũ
+        y = (cb.get('y_chi_dao') or '').strip(); kq['chua_dua_vao'] = do_phu.thieu((getattr(self, 'yc', None) or {}).get('y') or y, kq['ban_nhap']) if y else []; kq['co'] = [c for c in kq['co'] if c['nhom'] != 'bo_sot']   # danh sách từng ý thay cho cờ đếm cũ
         yc = getattr(self, 'yc', None) or {}; kq['theo_dan'] = list(kq.get('theo_de') or [])
         kq['tu_them'] = su_viec.cau_tu_them(kq['ban_nhap'], ' '.join([cb['truong'][1], cb['truong'][4], y, chuan_yeu_cau.mo_viet_tat(yc.get('dan') or '')])) if y else []      # đề chỉ có trích yếu thì cả thân bài là máy viết, đã báo riêng
         for x in yc.get('kiem_lai') or []: kq['co'].append({'nhom': 'chua_xong', 'ma': 'ban_dan_kiem_lai', 'doi_tuong': '', 'giai_thich': 'bạn tự nhắc trong yêu cầu, máy không đưa vào bài: ' + x})
@@ -97,10 +104,12 @@ class MaySoan(loi.May):
         if cl: kq['co'].append({'nhom': 'chua_xong', 'ma': 'loi_dem_lap', 'doi_tuong': cl[0][:80], 'giai_thich': f'cụm “{cl[0]}…” lặp {cl[1]} lần: lời đệm, nên bỏ bớt'})
         if kq.get('cau_chep'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_bo_cau_chep', 'doi_tuong': '', 'giai_thich': f"đã bỏ {len(kq['cau_chep'])} câu mô hình viết lại y nguyên"})
         if yc.get('dan') or yc.get('noi_nhan'):                                      # lời dặn nội bộ: người ký, nơi nhận do phần mềm đặt đúng chỗ
-            b, k = chuan_yeu_cau.khoi_ky(kq['ban_nhap'], yc.get('ky')); b, nn = chuan_yeu_cau.them_noi_nhan(b, yc.get('noi_nhan') or []); kq['ban_nhap'] = b
+            b, k = chuan_yeu_cau.khoi_ky(kq['ban_nhap'], yc.get('ky')); b, nn = chuan_yeu_cau.them_noi_nhan(b, yc.get('noi_nhan') or [], yc.get('nn_du')); kq['ban_nhap'] = b
+            kq['ban_nhap'] = su_viec.ten_pcn(kq['ban_nhap'], yc.get('dan') or '')
             kq['theo_dan'] += (['Khối ký: ' + k] if k else []) + ['Nơi nhận: ' + x for x in nn]
         else: kq['ban_nhap'] = chuan_yeu_cau.khoi_ky(kq['ban_nhap'])[0]
         if yc.get('chua_ro'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'viet_tat_chua_ro', 'doi_tuong': '', 'giai_thich': 'chữ viết tắt trong yêu cầu mà máy không chắc nghĩa, nên viết đủ: ' + ', '.join(x + (f' ({chuan_yeu_cau.HAI_NGHIA[x]})' if x in chuan_yeu_cau.HAI_NGHIA else '') for x in yc['chua_ro'])})
+        kq['da_viet_lai'] = [[x['goc'], x['moi']] for x in getattr(self, 'viet', []) if x['goc'] and not x['giu'] and x['goc'] != x['moi']]
         cbao = phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao'))
         if cbao: kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': '', 'giai_thich': cbao})
         return kq
@@ -119,15 +128,19 @@ class MaySoan(loi.May):
         tho, _ = su_viec.bo_chu_ky_tren(tho)
         i = phan_ket.NOI_NHAN.search(tho); i = i.start() if i else len(tho); tho = re.sub(r'\.[ \t]+\.(?=\s)', '.', chuan_yeu_cau.TU_NHAC.sub('', tho[:i])) + tho[i:]      # lời tự nhắc mô hình chép vào thân bài
         if y:                                                                       # QĐ-85
-            vao = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, mu = do_phu.giu_muc(y, tho); tho, ti = su_viec.noi_nhan_tinh(tho, vao); tho, vc = su_viec.nn_vpcp_trong_ubnd(tho, cb['truong'][1]); tho, hy = su_viec.hai_yeu_cau(tho); tho, self.bo_thang = su_viec.han_thang_tu_them(tho, vao)
+            vao = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, mu = do_phu.giu_muc(y, tho); tho, ti = su_viec.noi_nhan_tinh(tho, vao); tho, vc = su_viec.nn_vpcp_trong_ubnd(tho, cb['truong'][1]); tho, hy = su_viec.hai_yeu_cau(tho); tho, _dc = su_viec.bo_dia_chi_nn(su_viec.don_nn(tho), vao); tho, self.bo_thang = su_viec.han_thang_tu_them(tho, vao)
             sv += ['Giữ đúng mức đề ghi: ' + x for x in mu] + ['Nơi nhận: bỏ danh sách tỉnh máy tự đoán (' + x[:80] + ')' for x in ti] + ['Nơi nhận: bỏ dòng của Văn phòng Chính phủ (' + x[:60] + ')' for x in vc] + (['Bỏ một câu "yêu cầu:" thừa ở đoạn mở đầu'] if hy else [])
-        a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
+        a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'] + ('\n' + dan if dan else ''), cb['truong'][3])      # tên người trong câu dặn cũng là thông tin đã cho
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
         moi, vb = su_viec.bo_van_ban_tu_dan(moi, y) if y else (moi, []); sv += ['Bỏ văn bản không số máy tự dẫn: ' + x[:150] for x in vb]      # QĐ-86: sau khi số máy tự đoán đã thành chỗ trống
         b = super().hau_xu_ly(moi, cb) if bo or vb else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
         goc_y = k.get('y_chi_dao') or ''; self.yc = chuan_yeu_cau.chuan(goc_y, a[0] if a else k.get('loai', '')) if goc_y.strip() else None
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y
+        self.viet = []
+        if self.yc and self.yc['y'] and self.viet_lai_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False):
+            try: k['y_chi_dao'], self.viet = viet_lai.viet_lai(self._sinh_goc, self.yc['y'], a[0] if a else k.get('loai', ''))
+            except Exception as e: self.viet = [{'goc': '', 'moi': '', 'giu': 'không viết lại được: ' + str(e)[:80]}]; k['y_chi_dao'] = self.yc['y']
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')
         self.qua_ngan = self.qua_ngan or su_viec.ket_luan_rong(kq['ban_nhap'], a[0] if a else k.get('loai', ''), a[4] if len(a) > 4 else k.get('trich_yeu', ''))

@@ -13,7 +13,10 @@ _gon = lambda x: re.sub(r'\s+', ' ', x).strip()
 
 def _ngay_hop(y, dan):
     m = re.search(r'\bhọp\s+(sáng\s+|chiều\s+|tối\s+)?(?:ngày\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{4}))?', y, re.I) or re.search(r'\bhọp\s+(sáng\s+|chiều\s+|tối\s+)?(?:ngày\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{4}))?', dan, re.I)
-    if not m: return ''
+    if not m:
+        k = re.search(r'(?:kiểm\s+tra|thực\s+địa|đi)\s+(?:trong\s+)?(?:ngày\s+)?(?:(\d{1,2})/)?(\d{1,2})/(\d{4})|(?:trong\s+)tháng\s+(\d{1,2})/(\d{4})', y, re.I)
+        if not k: return ''
+        return f'Ngày {int(k[1]):02d} tháng {int(k[2])} năm {k[3]}' if k[1] else f'Ngày … tháng {int(k[4] or k[2])} năm {k[5] or k[3]}'
     d, t = int(m[2]), int(m[3]); s = f'ngày {d:02d} tháng {t:02d} năm {m[4]}' if m[4] and t < 3 else f'ngày {d:02d} tháng {t} năm {m[4]}' if m[4] else f'ngày {d:02d}/{t:02d}'
     b = (m[1] or '').strip().lower(); return (b.capitalize() + ' ' + s) if b else s[0].upper() + s[1:]
 
@@ -25,11 +28,17 @@ def _noi_hop(y):
 def _du_hop(y):
     m = re.search(r'(?:^\s*[-–+•*]\s*|[;.]\s*|\n\s*[-–+•*]\s*)(?:tham\s+)?dự(?:\s+họp)?\s*:\s*([^\n]+?)(?:\.\s+(?=[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])|\.?\s*(?:\n|$))', y, re.I)
     if m: return _gon(m[1]).rstrip(' .;')
+    m = re.search(r'(?:cùng\s+đi|đi\s+cùng)\s*:\s*([^\n]+?)\.?\s*(?:\n|$)', y, re.I)
+    if m: return 'Cùng đi ' + _gon(m[1]).rstrip(' .;')
+    m = re.search(r'(?m)^\s*[-–+•*]\s*Họp\b[^\n]*?[.;,]\s+Có\s+((?:Bộ\s+trưởng|Thứ\s+trưởng|lãnh\s+đạo|đại\s+diện|đại\s+biểu|Chủ\s+tịch)[^\n]+?)\.?\s*$', y)
+    if m: return _gon(m[1]).rstrip(' .;')
     m = re.search(r'(Trung\s+ương\s+có\s+[^\n]+?)\.?\s*(?:\n|$)', y); return _gon(m[1]).rstrip(' .;') if m else ''
 
 
 def _cau_du(du):
     if du.startswith('Trung ương có'): return 'Dự họp tại Trung ương có' + re.sub(r';\s*địa\s+phương\s+có', '; tại địa phương có', du[13:])
+    du = re.sub(r'\s*\(báo cáo\)', '', du)
+    if du.startswith('Cùng đi '): return 'Cùng đi có: ' + du[8:]
     return 'Dự họp có: ' + du
 
 
@@ -45,7 +54,7 @@ def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
     ngay, noi, du = _ngay_hop(y, dan), _noi_hop(y), _du_hop(y); ngan = ai.split(',')[0]
     b = re.search(r'(?:báo\s+cáo|văn\s+bản|tờ\s+trình)\s+(?:của\s+)?((?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Sở)\s[^\d(),.;\n]{2,60}?)\s*(?:\(?\s*(?:tại\s+)?(?:văn\s+bản|báo\s+cáo)?\s*(?:số\s+)?)(\d+/[A-ZĐ][\w&Đ-]*)(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}))?', y, re.I)   # "Căn cứ báo cáo BGTVT 10277/BC-BGTVT ngày …"
     bc = f"{_gon(b[1])} báo cáo (văn bản số {b[2]}{' ngày ' + b[3] if b[3] else ''}) và " if b else 'báo cáo và '
-    mo = f"{ngay or 'Ngày … tháng … năm …'}{', tại ' + noi if noi else ''}, {ai} đã chủ trì {viec}." + (f' {_cau_du(du)}.' if du else '') + f'\n\nSau khi nghe {bc}ý kiến phát biểu của các đại biểu dự họp, {ngan} kết luận như sau:'
+    mo = f"{ngay or 'Ngày … tháng … năm …'}{', tại ' + noi if noi else ''}, {ai} đã {'thực hiện' if viec.startswith('chuyến') else 'chủ trì'} {viec}." + (f' {_cau_du(du)}.' if du else '') + f'\n\nSau khi nghe {bc}ý kiến phát biểu của các đại biểu {'cùng đi' if viec.startswith('chuyến') else 'dự họp'}, {ngan} kết luận như sau:'
     sau = bai[dau + k.end():]; h = re.match(r'\s*1\s*[.)]\s*Họp\s[^\n]*\n+', sau)                       # mô hình chép dòng "Họp …; dự: …" thành mục 1: đã nằm ở đoạn mở đầu
     if h:
         n = [1]; sau = '\n\n' + sau[h.end():]; i = NOI_NHAN.search(sau); i = i.start() if i else len(sau)
@@ -185,6 +194,7 @@ def them_can_cu(bai, loai, y, dan=''):
     return dau + sau, da
 
 
+_HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
 _VP_MINH = re.compile(r'(Chánh\s+Văn\s+phòng|Lãnh\s+đạo\s+(?:VP|Văn\s+phòng)|Chủ\s+tịch(?:,|\s+và)(?:\s+và)?\s+các\s+(?:PCT|Phó\s+Chủ\s+tịch))\s+(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+((?:tỉnh|thành\s+phố|TP\.?|huyện|quận|thị\s+xã|phường|xã)\s+[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][\wÀ-ỹ]*(?:\s+[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][\wÀ-ỹ]*){0,3})')
 def dung_van_phong_minh(bai, loai, co_quan):
     """Quyết định của UBND một nơi mà phần thi hành, nơi nhận ghi Chánh Văn phòng, các PCT của UBND nơi khác: đổi về đúng cơ quan ban hành."""
@@ -300,3 +310,28 @@ def ket_luan_rong(bai, loai, trich_yeu):
     else: a = k.end()
     P = [x for x in re.split(r'\n\s*\n|\n(?=\s*(?:\d+\s*[.)]|[a-zđ]\)|[-–+•]))', than[a:]) if x.strip() and not re.search(r'thông\s+báo\s+(?:để|đến)|^\s*(?:Tham\s+)?[Dd]ự\s+(?:cuộc\s+)?họp', x)]
     return sum(len(x.split()) for x in P) < 25
+
+
+def ten_pcn(bai, dan):
+    """Dòng "VPCP: BTCN, PCN [Họ và tên]": câu dặn chỉ nêu một Phó Chủ nhiệm thì điền tên ấy."""
+    T = {re.sub(r'\s+', ' ', m[1]).strip() for m in re.finditer(r'(?:PCN|Phó Chủ nhiệm)(?:\s+phụ\s+trách\s*:)?\s+(?:đ/c\s+|đồng\s+chí\s+)?((?:[' + _HOA + r'][a-zà-ỹđ]+\s*){2,4})', dan)}
+    return re.sub(r'(?m)^(\s*-\s*VPCP\s*:[^\n]*?PCN\s+)\[Họ và tên\]', lambda m: m[1] + next(iter(T)), bai, count=1) if len(T) == 1 else bai
+
+
+def bo_dia_chi_nn(bai, vao):
+    """Địa chỉ trong ngoặc ở phần Nơi nhận ("Công ty A (202H, Đội Cấn, Hà Nội)") mà đề không cho: mô hình nhớ hoặc bịa, bỏ."""
+    v = NOI_NHAN.search(bai)
+    if not v: return bai, []
+    da = []
+    def f(m):
+        if m[0].strip() in vao or not re.search(r'\d|đường|phố|phường|quận|Hà\s+Nội|Hồ\s+Chí\s+Minh', m[0]) or re.search(r'để\s+b/c|báo\s+cáo|đăng\s+tải|bản|^\s*\(\s*\d{1,2}\s*b?\s*\)$', m[0]): return m[0]
+        da.append(_gon(m[0])); return ''
+    return bai[:v.start()] + re.sub(r'\s*\([^()\n]{6,90}\)', f, bai[v.start():]), da
+
+
+def don_nn(bai):
+    """Phần Nơi nhận dính dòng: "…; - Lưu: VT" tách ra, chức danh ký lẫn vào cuối dòng ("các Phó Thủ tướng CP; PHÓ CHỦ NHIỆM;") bỏ đi."""
+    v = NOI_NHAN.search(bai)
+    if not v: return bai
+    d = re.sub(r';[ \t]+-[ \t]+(?=[' + _HOA + r'])', ';\n- ', bai[v.start():])
+    return bai[:v.start()] + re.sub(r'(?m)^([ \t]*-[^\n]*?;)[ \t]+(?:(?:KT|TM|TL)\.\s*)?(?:PHÓ |THỨ )?(?:CHỦ NHIỆM|CHỦ TỊCH|THỦ TƯỚNG|BỘ TRƯỞNG|GIÁM ĐỐC|THƯỜNG TRỰC)[^\n]*$', r'\1', d)

@@ -49,7 +49,7 @@ def _ghi(ra, r):
 
 
 def _kq(kq, m, t0): return {'moi': kq['ban_nhap'], 'co': [[c['nhom'], c['ma'], c['doi_tuong'], c['giai_thich'][:60]] for c in kq['co']], 'bo': [[b['loai'], b['da_bo']] for b in kq.get('da_de_trong', [])],
-    'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'da_bo': m.da_bo, 'noi_than': m.noi_than, 'co_ket': m.co_ket, 'qua_ngan': m.qua_ngan, 'noi_dieu': m.noi_dieu, 'giay': round(time.time() - t0, 1)}
+    'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'viet_lai': getattr(m, 'viet', []), 'da_bo': m.da_bo, 'noi_than': m.noi_than, 'co_ket': m.co_ket, 'qua_ngan': m.qua_ngan, 'noi_dieu': m.noi_dieu, 'giay': round(time.time() - t0, 1)}
 
 
 def chay_ket(m, ten, ra, TuChoi, cach='AB'):
