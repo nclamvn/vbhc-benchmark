@@ -116,6 +116,7 @@ class MaySoan(loi.May):
             tho, cc = su_viec.them_can_cu(tho, lo, y, dan); tho, hl = su_viec.dung_hieu_luc(tho, y); tho, vp = su_viec.dung_van_phong_minh(tho, lo, cb['truong'][1])
             sv = (['Đoạn mở đầu dựng lại từ trích yếu và dòng họp trong yêu cầu'] if mo else []) + (['Người cho ý kiến: ' + ng.split(' có ý')[0].split(' đã có')[0]] if ng else []) + cc + (['Hiệu lực: từ ' + hl] if hl else []) + ['Cơ quan ban hành: ' + x for x in vp]
         tho, chep = su_viec.bo_cau_chep(tho)
+        tho, _ = su_viec.bo_chu_ky_tren(tho)
         i = phan_ket.NOI_NHAN.search(tho); i = i.start() if i else len(tho); tho = re.sub(r'\.[ \t]+\.(?=\s)', '.', chuan_yeu_cau.TU_NHAC.sub('', tho[:i])) + tho[i:]      # lời tự nhắc mô hình chép vào thân bài
         if y:                                                                       # QĐ-85
             vao = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, mu = do_phu.giu_muc(y, tho); tho, ti = su_viec.noi_nhan_tinh(tho, vao); tho, vc = su_viec.nn_vpcp_trong_ubnd(tho, cb['truong'][1]); tho, hy = su_viec.hai_yeu_cau(tho); tho, self.bo_thang = su_viec.han_thang_tu_them(tho, vao)
@@ -129,6 +130,7 @@ class MaySoan(loi.May):
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')
+        self.qua_ngan = self.qua_ngan or su_viec.ket_luan_rong(kq['ban_nhap'], a[0] if a else k.get('loai', ''), a[4] if len(a) > 4 else k.get('trich_yeu', ''))
         if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính; ghi các ý cần nêu vào ô Yêu cầu thêm rồi soạn lại')
         if self.da_bo: them_co('da_don_duoi', '', f'mô hình bắt đầu chép lại mục cũ nên máy dừng và bỏ {self.da_bo} đoạn cuối viết dở hoặc trùng; xem còn thiếu việc nào cần nêu không')
         if self.noi_than: them_co('da_viet_tiep_than', '', 'các mục cuối do máy viết tiếp sau khi bị dừng giữa chừng; đọc kỹ các mục này')

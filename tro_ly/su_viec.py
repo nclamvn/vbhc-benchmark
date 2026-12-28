@@ -275,3 +275,28 @@ def bo_van_ban_tu_dan(bai, y):
 def van_ban_khong_so(bai, y):
     """Những chỗ còn dẫn văn bản không số sau khi đã bỏ: để cán bộ điền số hoặc xóa."""
     v = NOI_NHAN.search(bai); return [_gon(m[0]) for m in re.finditer(_REF, bai[bai.find('\n\n') + 1:v.start() if v else len(bai)])]
+
+
+_DONG_KY = re.compile(r'^(?:\[Họ và tên\]|(?:(?:TM|KT|TL|TUQ|Q)\.\s*)?(?:PHÓ\s+|THỨ\s+)?(?:CHỦ TỊCH|THỦ TƯỚNG|BỘ TRƯỞNG|TRƯỞNG|CHỦ NHIỆM|GIÁM ĐỐC|CỤC TRƯỞNG|ỦY BAN NHÂN DÂN|CHÁNH VĂN PHÒNG)[^.\n]{0,40}|(?:Chánh Văn phòng|Phó Chánh Văn phòng|Phó Chủ tịch|Chủ tịch|Giám đốc|Phó Giám đốc|Bộ trưởng|Thứ trưởng|Phó Thủ tướng|Thủ tướng)[^.\n]{0,40})[;,]?$')
+def bo_chu_ky_tren(bai):
+    """Khối ký viết cả phía trên Nơi nhận trong khi phía dưới đã có: bỏ phần trên."""
+    v = NOI_NHAN.search(bai)
+    if not v: return bai, []
+    than, duoi = bai[:v.start()].rstrip(), bai[v.start():]; D = than.split('\n'); da = []
+    if not re.search(r'(?m)^\s*(?:\[Họ và tên\]|(?:(?:TM|KT|TL|TUQ|Q)\.\s*)?(?:PHÓ |THỨ )?(?:CHỦ TỊCH|THỦ TƯỚNG|BỘ TRƯỞNG|CHỦ NHIỆM|GIÁM ĐỐC|CHÁNH VĂN PHÒNG))', duoi): return bai, []
+    while D and (not D[-1].strip() or _DONG_KY.match(D[-1].strip())):
+        x = D.pop().strip()
+        if x: da.insert(0, x)
+    if not da: return bai, []
+    than = re.sub(r'\.$', './.', '\n'.join(D).rstrip()) if not re.search(r'\./\.$', '\n'.join(D).rstrip()) else '\n'.join(D).rstrip()
+    return than + '\n\n' + duoi.lstrip('\n'), da
+
+
+def ket_luan_rong(bai, loai, trich_yeu):
+    """Thông báo kết luận chỉ có đoạn mở đầu, danh sách dự họp và câu kết: chưa có kết luận nào."""
+    if loai != 'Thông báo' or not re.search(r'kết\s+luận|ý\s+kiến', trich_yeu, re.I): return False
+    v = NOI_NHAN.search(bai); than = bai[:v.start()] if v else bai; k = re.search(r'như\s+sau\s*:', than)
+    if not k: k = re.search(r'\n\s*\n', than[than.find('chủ trì') if 'chủ trì' in than else 0:]); a = (than.find('chủ trì') if 'chủ trì' in than else 0) + k.end() if k else len(than)
+    else: a = k.end()
+    P = [x for x in re.split(r'\n\s*\n|\n(?=\s*(?:\d+\s*[.)]|[a-zđ]\)|[-–+•]))', than[a:]) if x.strip() and not re.search(r'thông\s+báo\s+(?:để|đến)|^\s*(?:Tham\s+)?[Dd]ự\s+(?:cuộc\s+)?họp', x)]
+    return sum(len(x.split()) for x in P) < 25
