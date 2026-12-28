@@ -1764,3 +1764,29 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - Cụm người soạn tự gõ trong đề thì để nguyên. Màn hình liệt kê từng chỗ đã sửa. Số chữ, dòng và tên biển đảo không đổi.
   - **Bộ dữ liệu sau phải chạy qua bộ sửa này trước khi học.**
 - **Màn hình (28/12), thấy khi mở thử trang thật:** lỗi thể thức trước đây hiện mã kỹ thuật ("quoc_hieu_viet_tat"), nay hiện tiếng Việt; hai cảnh báo nặng (máy tự viết kết luận, bài chưa có nội dung) đứng riêng ở đầu, chữ "Chưa dùng được", cả trong khung trò chuyện; gọi đúng tên ô "Yêu cầu thêm". Trang nhắc trước ngay trong ô đó khi trích yếu là kết luận cuộc họp hoặc giải quyết khiếu nại, xử phạt, thu hồi đất.
+- **Kết quả lượt 1 trên v1.1 (28/12, 13:31–14:17, `ket_qua/qd81/B1_8b_l13_ket.jsonl`; một đề loại Chỉ thị ứng dụng từ chối nên còn 58 bài):**
+
+| | A, đề chọn | A, đề xác nhận | B, đề chọn | B, đề xác nhận |
+|---|---|---|---|---|
+| Đủ năm điều | 24/28 (86%) | 30/30 | 17/22 (77%) | 24/26 (92%) |
+| Mục gần trùng | 4,4% | 1,8% | 13,6% | 8,3% |
+
+  - **Cách A chưa đạt mốc** (cần 95% trên cả hai nửa). **Cách B bị loại:** không đạt mốc, và mục gần trùng hơn A quá 5 điểm trên cả hai nửa. B đã trượt điều kiện bắt buộc nên không đọc mù 20 cặp.
+  - Bốn bài hỏng của A: ba thông báo "kết quả chỉ đạo, điều hành" mà câu kết mô hình viết không đạt nên bị bỏ; một bài (M12-0069) là máy đếm nhầm dòng nơi gửi trùng tiêu đề mục.
+  - Đã sửa: loại này dùng câu kết viết sẵn, chỉ nhắc lại trích yếu ("Trên đây là … trân trọng thông báo./."); các loại khác có câu dự phòng khi mô hình viết không đạt. Hai mục giống nhau từ 90% thì báo người soạn, không tự bỏ. **Phải đo lại mới được coi là đạt** (QĐ-82).
+
+## QĐ-82 · Khi người soạn đã ghi yêu cầu: bài phải có đủ ý và đúng hạn đã giao
+- **Ngày:** 28/12/2026.
+- **Phát hiện khi đọc bài của lượt QĐ-81:** với 30 đề yêu cầu viết kiểu bút phê, v1.1 viết đúng câu nhưng để "ngày … tháng … năm …" ở chỗ đã được giao hạn. Trên 20 bài đầu, **62 trên 78 hạn, ngày, số liệu của yêu cầu không có trong bài (khoảng 80%)** và khoảng 15% số ý vắng hẳn; văn bản thật chỉ thiếu 4% và 1%. Bộ kiểm cũ không thấy vì chỉ đếm ngày đủ ba số và bỏ qua ý không có số.
+- **Thước mới** (`tro_ly/do_phu.py`, tất định): tách yêu cầu thành từng ý, mở chữ viết tắt (BYT, PTTg…), xem ý nào không có đoạn nào trong bài chứa nửa số chữ của nó, hạn và số liệu nào không có. Cân trên văn bản thật của 30 đề: báo nhầm 0,8% số ý, 5/132 hạn và số liệu.
+- **Điền lại hạn đã giao:** chỉ dùng ngày có trong yêu cầu, chỉ điền vào chỗ mô hình để trống, khi trùng số hiệu văn bản đứng ngay trước, hoặc vế câu khớp từ 60% và hơn chỗ đứng nhì 15 điểm; hạn giao việc thì đơn vị nhận việc phải trùng đơn vị ở đầu mục. Yêu cầu không ghi năm thì không tự thêm năm. Không chắc thì để trống.
+  - Bản đầu điền sai một chỗ (M12-0088: hạn 30/9 của các tỉnh vào mục của Bộ Xây dựng, đúng ra là 15/9). Luật "đúng đơn vị" thêm vì chỗ này. Sau đó AI đọc từng chỗ: 22/22 đúng trên 20 bài của v1.1; 8/8 đúng trên bộ 36 đề khác chưa dùng khi viết luật (bài của B4).
+- **Màn hình:** liệt kê từng yêu cầu chưa thấy đủ trong bài, thiếu hạn nào; liệt kê từng hạn đã điền lại kèm câu yêu cầu để người soạn đối chiếu.
+- **So các mô hình trên 36 đề có yêu cầu đã đo trước đây** (`ket_qua/qd74`, chưa điền lại): hạn, số liệu rơi B4 56,7%, B8 21,7%, B10 18,3%, **B9 6,7%**; ý vắng 2,7%, 5,4%, 5,8%, 2,7%. Yêu cầu của bộ này gần như chép từ văn bản gốc, dễ hơn bút phê thật, nên chưa kết luận cho sản phẩm.
+- **Mốc ghi trước khi đo** (`scripts/do_qd82_mac.sh`, 30 đề bút phê, cả hai bản đều qua phần mềm mới nhất): chọn B9 làm mô hình soạn thảo của ứng dụng khi đủ bốn điều:
+  1. hạn, số liệu rơi của B9 không quá một nửa của v1.1;
+  2. ý vắng của B9 không nhiều hơn v1.1;
+  3. số bài phải để trống thông tin máy tự thêm, hoặc còn cờ thông tin ngoài đề, của B9 không hơn v1.1 quá ba bài;
+  4. AI đọc mù 30 cặp: B9 thắng ở ít nhất 60% số cặp phân thắng bại, và không có hạn nào bị điền sai chỗ ở cả hai bản.
+  - Cổng mô hình QĐ-75 của B9 vẫn là không đạt; quyết định này là về cả sản phẩm (mô hình cộng phần mềm). Thiếu một điều thì giữ v1.1.
+  - Cùng lượt đo lại cách A của QĐ-81 trên 58 bài, mốc 95% giữ nguyên.
