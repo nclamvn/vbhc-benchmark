@@ -2005,3 +2005,12 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - Tính lại trên 12 quyết định của hai bộ đề đã dùng: bỏ được các căn cứ tự thêm (kể cả hai luật có thật nhưng không được giao và một câu "Phó Thủ tướng … có ý kiến như sau" lạc vào phần căn cứ), thêm lại các nghị định đề có kê mà bài bỏ sót. Không làm rơi thêm hạn hay số liệu nào. Chưa chạy với mô hình thật.
 - 302 phép kiểm đạt.
 
+## QĐ-92 (29/12/2026, 04:35, viết TRƯỚC khi đo): lượt xác nhận thứ ba, trên bộ đề chưa ai đọc
+- **Bộ đề:** 30 lời giao việc viết từ 30 văn bản m12 chưa từng dùng (15 công văn, 12 thông báo, 3 công điện; rút ngẫu nhiên theo loại, hạt giống 20261231, từ 63 văn bản còn lại). Người viết là một AI khác, không được mở kho này và không biết phần mềm sửa gì; 14 kiểu ghi, 401 đến 2.423 ký tự. Người sửa phần mềm **không đọc** trước khi đo, chỉ kiểm máy số đề, tên trường, độ dài và thông tin cá nhân. SHA-256: `54d5b63553731389018862b73bc5467d45fee580d3c54483e3ecf0544d04bb36`. Tệp chỉ lên kho sau khi đo.
+- **Không có quyết định nào** trong bộ này vì 63 văn bản còn lại không có. Kết quả không nói gì về loại quyết định; loại ấy chưa được xác nhận.
+- **Đo cái gì:** cả hệ thống, gồm đọc lời giao việc, viết lại thành câu, dựng thân bài bằng phần mềm (QĐ-90) và mô hình viết khung. B9 dùng gốc 14B, v1.1 dùng gốc 8B, cùng một phần mềm đã đóng băng.
+- **Sáu cổng: giữ nguyên chữ của QĐ-86.** Đạt cả sáu: B9 thay v1.1. Đạt 1 đến 5, hỏng 6: B9 thay v1.1 trong ứng dụng thử nhưng chưa coi là dùng được cho cán bộ. Hỏng bất kỳ cổng nào từ 1 đến 5: giữ v1.1.
+- **Nói trước một chỗ yếu của cổng 1:** cổng này so tương đối ("không quá một nửa của v1.1"). Nay phần mềm dựng thân bài cho cả hai nên cả hai có thể cùng rơi rất ít, khi ấy một hai chỗ lệch cũng làm hỏng cổng. **Vẫn không nới:** hỏng thì ghi là hỏng và giữ v1.1; số tuyệt đối của cả hai được ghi kèm để anh Lâm tự quyết.
+- **Đọc mù:** hai AI độc lập, tên X/Y và thứ tự đảo riêng cho từng người, theo `ket_qua/qd90/doc_mu/huong_dan.md`; ghi rõ là AI, không phải người. Nghiệm thu cuối cùng là anh Lâm.
+- **Điều kiện được chạy:** đọc xong hai lượt chạy thật trên `k3mp_b` và `k3mp_c` với phần mềm mới mà không còn lỗi nặng do phần mềm. Lệnh: `scripts/do_qd92_mac.sh`; tự lấy phần mềm mới nhất rồi đóng băng.
+

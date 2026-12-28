@@ -79,6 +79,8 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
     TT = do_phu._tieng(re.sub(r'^(?:V/v|Về\s+việc)\s+', '', trich_yeu))
     lap_ty = lambda t: len(t.split()) <= 40 and len(do_phu._tieng(t) & TT) >= (0.6 if re.match(r'(?:Việc|Về\s+việc|V/v)\s*:', t) else 0.75) * len(do_phu._tieng(t)) and not re.search(r'\d+/', t) and re.match(r'(?:Việc|Về|V/v)[\s:]', t)
     N = [n for n in N if not lap_ty(n['t'])]
+    if loai == 'Thông báo' and not re.search(r'họp|hội\s+nghị|làm\s+việc|kiểm\s+tra|khảo\s+sát|chuyến|tiếp\s', trich_yeu, re.I):      # thông báo kết quả điều hành: "Dự: đại hội …; khai mạc …" là việc đã làm, không phải thành phần dự họp
+        for n in N: n['t'] = re.sub(r'^Dự\s*:\s*', 'Lãnh đạo ' + (re.sub(r'^UBND', 'Ủy ban nhân dân', cq) if re.match(r'UBND|Ủy\s+ban', cq) else 'cơ quan') + ' dự: ', n['t'])
     if loai == 'Thông báo': N = [n for k, n in enumerate(N) if not (k <= 3 and (_HOP.match(n['t']) or re.search(r'(?:cùng\s+đi|đi\s+cùng)(?:\s+có\s*:?|\s*:)', n['t'], re.I)) and not n['con'])]
     gach = lambda t: re.sub(r'^(' + _CQ + r'[^–:;.]{0,70}?|Phó\s+Thủ\s+tướng\s[^–:;.]{4,30}?)\s+–\s+([^\s])', lambda m: m[1] + ' ' + m[2].lower(), t)
     N = [n for n in N if not (not n['con'] and re.match(r'Yêu\s+cầu\s+(?:các|chung)[^.;]{0,40}:$', n['t']))]      # "Yêu cầu các bộ, tỉnh:" đứng trên các mục đánh số: đã có câu dẫn

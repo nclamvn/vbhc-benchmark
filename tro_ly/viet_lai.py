@@ -119,7 +119,7 @@ def dat(goc, moi, nen='', muc=''):
         if re.search(r'(?<![\wÀ-ỹ])đã\s+' + re.escape(v) + r'(?![\wÀ-ỹ])', M) and not re.search(r'(?<![\wÀ-ỹ])đã\s+' + re.escape(v), G): return 'đổi ý: đề ghi phải ' + v + ', chưa phải đã làm'
     g_ = re.search(r'(?<![\wÀ-ỹ])gửi\s+(?:về\s+)?((?:Bộ|Sở|Cục|Văn phòng|Ủy ban nhân dân)\s+[^,.;\d]{2,24}?)(?=\s+(?:trước|để|tổng|trong|chậm)|[,.;]|$)', goc, re.I)
     if g_ and re.search(r'(?<![\wÀ-ỹ])trình\s+' + re.escape(g_[1].lower()), M) and 'trình ' + g_[1].lower() not in G: return 'đổi ý: đề ghi gửi, không phải trình ' + g_[1]
-    lb_ = re.match(r'\s*((?:Thuế|Chi cục|Cục|Phòng|Sở|Công an|Kho bạc|Thanh tra|Trung tâm|Ban|Văn phòng|Công ty|Chủ đầu tư|Nhà thầu|Bảo hiểm|Đài|Báo|Hội|Tòa án|Viện)(?:\s+[\wÀ-ỹ]+){0,4})\s*(?::|–)\s', goc)
+    lb_ = re.match(r'\s*((?:Thuế|Chi cục|Cục|Phòng|Sở|Công an|Kho bạc|Thanh tra|Trung tâm|Ban|Văn phòng|Công ty|Chủ đầu tư|Nhà thầu|Bảo hiểm|Đài|Báo|Hội(?!\s+(?:nghị|thảo|chợ|đàm))|Tòa án|Viện)(?:\s+[\wÀ-ỹ]+){0,4})\s*(?::|–)\s', goc)
     if lb_ and not all(x in M for x in lb_[1].lower().split()[:2]): return 'mất cơ quan: ' + lb_[1]      # "Thuế tỉnh: tính, thu …" không được thành "Ủy ban nhân dân tỉnh thực hiện …"
     if doi: return 'đổi mốc: đề ghi ' + ', '.join(doi)[:50]      # "trong tháng 6" không được thành "trước tháng 6"
     if muc(goc) - muc(moi): return 'mất chữ: ' + ', '.join(muc(goc) - muc(moi))
