@@ -16,6 +16,7 @@ class M(S.MaySoan):
 
 def chay(m, v, tho): m.t = tho; return m.soan_nhap(v['loai'], v['co_quan'], v['so_ky_hieu'], v['ngay'], v['trich_yeu'], ngoai_pham_vi=True, y_chi_dao=v['y_chi_dao'])
 def lai(m, r):
+    m.viet_san = r.get('viet_lai')
     kq = chay(m, VV[r['id']], r['tho'] if PK.NOI_NHAN.search(r['tho']) else r['moi'])
     return {**r, 'moi': kq['ban_nhap'], 'co': [[c['nhom'], c['ma'], c['doi_tuong'], c['giai_thich'][:60]] for c in kq['co']], 'bo': [[b['loai'], b['da_bo']] for b in kq['da_de_trong']],
             **{k: kq.get(k) for k in ('da_dien_han', 'chua_dua_vao', 'theo_dan', 'tu_them')}}

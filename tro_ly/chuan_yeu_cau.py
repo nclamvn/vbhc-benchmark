@@ -10,7 +10,7 @@ _RO = [x for x in BO if len(x.replace('&', '')) >= 4]                           
 _t, _s = r'(?<![\wÀ-ỹ/&-])', r'(?![\wÀ-ỹ/&]|-[A-ZĐ])'
 LOAI_VB = {'QĐ': 'Quyết định', 'NQ': 'Nghị quyết', 'NĐ': 'Nghị định', 'TT': 'Thông tư', 'CT': 'Chỉ thị', 'TB': 'Thông báo', 'CĐ': 'Công điện', 'KL': 'Kết luận', 'KH': 'Kế hoạch', 'TTr': 'Tờ trình', 'CV': 'Công văn', 'VB': 'văn bản', 'BC': 'Báo cáo'}
 # dùng cả trong thân bài: những chữ không bao giờ được để trong văn bản
-_NANG = [(r'Cục KSTTHC', 'Cục Kiểm soát thủ tục hành chính'), (r'(?:BT-CN|BTCN)(?:\s+VPCP)?', 'Bộ trưởng, Chủ nhiệm Văn phòng Chính phủ'), (r'PCN\s+VPCP', 'Phó Chủ nhiệm Văn phòng Chính phủ'), (r'PCN', 'Phó Chủ nhiệm'), (r'PTTg(?:CP)?\s+(?:Thường\s+trực|TT)', 'Phó Thủ tướng Thường trực Chính phủ'), (r'PCT\s+TT', 'Phó Chủ tịch Thường trực'), (r'PTTg(?:CP)?', 'Phó Thủ tướng Chính phủ'), (r'TTg(?:CP)?', 'Thủ tướng Chính phủ'),
+_NANG = [(r'ĐH(?=\s+(?:[XVI]+(?![a-zà-ỹ])|Đảng|đảng|lần))', 'Đại hội'), (r'Cục KSTTHC', 'Cục Kiểm soát thủ tục hành chính'), (r'(?:BT-CN|BTCN)(?:\s+VPCP)?', 'Bộ trưởng, Chủ nhiệm Văn phòng Chính phủ'), (r'PCN\s+VPCP', 'Phó Chủ nhiệm Văn phòng Chính phủ'), (r'PCN', 'Phó Chủ nhiệm'), (r'PTTg(?:CP)?\s+(?:Thường\s+trực|TT)', 'Phó Thủ tướng Thường trực Chính phủ'), (r'PCT\s+TT', 'Phó Chủ tịch Thường trực'), (r'PTTg(?:CP)?', 'Phó Thủ tướng Chính phủ'), (r'TTg(?:CP)?', 'Thủ tướng Chính phủ'),
          (r'PCT\s+UBND', 'Phó Chủ tịch Ủy ban nhân dân'), (r'CT\s+UBND', 'Chủ tịch Ủy ban nhân dân'), (r'PCT', 'Phó Chủ tịch'), (r'BCĐ', 'Ban Chỉ đạo'), (r'VPCP', 'Văn phòng Chính phủ'), (r'NHNN', 'Ngân hàng Nhà nước Việt Nam'), (r'UBQLVNN', 'Ủy ban Quản lý vốn nhà nước tại doanh nghiệp'), (r'BHXH\s+VN', 'Bảo hiểm xã hội Việt Nam'), (r'BHXH', 'bảo hiểm xã hội'), (r'BHYT', 'bảo hiểm y tế'),
          (r'TP\.?\s?HCM', 'Thành phố Hồ Chí Minh'), (r'DN(?:NN)?', 'doanh nghiệp'), (r'NĐT', 'nhà đầu tư'), (r'ATTP', 'an toàn thực phẩm'), (r'PCCC', 'phòng cháy, chữa cháy'), (r'CNCH', 'cứu nạn, cứu hộ'), (r'TTHC', 'thủ tục hành chính'), (r'GPMB', 'giải phóng mặt bằng'), (r'CNTT', 'công nghệ thông tin'), (r'CSDL', 'cơ sở dữ liệu'), (r'BVMT', 'bảo vệ môi trường'),
          (r'CCCD', 'căn cước công dân'), (r'KCN', 'khu công nghiệp'), (r'KDC', 'khu dân cư'), (r'NSNN', 'ngân sách nhà nước'), (r'NSTW', 'ngân sách trung ương'), (r'NSĐP', 'ngân sách địa phương'), (r'VBQPPL', 'văn bản quy phạm pháp luật'), (r'ĐBSCL', 'Đồng bằng sông Cửu Long'), (r'GCN', 'giấy chứng nhận'), (r'QLDA', 'quản lý dự án'),
@@ -20,7 +20,7 @@ _NANG = [(r'Cục KSTTHC', 'Cục Kiểm soát thủ tục hành chính'), (r'(?
          (r'CTN', 'Chủ tịch nước'), (r'TBT', 'Tổng Bí thư'), (r'UBTW', 'Ủy ban Trung ương'), (r'TG&DV', 'Tuyên giáo và Dân vận'), (r'NCC', 'Người có công'), (r'QPAN|QP-AN|QP,\s*AN', 'quốc phòng, an ninh'), (r'CMT8', 'Cách mạng Tháng Tám'), (r'THVN', 'Truyền hình Việt Nam'), (r'TNVN', 'Tiếng nói Việt Nam'), (r'TNCS\s+HCM', 'Thanh niên Cộng sản Hồ Chí Minh'), (r'KT-XH', 'kinh tế - xã hội'), (r'CBCCVC', 'cán bộ, công chức, viên chức'), (r'NLĐ', 'người lao động'), (r'TAND', 'Tòa án nhân dân'), (r'VKSND', 'Viện kiểm sát nhân dân'), (r'TCT', 'Tổng công ty'),
          (r'DTLCP', 'dịch tả lợn Châu Phi'), (r'LMLM', 'lở mồm long móng'), (r'VDNC', 'viêm da nổi cục'), (r'MTTQ(?:\s+VN)?', 'Mặt trận Tổ quốc Việt Nam'), (r'ĐSVN', 'Đường sắt Việt Nam'), (r'KTNN', 'Kiểm toán nhà nước'), (r'đ/c', 'đồng chí'), (r'[Aa]pp', 'ứng dụng'), (r'[Ww]eb(?:site)?', 'trang thông tin điện tử'), (r'CSBL', 'cơ sở bán lẻ'), (r'GP(?=\s+(?:lập|kinh|xây|hoạt|hành|khai|môi|trên))', 'giấy phép')]
 _NHE = [(r'(?<=[Cc]ảng )HK', 'hàng không'), (r'Luật PPP', 'Luật Đầu tư theo phương thức đối tác công tư'), (r'(?<=phương thức )PPP', 'đối tác công tư'), (r'ENT', 'kiểm tra nhu cầu kinh tế'), (r'(?<=vốn |sản |quan |toán |sách )NN', 'nhà nước'), (r'(?<=Đảng, )NN', 'Nhà nước'), (r'(?<=Chỉ đạo )QG|(?<=Triển lãm )QG|(?<=Trung tâm )QG', 'Quốc gia'), (r'QG', 'quốc gia'), (r'(?<=nhà ở |an sinh |kinh tế |kinh tế, )XH', 'xã hội'), (r'(?<=di sản |Di sản |phi vật thể )VH', 'văn hóa'), (r'VB', 'văn bản'), (r'BV(?=\s+[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])', 'Bệnh viện'), (r'BV', 'bệnh viện'),
-        (r'(?<=trình |của |gửi |cáo )QH|(?<=Thư ký )QH|QH(?=\s+(?:thông qua|xem xét|cho ý kiến))', 'Quốc hội'), (r'HĐ(?=\s+(?:BT|BOT|PPP|BTO|lao động|mua|thuê|xây))', 'hợp đồng'), (r'(?<=loại |theo |ký )HĐ', 'hợp đồng'), (r'(?<=của |tịch |viên |trong |lập )HĐ|HĐ(?=\s+(?:dùng|thẩm định|gồm|họp|có|tự))', 'Hội đồng'), (r'(?<=\d )KH|KH(?=\s+[a-zà-ỹđ])', 'kế hoạch'), (r'(?<=\d )BC|BC(?=\s+[a-zà-ỹđ])', 'báo cáo'), (r'KL(?=\s+(?:họp|cuộc|của|chuyến))', 'kết luận'), (r'LĐ(?=\s+(?:UBND|Bộ|Sở|Vụ|tỉnh|VP|Cục|Ủy))', 'Lãnh đạo'),
+        (r'(?<=đất đai, )QH|QH(?=,\s+(?:xây dựng|đất đai|kiến trúc))|(?<=đồ án )QH', 'quy hoạch'), (r'(?<=trình |của |gửi |cáo )QH|(?<=Thư ký )QH|QH(?=\s+(?:thông qua|xem xét|cho ý kiến))', 'Quốc hội'), (r'HĐ(?=\s+(?:BT|BOT|PPP|BTO|lao động|mua|thuê|xây))', 'hợp đồng'), (r'(?<=loại |theo |ký )HĐ', 'hợp đồng'), (r'(?<=của |tịch |viên |trong |lập )HĐ|HĐ(?=\s+(?:dùng|thẩm định|gồm|họp|có|tự))', 'Hội đồng'), (r'(?<=\d )KH|KH(?=\s+[a-zà-ỹđ])', 'kế hoạch'), (r'(?<=\d )BC|BC(?=\s+[a-zà-ỹđ])', 'báo cáo'), (r'KL(?=\s+(?:họp|cuộc|của|chuyến))', 'kết luận'), (r'LĐ(?=\s+(?:UBND|Bộ|Sở|Vụ|tỉnh|VP|Cục|Ủy))', 'Lãnh đạo'),
         (r'TT(?=\s+(?:Tỉnh ủy|Thành ủy|Huyện ủy|HĐND|Đảng ủy))', 'Thường trực'), (r'TT(?=\s+(?:Hội chợ|Hội nghị|Triển lãm))', 'Trung tâm'), (r'BTV', 'Ban Thường vụ'), (r'BCH', 'Ban Chấp hành'), (r'(?<=phối hợp |cùng |chỉ đạo )CA', 'công an'), (r'CT(?=\s+(?:Tổng|HĐQT|Hội|Hội đồng))', 'Chủ tịch'), (r'TK', 'tài khoản'), (r'(?<=cơ sở |hộ |sản xuất |sản xuất, )KD', 'kinh doanh'), (r'(?<=tài chính, |đất đai, |xây dựng, )MT', 'môi trường'), (r'(?<=triển |giao |chức |hồi |thành phần )KT', 'kinh tế'),
         (r'VP(?=\s+(?:Chủ tịch|TBT|Tổng Bí thư|CTN|Trung ương|Quốc hội|QH|UBND|Đoàn))', 'Văn phòng'), (r'(?<=luồng |dạy |cho )HS', 'học sinh'), (r'BT(?=\s*,\s*(?:Thứ trưởng|PTTg|CT))|BT(?=\s+(?:các [Bb]ộ|phụ trách))', 'Bộ trưởng'), (r'QL(?=\s+(?:phân cấp|qua|đi))', 'quốc lộ'), (r'(?<=[Cc]ông ty )CP', 'Cổ phần'),
         (r'(?<=các tỉnh, )TP', 'thành phố'), (r'(?<=tỉnh, )TP', 'thành phố'), (r'TP', 'thành phố'), (r'UBND', 'Ủy ban nhân dân'), (r'HĐND', 'Hội đồng nhân dân'), (r'TW', 'Trung ương'), (r'(?<=[Cc]ông ty )CP', 'Cổ phần'), (r'(?<=[Cc]ụm )CN', 'công nghiệp'), (r'CP', 'Chính phủ'), (r'VN', 'Việt Nam'), (r'ĐH(?=\s+[A-ZĐ])', 'Đại học'), (r'QL(?=\s*\d)', 'Quốc lộ'), (r'KL(?=\s+thanh)', 'kết luận'), (r'QH(?=\s+(?:kỳ|khóa|khoá))', 'Quốc hội'), (r'UB', 'Ủy ban'), (r'NMĐHN', 'nhà máy điện hạt nhân'), (r'QH(?=\s+(?:điện|đất|chung|phân|tỉnh|vùng|sử))', 'quy hoạch'), (r'QĐ', 'quyết định'), (r'NQ(?=\s+\d)', 'Nghị quyết'), (r'NQ', 'nghị quyết'), (r'NĐ(?=\s+\d)', 'Nghị định'), (r'NĐ', 'nghị định'), (r'CVP', 'Chánh Văn phòng'), (r'GĐ', 'Giám đốc'), (r'HCC', 'hành chính công'), (r'DVC', 'dịch vụ công'), (r'(?<=Ban )QL', 'Quản lý')]
@@ -85,6 +85,28 @@ def gui_ai(dan):
     return re.sub(r'^(?:BT|Bộ trưởng)\s+các\s+[Bb]ộ\s*:?\s+(?=[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])', 'Bộ trưởng các Bộ: ', x)
 
 
+_TEN = '[' + 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ' + r'][\wÀ-ỹ]*'
+def truoc_bo(t):
+    L = re.findall(r'Bộ\s+(?:' + _TB + r')', t); return L[-1] if L else 'Bộ'
+
+
+def du_chu_the(t):
+    """"Bộ cũng chỉ đạo …" → tên bộ ở dòng trên; "2 phường" mà yêu cầu có đúng một danh sách hai phường → gọi tên."""
+    D = t.split('\n'); truoc = ''
+    for i, d in enumerate(D):
+        m = re.match(r'(\s*[-–+•*]\s*)(Bộ(?:\s+(?:' + _TB + r'))?)(?=[\s:,])', d)
+        if m and m[2] != 'Bộ': truoc = m[2]
+        elif m and truoc and re.match(r'\s+(?!(?:tiêu\s+chí|luật|thủ\s+tục|câu\s+hỏi|hồ\s+sơ|phận|đội|chỉ\s+số|dữ\s+liệu|tài\s+liệu|máy|quy|nào|trưởng|ngành))[a-zà-ỹđ]', d[m.end():]): D[i] = m[1] + truoc + re.sub(r'^\s+này', '', d[m.end():])
+        elif not m and re.match(r'\s*[-–+•*]\s*(?:Sở|Ủy ban|Văn phòng|Ngân hàng|Đề nghị|Các)\s', d): truoc = ''
+    t = '\n'.join(D); t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Ý(?:\s+kiến)?(?:\s+của)?\s+(?:Phó\s+)?Thủ\s+tướng(?:\s+Chính\s+phủ)?(?:\s+' + _TEN + r'){0,4}\s*:\s*(?:Bộ(?=\s+[a-zà-ỹđ]))?', lambda m: m[1] + (truoc_bo(t[:m.start()]) if m[0].endswith('Bộ') else ''), t)      # "Ý PTTg: Bộ làm khẩn trương": lời dẫn đã có ở câu mở đầu
+    for loai in ('phường', 'xã', 'tỉnh', 'huyện'):
+        L = {tuple(re.split(r',\s*|\s+và\s+', m[1])) for m in re.finditer(loai + r'\s+(' + _TEN + r'(?:\s' + _TEN + r')*(?:(?:,\s*|\s+và\s+)' + _TEN + r'(?:\s' + _TEN + r')*)+)(?=[\s.;:,])', t)}
+        if len(L) == 1:
+            x = next(iter(L)); ten = f"các {loai} {', '.join(x)}"
+            t = re.sub(r'(?<![\wÀ-ỹ])0?' + str(len(x)) + r'\s+' + loai + r'(?=\s*(?::|còn|phối|chủ|báo|có|phải|làm|,|\.|$))', 'Ủy ban nhân dân ' + ten, t, flags=re.M)
+    return t
+
+
 KHONG_NEU = re.compile(r'(?:(?<=^)|(?<=[.;]\s)|(?<=[-–+•*]\s))((?:(?:Ý\s+)?(?:PTTg|TTg|Phó Thủ tướng|Thủ tướng)[^.;,\n]{0,40}\s)?[Kk]hông\s+(?:kèm|nêu|ấn\s+định|ghi|có|đặt)\s+(?:thêm\s+)?(?:hạn|mốc|thời\s+hạn)[^.;\n]*)[.;]?[ \t]*', re.M)
 def chuan(y, loai=''):
     y = (y or '').strip(); dan, ky, bao, con = [], None, [], []
@@ -108,10 +130,16 @@ def chuan(y, loai=''):
     ra = TU_NHAC.sub(lambda m: kiem_lai.append(m[1].strip()) or '', ra)
     ra = re.sub(r'(?im)^\s*[-–+•*]\s*((?:người\s+ký|(?:PCN|PCT|PGĐ|phó\s+\S+(?:\s+\S+)?)\s+phụ\s+trách)\s*:[^\n]*)\n?', rieng, ra)
     ra = re.sub(r'(?m)^(\s*[-–+•*]\s*Thi\s+hành\s*:[^\n]*?)\.\s+((?:Đồng\s+gửi|Gửi)\s+[^\n]+)$', r'\1.\n- \2', ra)      # "Thi hành: …. Gửi Bộ …": phần sau là nơi nhận
-    ra, nn = tach_noi_nhan(doi_nhan(so_hieu_gon(mo_viet_tat(ra, bao))))
+    ra, nn = tach_noi_nhan(du_chu_the(doi_nhan(so_hieu_gon(mo_viet_tat(ra, bao)))))
+    du = bool(re.search(r'(?mi)^\s*[-–+•*]\s*Nơi\s+nhận\s*:', y))
+    if not nn and re.search(r'gửi\s+(?:các\s+)?[^.;\n]{0,30}?(?:cơ quan|đơn vị|thành phần)\s+dự\s+họp', ' '.join(dan), re.I):      # "gửi các bộ, cơ quan dự họp": lấy đúng danh sách dự họp
+        d = re.search(r'(?:^|[.;]\s+|[-–+•*]\s*)(?:Dự(?:\s+họp)?|Thành\s+phần)\s*:\s*([^\n]+?)(?:\.\s|\.?$)', ra, re.M)
+        if d:
+            X = [re.sub(r'^(?:lãnh đạo|đại diện)\s+(?:các\s+)?', '', re.sub(r'\s*\([^)]*\)', '', x)).strip(' .') for x in re.split(r'[,;]\s+(?!Thể thao)', d[1])]; X = [x for x in dict.fromkeys(X) if x and x != 'Văn phòng Chính phủ']
+            if len(X) >= 2: nn, du = [x[0].upper() + x[1:] for x in X], True
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
         if w not in DUOC_GIU and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and not re.search(r'[A-ZĐ]{2,}\s+' + re.escape(w) + r'|' + re.escape(w) + r'\s+[A-ZĐ]{3,}', ra): bao.append(w)
-    return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': bool(re.search(r'(?mi)^\s*[-–+•*]\s*Nơi\s+nhận\s*:', y)), 'kiem_lai': kiem_lai, 'chua_ro': bao}
+    return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': du, 'kiem_lai': kiem_lai, 'chua_ro': bao}
 
 
 _HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
@@ -136,9 +164,11 @@ _DUOI = {'Nghị định': r'NĐ-CP', 'Thông tư': r'TT-[A-ZĐ]\w*', 'Quyết �
 def so_hieu_ngan(t):
     """"khoản 1 Điều 8 Nghị định 342" mà đề có đúng một "342/2026/NĐ-CP" → "Nghị định số 342/2026/NĐ-CP": kẻo máy tự đoán năm."""
     def f(m):
-        D = {re.sub(r'\s', '', x) for x in re.findall(r'(?<![\w/])' + m[2] + r'/(?:\d{4}/)?(?:' + _DUOI[m[1]] + r')(?![\w-])', t)}
-        return f'{m[1]} số {next(iter(D))}' if len(D) == 1 else m[0]
-    t = re.sub(r'(Nghị định|Thông tư|Quyết định|Nghị quyết)(?:\s+số)?\s+(\d+[a-z]?)(?![\w/.,]*\d|/|\w)', f, t)
+        D = {re.sub(r'\s', '', x) for x in re.findall(r'(?<![\w/])' + m[2] + r'/(?:\d{4}/)?(?:' + _DUOI[m[1][:1].upper() + m[1][1:]] + r')(?![\w-])', t)}
+        return f'{m[1][:1].upper() + m[1][1:]} số {next(iter(D))}' if len(D) == 1 else m[0]
+    t = re.sub(r'(Nghị định|Thông tư|Quyết định|Nghị quyết|(?<= )(?:nghị định|thông tư|quyết định|nghị quyết))(?:\s+số)?\s+(\d+[a-z]?)(?![\w/.,]*\d|/|\w)', f, t)
+    t = re.sub(r'(Quyết định số (\d+)(/QĐ-[A-ZĐ]+) và )(\d+)(?![\w/])', lambda m: m[1] + 'Quyết định số ' + m[4] + m[3] if re.search(r'(?<!\d)' + m[4] + re.escape(m[3]), t) else m[0], t)      # "Quyết định 3001 và 1630"
+    t = re.sub(r',\s*ghi\s+là\s+([^(),;\n]{4,40})\)', r', \1)', t)
     def dan_chieu(m):                                                                # "Dẫn chiếu Nghị định số …: Điều 10 (trách nhiệm …), Điều 11 (Chủ tịch)" → câu nói thực hiện theo điều nào
         X = re.findall(r'((?:khoản\s+\d+\s+)?Điều\s+\d+[a-z]?)\s*\(([^()]+)\)', m[3])
         if len(X) < 2 or re.sub(r'(?:khoản\s+\d+\s+)?Điều\s+\d+[a-z]?\s*\([^()]+\)|[\s,;.]|và', '', m[3]): return m[1] + 'Thực hiện theo ' + m[2] + ': ' + m[3]
@@ -153,6 +183,7 @@ _NHAN = [(re.compile(r'(?m)^(\s*[-–+•*]\s*)' + a, re.I), b) for a, b in _NHA
 def doi_nhan(t):
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,80}?),\s*((?:văn bản|công văn|tờ trình)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?)', r'\1Xét \3 của \2', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Văn bản đến:\s*([^,;\n]{3,60}?)\s+(báo cáo|đề nghị|kiến nghị)\s+tại\s+(?=(?:văn bản|công văn|tờ trình))', r'\1Xét \3 của \2 tại ', t)
+    t = re.sub(r'\.\s+Xin\s+([^,;.\d]{4,40}?)\s+ngày\s+(?=\d{1,2}/\d{1,2}/\d{4})', r'; có văn bản đề nghị \1 ngày ', t)
     t = re.sub(r'(?<=[.;,] )[Ss]ao\s+gửi\s+kèm(?:\s+theo)?(?=\s*[.;\n]|$)', 'Bản sao gửi kèm theo', t)
     t = re.sub(r'(?m)^(\s*[-–+•*]\s*)Mốc\s+(?:cho|của)\s+([^:\n]{4,120}?)\s*:\s*((?:trước|chậm\s+nhất|trong)\s+(?:ngày\s+)?[\d/]+)\s*[,;]\s*đầu\s+mối\s+là\s+([^.\n]+)', lambda m: f'{m[1]}{m[2][:1].upper()}{m[2][1:]} thực hiện {m[3]}; {m[4]} là cơ quan đầu mối', t)
     for rx, b in _NHAN: t = rx.sub(lambda m, b=b, rx=rx: m[1] + (b.replace(r'\1', m[2]) if r'\1' in b else b), t)
