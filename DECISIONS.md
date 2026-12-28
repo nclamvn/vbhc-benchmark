@@ -1759,3 +1759,7 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - *30 đề có ý chỉ đạo:* mọi bài đủ năm điều trừ bài mà chính mô hình viết trọn từ đầu; số bài còn sót ý không nhiều hơn khi tắt bước 3.
   - *B9:* chỉ báo cáo cách A, không dùng để chọn.
 - **Thêm khi đọc các bài đầu của lượt chạy thật (28/12, không ảnh hưởng mốc đã ghi):** dòng "Lưu: VT, KGVX (2).vt. 4", "CN. pvc" còn dính ký hiệu người gõ máy và rác quét ảnh chép từ dữ liệu học: v1.1 95/194 bài, B4 137/194, B9 và B10 không bài nào. Nay phần sau nơi soạn và số bản bị bỏ ở bước để trống.
+- **Sửa chính tả kiểu quét ảnh (`tro_ly/chinh_ta.py`, 28/12, không ảnh hưởng mốc đã ghi):** mô hình học theo văn bản quét nên viết "đây mạnh", "vượt thâm quyền", "cuộc hợp". Trên 194 bài: v1.1 có 91 bài phải sửa, B4 48, B9 53, B10 54.
+  - Danh sách gồm các cụm sai trong mọi ngữ cảnh, chọn tay từ 227 ứng viên dò tự động; cụm mơ hồ thì bỏ hoặc kèm điều kiện chữ đứng trước, đứng sau. Đã soi ngữ cảnh mọi lần khớp trên 1.552 bài máy và toàn bộ dữ liệu học; vòng soi đầu loại được các chỗ sửa nhầm "phổ biến pháp luật", "tài chính phù hợp", "quần đảo tạo điều kiện".
+  - Cụm người soạn tự gõ trong đề thì để nguyên. Màn hình liệt kê từng chỗ đã sửa. Số chữ, dòng và tên biển đảo không đổi.
+  - **Bộ dữ liệu sau phải chạy qua bộ sửa này trước khi học.**

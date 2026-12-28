@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chong_lap, cong_cu, cong_mang, de_trong, luat_cung as L, phan_ket, tu_van, vu_viec
+import chinh_ta, chong_lap, cong_cu, cong_mang, de_trong, luat_cung as L, phan_ket, tu_van, vu_viec
 import loi, xuat_docx
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -82,9 +82,9 @@ class MaySoan(loi.May):
         return kq
     def _hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
-        a = super().hau_xu_ly(tho, cb); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
+        goc = tho; tho, ct = chinh_ta.sua(tho, ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
-        b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=tho, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
+        b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính, bài này KHÔNG dùng được; ghi các ý cần nêu vào ô ý chỉ đạo rồi soạn lại')
@@ -168,7 +168,7 @@ class Ban:
     def _van_ban(self, v):
         d = v['d']; self.mh.bat_bo_day(True)
         kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''))
-        v.update(tt='xong', kq={'ban_nhap': kq['ban_nhap'], 'co': kq['co'], 'the_thuc': kq['the_thuc'], 'canh_bao': kq['canh_bao'], 'giay': kq['giay'], 'loai': d['loai'], 'da_de_trong': kq.get('da_de_trong', [])})
+        v.update(tt='xong', kq={'ban_nhap': kq['ban_nhap'], 'co': kq['co'], 'the_thuc': kq['the_thuc'], 'canh_bao': kq['canh_bao'], 'giay': kq['giay'], 'loai': d['loai'], 'da_de_trong': kq.get('da_de_trong', []), 'da_sua_chinh_ta': kq.get('da_sua_chinh_ta', [])})
     def xem(self, i):
         v = self.viec.get(i)
         return v and {k: v[k] for k in ('id', 'tt', 'tam', 'buoc', 'tu_khoa', 'nguon', 'kq', 'loi') if k in v} | {'truoc': sum(x['tt'] in ('cho', 'dang') and x['t'] < v['t'] for x in self.viec.values()), 'da_cho': round(time.time() - v['t'], 1)}

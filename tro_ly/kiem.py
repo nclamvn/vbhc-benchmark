@@ -170,6 +170,11 @@ def ket_khac_(S):
     b = M([mo + '1. Các Bộ trưởng các Bộ: Quốc phòng,\n', '', nn]).soan_nhap(*vao()); k('bài chưa có nội dung mà viết không ra thì báo không dùng được', 'bai_chua_co_noi_dung' in ma(b))
     b = M([mo + khac + '\n\n' + muc(2, 'Công an').replace('.', ';')[:-1] + ';\n', ' các bộ biết 5 việc.', nn]).soan_nhap(*vao()); k('câu kết không đạt thì vẫn khép bài đúng thể thức', './.\n\nNơi nhận:' in b['ban_nhap'], b['ban_nhap'][-300:])
     m = M(['VĂN BẢN\n\nĐề nghị thực hiện./.\n\nNơi nhận:\n- Lưu: VT.\n']); m.soan_nhap(*vao()); k('bài đủ thì chỉ sinh một lần, không đổi gì', len(m.goi_) == 1)
+    import chinh_ta as CT
+    k('chính tả: sửa lỗi quét, giữ chữ hoa và dòng', CT.sua('Đây mạnh cải cách; vượt thâm\nquyền; QUYÉT ĐỊNH; tại cuộc hợp, Nghị định sô 30; TGĐÐ Cổng')[0] == 'Đẩy mạnh cải cách; vượt thẩm\nquyền; QUYẾT ĐỊNH; tại cuộc họp, Nghị định số 30; TGĐ Cổng', CT.sua('Đây mạnh cải cách; vượt thâm\nquyền; QUYÉT ĐỊNH; tại cuộc hợp, Nghị định sô 30; TGĐÐ Cổng'))
+    dg = 'phổ biến pháp luật; nguyên nhân dẫn đến; tài chính phù hợp; quần đảo tạo điều kiện; tài sản sang tên; cuộc hợp tác; kỳ hợp đồng; điều chỉnh phù hợp; liên hệ thông tin; dùng khác phục vụ; vịnh Vân Phong; quần đảo Trường Sa, quần đảo Hoàng Sa; chỉ tiết kiệm; khu kinh tế trên đảo tạo việc làm'; k('chính tả: chữ đúng thì không đụng, kể cả tên biển đảo', CT.sua(dg) == (dg, []), CT.sua(dg))
+    k('chính tả: cụm có trong đề thì để nguyên', CT.sua('ông Đâu Tư dự', 'mời ông Đâu Tư')[1] == [])
+    b = M([t.replace('khẩn trương', 'đây mạnh'), ket, nn]).soan_nhap(*vao()); k('soạn thật: chính tả được sửa và báo cho người soạn', 'đẩy mạnh' in b['ban_nhap'] and 'đây mạnh' not in b['ban_nhap'] and ('đây mạnh', 'đẩy mạnh') in b['da_sua_chinh_ta'] and 'đây mạnh' in b['ban_nhap_tho'], b.get('da_sua_chinh_ta'))
     c = PK.ChongChep(list(range(40)), n=30); c.h += list(range(100, 105)); k('cấm chép: tên dài dưới 30 mã vẫn lặp được', not c.cam())
     for x in range(29): c._them(x)
     k('cấm chép: tới mã thứ 30 của đoạn chép thì chặn đúng mã đó', set(c.cam()) == {29}, c.cam())
