@@ -14,6 +14,7 @@ Quy tắc bắt buộc:
 - Không thêm việc, thêm căn cứ, thêm nhận xét, thêm lời khen. Không bỏ việc nào. Giữ nguyên các chữ "không", "chưa", "trước", "trên", "khoảng".
 - Nhãn đầu dòng như "Tiền:", "Chốt:", "Việc mới:", "[Vì sao]", "KN1,", "Chung –", "B2 – Đơn nói gì:" thì bỏ hẳn, diễn đạt thành câu. Nhãn là tên cơ quan ("Tỉnh:", "Bộ Y tế –") thì cơ quan ấy là chủ ngữ.
 - Lời nói thường ("cái", "nhé", "xem rồi", "cứ thế mà làm", "lo", "soi", "vá") thì đổi sang văn hành chính, giữ đúng nghĩa.
+- Dòng "(Đề mục: …)" cho biết các ý ngay dưới là việc của ai hoặc thuộc phần nào. Không chép dòng ấy, không đổi việc sang cơ quan khác. Dưới đề mục là tên cơ quan thì ý bắt đầu bằng động từ, không nhắc lại tên cơ quan.
 - Ý nào đã là câu hành chính đủ rồi thì chép lại y nguyên.
 - Ý nào chỉ là lời dặn người soạn (ai soạn, ai ký, gửi cho ai, cách trình bày, không ấn định hạn) thì viết đúng một chữ: BỎ
 - Chữ nói tắt thì viết đủ: "rà" là "rà soát", "đốc" là "đôn đốc", "xử nghiêm" là "xử lý nghiêm", "báo" là "báo cáo", "gỡ" là "tháo gỡ".
@@ -92,12 +93,28 @@ def dat(goc, moi, nen=''):
 
 def _so_lieu(d):
     "Dòng danh mục số liệu (số hóa đơn, mã, ngày): không viết lại."
-    w = d.split(); return sum(bool(re.search(r'\d', x)) for x in w) >= 0.3 * len(w)
+    w = d.split(); return sum(bool(re.search(r'\d', x)) for x in w) >= 0.3 * len(w) or bool(re.search(r':\s*(?:[\w/.-]*\d[\w/.-]*(?:,\s*|\.?\s*$)){2,}$', d))
+def can_viet(d):
+    "Dòng cần viết lại: có nội dung, không phải đề mục (kết thúc bằng dấu hai chấm), không phải dòng phần mềm đã đặt đúng chỗ hay danh mục số liệu."
+    g = _GACH.sub('', d).strip(); return bool(g) and not g.endswith(':') and len(g.split()) >= 4 and not _BO_QUA.match(_NHAN.sub('', g) if g[:1] == '[' else g) and not _so_lieu(d)
 def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     """sinh(tin nhắn, số mã tối đa) → chữ. nen: trích yếu, câu dặn (tên có ở đó thì câu viết lại được dùng). ngo: chữ viết tắt chưa chắc và các nghĩa có thể. Trả (yêu cầu đã viết lại, [{'goc','moi','giu'}])."""
-    D = y.split('\n'); chon = [i for i, d in enumerate(D) if not _BO_QUA.match(_NHAN.sub('', _GACH.sub('', d)) if _GACH.sub('', d)[:1] == '[' else _GACH.sub('', d)) and len(_GACH.sub('', d).split()) >= 5 and not _so_lieu(d)]
+    D = y.split('\n'); chon = [i for i, d in enumerate(D) if can_viet(d)]
     if not chon: return y, []
-    goc = [_GACH.sub('', D[i]).strip() for i in chon]; de = '\n'.join(f'{k}. {g}' for k, g in enumerate(goc, 1))
+    goc = [_GACH.sub('', D[i]).strip() for i in chon]; muc = {}; hien = ''                                       # đề mục đang đứng trên ("Bộ Xây dựng:"): cho mô hình biết việc của ai
+    for i, d in enumerate(D):
+        g = _GACH.sub('', d).strip()
+        if g.endswith(':') and len(g.split()) <= 16: hien = g
+        elif not _GACH.match(d)[0].strip() and not re.match(r'\s', d): hien = '' if i in chon and hien and not re.match(r'\s*[a-zà-ỹđ]', d) and any(_GACH.match(D[j])[0].strip() for j in chon if muc.get(j) == hien) else hien
+        muc[i] = hien
+    def ghep(K):
+        ra, cu = [], ''
+        for k in K:
+            m = muc.get(chon[k - 1], '')
+            if m != cu and m: ra.append(f'(Đề mục: {m})')
+            cu = m; ra.append(f'{k}. {goc[k - 1]}')
+        return '\n'.join(ra)
+    de = ghep(range(1, len(goc) + 1))
     goi = ''.join(f'(Chữ viết tắt "{w}" ở đây có thể là: {", ".join(L)}. Chọn nghĩa hợp với cả câu, viết đủ chữ.)\n' for w, L in (ngo or {}).items() if re.search(r'(?<![\wÀ-ỹ])' + w + r'(?![\wÀ-ỹ])', de)); ve_ = (' ' + ve.strip().rstrip('.')) if ve.strip() else ''; nen_ = y + ' ' + nen
     hoi = lambda de, them='': [{'role': 'system', 'content': HE_THONG}, {'role': 'user', 'content': LOI.format(loai=loai.lower().split(' (')[0], y=de, ve=ve_, goi_y=goi) + them}]
     def bot(g, c):                                                                       # "Bộ Xây dựng: dứt điểm bản vẽ" không được thành "Bộ Xây dựng chủ trì, dứt điểm": đề không giao vai chủ trì
@@ -107,13 +124,13 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     doc = lambda ra: {int(m[1]): gon(m[2]) for m in re.finditer(r'^\s*(\d+)\s*[.)]\s*(.+)$', ra, re.M)}; doc0 = doc; doc = lambda ra: {k: bot(goc[k - 1], c) if 0 < k <= len(goc) else c for k, c in doc0(ra).items()}
     L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), nen_) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k]]
     if hong:                                                                             # câu bị giữ gốc: nhờ viết lại riêng những câu ấy một lần nữa, nói rõ sai gì
-        de2 = '\n'.join(f'{k}. {goc[k - 1]}' for k in hong); ly = '; '.join(f'ý {k} lần trước {LY[k]}' for k in hong)
+        de2 = ghep(hong); ly = '; '.join(f'ý {k} lần trước {LY[k]}' for k in hong)
         L2 = doc(sinh(hoi(de2, f'(Lưu ý, lần viết trước bị trả lại: {ly}. Bám sát từng chữ của ý gốc hơn, chỉ sửa cho thành câu.)\nViết lại:\n'), int(len(de2) * 0.9) + 300))
         for k in hong:
             l2 = dat(goc[k - 1], L2.get(k, ''), nen_)
             if not l2: L[k], LY[k] = L2[k], ''
         for k in [k for k in hong if LY[k]][:8]:                                          # lần cuối: từng câu một, không để câu khác làm nhiễu
-            c = doc(sinh(hoi(f'{k}. {goc[k - 1]}'), int(len(goc[k - 1]) * 0.9) + 120)).get(k, ''); l3 = dat(goc[k - 1], c, nen_)
+            c = doc(sinh(hoi(ghep([k])), int(len(goc[k - 1]) * 0.9) + 120)).get(k, ''); l3 = dat(goc[k - 1], c, nen_)
             if not l3: L[k], LY[k] = c, ''
     nk = []
     for k, i in enumerate(chon, 1):

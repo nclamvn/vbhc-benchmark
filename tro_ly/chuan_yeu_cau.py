@@ -117,6 +117,47 @@ def du_chu_the(t):
     return t
 
 
+# ---------- QĐ-89: đọc yêu cầu viết kiểu khác
+_CHUC_DU = r'(?:Phó\s+(?:Thủ\s+tướng|Chủ\s+nhiệm|Chủ\s+tịch|Giám\s+đốc|Cục\s+trưởng|Chi\s+cục\s+trưởng|Tổng\s+cục\s+trưởng|Trưởng\s+ban|Chánh\s+Văn\s+phòng)|Thứ\s+trưởng|Bộ\s+trưởng|Chủ\s+nhiệm|Chủ\s+tịch|Giám\s+đốc|Cục\s+trưởng|Chánh\s+Văn\s+phòng|Thủ\s+tướng|PTTg|PCN|PCT|PGĐ|BTCN)'
+_TEN_NG = r'((?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][a-zà-ỹđ]+)(?:\s+[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][a-zà-ỹđ]+){1,4})'
+def nguoi_ky(dan):
+    """Người ký ở câu dặn, dù viết "Phó Chủ nhiệm Nguyễn A sẽ ký thay …", "Đồng chí Nguyễn A, Phó Chủ nhiệm, ký thay …", "trình anh Nguyễn A (Phó Chủ nhiệm) ký", "cấp phó ký thay"."""
+    for c in re.split(r'(?<=[^\d.\s][^\d.\s])[.;]\s+|\n', dan):
+        k = re.search(r'\bký\b(?!\s+(?:hiệu|kết|số))', c)
+        if not k: continue
+        tr = c[:k.start()]; X = [(m.start(), m[1], m[2]) for m in re.finditer('(' + _CHUC_DU + r')(?:\s+(?:Thường\s+trực|phụ\s+trách))?\s+' + _TEN_NG, tr)] + [(m.start(), m[2], m[1]) for m in re.finditer(_TEN_NG + r'\s*(?:,|\()\s*(' + _CHUC_DU + r')\b', tr)]
+        X = [x for x in X if not re.match(_CHUC_DU + r'|(?:Bộ|Sở|Văn|Ủy|Cục|Ban|Hội|Tỉnh|Thành)\b', x[2])]; cuoi = max((m.start() for m in re.finditer(_CHUC_DU, tr)), default=-1)
+        if X and re.search(r'Bộ\s+trưởng,\s+$', tr[:max(X)[0]]): X = [(a, 'BTCN' if b == 'Chủ nhiệm' else b, n) for a, b, n in X]
+        if X and cuoi - max(X)[0] < 45: _, ch, ten = max(X); return {'chuc': re.sub(r'\s+', ' ', ch), 'ten': re.sub(r'\s+', ' ', ten).strip()}
+        m = re.search('(' + _CHUC_DU + r')[^,;.]{0,12}$', tr) or re.search('(' + _CHUC_DU + r')\s+(?:sẽ\s+)?$', tr)
+        if m: return {'chuc': re.sub(r'\s+', ' ', m[1]), 'ten': ''}
+    return None
+_NN_TU_DO = re.compile(r'^\s*(?:[-–+•*]\s*)?(?:(?:\[[^\]\n]{1,20}\]|[A-ZĐ]{1,2}\d{1,2})\s*[,:–>-]\s*)?(?:(?:[Pp]hần\s+)?[Nn]ơi\s+nhận\b|(?:Công\s+văn|Công\s+điện|Thông\s+báo|Quyết\s+định|Văn\s+bản)\s+đồng\s+gửi\b|[Đđ]ồng\s+gửi\b)')
+def noi_nhan_tu_do(t):
+    """ "nơi nhận nhớ có TTg và PTTg A để báo cáo, thêm Vụ X", "nơi nhận ngoài năm tỉnh thì thêm …", "Công văn đồng gửi …" → "- Nơi nhận: …"."""
+    ra = []
+    for d in t.split('\n'):
+        m = _NN_TU_DO.match(d)
+        if not m or re.match(r'\s*[-–+•*]\s*(?:Nơi\s+nhận|Đồng\s+gửi)[^:\n]{0,8}:', d): ra.append(d); continue
+        s = d[m.end():]; s = re.sub(r'^\s*(?:thêm|nhớ|có|gồm|thì|là|ghi|như|[:>–-])*\s*(?:ngoài\s+[^,;]{2,60}?\s+(?:thì\s+|nhớ\s+|còn\s+)*(?:thêm|có|gửi|nhớ)\s+)?(?:(?:thêm|nhớ|có|gồm|cho|tới|thì|là)\s+)*[:>–-]?\s*', '', s)
+        s = re.sub(r'\s*\bđể\s+(?:báo\s+cáo|biết|b/c)\b', '', s); s = re.sub(r',?\s+(?:rồi|với|thêm)\s+(?=(?:các\s+)?[A-ZĐ])', ', ', s); s = re.sub(r'\s+và\s+(?=(?:các\s+)?(?:Bộ|Vụ|Ủy|Phó\s+Thủ|Cổng|Đài))', ', ', s); s = re.sub(r',\s*,', ',', s).strip(' .,;')
+        if s: ra.append('- Nơi nhận: ' + s[0].upper() + s[1:] + '.')
+    return '\n'.join(ra)
+def de_muc(t):
+    """Dòng tên cơ quan viết hoa cả dòng → "Bộ Xây dựng:"; dòng "Phần kính gửi: …" đã có ở câu dặn thì bỏ; "Chủ trì, có A phối hợp" → "Chủ trì, phối hợp với A"; "cùng A …" ở đầu việc → "phối hợp với A"."""
+    ra = []; co_kg = bool(re.search(r'(?m)^\s*-\s*Kính gửi:', t))
+    for d in t.split('\n'):
+        g = re.sub(r'^\s*(?:[-–+•*]\s*|\d{1,2}[.)]\s*)?', '', d).strip(); chu = re.sub(r'Ủy ban nhân dân|Hội đồng nhân dân|thành phố', '', g)
+        if 1 < len(g.split()) <= 14 and re.search('[A-ZĐ]{2}', chu) and chu == chu.upper() and re.match(r'(?:CHỦ TỊCH|BỘ|SỞ|CỤC|VỤ|BAN|CÁC|NGÂN HÀNG|Ủy ban|ỦY BAN|THANH TRA|CÔNG AN|VĂN PHÒNG|PHÓ)', g):
+            m = re.search(re.escape(g.rstrip(' :.')), t.replace(d, ' ', 1), re.I); s = m[0] if m else None
+            if not s:
+                s = re.sub(r'[A-ZĐÀ-Ỹ]{2,}', lambda x: x[0].lower(), g.rstrip(' :.')); b = next((x for x in BO.values() if x.lower() in s), ''); s = s.replace(b.lower(), b) if b else s; s = re.sub(r'(tỉnh|thành phố|huyện|xã)\s+(.+)$', lambda x: x[1] + ' ' + x[2].title(), s)
+            ra.append(s[0].upper() + s[1:] + ':'); continue
+        if co_kg and re.match(r'\s*(?:[-–+•*]\s*)?(?:(?:\[[^\]\n]{1,20}\]|[A-ZĐ]{1,2}\d{1,2})\s*[,:–>-]\s*)?[Pp]hần\s+kính\s+gửi\b', d): continue
+        d = re.sub(r'(?<![\wÀ-ỹ])([Cc]hủ trì),\s+có\s+([^;.\n]+?)\s+(?:cùng\s+)?phối hợp(?=[;.,]|$)', r'\1, phối hợp với \2', d); d = re.sub(r'(?<![\wÀ-ỹ])([Cc]hủ trì),\s+(?:cùng|làm cùng|đi cùng)\s+(?=(?:các\s+)?[A-ZĐ])', r'\1, phối hợp với ', d)
+        d = re.sub(r'^(\s*(?:[-–+•*]|\d{1,2}[.)]|[a-zđ][.)])\s*)Cùng\s+(?=(?:các\s+)?(?:Bộ|Sở|Ủy|Văn phòng|Ban|Ngân hàng)\s)', r'\1Phối hợp với ', d); ra.append(d)
+    return '\n'.join(ra)
+
 KHONG_NEU = re.compile(r'(?:(?<=^)|(?<=[.;]\s)|(?<=[-–+•*]\s))((?:(?:Ý\s+)?(?:PTTg|TTg|Phó Thủ tướng|Thủ tướng)[^.;,\n]{0,40}\s)?[Kk]hông\s+(?:kèm|nêu|ấn\s+định|ghi|có|đặt)\s+(?:thêm\s+)?(?:hạn|mốc|thời\s+hạn)[^.;\n]*)[.;]?[ \t]*', re.M)
 def chuan(y, loai=''):
     y = (y or '').strip(); dan, ky, bao, con = [], None, [], []
@@ -128,6 +169,8 @@ def chuan(y, loai=''):
     for d in dan:
         m = KY.search(d)
         if m: ky = {'chuc': re.sub(r'\s+', ' ', m[1]), 'ten': (m[2] or '').strip()}
+    if not (ky and ky['ten']):
+        k2 = nguoi_ky(' . '.join(dan)); ky = k2 if k2 and (k2['ten'] or not ky) else ky
     ra = '\n'.join(con).strip()
     if dan and loai in ('Công văn', 'Công điện'):                       # nơi gửi trong câu dặn là nội dung thật của "Kính gửi"
         g = gui_ai(' '.join(dan))
@@ -147,7 +190,7 @@ def chuan(y, loai=''):
     ra = mo_viet_tat(ra, bao)
     for _ in range(3): ra = tach(ra)
     ra = so_hieu_gon(ra); ra = tach_ho_so(ra) if loai.startswith('Quyết định') else ra; ra = re.sub(r'(?<=tính, )báo(?=, thu\b)', 'thông báo', ra)
-    ra, nn = tach_noi_nhan(du_chu_the(doi_nhan(ra)))
+    ra, nn = tach_noi_nhan(du_chu_the(doi_nhan(de_muc(noi_nhan_tu_do(ra)))))
     du = bool(re.search(r'(?mi)^\s*[-–+•*]\s*Nơi\s+nhận\s*:', y))
     if not nn and re.search(r'gửi\s+(?:các\s+)?[^.;\n]{0,30}?(?:cơ quan|đơn vị|thành phần)\s+dự\s+họp', ' '.join(dan), re.I):      # "gửi các bộ, cơ quan dự họp": lấy đúng danh sách dự họp
         d = re.search(r'(?:^|[.;]\s+|[-–+•*]\s*)(?:Dự(?:\s+họp)?|Thành\s+phần)\s*:\s*([^\n]+?)(?:\.\s|\.?$)', ra, re.M)
@@ -228,6 +271,7 @@ def _tach_mot(c):
         P = re.split(r',\s+(?=' + _DAU_CQ + r')|\s+và\s+(?=Công ty)', d) if not re.match(r'(?:(?:các|\d+)\s+(?:[Bb]ộ|tỉnh|cơ quan)|(?:các\s+)?(?:Tỉnh|Thành)\s+ủy,\s)', d) else [d]
         ra += [x.strip()[:1].upper() + x.strip()[1:] for x in P if x.strip()]
     ra = ['Các Bộ: ' + x if re.fullmatch(r'(?:' + _TB + r')(?:, (?:' + _TB + r'))+', x) else x for x in ra]
+    ra = [x[4:] if re.fullmatch(r'Các Bộ (?:' + _TB + ')', x) else x for x in ra]
     return [re.sub(r'^Ủy ban nhân dân (?=[A-ZĐ][^,]{2,20}, [A-ZĐ])', 'Ủy ban nhân dân các tỉnh, thành phố: ', re.sub(r'^Các bộ (?=[A-ZĐ])', 'Các Bộ: ', x)) for x in ra]
 def tach_noi_nhan(t):
     """Dòng chỉ dặn gửi ai ("Báo cáo TTg, PTTg …; đồng gửi Vụ …") không phải việc phải làm: đưa về phần Nơi nhận."""

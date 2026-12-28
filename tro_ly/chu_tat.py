@@ -10,8 +10,8 @@ def _D():
     return D['cum'], I, D['doi']
 _dau = lambda x: 'Đ' if x[0] == 'đ' else unicodedata.normalize('NFD', x[0])[0].upper()
 GIU = set('EVN PVN PVC VNPT VNPAY HIV AIDS GDP CPI AI PPP VAT WHO COVAX STT MW GW KV FDI ODA WTO USD VND EUR OCOP ISO QCVN TCVN COVID ICAO IAEA UNESCO APEC TNHH BOT BTO BT VCCI TTXVN VTV VOV IUU ASEAN EU VNA PC QR SMS SIM LNG KWH ATM CEO ID IT PDF UAV ACV VEC PCI PAPI VNEID DTI OK SEA HDI IMF WB ADB JICA QH14 QH15 VARSI BOO HACCP SOS HCM KN CK NGO LED CCTV GPS GIS BIM IOC VNR SCIC SAWACO EVNHANOI BIDV MB'.split())
-THUONG = {'ko': 'không', 'k': 'không', 'kg': 'không', 'dc': 'được', 'đc': 'được', 'đx': 'đã', 'vs': 'với', 'ntn': 'như thế nào', 'cq': 'cơ quan', 'đv': 'đơn vị'}
-_GACH2 = {'b/c': 'báo cáo', 'đ/c': 'đồng chí', 'đ/b': 'đặc biệt', 't/h': 'thực hiện', 'c/đ': 'chỉ đạo', 'đ/n': 'đề nghị', 'y/c': 'yêu cầu', 'p/h': 'phối hợp', 'k/t': 'kiểm tra', 'x/l': 'xử lý', 'g/q': 'giải quyết', 'q/l': 'quản lý', 'n/v': 'nhiệm vụ', 'c/b': 'chuẩn bị', 'h/d': 'hướng dẫn', 'k/n': 'kiến nghị', 'c/s': 'chính sách', 'đ/v': 'đối với', 'v/v': 'về việc', 'đ/k': 'điều kiện'}
+THUONG = {'ko': 'không', 'k': 'không', 'kg': 'không', 'dc': 'được', 'đc': 'được', 'đx': 'đã', 'vs': 'với', 'ntn': 'như thế nào', 'cq': 'cơ quan', 'nv': 'nhiệm vụ', 'đv': 'đơn vị'}
+_GACH2 = {'b/c': 'báo cáo', 't/kỳ': 'thường kỳ', 't/thần': 'tinh thần', 'đ/c': 'đồng chí', 'đ/b': 'đặc biệt', 't/h': 'thực hiện', 'c/đ': 'chỉ đạo', 'đ/n': 'đề nghị', 'y/c': 'yêu cầu', 'p/h': 'phối hợp', 'k/t': 'kiểm tra', 'x/l': 'xử lý', 'g/q': 'giải quyết', 'q/l': 'quản lý', 'n/v': 'nhiệm vụ', 'c/b': 'chuẩn bị', 'h/d': 'hướng dẫn', 'k/n': 'kiến nghị', 'c/s': 'chính sách', 'đ/v': 'đối với', 'v/v': 'về việc', 'đ/k': 'điều kiện'}
 _tieng = lambda t: re.findall(r'[\wÀ-ỹ]+|[^\s\w]', t)
 def _diem(g, c, tr, sa, nen):
     n, T, S = c; f = lambda B, x, m: (B.get(x, 0) + 0.02 * m) / m if x else 0.02
@@ -46,6 +46,7 @@ def mo(y, nen='', loai_tru=(), ep=False):
         if r != m[0]: da[m[0]] = r.lower()
         return r
     ra = NGAN.sub(ngan, y)
+    ra = re.sub(r'(?<![\w/.-])T(0?[1-9]|1[0-2])(?=(?:/20\d\d)?(?![\w/-]))', r'tháng \1', ra); ra = re.sub(r'(?<![\w/.-])(\d{1,2})T(?![\w/-])', r'\1 tháng', ra); ra = re.sub(r'(?<![\wÀ-ỹ.])Q\.?\s?(I{1,3}|IV)(?=(?:/20\d\d)?(?![\w]))', r'quý \1', ra)
     ra = re.sub(r'(?<![\wÀ-ỹ/&-])(' + '|'.join(sorted(map(re.escape, THUONG), key=len, reverse=True)) + r')(?![\wÀ-ỹ/&-])', lambda m: THUONG[m[1]] if not re.search(r'\d\s*$', ra[:m.start()]) else m[1], ra)
     ra = re.sub(r'(?<![\wÀ-ỹ/&-])Ko(?![\wÀ-ỹ/&-])', 'Không', ra)
     def tat(m):
