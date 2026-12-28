@@ -46,3 +46,10 @@ PHAN_XU = re.compile(r'khiếu\s+nại|tố\s+cáo|tranh\s+chấp|xử\s+phạt|
 def tu_quyet_ket_qua(loai, trich_yeu, y_chi_dao):
     """Quyết định phân xử quyền lợi của người khác mà người soạn chưa cho biết kết quả: chữ "chấp thuận", "không công nhận", "xử phạt" trong bài là do máy tự nghĩ."""
     return loai.startswith('Quyết định') and bool(PHAN_XU.search(trich_yeu)) and not (y_chi_dao or '').strip()
+
+
+def cat_sau_ky(t):
+    """Phần cuối do máy viết tiếp: đã tới chỗ ký tên mà còn viết thêm mục đánh số hoặc điều thì bỏ từ đó. Phụ lục sau chữ ký giữ nguyên."""
+    m = NOI_NHAN.search(t); k = m and re.search(r'^[ \t]*\[Họ và tên\][ \t]*$', t[m.end():], re.M)
+    if not k: return t
+    a = m.end() + k.end(); d = re.match(r'\s*(?:\d+\.|Điều\s+\d+)\s', t[a:]); return t[:a] + '\n' if d else t

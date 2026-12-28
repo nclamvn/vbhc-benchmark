@@ -23,7 +23,9 @@ def duoc_giao(u):
     return re.sub(r'\nBộ máy tại ngày ban hành:\n(?:- .*(?:\n|$))+', '\n', u)
 CHUNG = re.compile(r'(?:Trung tâm (?:Phục vụ|Y tế|Logistics)|Bệnh viện Đa khoa)$')   # tên một loại cơ sở, chưa phải tên riêng: để cờ cho người soạn xem
 RE_DIEN_TICH = re.compile(r'(?<![\w/.,-])(\d[\d.,]*)\s*(m2|m²|mét\s+vuông|hecta|héc\s*ta|km2|km²)(?!\w)')
-RE_THOI_HAN = re.compile(r'(thời\s+hạn\s+(?:sử\s+dụng|thuê|giao|cho\s+thuê)(?:\s+đất)?[^.;…\d]{0,150}?)(\d+)(\s*(?:\([^)\n]{2,20}\)\s*)?(?:năm|tháng)(?!\s*(?:\d|…))(?!\w))', re.I)
+RE_THOI_HAN = re.compile(r'thời\s+hạn\s+(?:sử\s+dụng|thuê|giao|cho\s+thuê)[^.;]{0,200}', re.I)
+RE_SO_NAM = re.compile(r'(?<![\w/.,-])(\d+)(\s*(?:\([^)\n]{2,20}\)\s*)?(năm|tháng)(?!\s*(?:\d|…))(?!\w))')
+RE_SO_LUAT = re.compile(r'\d+\s?/\s?[\dA-ZĐ][^\s,;]*|(?:Điều|Khoản|khoản|điểm|Mục|mục|ngày|tháng|năm)\s+\d+')
 RE_GO_MAY = re.compile(r'^[ \t]*[A-Za-zÀ-ỹ]{2,14}\s?/\s?\d{1,2}\s?/\s?(?:20)?\d{2}[ \t]*$', re.M)
 def _thay(t, x, moi):
     return re.sub(r'(?<![\wÀ-ỹ])' + r'\s+'.join(map(re.escape, x.split())) + r'(?![\wà-ỹ])', lambda m: moi, t)
@@ -70,17 +72,18 @@ def de_trong(bai, dau_vao, ngay=''):
         ghi('ngay', m.group(0)); return re.sub(r'\d+', '…', m.group(0))
     t = loi.RE_NGAY_ND.sub(ng, t)
     def sl(m):
-        if m.group(1) in dv: return m.group(0)
+        if m.group(1) in dv and re.search(r'(?<![\d/.,])' + re.escape(m.group(1).rstrip('.,')) + r'(?![\d/]|[.,]\d)', RE_SO_LUAT.sub(' ', dg)): return m.group(0)   # số trong ký hiệu, ngày, điều khoản không phải là số liệu được giao
         ghi('so_lieu', m.group(0)); return '…' + m.group(0)[len(m.group(1)):]
     t = loi.RE_SO_LIEU.sub(sl, t)
     # 5. QĐ-80: diện tích và thời hạn đất (bộ bắt đóng băng của loi.py chưa có m2, năm); dòng ký hiệu người gõ máy chép từ văn bản cũ
-    vua_du = lambda n: re.search(r'(?<![\d.,])' + re.escape(n.rstrip('.,')) + r'(?!\d|[.,]\d)', dv)
+    dat = {(m.group(1).rstrip('.,'), m.group(2)[0]) for m in RE_DIEN_TICH.finditer(dg)}; nam = {(int(m.group(1)), m.group(3)) for m in RE_SO_NAM.finditer(dg)}   # so cả số lẫn đơn vị: "30" trong "Nghị định 30/2020" không phải là 30 m2 được giao
     def dt(m):
-        if vua_du(m.group(1)): return m.group(0)
+        if (m.group(1).rstrip('.,'), m.group(2)[0]) in dat: return m.group(0)
         ghi('so_lieu', m.group(0)); return '…' + m.group(0)[len(m.group(1)):]
-    def th(m):
-        if vua_du(m.group(2)): return m.group(0)
-        ghi('so_lieu', m.group(2) + m.group(3)); return m.group(1) + '…' + m.group(3)
+    def so_nam(m):
+        if (int(m.group(1)), m.group(3)) in nam: return m.group(0)
+        ghi('so_lieu', m.group(0)); return '…' + m.group(2)
+    th = lambda m: RE_SO_NAM.sub(so_nam, m.group(0))
     def go(m):
         if gon(m.group(0)).strip() in dv: return m.group(0)
         ghi('nguoi_go_may', m.group(0)); return ''

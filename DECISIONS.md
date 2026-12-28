@@ -1735,3 +1735,9 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   - v1.1 chép ký hiệu người gõ máy của văn bản thật ("…/10/2026") ở 8/194 bài. Đã bỏ ở đường soạn. **Bộ dữ liệu sau phải che dòng này.**
   - **B9 tự quyết kết quả khiếu nại:** đề chỉ ghi "giải quyết khiếu nại lần hai" mà bài viết "chấp thuận" và giao khắc phục hậu quả. Phần mềm không biết kết quả đúng, nên thêm cờ đứng đầu danh sách cho quyết định về khiếu nại, tố cáo, tranh chấp, xử phạt, kỷ luật, cưỡng chế, thu hồi đất, bồi thường khi ô ý chỉ đạo để trống.
 - **Chưa bắt được:** kết luận viết bằng chữ, ví dụ "thời hạn sử dụng đất: lâu dài" (B9, M12-0105).
+- **Chạy lại với mô hình thật (28/12, 12:55–13:16, `ket_qua/qd80/*_lan2.jsonl`):** bản thô của cả 26 bài trùng lần 1, nên khác biệt chỉ do phần sửa.
+  - v1.1: vẫn 13/13 bài có điều, liền mạch, có Nơi nhận. M12-0105 đã để trống diện tích và thời hạn; ý viết dở ở M12-0098 đã bỏ; M12-0097 không còn "Nơi nhận" trong Điều 2 và có đủ ba cờ. B9: 12/13 bài không đổi, M12-0098 đổi vì để trống số.
+  - M12-0097 viết thêm mục 3 sau chỗ ký tên. Đã sửa (`cat_sau_ky`), kiểm trên bài này; chưa chạy lại.
+- **Kẽ hở của luật để trống QĐ-76, thấy nhờ lần 2:** "được giao" xét bằng cách tìm chữ số ở bất kỳ đâu trong lời yêu cầu, nên "30 m2" được giữ vì có "Nghị định 30/2020", "02 người" được giữ vì có "2020". Nay bỏ số trong ký hiệu, ngày, điều khoản trước khi so; diện tích và số năm phải khớp cả đơn vị.
+  - Áp lên 4 × 194 bài đã đo: 13 bài bị bỏ thêm, chỗ nào cũng là số đề không giao; không chỗ nào thôi bỏ. **Bốn bài là số người chết hoặc bị thương trong công điện về tai nạn, cháy** (B4 ba bài, B10 một bài).
+  - Tỷ lệ "sau luật" ở QĐ-76 tính theo luật cũ, không tính lại.

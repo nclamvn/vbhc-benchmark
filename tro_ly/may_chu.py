@@ -52,7 +52,7 @@ class MaySoan(loi.May):
             if not phan_ket.hop_le(them): break
             tho = dau + them; self.noi_dieu.append(so); t = phan_ket.khung(cb['truong'][0], tho)
         self.thieu_thi_hanh = phan_ket.khung(cb['truong'][0], tho) is not None
-        kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return kq, da or bool(self.noi_dieu)
+        kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return (phan_ket.cat_sau_ky(kq) if da else kq), da or bool(self.noi_dieu)
     def hau_xu_ly(self, tho, cb):
         kq = self._hau_xu_ly(tho, cb)
         if phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao')): kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': 'Điều 1', 'giai_thich': 'đề chưa cho biết kết quả giải quyết, nên kết luận trong các điều là máy tự viết, KHÔNG dùng được; ghi kết quả vào ô ý chỉ đạo rồi soạn lại'})
