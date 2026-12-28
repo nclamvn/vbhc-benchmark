@@ -113,7 +113,7 @@ class MaySoan(loi.May):
             kq['theo_dan'] += (['Khối ký: ' + k] if k else []) + ['Nơi nhận: ' + x for x in nn]
         else: kq['ban_nhap'] = chuan_yeu_cau.khoi_ky(kq['ban_nhap'])[0]
         if yc.get('chua_ro'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'viet_tat_chua_ro', 'doi_tuong': '', 'giai_thich': 'chữ viết tắt trong yêu cầu mà máy không chắc nghĩa, nên viết đủ: ' + ', '.join(x + (f' ({chuan_yeu_cau.HAI_NGHIA[x]})' if x in chuan_yeu_cau.HAI_NGHIA else '') for x in yc['chua_ro'])})
-        if pl: kq['ban_nhap'] = kq['ban_nhap'].rstrip() + '\n\n' + pl; kq['theo_dan'].append('Phụ lục dựng nguyên văn từ yêu cầu, đặt sau chữ ký; xem lại cách trình bày')
+        if pl: kq['ban_nhap'] = su_viec.than_nhac_phu_luc(kq['ban_nhap'], pl).rstrip() + '\n\n' + pl; kq['theo_dan'].append('Phụ lục dựng nguyên văn từ yêu cầu, đặt sau chữ ký; xem lại cách trình bày')
         kq['da_viet_lai'] = [[x['goc'], x['moi']] for x in getattr(self, 'viet', []) if x['goc'] and not x['giu'] and x['goc'] != x['moi']]
         cbao = phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao'))
         if cbao: kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': '', 'giai_thich': cbao})
@@ -132,7 +132,7 @@ class MaySoan(loi.May):
             sv = ((['Mô hình lạc đề: phần mềm dựng lại thân bài từ yêu cầu, đọc kỹ cả bài'] if dl else ['Mô hình bỏ sót, phần mềm đưa thẳng vào: “' + x[:160] + '”' for x in bu]) if bu else []) + (['Đoạn mở đầu dựng lại từ trích yếu và dòng họp trong yêu cầu'] if mo else []) + (['Người cho ý kiến: ' + ng.split(' có ý')[0].split(' đã có')[0]] if ng else []) + cc + (['Hiệu lực: từ ' + hl] if hl else []) + ([lq] if lq else []) + (['Thêm câu dẫn: ' + dk] if dk else []) + ['Cơ quan ban hành: ' + x for x in vp]
             tho = su_viec.noi_dong_do(tho); tho, nt = su_viec.bo_cau_noi_them(tho, y); sv += ['Bỏ câu máy tự thêm, đề không có: “' + x[:200] + '”' for x in nt]; tho, hl2 = su_viec.them_hieu_luc(tho, lo, y); sv += ['Thêm câu hiệu lực từ ngày ký theo yêu cầu'] if hl2 else []
             tho, _k = su_viec.kinh_gui_deu(tho); vao0 = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, bc = su_viec.nn_bo_cu(tho, cb['truong'][3], vao0); sv += ['Nơi nhận: bỏ bộ đã sáp nhập (' + x + ')' for x in bc]; tho, la = su_viec.cau_ket_co_quan(tho, vao0); sv += ['Câu kết: bỏ cơ quan đề không nhắc (' + ', '.join(la)[:120] + ')'] if la else []
-            tho, vp2 = su_viec.van_phong(tho); tho, ds = su_viec.danh_so_muc(tho, y); sv += [f'Đánh số lại các mục ({ds} mục quên số)'] if ds else []
+            tho, ml = su_viec.bo_muc_lap(tho); sv += ['Bỏ mục nhắc lại việc đã nêu: “' + x[:120] + '”' for x in ml]; tho, vp2 = su_viec.van_phong(tho); tho, ds = su_viec.danh_so_muc(tho, y); sv += [f'Đánh số lại các mục ({ds} mục quên số)'] if ds else []
             tho, kt = su_viec.kem_theo(tho, y); sv += kt; tho, tt = su_viec.ten_truong(tho, ty); sv += ['Ghi đủ tên: ' + tt] if tt else []
         tho, chep = su_viec.bo_cau_chep(tho)
         tho, _ = su_viec.bo_chu_ky_tren(tho)

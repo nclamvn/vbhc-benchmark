@@ -631,7 +631,7 @@ def trich_yeu_that(bai, I, chuan):
     return re.sub(r'(?m)^[ \t]*Căn\s+cứ\s[^\n]*\n+', f, bai[:i]) + bai[i:], da
 
 
-_VP = [(r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
+_VP = [(r'thực\s+hiện\s+phải(?=\s)', 'phải'), (r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
        (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+tái\s+định\s+cư', 'bảo đảm tái định cư'), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
 _VP = [(re.compile(('' if a.startswith(r'\s') else r'(?<![\wÀ-ỹ])') + a + r'(?![\wÀ-ỹ])'), b) for a, b in _VP]
 def van_phong(bai, ty=''):
@@ -734,3 +734,29 @@ def bu_y_thieu(bai, loai, cq, trich_yeu, y):
         if danh and (re.match(r'\d+\.\s', p) or p[0] == '§' and (n or kq and kq[-1].rstrip().endswith(':'))): n += 1; p = f'{n}. ' + re.sub(r'^(?:\d+\.\s+|§)', '', p)
         kq.append(p.lstrip('§'))
     return bai[:a].rstrip() + '\n\n' + '\n\n'.join(kq) + '\n\n' + nn.lstrip('\n'), [L[n] for n in sot], False
+
+
+def bo_muc_lap(bai):
+    """Mục đánh số chỉ nhắc lại gần trọn một câu đã viết ở trên (cùng chủ thể, cùng việc): bỏ mục sau, đánh số lại trong điều ấy."""
+    v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); W = lambda t: set(re.findall(r'[a-zà-ỹđ\d]+', t.lower())); da = []
+    D = re.split(r'(\n[ \t]*\n+)', bai[:i]); truoc = []
+    for k in range(0, len(D), 2):
+        p = _gon(D[k]); m = re.match(r'(\d+)\.\s+(.*)$', p); C = [W(c) for c in re.split(r'(?<=[a-zà-ỹđ)])[.]\s+', m[2])] if m else []
+        if m and len(m[2].split()) >= 14 and all(any(len(w & t) >= 0.95 * len(w) for t in truoc) for w in C): da.append(m[2]); D[k] = None
+        else: truoc += [W(c) for c in re.split(r'(?<=[a-zà-ỹđ)])[.]\s+', re.sub(r'^(?:Điều\s+\d+\.|\d+\.)\s+', '', p)) if len(c.split()) >= 14]
+    if not da: return bai, []
+    ra = ''; n = None
+    for k in range(0, len(D), 2):
+        if D[k] is None: continue
+        m = re.match(r'(\s*)(\d+)(\.\s)', D[k]); p = D[k]
+        if re.match(r'\s*Điều\s+\d', p): n = 0
+        elif m and n is not None: n += 1; p = f'{m[1]}{n}{m[3]}' + p[m.end():]
+        ra += p + (D[k + 1] if k + 1 < len(D) else '')
+    return ra + bai[i:], da
+
+
+def than_nhac_phu_luc(bai, pl):
+    """Thân bài chép luôn dòng "Phụ lục, đất ở: …" trong khi phụ lục đã dựng riêng: thay bằng câu dẫn sang phụ lục."""
+    v = NOI_NHAN.search(bai); i = v.start() if v else len(bai); W = lambda t: set(re.findall(r'[\wÀ-ỹ,]+', t.lower())); wp = W(pl)
+    def f(m): w = W(m[0]); return 'Chi tiết tại Phụ lục kèm theo Quyết định này.' if len(w) >= 12 and len(w & wp) >= 0.8 * len(w) else m[0]
+    return re.sub(r'(?m)^[ \t]*Phụ\s+lục\b(?!\s+kèm)[^\n]{40,}$', f, bai[:i]) + bai[i:]
