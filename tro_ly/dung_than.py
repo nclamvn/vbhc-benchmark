@@ -37,9 +37,11 @@ def doc(y):
     # cả yêu cầu gạch đầu dòng cùng cấp: đề mục "- KL 2, giao Bộ A:" nhận các dòng "+"
     return N
 def _bo_nhan(t): return _hoa(re.sub(r'^(?:(?:Phó\s+)?Thủ\s+tướng\s+nói\s+(?:trước\s+hết\s+|thêm\s+)?(?:là|rằng)|(?:[Rr]ồi|[Xx]ong|[Cc]òn\s+lại)(?=\s+(?:thì\s+)?(?:giao|yêu\s+cầu|đề\s+nghị|dặn)))\s*,?\s+|^(?:Kết\s+luận|KL|Kiến\s+nghị|Việc|Mục|Ý)\s+\d{1,2}\s*[,:.–-]\s*|^Việc\s+(?:mới|chính|cần\s+làm|giao)\s*[:–-]\s*|^(?:Các\s+việc\s+cần\s+giao|Phân\s+việc|Yêu\s+cầu|Dặn|Biện\s+pháp)\s*:\s*$', '', t))
+_TINH = set("""An Giang|Bà Rịa - Vũng Tàu|Bạc Liêu|Bắc Giang|Bắc Kạn|Bắc Ninh|Bến Tre|Bình Dương|Bình Định|Bình Phước|Bình Thuận|Cà Mau|Cao Bằng|Cần Thơ|Đà Nẵng|Đắk Lắk|Đắk Nông|Điện Biên|Đồng Nai|Đồng Tháp|Gia Lai|Hà Giang|Hà Nam|Hà Nội|Hà Tĩnh|Hải Dương|Hải Phòng|Hậu Giang|Hòa Bình|Hồ Chí Minh|Huế|Hưng Yên|Khánh Hòa|Kiên Giang|Kon Tum|Lai Châu|Lạng Sơn|Lào Cai|Lâm Đồng|Long An|Nam Định|Nghệ An|Ninh Bình|Ninh Thuận|Phú Thọ|Phú Yên|Quảng Bình|Quảng Nam|Quảng Ngãi|Quảng Ninh|Quảng Trị|Sóc Trăng|Sơn La|Tây Ninh|Thái Bình|Thái Nguyên|Thanh Hóa|Thừa Thiên Huế|Tiền Giang|Trà Vinh|Tuyên Quang|Vĩnh Long|Vĩnh Phúc|Yên Bái""".split('|'))
 def _ten_rieng(bai, trich_yeu, dan):
     """ "Tỉnh", "Ủy ban nhân dân tỉnh" đứng một mình → tên tỉnh, khi văn bản chỉ nói tới một tỉnh."""
-    S = set(re.findall(r'(?:Ủy ban nhân dân|UBND|Chủ tịch Ủy ban nhân dân)\s+(tỉnh|thành phố)\s+(' + _TEN + r')', bai + ' ' + dan)) or set(re.findall(r'(tỉnh|thành phố)\s+(' + _TEN + r')', trich_yeu + ' ' + dan)); return next(iter(S)) if len(S) == 1 else None
+    T = '|'.join(sorted(map(re.escape, _TINH), key=len, reverse=True))                 # chỉ nhận tên tỉnh thật: "Chủ tịch Ủy ban nhân dân tỉnh Trần Tiến Dũng" là tên người
+    S = set(re.findall(r'(?:Ủy ban nhân dân|UBND|Chủ tịch Ủy ban nhân dân)\s+(tỉnh|thành phố)\s+(' + T + r')(?![\wÀ-ỹ])', bai + ' ' + dan)) or set(re.findall(r'(tỉnh|thành phố)\s+(' + T + r')(?![\wÀ-ỹ])', trich_yeu + ' ' + dan)); return next(iter(S)) if len(S) == 1 else None
 _MUC_GUI = r'(?:Bộ\s+trưởng|Thứ\s+trưởng|Thủ\s+trưởng|Chủ\s+tịch|Chủ\s+nhiệm|Tổng\s+[Gg]iám\s+đốc|Thống\s+đốc|Giám\s+đốc|Ủy\s+ban|[Cc]ác\s|Ban\s|Ngân\s+hàng|Văn\s+phòng|Tập\s+đoàn|Tổng\s+công\s+ty|Công\s+ty|Hiệp\s+hội|Sở|Bộ\s|Cục|Viện|Thanh\s+tra|Kiểm\s+toán|Đài|Công\s+an|Bí\s+thư|Tòa\s+án|cơ\s+quan\s+thuộc|VTV|VOV|TTXVN|Viettel|VNPT|EVN|PVN|TKV|VCCI)'
 def noi_gui(y):
     """Dòng "Kính gửi: …" trong yêu cầu → từng nơi gửi một dòng. Nơi gửi là việc của người giao, không để mô hình tự chọn."""
@@ -93,6 +95,10 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         if g and M and not M[-1]['con'] and not n['con'] and not re.search(r',', g[1].split(' thì ')[0]) or g and M and re.match(r'Cốt', n['t']): M[-1]['t'] = M[-1]['t'].rstrip(' .;,') + ', nhằm ' + g[1]; continue
         M.append(n)
     N = M
+    viec_ = [n for n in N if la_viec(n['t']) and not re.match(r'Hạn\s', n['t'])]
+    for n in [n for n in N if not n['con']]:                                          # "Hạn việc thứ hai là trình Chính phủ ngay trong ngày …": gắn vào đúng việc thứ hai
+        g = re.match(r'Hạn(?:\s+chót|\s+cuối)?\s+(?:của\s+|thực\s+hiện\s+|cho\s+)?việc\s+thứ\s+(nhất|hai|ba|tư|\d)\s*(?:là|:|,)?\s+(.{8,})$', n['t']); k = {'nhất': 1, 'hai': 2, 'ba': 3, 'tư': 4}.get(g[1]) or int(g[1]) if g else 0
+        if g and len(viec_) >= k and viec_[k - 1] is not n and not viec_[k - 1]['con']: viec_[k - 1]['t'] = viec_[k - 1]['t'].rstrip(' .;') + ', ' + g[2]; N = [x for x in N if x is not n]
     for n in N: n['t'] = re.sub(r'(?:(?<=^)|(?<=\.\s))(?:Công\s+văn|Thông\s+báo|Văn\s+bản)\s+(?:này|của\s+Văn\s+phòng\s+Chính\s+phủ)[^.]*?(?:gồm\s+các\s+(?:ý|nội\s+dung)[^.:]*|như\s+sau)\s*[:.]?\s*$', '', n['t']).strip() or n['t']
     for n in N:                                                                      # "Báo cáo số … đã được PTTg X xem xét, cho ý kiến:" → "Xét Báo cáo số …, PTTg X có ý kiến như sau:"
         g = re.match(r'((?:Báo\s+cáo|Công\s+văn|Văn\s+bản|Tờ\s+trình)\s+số\s.+?)\s+(?:đã\s+)?được\s+(' + AI.pattern + r')\s+(?:xem\s+xét|nghiên\s+cứu)?[^.:]{0,20}cho\s+ý\s+kiến\s*:?$', n['t'])

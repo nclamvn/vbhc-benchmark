@@ -671,7 +671,7 @@ def trich_yeu_that(bai, I, chuan):
 
 
 _VP = [(r'thực\s+hiện\s+phải(?=\s)', 'phải'), (r'sửa\s+đỗi', 'sửa đổi'), (r'xin\s+(?=(?:ban\s+hành|điều\s+chỉnh|lùi|gia\s+hạn|bổ\s+sung|hỗ\s+trợ|chủ\s+trương)\s)', 'đề nghị '), (r'hỏi\s+thêm\s+ý\s+kiến', 'lấy thêm ý kiến'), (r'(?:bảo\s+đảm|đảm\s+bảo)\s+khớp\s+với', 'bảo đảm phù hợp với'), (r'(?<!phê )(?<!xét )(?<!kiểm )duyệt(?=\s+(?:Đề\s+án|Kế\s+hoạch|Quy\s+hoạch|[Dd]ự\s+án|Chiến\s+lược|Chương\s+trình))', 'phê duyệt'), (r'\s*(?:từ\s+)?năm\s+ngoái,?\s+(?:theo|tại)(?=\s+(?:văn|công|thông|chỉ))', ' tại'), (r'đề\s+nghị\s+kiến\s+nghị', 'kiến nghị'), (r'trái\s+luật', 'trái pháp luật'), (r'dẹp\s+bỏ', 'loại bỏ'), (r'chưa\s+đến\s+nơi\s+đến\s+chốn', 'chưa đầy đủ'), (r'(?:tồn\s+tại\s+)?kẽ\s+hở', 'sơ hở'), (r'chết\s+đuối', 'tử vong do đuối nước'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?=\s+đúng)', 'tập trung nguồn lực, bảo đảm'), (r'(?:dồn|dốc)\s+(?:toàn\s+)?lực(?!\s+lượng)', 'tập trung nguồn lực'), (r'dốc\s+sức', 'tập trung lực lượng'),
-       (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+(?=(?:tái\s+định\s+cư|thuốc|kinh\s+phí|nhân\s+lực|chỗ\s+ở|nguồn\s|đủ\s))', 'bảo đảm '), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
+       (r'nối\s+kết', 'kết nối'), (r'(?:tiền\s+)?đúng\s+hẹn', 'đúng thời hạn'), (r'làm\s+giải\s+phóng\s+mặt\s+bằng', 'thực hiện giải phóng mặt bằng'), (r'lo\s+(?=(?:tái\s+định\s+cư|thuốc|kinh\s+phí|nhân\s+lực|chỗ\s+ở|nguồn\s|đủ\s))', 'bảo đảm '), (r'xử\s+nghiêm', 'xử lý nghiêm'), (r'hàng(?=\s+(?:tuần|tháng|quý|năm|ngày))', 'hằng'), (r'gom(?=\s+(?:các|vướng|những|ý\s+kiến|đủ))', 'tổng hợp'), (r'vá\s+(?:các\s+)?(?:sơ|kẽ|lỗ)\s+h(?:ở|ổng)', 'khắc phục các sơ hở'), (r'rà(?=\s+(?:các|việc|quy|lại|từng|toàn|ngay|chính|điều|văn|tổ|luật|danh|bãi|thuế|đất)(?![\wÀ-ỹ]))', 'rà soát'), (r'bàn\s+việc(?=\s+(?:năm\s+)?20\d\d)', 'bàn nhiệm vụ năm'), (r'nhiệm\s+vụ\s+năm\s+năm', 'nhiệm vụ năm'), (r'ngày\s+mùng\s+(?=\d(?!\d))', 'ngày 0'), (r'hiểu\s+sai,\s+hiểu\s+khác\s+nhau', 'cách hiểu khác nhau')]
 _VP = [(re.compile(('' if a.startswith(r'\s') else r'(?<![\wÀ-ỹ])') + a + ('' if re.search(r'\(\?=.*\)$', a) else r'(?![\wÀ-ỹ])')), b) for a, b in _VP]
 def van_phong(bai, ty=''):
     """Khẩu ngữ còn sót trong thân bài → chữ hành chính (chỉ những chữ không gặp trong 107 văn bản thật); chữ trong ngoặc kép giữ nguyên."""
@@ -679,6 +679,8 @@ def van_phong(bai, ty=''):
     def f(doan):
         for rx, b in _VP:
             doan, n = rx.subn(b, doan)
+            if b[:1].isalpha() and rx.pattern.startswith(r'(?<![\wÀ-ỹ])') and re.match(r'[a-zà-ỹđ]', rx.pattern[len(r'(?<![\wÀ-ỹ])'):]):      # đầu câu viết hoa: "Xử nghiêm" → "Xử lý nghiêm"
+                k_ = len(r'(?<![\wÀ-ỹ])'); r2 = re.compile(rx.pattern[:k_] + rx.pattern[k_].upper() + rx.pattern[k_ + 1:]); doan, n2 = r2.subn(b[:1].upper() + b[1:], doan); n += n2
             if n: da.append(b)
         return doan
     return ''.join(x if x[:1] in '“"' else f(x) for x in re.split(r'(“[^”]{0,300}”|"[^"\n]{0,300}")', bai[:i]) if x) + bai[i:], da
@@ -969,3 +971,29 @@ def don_can_cu(bai, loai):
     giu = [d + (';' if k < len(giu) - 1 else '.') for k, d in enumerate(giu)]
     dau = re.sub(r'(?m)(^[ \t]*QUYẾT\s+ĐỊNH[ \t]*\n+[ \t]*)([a-zà-ỹđ])', lambda g: g[1] + g[2].upper(), dau, count=1)
     return dau.rstrip() + '\n\n' + '\n\n'.join(giu) + '\n\n' + sau, gc
+
+
+def nn_la(bai, vao):
+    """QĐ-90 · Nơi nhận: bỏ dòng còn chỗ trống ("UBND tỉnh …"), bộ, tỉnh, Ngân hàng Nhà nước mà yêu cầu không hề nhắc. → (bài, [đã bỏ])"""
+    import chuan_yeu_cau as CY, dung_than as DT
+    v = list(NOI_NHAN.finditer(bai)); bo = []
+    if not v: return bai, bo
+    i = v[-1].start(); D = bai[i:].split('\n'); g = _gon(vao).lower(); ra = []; co_bo = lambda b: 'bộ ' + b.lower() in g or bool(re.search(r'bộ[^.;\n]{0,200}(?<![\wà-ỹ])' + re.escape(b.lower()) + r'(?![\wà-ỹ])', g))
+    for d in D:
+        m = re.match(r'\s*-\s*(.+?)[ \t]*[;,.]?[ \t]*$', d); s = m[1] if m else ''
+        if not m or re.match(r'(?:Như|Lưu|VPCP|Văn phòng Chính phủ|Thủ tướng|TTg|PTTg)', s): ra.append(d); continue
+        if '…' in s: bo.append(s); continue
+        if re.match(r'(?:Các\s+)?Bộ[\s:]', s) and not re.match(r'Bộ\s+trưởng', s):
+            B = [b for b in re.findall(r'(?:Bộ\s+)?(' + CY._TB + r')(?![\wÀ-ỹ])', s)]; con = re.sub(r'(?:Các\s+)?Bộ[\s:]+|(?:Bộ\s+)?(?:' + CY._TB + r')(?![\wÀ-ỹ])|[,;\s]+|và', '', s)
+            if B and not con:
+                giu = [b for b in dict.fromkeys(B) if co_bo(b)]; bo += ['Bộ ' + b for b in B if b not in giu]
+                if len(giu) < len(set(B)): ra += [f'- {"Các Bộ: " if len(giu) > 1 else "Bộ "}{", ".join(giu)};'] if giu else []; continue
+        m2 = re.match(r'(UBND|Ủy ban nhân dân)\s+(?:các\s+)?(?:tỉnh|thành phố|TP\.?)(?:,\s*(?:thành phố|TP))?\s*:?\s+(.+)$', s)
+        if m2:
+            T = [x.strip() for x in re.split(r',|\s+và\s+', m2[2])]
+            if T and all(x in DT._TINH for x in T):
+                giu = [x for x in T if x.lower() in g]; bo += [f'{m2[1]} {x}' for x in T if x not in giu]
+                if len(giu) < len(T): ra += [f'- {m2[1]} {"các tỉnh: " if len(giu) > 1 else "tỉnh "}{", ".join(giu)};'] if giu else []; continue
+        if re.fullmatch(r'Ngân hàng Nhà nước(?: Việt Nam)?', s) and 'ngân hàng nhà nước' not in g: bo.append(s); continue
+        ra.append(d)
+    return bai[:i] + '\n'.join(ra), bo

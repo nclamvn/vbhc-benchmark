@@ -1952,3 +1952,19 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Dựng thân bài từ cùng nhật ký ấy, tính lại không cần mô hình:** rơi 1/145, vắng 26/471. Đo trên các câu mô hình đã viết ở lượt 3; lượt 4 trên máy là số thật.
 - **Đọc cả 30 bài dựng, sửa thêm:** câu viết lại tự thêm người làm (M12-0148: "lãnh đạo tỉnh dự lễ khởi công", đề không nói ai) nay bị trả lại; lời giải chữ tắt và cách trình bày bảng lọt vào bài (M12-0128); câu dẫn người cho ý kiến lặp hai lần (M12-0059); phần căn cứ của quyết định lặp số hiệu, thiếu chữ "Căn cứ", lặp quốc hiệu (M12-0096).
 - 283 phép kiểm đạt.
+
+### QĐ-90 · Kết quả so (29/12/2026, 01:45): dùng cách dựng thân bài
+Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề dựng được đem so (quyết định để mô hình soạn). Người đọc là AI (mô phỏng, không phải người), hai người đọc độc lập, tên và thứ tự đảo riêng. Bài đem so là bài chạy ra, chưa sửa gì. Tệp: `ket_qua/qd90/`.
+
+| Mốc ghi trước | B9 soạn trọn | Dựng | |
+|---|---|---|---|
+| 1. Mỗi người đọc chọn bài dựng từ 60% | | người 1: 27/29, người 2: 27/29 | đạt |
+| 2. Bài có lỗi nặng, dựng không nhiều hơn ở cả hai | 18; 17 | 11; 10 | đạt |
+| 3a. Hạn, số liệu rơi | 8/145 | 1/145 | đạt |
+| 3b. Ý vắng | 34/471 | 26/471 | đạt |
+
+- Thời gian: 105 giây mỗi bài, B9 soạn trọn 91 giây. Bước viết lại chạy cả hai cách; cách dựng vẫn cho B9 soạn đủ rồi chỉ lấy khung, nên còn chỗ để nhanh hơn.
+- **Vẫn chưa đủ để cán bộ dùng thẳng:** mỗi người đọc còn thấy khoảng một phần ba số bài có lỗi nặng, trong khi cổng 6 đòi không quá 10/30. Phần lớn lỗi còn lại nằm ở **bước viết lại**, và B9 soạn trọn cũng mắc y như vậy: "ND vượt TQ" thành "người dân vượt thẩm quyền", "QH đã giao" thành quy hoạch, "vào mùng 5" thành "trước ngày mùng 5", "trong thẩm quyền" thành "thuộc thẩm quyền", "chốt … trong ngày 09/01" thành ngày họp, "mức tiền ăn" thành "chi phí ăn trưa".
+- **Một lỗi nặng do phần mềm dựng gây ra** (M12-0122): "Ủy ban nhân dân tỉnh Trần Tiến Dũng", lấy nhầm tên Chủ tịch làm tên tỉnh. Nay chỉ nhận tên trong danh sách tỉnh, thành phố.
+- **Đã sửa sau khi đọc:** các lỗi trên (trừ hai lỗi cuối của danh sách); khối ký "cấp phó ký thay Bộ trưởng, Chủ nhiệm" từng ra tên Phó Thủ tướng (M12-0150), "Phó Cục trưởng" ra "Phó Giám đốc" (M12-0128); nơi nhận bỏ bộ, tỉnh, Ngân hàng Nhà nước mà yêu cầu không nhắc và dòng còn chỗ trống; hạn ghi riêng cho "việc thứ hai" gắn vào đúng việc. 289 phép kiểm đạt. Các sửa này mới tính lại, chưa chạy với mô hình thật.
+- **Ý nghĩa với việc huấn luyện:** chỗ mô hình quyết định chất lượng nay là bước đổi ghi chú thành câu hành chính. Vòng huấn luyện sau nên dạy và đo riêng bước này.
