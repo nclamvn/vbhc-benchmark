@@ -1906,3 +1906,23 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Sáu cổng: giữ nguyên chữ của QĐ-86**, áp trên bộ này. Đạt cả sáu: B9 thay v1.1. Đạt 1 đến 5, hỏng 6: B9 thay v1.1 trong ứng dụng thử nhưng chưa coi là dùng được cho cán bộ. Hỏng bất kỳ cổng nào từ 1 đến 5: giữ v1.1. Người nghiệm thu cuối cùng là anh Lâm.
 - **Hai lượt thử trước khi đóng băng** (28/12, 19:54 và 20:29; 16 bài B9, AI kiểm, mô phỏng, không phải người): lượt 1 có bốn lỗi nặng (kể việc chưa làm thành đã làm; "thuế sử dụng đất" thay cho "tiền sử dụng đất"; rơi phần việc của Thuế tỉnh; ghi nhầm người giao việc). Lượt 2, sau khi sửa: 6/8 bài không thấy lỗi nặng; hai bài còn lỗi là M12-0101 (chức vụ ủy viên tự đặt, câu "bãi bỏ các quyết định trước đây", "Sở trưởng") và M12-0036 (tự thêm danh sách nội dung báo cáo, dẫn hai nghị quyết không số). M12-0134, bài hỏng hẳn ở QĐ-87, lần này đủ nội dung. Các lỗi này đều đã sửa bằng phần mềm; 238 phép kiểm đạt. Phần sửa sau lượt 2 mới kiểm bằng cách tính lại, chưa chạy với mô hình thật.
 - **Từ đây đóng băng.** Không sửa phần mềm soạn thảo, bảng viết tắt hay thước đo cho tới khi hai mô hình chạy xong bộ xác nhận.
+
+### QĐ-88 · Kết quả lượt xác nhận (28/12/2026, 22:20): B9 KHÔNG đạt, giữ v1.1
+- Chạy 20:55 đến 22:03 trên phần mềm đóng băng `fe31db1`, đủ 30 + 30 bài, không đề nào bị từ chối. Tệp: `ket_qua/qd88/`, đề: `k3mp_c/de.jsonl` (đã che một số nhà). Người đọc là AI (mô phỏng, không phải người), hai người đọc độc lập, thứ tự và tên X/Y đảo riêng cho từng người.
+
+| Cổng | v1.1 | B9 | |
+|---|---|---|---|
+| 1. Hạn, số liệu rơi, B9 không quá nửa v1.1 | 39/145 | 9/145 | đạt |
+| 2. Ý vắng, B9 không hơn v1.1 | 56/471 | 29/471 | đạt |
+| 3. Bài phải để trống hoặc còn cờ ngoài đề, B9 không hơn v1.1 quá 3 | 24 | 4 | đạt |
+| 4a. Đọc mù, B9 thắng từ 60% ở cả hai người | | người 1: 21/30, người 2: 19/30 | đạt |
+| 4b. Không ngày, hạn, số hiệu nào phần mềm điền sai chỗ, cả hai bản | **1 chỗ** | 0 | **không đạt** |
+| 5. Lọt câu dặn; còn chữ viết tắt (mỗi loại không quá 1/30 của B9) | 2; 2 | **7; 5** | **không đạt** |
+| 6. Bài có lỗi nặng của B9 không quá 10/30 ở mỗi người đọc | 26; 25 | **19; 16** | **không đạt** |
+
+- **Cổng 5: thước máy đếm ra 0 và 0, đó là thước sai, không phải bài sạch.** Thước chỉ biết các chữ viết tắt, kiểu dặn đã gặp. Đọc bằng mắt: lọt câu dặn ở M12-0011, 0039, 0049, 0059, 0075, 0116, 0126; chữ viết tắt trong thân bài ở M12-0049, 0075, 0090, 0126, 0131. Ghi theo số đọc được.
+- **4b không đạt:** M12-0090, bản v1.1. Phần mềm điền "908/BTC-PTHT ngày 23/01/2026" (văn bản hướng dẫn) vào chỗ trống của câu "ý kiến của Bộ Tài chính … về kết quả thực hiện Nghị quyết 17". Hai người đọc cùng thấy.
+- **Nguyên nhân gốc của cổng 5:** bước viết ghi chú thành câu (QĐ-87) chỉ xét dòng có gạch đầu dòng. 16/30 đề của bộ này viết kiểu khác (nói liền một mạch, đánh nhãn "KN1", "Chung –", "[Vì sao]", dấu "•", đánh số) nên **không câu nào được viết lại**; B9 chép nguyên. Ở 14 đề còn lại, 43/111 câu viết lại bị trả về câu gốc, phần lớn (36) vì phép kiểm coi chữ viết tắt ("PL", "KQ", "TQ") là tên riêng bị mất. Các bộ đề thử trước đều gạch đầu dòng nên không lộ ra.
+- **Bài học về cách làm:** thêm từng chữ, từng mẫu câu vào phần mềm sau mỗi bộ đề thì bộ sau lại lộ kiểu khác. Lượt sửa sau phải xử lý mọi cách ghi bằng một cơ chế chung, và thước đo phải tự phát hiện được giọng ghi chú chưa từng gặp.
+- **Đọc mù cho thấy:** B9 thắng nhờ đủ việc, đúng số; v1.1 văn trơn hơn nhưng bịa và bỏ việc nhiều. Lỗi nặng còn lại của B9: đảo vai chủ trì (M12-0082, 0138), căn cứ tự đặt (M12-0074, 0096), kể thêm bối cảnh khi đề quá ngắn (M12-0072), hiểu sai "GĐ" (gia đình) thành Giám đốc (M12-0075).
+- Bộ `k3mp_c` từ đây là đề để sửa lỗi. Lượt xác nhận sau phải dùng bộ khác.

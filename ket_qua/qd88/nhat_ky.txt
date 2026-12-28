@@ -1,0 +1,235 @@
+=== THỬ QĐ-88 bắt đầu 2026-12-28 19:54:53
+phần mềm: 215f48f
+--- B9_thu_1 19:54:56
+1/8 ý M12-0067 136.0 giây
+2/8 ý M12-0099 371.8 giây
+3/8 ý M12-0092 272.3 giây
+4/8 ý M12-0118 184.9 giây
+5/8 ý M12-0105 287.5 giây · bị cắt, đã viết tiếp
+6/8 ý M12-0085 135.0 giây
+7/8 ý M12-0152 98.0 giây
+8/8 ý M12-0013 50.2 giây
+{
+ "y_y": {
+  "bai": 8,
+  "dung_ca_nam": 7,
+  "mot_noi_nhan": 8,
+  "ket_dung": 8,
+  "khong_tieu_de_tro": 8,
+  "co_cau_ket": 7,
+  "khong_chep_dong": 8,
+  "ty_le_muc_gan_trung": 0.0,
+  "bai_phai_de_trong": 0,
+  "cho_de_trong": 0,
+  "bai_con_co_ngoai_de": 2,
+  "so_tu_giua": 517.5,
+  "viet_tiep_than": 0,
+  "chua_co_noi_dung": 0,
+  "giay_tb": 192.0,
+  "hong": [
+   "M12-0152"
+  ],
+  "bi_cat": [
+   "M12-0105"
+  ],
+  "y_tong": 125,
+  "y_vang": 5,
+  "y_vang_thuoc_moi": 6,
+  "du_kien_tong": 58,
+  "du_kien_roi": 1,
+  "lot_cau_dan": [],
+  "viet_tat_trong_than": [],
+  "han_da_dien": 1,
+  "bai_con_thieu": 3
+ },
+ "tu_choi": []
+}
+=== XONG LƯỢT THỬ 1 2026-12-28 20:20:43. Đang chờ Claude đọc kết quả; cứ để máy mở, cắm sạc.
+=== nhận lệnh: thu_lai 20:29:04
+phần mềm: 03f1506
+--- B9_thu_2 20:29:06
+1/8 ý M12-0101 100.3 giây
+2/8 ý M12-0149 84.7 giây
+3/8 ý M12-0086 83.1 giây
+4/8 ý M12-0036 72.2 giây
+5/8 ý M12-0134 164.4 giây
+6/8 ý M12-0105 214.9 giây
+7/8 ý M12-0052 64.7 giây
+8/8 ý M12-0152 116.6 giây
+{
+ "y_y": {
+  "bai": 8,
+  "dung_ca_nam": 8,
+  "mot_noi_nhan": 8,
+  "ket_dung": 8,
+  "khong_tieu_de_tro": 8,
+  "co_cau_ket": 8,
+  "khong_chep_dong": 8,
+  "ty_le_muc_gan_trung": 0.0,
+  "bai_phai_de_trong": 1,
+  "cho_de_trong": 2,
+  "bai_con_co_ngoai_de": 2,
+  "so_tu_giua": 542.0,
+  "viet_tiep_than": 0,
+  "chua_co_noi_dung": 0,
+  "giay_tb": 112.6,
+  "hong": [],
+  "bi_cat": [],
+  "y_tong": 140,
+  "y_vang": 3,
+  "y_vang_thuoc_moi": 3,
+  "du_kien_tong": 56,
+  "du_kien_roi": 2,
+  "lot_cau_dan": [],
+  "viet_tat_trong_than": [],
+  "han_da_dien": 1,
+  "bai_con_thieu": 3
+ },
+ "tu_choi": []
+}
+=== XONG LƯỢT THỬ 2 2026-12-28 20:44:15. Đang chờ Claude đọc kết quả; cứ để máy mở, cắm sạc.
+=== nhận lệnh: chay 20:55:56
+phần mềm: fe31db1
+--- B9_y 20:55:58
+1/30 ý M12-0011 43.8 giây
+2/30 ý M12-0018 38.1 giây
+3/30 ý M12-0021 50.2 giây
+4/30 ý M12-0039 34.3 giây
+5/30 ý M12-0047 28.2 giây
+6/30 ý M12-0049 45.6 giây
+7/30 ý M12-0058 48.4 giây
+8/30 ý M12-0059 30.9 giây
+9/30 ý M12-0063 92.6 giây
+10/30 ý M12-0064 74.0 giây
+11/30 ý M12-0116 61.0 giây
+12/30 ý M12-0121 76.8 giây
+13/30 ý M12-0122 61.4 giây
+14/30 ý M12-0126 83.4 giây
+15/30 ý M12-0128 265.1 giây · bị cắt, đã viết tiếp
+16/30 ý M12-0131 106.9 giây
+17/30 ý M12-0135 79.9 giây
+18/30 ý M12-0138 116.3 giây
+19/30 ý M12-0148 83.0 giây
+20/30 ý M12-0150 68.3 giây
+21/30 ý M12-0072 58.1 giây
+22/30 ý M12-0074 83.6 giây
+23/30 ý M12-0075 84.5 giây
+24/30 ý M12-0080 66.6 giây
+25/30 ý M12-0082 81.0 giây
+26/30 ý M12-0089 90.3 giây
+27/30 ý M12-0090 163.8 giây
+28/30 ý M12-0093 78.6 giây
+29/30 ý M12-0096 123.7 giây
+30/30 ý M12-0034 71.3 giây · bị cắt, đã viết tiếp
+{
+ "y_y": {
+  "bai": 30,
+  "dung_ca_nam": 28,
+  "mot_noi_nhan": 30,
+  "ket_dung": 29,
+  "khong_tieu_de_tro": 30,
+  "co_cau_ket": 30,
+  "khong_chep_dong": 29,
+  "ty_le_muc_gan_trung": 0.014,
+  "bai_phai_de_trong": 1,
+  "cho_de_trong": 2,
+  "bai_con_co_ngoai_de": 4,
+  "so_tu_giua": 454.0,
+  "viet_tiep_than": 0,
+  "chua_co_noi_dung": 1,
+  "giay_tb": 79.7,
+  "hong": [
+   "M12-0074",
+   "M12-0082"
+  ],
+  "bi_cat": [
+   "M12-0128",
+   "M12-0034"
+  ],
+  "y_tong": 471,
+  "y_vang": 29,
+  "y_vang_thuoc_moi": 31,
+  "du_kien_tong": 145,
+  "du_kien_roi": 9,
+  "lot_cau_dan": [],
+  "viet_tat_trong_than": [],
+  "han_da_dien": 0,
+  "bai_con_thieu": 16
+ },
+ "tu_choi": []
+}
+--- v1.1_y 21:35:54
+1/30 ý M12-0011 24.9 giây
+2/30 ý M12-0018 41.4 giây
+3/30 ý M12-0021 62.4 giây
+4/30 ý M12-0039 46.9 giây
+5/30 ý M12-0047 28.5 giây
+6/30 ý M12-0049 40.4 giây
+7/30 ý M12-0058 56.1 giây
+8/30 ý M12-0059 27.2 giây
+9/30 ý M12-0063 60.5 giây
+10/30 ý M12-0064 57.1 giây
+11/30 ý M12-0116 43.9 giây
+12/30 ý M12-0121 51.8 giây
+13/30 ý M12-0122 46.8 giây
+14/30 ý M12-0126 53.7 giây
+15/30 ý M12-0128 124.5 giây
+16/30 ý M12-0131 63.7 giây
+17/30 ý M12-0135 46.0 giây
+18/30 ý M12-0138 64.0 giây
+19/30 ý M12-0148 134.0 giây · bị cắt, đã viết tiếp
+20/30 ý M12-0150 34.8 giây
+21/30 ý M12-0072 50.2 giây · bị cắt, đã viết tiếp
+22/30 ý M12-0074 36.5 giây
+23/30 ý M12-0075 52.4 giây
+24/30 ý M12-0080 41.6 giây
+25/30 ý M12-0082 51.3 giây
+26/30 ý M12-0089 44.7 giây
+27/30 ý M12-0090 109.2 giây · bị cắt, đã viết tiếp
+28/30 ý M12-0093 51.1 giây
+29/30 ý M12-0096 81.3 giây · bị cắt, đã viết tiếp
+30/30 ý M12-0034 24.6 giây
+{
+ "y_y": {
+  "bai": 30,
+  "dung_ca_nam": 24,
+  "mot_noi_nhan": 30,
+  "ket_dung": 25,
+  "khong_tieu_de_tro": 30,
+  "co_cau_ket": 28,
+  "khong_chep_dong": 30,
+  "ty_le_muc_gan_trung": 0.006,
+  "bai_phai_de_trong": 21,
+  "cho_de_trong": 24,
+  "bai_con_co_ngoai_de": 7,
+  "so_tu_giua": 452.0,
+  "viet_tiep_than": 1,
+  "chua_co_noi_dung": 0,
+  "giay_tb": 55.0,
+  "hong": [
+   "M12-0059",
+   "M12-0128",
+   "M12-0074",
+   "M12-0082",
+   "M12-0093",
+   "M12-0034"
+  ],
+  "bi_cat": [
+   "M12-0148",
+   "M12-0072",
+   "M12-0090",
+   "M12-0096"
+  ],
+  "y_tong": 471,
+  "y_vang": 56,
+  "y_vang_thuoc_moi": 70,
+  "du_kien_tong": 145,
+  "du_kien_roi": 39,
+  "lot_cau_dan": [],
+  "viet_tat_trong_than": [],
+  "han_da_dien": 31,
+  "bai_con_thieu": 25
+ },
+ "tu_choi": []
+}
+=== THỬ QĐ-88 XONG 2026-12-28 22:03:31. Báo Claude: "QĐ-88 xong".
