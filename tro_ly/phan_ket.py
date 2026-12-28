@@ -9,11 +9,26 @@ THI_HANH = re.compile(r'chịu trách nhiệm\s+(tổ chức\s+)?(thi\s+hành|th
 
 
 def _bo_dong_do(t):
-    """Bỏ căn cứ cuối nếu còn dở câu (không kết bằng ; . hoặc ,), lùi về căn cứ trọn vẹn liền trước."""
+    """Bỏ căn cứ cuối nếu còn dở câu (không kết bằng ; hoặc .), lùi về căn cứ trọn vẹn liền trước."""
     t = t.rstrip()
-    if t.endswith((';', '.', ',', ':')): return t
+    if t.endswith((';', '.')): return t
     vt = [m.start() for m in re.finditer(r'^[ \t]*(Căn cứ|Theo đề nghị|Xét)\b', t, re.M)]
     return t[:vt[-1]].rstrip() if vt and t[:vt[-1]].strip() else t
+
+
+def _bo_y_do(t):
+    """Điều đang viết dở câu thì bỏ các dòng cuối tới hết câu trọn gần nhất, không vượt quá dòng "Điều n." và không quá 8 dòng."""
+    d = t.rstrip().split('\n')
+    for k in range(min(9, len(d))):
+        x = d[len(d) - 1 - k].rstrip()
+        if re.search(r'[.;/][”"]?$', x): return '\n'.join(d[:len(d) - k])
+        if DIEU.match(x): break
+    return t.rstrip()
+
+
+def hop_le(them):
+    """Chữ mô hình viết vào khung: quá ngắn, hoặc vào ngay phần Nơi nhận thì không phải là một điều."""
+    return len(them.strip()) >= 20 and not re.search(r'N[ơo]i\s+nh[ậa]n\s*:', them[:60])
 
 
 def khung(loai, t):
@@ -24,4 +39,10 @@ def khung(loai, t):
         if not re.search(r'^[ \t]*Căn cứ\b', d, re.M): return None          # chưa có cả căn cứ: bài hỏng kiểu khác, không vá
         return 1, d + ('' if LENH.search(d) else '\n\nQUYẾT ĐỊNH:') + '\n\nĐiều 1. '
     if THI_HANH.search(t[DIEU.search(t).start():]): return None
-    return max(so) + 1, t.rstrip() + f'\n\nĐiều {max(so) + 1}. '
+    return max(so) + 1, _bo_y_do(t) + f'\n\nĐiều {max(so) + 1}. '
+
+
+PHAN_XU = re.compile(r'khiếu\s+nại|tố\s+cáo|tranh\s+chấp|xử\s+phạt|vi\s+phạm\s+hành\s+chính|kỷ\s+luật|cưỡng\s+chế|thu\s+hồi\s+đất|bồi\s+thường', re.I)
+def tu_quyet_ket_qua(loai, trich_yeu, y_chi_dao):
+    """Quyết định phân xử quyền lợi của người khác mà người soạn chưa cho biết kết quả: chữ "chấp thuận", "không công nhận", "xử phạt" trong bài là do máy tự nghĩ."""
+    return loai.startswith('Quyết định') and bool(PHAN_XU.search(trich_yeu)) and not (y_chi_dao or '').strip()

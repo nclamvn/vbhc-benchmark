@@ -22,6 +22,9 @@ def duoc_giao(u):
     """Bỏ danh sách bộ máy phần mềm tự chèn (34 tỉnh, các bộ): danh sách đó để viết ĐÚNG tên, không phải là địa phương được giao. Để nguyên thì mọi tên tỉnh đều bị coi là "có trong đầu vào"."""
     return re.sub(r'\nBộ máy tại ngày ban hành:\n(?:- .*(?:\n|$))+', '\n', u)
 CHUNG = re.compile(r'(?:Trung tâm (?:Phục vụ|Y tế|Logistics)|Bệnh viện Đa khoa)$')   # tên một loại cơ sở, chưa phải tên riêng: để cờ cho người soạn xem
+RE_DIEN_TICH = re.compile(r'(?<![\w/.,-])(\d[\d.,]*)\s*(m2|m²|mét\s+vuông|hecta|héc\s*ta|km2|km²)(?!\w)')
+RE_THOI_HAN = re.compile(r'(thời\s+hạn\s+(?:sử\s+dụng|thuê|giao|cho\s+thuê)(?:\s+đất)?[^.;…\d]{0,150}?)(\d+)(\s*(?:\([^)\n]{2,20}\)\s*)?(?:năm|tháng)(?!\s*(?:\d|…))(?!\w))', re.I)
+RE_GO_MAY = re.compile(r'^[ \t]*[A-Za-zÀ-ỹ]{2,14}\s?/\s?\d{1,2}\s?/\s?(?:20)?\d{2}[ \t]*$', re.M)
 def _thay(t, x, moi):
     return re.sub(r'(?<![\wÀ-ỹ])' + r'\s+'.join(map(re.escape, x.split())) + r'(?![\wà-ỹ])', lambda m: moi, t)
 def de_trong(bai, dau_vao, ngay=''):
@@ -69,7 +72,20 @@ def de_trong(bai, dau_vao, ngay=''):
     def sl(m):
         if m.group(1) in dv: return m.group(0)
         ghi('so_lieu', m.group(0)); return '…' + m.group(0)[len(m.group(1)):]
-    t = dau + loi.RE_SO_LIEU.sub(sl, t); dem = lambda z: sorted(gon(m.group(0)) for m in re.finditer(r'Hoàng\s+Sa|Trường\s+Sa|Biển\s+Đông', z))
+    t = loi.RE_SO_LIEU.sub(sl, t)
+    # 5. QĐ-80: diện tích và thời hạn đất (bộ bắt đóng băng của loi.py chưa có m2, năm); dòng ký hiệu người gõ máy chép từ văn bản cũ
+    vua_du = lambda n: re.search(r'(?<![\d.,])' + re.escape(n.rstrip('.,')) + r'(?!\d|[.,]\d)', dv)
+    def dt(m):
+        if vua_du(m.group(1)): return m.group(0)
+        ghi('so_lieu', m.group(0)); return '…' + m.group(0)[len(m.group(1)):]
+    def th(m):
+        if vua_du(m.group(2)): return m.group(0)
+        ghi('so_lieu', m.group(2) + m.group(3)); return m.group(1) + '…' + m.group(3)
+    def go(m):
+        if gon(m.group(0)).strip() in dv: return m.group(0)
+        ghi('nguoi_go_may', m.group(0)); return ''
+    t = RE_THOI_HAN.sub(th, RE_DIEN_TICH.sub(dt, t)); i = t.rfind('Nơi nhận'); t = t if i < 0 else t[:i] + RE_GO_MAY.sub(go, t[i:])
+    t = dau + t; dem = lambda z: sorted(gon(m.group(0)) for m in re.finditer(r'Hoàng\s+Sa|Trường\s+Sa|Biển\s+Đông', z))
     if dem(t) != dem(bai): raise AssertionError('luật để trống vừa động tới tên biển đảo')   # chốt cuối: hỏng thì trả bản gốc, xem goi()
     return t, bo[::-1]
 def goi(bai, dau_vao, ngay=''):

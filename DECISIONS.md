@@ -1726,3 +1726,12 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Cách sửa:** quyết định chưa có Nơi nhận thì (1) chưa có điều nào: bỏ căn cứ dở câu, đặt khung "QUYẾT ĐỊNH:" và "Điều 1." cho mô hình viết tiếp; (2) có điều nhưng chưa có điều thi hành: đặt khung điều kế tiếp cho mô hình viết. Phần mềm chỉ thêm chữ khung. Mô hình không viết được thì về đường cũ. Bài có cờ "đọc kỹ từ Điều …". Luật để trống QĐ-76 vẫn chạy sau cùng.
 - **Chưa sửa:** công văn, thông báo, công điện bị cắt giữa chừng vẫn chỉ được nối phần Nơi nhận.
 - **Mốc ghi trước khi thử với mô hình thật** (13 đề quyết định của m12, `scripts/thu_phan_ket_mac.sh`, v1.1 và B9): 13/13 bài có điều, đánh số liền mạch, có Nơi nhận; bài không bị cắt phải trùng bản cũ; AI đọc từng bài được viết tiếp, điều viết thêm lạc trích yếu ở quá một bài thì không nhận.
+- **Kết quả lần 1 với mô hình thật (28/12, `ket_qua/qd80/`):**
+  - v1.1: 5/13 bài phải viết tiếp. Số bài có điều và đánh số liền mạch 12 → 13/13; có điều thi hành 7 → 11/13; Nơi nhận 13/13. B9: 0/13 bài bị cắt, đủ cả 13. Bài không bị cắt trùng bản cũ.
+  - AI đọc 5 bài viết tiếp của v1.1: 4 bài điều viết thêm đúng trích yếu; 1 bài (M12-0097, giải quyết khiếu nại) lạc, viết cả "Nơi nhận" vào Điều 2. **Đạt mốc đã ghi (không quá một bài lạc).**
+- **Lỗi đọc thấy và đã sửa sau lần 1** (kiểm bằng phép thử và bài đã sinh, chưa chạy lại với mô hình thật):
+  - Căn cứ dở kết bằng dấu phẩy, ý viết dở trong điều: bỏ trước khi viết tiếp. Mô hình viết "Nơi nhận" vào khung điều: bỏ khung đó. Vẫn thiếu điều thi hành: có cờ.
+  - Diện tích ("2.047 m2") và thời hạn đất ("50 năm") máy tự nghĩ lọt qua luật để trống, vì bộ bắt chưa có đơn vị này. Đã thêm vào `tro_ly/de_trong.py`, không sửa bộ bắt đóng băng. Áp lại lên 4 × 194 bài đã đo: chỉ bỏ diện tích, thời hạn đất và ký hiệu người gõ máy không được giao; không bỏ nhầm chỗ nào.
+  - v1.1 chép ký hiệu người gõ máy của văn bản thật ("…/10/2026") ở 8/194 bài. Đã bỏ ở đường soạn. **Bộ dữ liệu sau phải che dòng này.**
+  - **B9 tự quyết kết quả khiếu nại:** đề chỉ ghi "giải quyết khiếu nại lần hai" mà bài viết "chấp thuận" và giao khắc phục hậu quả. Phần mềm không biết kết quả đúng, nên thêm cờ đứng đầu danh sách cho quyết định về khiếu nại, tố cáo, tranh chấp, xử phạt, kỷ luật, cưỡng chế, thu hồi đất, bồi thường khi ô ý chỉ đạo để trống.
+- **Chưa bắt được:** kết luận viết bằng chữ, ví dụ "thời hạn sử dụng đất: lâu dài" (B9, M12-0105).

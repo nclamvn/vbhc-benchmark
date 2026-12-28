@@ -49,16 +49,22 @@ class MaySoan(loi.May):
         for _ in range(2):   # lần 1: chưa có điều nào; lần 2: chưa có điều thi hành
             if t is None: break
             so, dau = t; them = self._sinh(cb['loi_yeu_cau'], 1200 if so == 1 else 300, tien_do, tien_to=dau)
-            if len(them.strip()) < 20: break
+            if not phan_ket.hop_le(them): break
             tho = dau + them; self.noi_dieu.append(so); t = phan_ket.khung(cb['truong'][0], tho)
+        self.thieu_thi_hanh = phan_ket.khung(cb['truong'][0], tho) is not None
         kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return kq, da or bool(self.noi_dieu)
     def hau_xu_ly(self, tho, cb):
+        kq = self._hau_xu_ly(tho, cb)
+        if phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao')): kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': 'Điều 1', 'giai_thich': 'đề chưa cho biết kết quả giải quyết, nên kết luận trong các điều là máy tự viết, KHÔNG dùng được; ghi kết quả vào ô ý chỉ đạo rồi soạn lại'})
+        return kq
+    def _hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
         a = super().hau_xu_ly(tho, cb); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
         b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=tho, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
-        self.noi_dieu = []; kq = super().soan_nhap(*a, **k)
+        self.noi_dieu, self.thieu_thi_hanh = [], False; kq = super().soan_nhap(*a, **k)
+        if self.thieu_thi_hanh: kq['co'].append({'nhom': 'chua_xong', 'ma': 'thieu_dieu_thi_hanh', 'doi_tuong': '', 'giai_thich': 'quyết định chưa có điều giao trách nhiệm thi hành hoặc hiệu lực; người soạn viết thêm'})
         if self.noi_dieu: kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_viet_tiep_dieu', 'doi_tuong': 'Điều ' + ', '.join(map(str, self.noi_dieu)), 'giai_thich': f'bản nháp bị dừng giữa chừng (máy chặn đoạn lặp); máy viết tiếp từ Điều {self.noi_dieu[0]}: đọc kỹ các điều từ đó trở đi và phần căn cứ ngay phía trên'})
         vao = ' '.join(str(x) for x in (*a, *k.values()) if isinstance(x, str))
         kq['ban_nhap'] = re.sub(r'\[Họ và tên\]\s+((?:[' + loi.HOA_VIET + '][' + loi.THUONG_VIET + r']+\s?){2,4})', lambda m: m.group(1) if m.group(1).strip() in vao else m.group(0), kq['ban_nhap']); return kq
