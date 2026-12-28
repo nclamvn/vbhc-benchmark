@@ -26,10 +26,10 @@ class MaySoan(loi.May):
         self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
 
 
-    def _sinh(self, loi_yeu_cau, max_tokens, tien_do=None, tien_to='', nhiet_do=0.0, hat=0):
+    def _sinh(self, loi_yeu_cau, max_tokens, tien_do=None, tien_to='', nhiet_do=0.0, hat=0, chong_chep=False):
         """Như loi.May._sinh, thêm bộ chặn lặp của trợ lý (QĐ-72): cắt ngay khi mô hình chép lại một dòng, một mục hay một cụm. Giao thức đo giữ bộ chặn cũ."""
         from mlx_lm import stream_generate
-        kw = {'logits_processors': self.phat}
+        kw = {'logits_processors': self.phat + ([phan_ket.ChongChep(self.tok.encode(tien_to, add_special_tokens=False))] if chong_chep else [])}
         if nhiet_do > 0:
             import mlx.core as mx
             from mlx_lm.sample_utils import make_sampler
@@ -42,20 +42,43 @@ class MaySoan(loi.May):
                 c = loi.chan_lap.khoi_lap(t) if '\n' in r.text else None; m = t[:c] if c is not None else chong_lap.cat(t[:t.rfind('\n') + 1] if '\n' in r.text else t)
                 if m is not None and len(m) >= len(tien_to): t = m; break
         return t[len(tien_to):]
+    cach = 'A'   # QĐ-81: 'A' dọn đuôi rồi viết câu kết; 'B' dọn đuôi, cho viết tiếp thân bài có cấm chép, rồi mới tới câu kết
     def viet_tiep_cuoi(self, cb, tho, cham_het=False, tien_do=None):
-        """QĐ-80: quyết định bị chặn lặp cắt giữa chừng thì viết tiếp các điều trước khi viết "Nơi nhận" (bản cũ nhảy thẳng xuống Nơi nhận).
-        Phần mềm chỉ đặt khung "QUYẾT ĐỊNH:" và "Điều n.", chữ trong điều do mô hình viết; viết không ra thì trả về đường cũ."""
-        self.noi_dieu = []; t = phan_ket.khung(cb['truong'][0], tho)
+        """Bài chưa có "Nơi nhận" (thường do chặn lặp cắt): làm cho xong phần thân rồi mới viết Nơi nhận.
+        Quyết định (QĐ-80): viết tiếp các điều còn thiếu. Loại khác (QĐ-81): dọn chỗ dở, viết câu kết đúng loại. Mô hình viết không đạt thì về đường cũ."""
+        self._xoa_ghi()
+        if phan_ket.NOI_NHAN.search(tho): return tho, False
+        qd = cb['truong'][0].startswith('Quyết định'); tho = (self._cac_dieu if qd else self._than_va_ket)(cb, tho, tien_do)
+        kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return phan_ket.cat_sau_ky(kq), True
+    def _xoa_ghi(self): self.noi_dieu, self.thieu_thi_hanh, self.da_bo, self.noi_than, self.co_ket, self.qua_ngan = [], False, 0, False, False, False
+    def _cac_dieu(self, cb, tho, tien_do):
+        t = phan_ket.khung(cb['truong'][0], tho)
         for _ in range(2):   # lần 1: chưa có điều nào; lần 2: chưa có điều thi hành
             if t is None: break
             so, dau = t; them = self._sinh(cb['loi_yeu_cau'], 1200 if so == 1 else 300, tien_do, tien_to=dau)
             if not phan_ket.hop_le(them): break
-            tho = dau + them; self.noi_dieu.append(so); t = phan_ket.khung(cb['truong'][0], tho)
-        self.thieu_thi_hanh = phan_ket.khung(cb['truong'][0], tho) is not None
-        kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return (phan_ket.cat_sau_ky(kq) if da else kq), da or bool(self.noi_dieu)
+            tho = dau + ('' if them[:1].isspace() else ' ') + them; self.noi_dieu.append(so); t = phan_ket.khung(cb['truong'][0], tho)
+        self.thieu_thi_hanh = phan_ket.khung(cb['truong'][0], tho) is not None; return phan_ket.bo_do_cuoi_dieu(tho)
+    def _than_va_ket(self, cb, tho, tien_do):
+        loai, cq, _, _, ty = cb['truong']; y, u = (cb.get('y_chi_dao') or '').strip(), cb['loi_yeu_cau']
+        sot = lambda t: int((loi.kiem_bo_sot(t, y) or [{'giai_thich': '0'}])[0]['giai_thich'].split()[0]) if y else 0
+        than, bo = phan_ket.don_duoi(tho, bo_gan_trung=not y); trong = than is None; than = tho.rstrip() if trong else than
+        if trong or self.cach == 'B' or sot(than):   # chưa có nội dung, hoặc còn việc được giao chưa đưa vào: viết tiếp thân bài
+            moi = than + '\n' + self._sinh(u, 900, tien_do, tien_to=than + '\n', chong_chep=True); het = phan_ket.NOI_NHAN.search(moi)
+            sau = moi if het else phan_ket.don_duoi(moi, bo_gan_trung=not y)[0]
+            if sau and len(sau) > len(than) + 40 and (not y or sot(sau) < sot(than) or trong): than, trong, self.noi_than = sau, False, True
+            if self.noi_than and het: return than
+        self.da_bo, self.qua_ngan = (0 if trong else bo), trong
+        if trong: return tho
+        k = phan_ket.khung_ket(loai, cq, ty, than)
+        if k:
+            c = phan_ket.cau_ket(k, self._sinh(u, 110, tien_do, tien_to=than + '\n\n' + k))
+            if c: than = re.sub(r'\s*(?:;|,|\./\.)$', '.', than) + '\n\n' + c; self.co_ket = True
+        return than
     def hau_xu_ly(self, tho, cb):
         kq = self._hau_xu_ly(tho, cb)
-        if phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao')): kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': 'Điều 1', 'giai_thich': 'đề chưa cho biết kết quả giải quyết, nên kết luận trong các điều là máy tự viết, KHÔNG dùng được; ghi kết quả vào ô ý chỉ đạo rồi soạn lại'})
+        cbao = phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao'))
+        if cbao: kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': '', 'giai_thich': cbao})
         return kq
     def _hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
@@ -63,7 +86,10 @@ class MaySoan(loi.May):
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
         b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=tho, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
-        self.noi_dieu, self.thieu_thi_hanh = [], False; kq = super().soan_nhap(*a, **k)
+        self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
+        if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính, bài này KHÔNG dùng được; ghi các ý cần nêu vào ô ý chỉ đạo rồi soạn lại')
+        if self.da_bo: them_co('da_don_duoi', '', f'mô hình bắt đầu chép lại mục cũ nên máy dừng và bỏ {self.da_bo} đoạn cuối viết dở hoặc trùng; xem còn thiếu việc nào cần nêu không')
+        if self.noi_than: them_co('da_viet_tiep_than', '', 'các mục cuối do máy viết tiếp sau khi bị dừng giữa chừng; đọc kỹ các mục này')
         if self.thieu_thi_hanh: kq['co'].append({'nhom': 'chua_xong', 'ma': 'thieu_dieu_thi_hanh', 'doi_tuong': '', 'giai_thich': 'quyết định chưa có điều giao trách nhiệm thi hành hoặc hiệu lực; người soạn viết thêm'})
         if self.noi_dieu: kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_viet_tiep_dieu', 'doi_tuong': 'Điều ' + ', '.join(map(str, self.noi_dieu)), 'giai_thich': f'bản nháp bị dừng giữa chừng (máy chặn đoạn lặp); máy viết tiếp từ Điều {self.noi_dieu[0]}: đọc kỹ các điều từ đó trở đi và phần căn cứ ngay phía trên'})
         vao = ' '.join(str(x) for x in (*a, *k.values()) if isinstance(x, str))

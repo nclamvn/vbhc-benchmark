@@ -1724,7 +1724,7 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Đính chính QĐ-75:** câu "bài mất luôn phần kết, Nơi nhận và khối ký" chỉ đúng với giao thức đo. Trong ứng dụng, phần từ "Nơi nhận" đã được viết tiếp từ QĐ-32.
 - **Lỗi thật trong ứng dụng:** quyết định bị cắt ngay ở phần căn cứ thì ứng dụng nhảy thẳng tới "Nơi nhận", bài không có điều nào. Trên 194 đề soạn thảo, v1.1 có 46 bài bị cắt, 6 bài là quyết định, 2 bài chưa tới Điều 1 (M12-0097, M12-0105); một bài dừng giữa Điều 1 (M12-0107). B4 và B9 không có bài nào thuộc diện này, B10 có một bài.
 - **Cách sửa:** quyết định chưa có Nơi nhận thì (1) chưa có điều nào: bỏ căn cứ dở câu, đặt khung "QUYẾT ĐỊNH:" và "Điều 1." cho mô hình viết tiếp; (2) có điều nhưng chưa có điều thi hành: đặt khung điều kế tiếp cho mô hình viết. Phần mềm chỉ thêm chữ khung. Mô hình không viết được thì về đường cũ. Bài có cờ "đọc kỹ từ Điều …". Luật để trống QĐ-76 vẫn chạy sau cùng.
-- **Chưa sửa:** công văn, thông báo, công điện bị cắt giữa chừng vẫn chỉ được nối phần Nơi nhận.
+- **Chưa sửa ở đây (xem QĐ-81):** công văn, thông báo, công điện bị cắt giữa chừng.
 - **Mốc ghi trước khi thử với mô hình thật** (13 đề quyết định của m12, `scripts/thu_phan_ket_mac.sh`, v1.1 và B9): 13/13 bài có điều, đánh số liền mạch, có Nơi nhận; bài không bị cắt phải trùng bản cũ; AI đọc từng bài được viết tiếp, điều viết thêm lạc trích yếu ở quá một bài thì không nhận.
 - **Kết quả lần 1 với mô hình thật (28/12, `ket_qua/qd80/`):**
   - v1.1: 5/13 bài phải viết tiếp. Số bài có điều và đánh số liền mạch 12 → 13/13; có điều thi hành 7 → 11/13; Nơi nhận 13/13. B9: 0/13 bài bị cắt, đủ cả 13. Bài không bị cắt trùng bản cũ.
@@ -1741,3 +1741,20 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Kẽ hở của luật để trống QĐ-76, thấy nhờ lần 2:** "được giao" xét bằng cách tìm chữ số ở bất kỳ đâu trong lời yêu cầu, nên "30 m2" được giữ vì có "Nghị định 30/2020", "02 người" được giữ vì có "2020". Nay bỏ số trong ký hiệu, ngày, điều khoản trước khi so; diện tích và số năm phải khớp cả đơn vị.
   - Áp lên 4 × 194 bài đã đo: 13 bài bị bỏ thêm, chỗ nào cũng là số đề không giao; không chỗ nào thôi bỏ. **Bốn bài là số người chết hoặc bị thương trong công điện về tai nạn, cháy** (B4 ba bài, B10 một bài).
   - Tỷ lệ "sau luật" ở QĐ-76 tính theo luật cũ, không tính lại.
+
+## QĐ-81 · Công văn, thông báo, công điện bị cắt giữa chừng: làm cho xong bài thay vì nối thẳng Nơi nhận
+- **Ngày:** 28/12/2026. Chỉ sửa đường soạn của trợ lý. Giao thức đo mô hình, bộ bắt đóng băng và Bàn soạn thảo giữ nguyên.
+- **Đo lại quy mô:** bộ chặn lặp của ứng dụng chặt hơn bộ trong giao thức đo. Mô phỏng đúng chỗ ứng dụng cắt (đối chiếu 26 bài thật ở QĐ-80: trùng từng chữ cả 26) cho thấy số bài bị cắt trên 194 đề: **v1.1 59 bài (30%)**, B4 46, B9 39, B10 46. Của v1.1: thông báo 26/56, công điện 16/36, quyết định 10/23, công văn 6/78, chỉ thị 1/1; 27 bài còn để lại câu dở hoặc tiêu đề trơ ("2. Bộ Tư pháp").
+- **Nguyên nhân:** thông báo và công điện là danh sách giao việc. Đề chỉ có trích yếu nên mô hình hết ý thì chép lại mục cũ, đổi tên bộ.
+- **Cách sửa** (`tro_ly/phan_ket.py`, `tro_ly/may_chu.py`):
+  1. *Dọn đuôi:* bỏ câu dở, tiêu đề không còn ý bên dưới, và mục cuối giống mục trước từ 90% (đề có ý chỉ đạo thì không bỏ mục giống nhau).
+  2. *Câu kết theo loại*, rút từ văn bản thật trong dữ liệu học: 173/196 thông báo và 528/628 công văn của Văn phòng Chính phủ kết bằng "… thông báo để …"; thông báo kết quả điều hành kết bằng "Trên đây là …"; 42/62 công điện kết bằng chính mục cuối nên không thêm gì. Phần mềm đặt khung, mô hình viết nốt; câu có chữ số, chỗ trống hoặc chưa trọn thì không nhận.
+  3. *Viết tiếp thân bài* có cấm chép (không cho lặp lại đoạn dài từ 30 mã của phần đã viết): dùng khi bài chưa có nội dung nào, hoặc đề có ý chỉ đạo mà bản nháp còn sót ý; bù được ý mới giữ.
+  4. *Cảnh báo:* đã bỏ mấy đoạn, mục nào do máy viết tiếp, bài chưa có nội dung thì báo không dùng được. Thông báo kết luận cuộc họp mà đề chưa giao nội dung kết luận: báo đầu tiên rằng các ý giao việc là máy tự viết, không phải lời người chủ trì.
+- **Hai cách đem đo:** A = 1 + 2 + 4 (không viết thêm nội dung). B = như A nhưng luôn viết tiếp thân bài (bước 3) trước câu kết.
+- **Kiểm không cần mô hình:** 110 phép kiểm đạt. Chạy cả 776 bài đã đo của bốn mô hình qua đường mới với mô hình giả lập: 586 bài không bị cắt giữ nguyên từng chữ; bộ cấm chép chạy với MLX thật trên một mô hình nhỏ.
+- **Mốc ghi trước khi chạy mô hình thật** (`scripts/qd81_do.py`, `scripts/do_qd81_mac.sh`; đề số lẻ để chọn cách, đề số chẵn để xác nhận):
+  - *Nhận một cách khi*, trên cả hai nửa của v1.1: từ 95% số bài đạt đủ năm điều (một Nơi nhận; thân bài kết "./."; không tiêu đề trơ; có câu kết đúng loại; không có hai mục trùng nguyên văn).
+  - *Mặc định chọn A.* Chỉ chọn B nếu, trên cả hai nửa: năm điều không kém A; tỷ lệ mục gần trùng không hơn A quá 5 điểm phần trăm; số chỗ phải để trống mỗi bài không quá 1,25 lần A; và AI đọc mù 20 cặp chọn B ở ít nhất 12 cặp. Lý do nghiêng về A: B viết thêm việc mà không ai giao.
+  - *30 đề có ý chỉ đạo:* mọi bài đủ năm điều trừ bài mà chính mô hình viết trọn từ đầu; số bài còn sót ý không nhiều hơn khi tắt bước 3.
+  - *B9:* chỉ báo cáo cách A, không dùng để chọn.

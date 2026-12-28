@@ -109,8 +109,8 @@ def de_trong_():
 def phan_ket_(S):
     import json, phan_ket as PK
     q = 'Quyết định (cá biệt)'; dau = 'QUYẾT ĐỊNH\nVề việc thu hồi đất\n\nCăn cứ Luật Đất đai;\nCăn cứ Quyết định số …/QĐ-UBND;\nCăn cứ Quyết định số …/QĐ'
-    so, t = PK.khung(q, dau); k('phần kết: dừng ở căn cứ thì viết tiếp từ Điều 1, bỏ căn cứ dở', so == 1 and t.endswith('/QĐ-UBND;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. '), t)
-    so, t = PK.khung(q, dau[:-24].rstrip() + '\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Thu hồi 200 m2 đất.\n\nĐiều 2. Giao đất.'); k('phần kết: có điều nhưng chưa có điều thi hành thì viết thêm một điều', so == 3 and t.endswith('Giao đất.\n\nĐiều 3. '), t)
+    so, t = PK.khung(q, dau); k('phần kết: dừng ở căn cứ thì viết tiếp từ Điều 1, bỏ căn cứ dở', so == 1 and t.endswith('/QĐ-UBND;\n\nQUYẾT ĐỊNH:\n\nĐiều 1.'), t)
+    so, t = PK.khung(q, dau[:-24].rstrip() + '\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Thu hồi 200 m2 đất.\n\nĐiều 2. Giao đất.'); k('phần kết: có điều nhưng chưa có điều thi hành thì viết thêm một điều', so == 3 and t.endswith('Giao đất.\n\nĐiều 3.'), t)
     k('phần kết: có điều thi hành thì không thêm', PK.khung(q, 'Căn cứ A;\nQUYẾT ĐỊNH:\nĐiều 1. X.\nĐiều 2. Các ông, bà chịu trách nhiệm thi hành Quyết định này.') is None)
     k('phần kết: bài đủ Nơi nhận hoặc loại khác thì không đụng', PK.khung(q, dau + '\n\nNơi nhận:\n- Như trên;') is None and PK.khung('Công văn', dau) is None and PK.khung('Thông báo', dau) is None)
     k('phần kết: chưa có cả căn cứ thì không vá', PK.khung(q, 'QUYẾT ĐỊNH\nVề việc') is None)
@@ -121,8 +121,9 @@ def phan_ket_(S):
     m = M([dau, 'Thu hồi 200 m2 đất nông nghiệp.\n', 'Chánh Văn phòng chịu trách nhiệm thi hành Quyết định này.\n', '- Như Điều 2;\n- Lưu: VT.\n']); b = m.soan_nhap(*vao); v = b['ban_nhap']
     k('phần kết: đường soạn thật ra đủ hai điều rồi mới tới Nơi nhận', 0 < v.find('Điều 1.') < v.find('Điều 2.') < v.find('Nơi nhận') and v.count('Nơi nhận:') == 1 and any(c['ma'] == 'da_viet_tiep_dieu' and c['doi_tuong'] == 'Điều 1, 2' for c in b['co']), v)
     m = M([dau, '', '- Lưu: VT.\n']); v = m.soan_nhap(*vao); k('phần kết: mô hình không viết được điều nào thì về đường cũ, không để lại khung trống', 'Điều 1.' not in v['ban_nhap'] and 'Nơi nhận:' in v['ban_nhap'] and not any(c['ma'] == 'da_viet_tiep_dieu' for c in v['co']), v['ban_nhap'])
-    k('phần kết: căn cứ dở kết bằng dấu phẩy cũng bỏ', PK.khung(q, 'QUYẾT ĐỊNH\n\nCăn cứ A;\nCăn cứ Quyết định về dự án Viettime,\n')[1] == 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. ')
-    v = 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Sửa đổi như sau:\n1. Bỏ khoản 2.\n2. Thêm khoản 5 như sau:\n“5. Trường hợp chưa đủ'; k('phần kết: ý viết dở trong điều thì bỏ, giữ các ý trọn', PK.khung(q, v)[1].endswith('1. Bỏ khoản 2.\n\nĐiều 2. '), PK.khung(q, v)[1])
+    v = 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Giao đất.\nĐiều 2. Các sở phối hợp với công ty trong\nquá trình triển'; k('phần kết: điều cuối chỉ có một câu dở thì bỏ cả điều, đánh số lại', PK.khung(q, v)[0] == 2 and PK.khung(q, v)[1].endswith('Điều 1. Giao đất.\n\nĐiều 2.'), PK.khung(q, v))
+    k('phần kết: căn cứ dở kết bằng dấu phẩy cũng bỏ', PK.khung(q, 'QUYẾT ĐỊNH\n\nCăn cứ A;\nCăn cứ Quyết định về dự án Viettime,\n')[1] == 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1.')
+    v = 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Sửa đổi như sau:\n1. Bỏ khoản 2.\n2. Thêm khoản 5 như sau:\n“5. Trường hợp chưa đủ'; k('phần kết: ý viết dở trong điều thì bỏ, giữ các ý trọn', PK.khung(q, v)[1].endswith('1. Bỏ khoản 2.\n\nĐiều 2.'), PK.khung(q, v)[1])
     v = 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Giao đất cho công ty để'; k('phần kết: không bỏ mất dòng đầu của điều', 'Điều 1. Giao đất cho công ty để' in PK.khung(q, v)[1])
     m = M([dau, 'Giải quyết khiếu nại lần hai.\n', '1. Nơi nhận:\n- Bộ …;\n- Tỉnh ủy.\n', '- Lưu: VT.\n']); b = m.soan_nhap(*vao); k('phần kết: mô hình viết Nơi nhận vào khung điều thì bỏ khung đó và báo thiếu điều thi hành', 'Điều 2.' not in b['ban_nhap'] and b['ban_nhap'].count('Nơi nhận:') == 1 and any(c['ma'] == 'thieu_dieu_thi_hanh' for c in b['co']), b['ban_nhap'])
     import de_trong as DT; v = 'Điều 1. Giao đất.\n- Diện tích: 2.047 m2; đợt trước 350 m2.\n- Thời hạn sử dụng đất: 50 năm, tính từ ngày ký.\n- Báo cáo trong 05 ngày.\nNơi nhận:\n- Lưu: VT.\n   Hanhnh/07/2026\n'; x, bo, h = DT.goi(v, '- Trích yếu nội dung: giao 350 m2 đất')
@@ -134,6 +135,41 @@ def phan_ket_(S):
     k('phần kết: giải quyết khiếu nại mà chưa giao kết quả thì cảnh báo đầu tiên', co(M([bai]).soan_nhap(*kn))[0] == 'ket_qua_may_tu_viet')
     k('phần kết: đã giao kết quả, hoặc việc không phân xử, thì không cảnh báo', 'ket_qua_may_tu_viet' not in co(M([bai]).soan_nhap(*kn, y_chi_dao='Không công nhận nội dung khiếu nại.')) and 'ket_qua_may_tu_viet' not in co(M([bai]).soan_nhap(*vao[:4], 'về việc thành lập Tổ công tác')))
     du = 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. X.\n\nNơi nhận:\n- Lưu: VT.\n'; m = M([du]); m.soan_nhap(*vao); k('phần kết: bài đủ thì chỉ sinh một lần', len(m.goi_) == 1)
+    ket_khac_(S)
+
+
+def ket_khac_(S):
+    import phan_ket as PK
+    muc = lambda n, x: f'{n}. Bộ {x} chủ trì, phối hợp với các cơ quan liên quan khẩn trương rà soát, tháo gỡ khó khăn, vướng mắc theo quy định của pháp luật và chức năng, nhiệm vụ được giao; báo cáo Thủ tướng Chính phủ.'
+    mo = 'VĂN PHÒNG CHÍNH PHỦ\n\nTHÔNG BÁO\nKết luận cuộc họp\n\nThủ tướng Chính phủ kết luận như sau:\n\n'; khac = '1. Bộ Y tế bảo đảm đủ thuốc, vật tư cho công tác phòng dịch\ntại các địa phương.'
+    t = mo + khac + '\n\n' + muc(2, 'Tài chính') + '\n\n' + muc(3, 'Công Thương') + '\n\n4. Bộ Tư pháp'
+    k('dọn đuôi: bỏ tiêu đề trơ và mục gần như chép lại', PK.don_duoi(t) == (t[:t.index('\n\n3. ')], 2), PK.don_duoi(t))
+    k('dọn đuôi: có ý chỉ đạo thì không bỏ mục giống nhau, chỉ bỏ chỗ dở', PK.don_duoi(t, False) == (t[:t.index('\n\n4. ')], 1), PK.don_duoi(t, False))
+    k('dọn đuôi: chưa có nội dung thì không dọn, báo là trống', PK.don_duoi(mo + '1. Các Bộ trưởng các Bộ: Quốc phòng,\n') == (None, 0))
+    k('đoạn: dòng ngắt giữa câu của bản quét vẫn là một đoạn', len(PK.cac_doan(khac)) == 1)
+    tb = lambda cq, ty='Kết luận của Thủ tướng', x=khac: PK.khung_ket('Thông báo', cq, ty, x)
+    k('câu kết: đúng khung theo loại và cơ quan', (tb('Văn phòng Chính phủ'), tb('Thủ tướng Chính phủ'), tb('Sở Y tế', 'về tiêm chủng'), tb('UBND tỉnh', 'Kết quả chỉ đạo, điều hành tuần 43')) == ('Văn phòng Chính phủ thông báo để', 'Văn phòng Chính phủ thông báo để', 'Sở Y tế thông báo để', 'Trên đây là kết quả chỉ đạo, điều hành'))
+    k('câu kết: đã có, hoặc công điện, công văn của Thủ tướng thì không thêm', tb('Văn phòng Chính phủ', x=khac + '\nVăn phòng Chính phủ thông báo để các bộ biết, thực hiện.') is None and PK.khung_ket('Công điện', 'Thủ tướng Chính phủ', 'x', khac) is None and PK.khung_ket('Công văn', 'Thủ tướng Chính phủ', 'x', khac) is None and PK.khung_ket('Công văn', 'Sở Y tế', 'x', khac + '\nĐề nghị các đơn vị triển khai thực hiện.') is None)
+    ck = lambda x: PK.cau_ket('Văn phòng Chính phủ thông báo để', x)
+    k('câu kết: lấy đúng một câu', ck(' các bộ, cơ quan và\nđịa phương biết, thực hiện./.\n\nNơi nhận:') == 'Văn phòng Chính phủ thông báo để các bộ, cơ quan và địa phương biết, thực hiện./.', ck(' các bộ, cơ quan và\nđịa phương biết, thực hiện./.'))
+    k('câu kết: có hạn, có chỗ trống, chưa trọn câu hoặc sang mục khác thì không nhận', not any(map(ck, (' các bộ thực hiện trước ngày 5/3./.', ' đồng chí [Họ và tên] biết./.', ' các bộ, cơ quan', ' các bộ biết\n\n5. Bộ Y tế làm.'))))
+    vao = lambda lo='Thông báo', cq='Văn phòng Chính phủ': (lo, cq, '12/TB-VPCP', '2026-12-24', 'Kết luận cuộc họp về phòng dịch')
+    class M(S.MaySoan):
+        def __init__(self, ra, cach='A'): S.loi.Loi.__init__(self); self.ra, self.goi_, self.cach = list(ra), [], cach
+        def _sinh(self, u, n, tien_do=None, tien_to='', chong_chep=False, **kk): self.goi_.append((n, tien_to, chong_chep)); return self.ra.pop(0)
+    ket, nn = ' các bộ, cơ quan, địa phương biết, thực hiện./.', '- Như trên;\n- Lưu: VT.\n'; ma = lambda b: [c['ma'] for c in b['co']]
+    b = M([t, ket, nn]).soan_nhap(*vao()); v = b['ban_nhap']
+    k('soạn thật, cách A: hết chỗ dở, có câu kết, một Nơi nhận', '4. Bộ Tư pháp' not in v and 'thông báo để các bộ, cơ quan, địa phương biết, thực hiện./.\n\nNơi nhận:' in v and v.count('Nơi nhận:') == 1 and './/' not in v and 'da_don_duoi' in ma(b), v[-400:])
+    k('thông báo kết luận mà chưa giao nội dung thì cảnh báo đầu tiên', ma(b)[0] == 'ket_qua_may_tu_viet' and 'ket_qua_may_tu_viet' not in ma(M([t, ket, nn]).soan_nhap(*vao(), y_chi_dao='Bộ Y tế bảo đảm đủ thuốc.')))
+    m = M([t, '3. Bộ Công an bảo đảm trật tự tại các khu cách ly trên địa bàn.\n', ket, nn], 'B'); b = m.soan_nhap(*vao()); k('soạn thật, cách B: viết tiếp thân bài có cấm chép rồi mới tới câu kết', b['ban_nhap'].find('3. Bộ Công an') < b['ban_nhap'].find('thông báo để các bộ') and 'da_viet_tiep_than' in ma(b) and [x[2] for x in m.goi_] == [False, True, False, False], b['ban_nhap'][-500:])
+    y = 'Giao Bộ Công an báo cáo trước ngày 15/01/2027.'; m = M([t, '4. Bộ Công an báo cáo kết quả trước ngày 15/01/2027.\n', ket, nn]); b = m.soan_nhap(*vao(), y_chi_dao=y); k('có ý chỉ đạo còn sót thì viết tiếp để bù', '15/01/2027' in b['ban_nhap'] and len(m.goi_) == 4, b['ban_nhap'][-500:])
+    m = M([t, '4. Bộ Xây dựng tiếp tục thực hiện nhiệm vụ đã giao từ trước tới nay.\n', ket, nn]); b = m.soan_nhap(*vao(), y_chi_dao=y); k('viết tiếp mà không bù được ý sót thì bỏ phần viết tiếp', 'Bộ Xây dựng' not in b['ban_nhap'] and 'bo_sot' in ma(b))
+    b = M([mo + '1. Các Bộ trưởng các Bộ: Quốc phòng,\n', '', nn]).soan_nhap(*vao()); k('bài chưa có nội dung mà viết không ra thì báo không dùng được', 'bai_chua_co_noi_dung' in ma(b))
+    b = M([mo + khac + '\n\n' + muc(2, 'Công an').replace('.', ';')[:-1] + ';\n', ' các bộ biết 5 việc.', nn]).soan_nhap(*vao()); k('câu kết không đạt thì vẫn khép bài đúng thể thức', './.\n\nNơi nhận:' in b['ban_nhap'], b['ban_nhap'][-300:])
+    m = M(['VĂN BẢN\n\nĐề nghị thực hiện./.\n\nNơi nhận:\n- Lưu: VT.\n']); m.soan_nhap(*vao()); k('bài đủ thì chỉ sinh một lần, không đổi gì', len(m.goi_) == 1)
+    c = PK.ChongChep(list(range(40)), n=30); c.h += list(range(100, 105)); k('cấm chép: tên dài dưới 30 mã vẫn lặp được', not c.cam())
+    for x in range(29): c._them(x)
+    k('cấm chép: tới mã thứ 30 của đoạn chép thì chặn đúng mã đó', set(c.cam()) == {29}, c.cam())
 
 
 def smol(m, a):
