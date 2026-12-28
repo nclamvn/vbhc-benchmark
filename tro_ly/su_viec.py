@@ -604,7 +604,8 @@ def nn_cac_bo(bai, loai, y, vao):
     ten = {CY.BO[x] for x in giu if x in CY.BO}; giao = [t for t in dict.fromkeys(re.findall(r'(?m)^\s*[-–+•*]\s*Bộ\s+(' + CY._TB + r')(?=[\s,:])', y)) if t not in ten]
     for k in re.findall(r'gửi\s+(?:các\s+)?([^.;\n]{4,240})', vao): giao += [t for t in re.findall(CY._TB, k) if t not in ten and t not in giao]      # "gửi các bộ Y tế, Công an …" trong câu dặn
     nguoc = {}; [nguoc.setdefault(b, a) for a, b in CY.BO.items()]; moi = giu + [nguoc[t] for t in giao if t in nguoc]
-    if moi == T or not moi: return bai, da
+    if moi == T: return bai, da
+    if not moi: return bai[:m.start()] + bai[m.end():].lstrip('\n'), [CY.BO.get(x, x) for x in T]
     da = [CY.BO.get(x, x) for x in T if x not in giu]; return bai[:m.start(2)] + ', '.join(moi) + bai[m.end(2):], da
 
 
@@ -688,3 +689,43 @@ def nn_thu_tu(bai):
     if not m or m.start() - v[-1].end() > 3: return bai
     L = m[1].splitlines(True); nhu = [x for x in L if re.match(r'\s*-\s*Như\b', x)]; bc = [x for x in L if '(để b/c)' in x and x not in nhu]
     moi = nhu + bc + [x for x in L if x not in nhu and x not in bc]; return bai[:m.start()] + ''.join(moi) + bai[m.end():] if moi != L else bai
+
+
+_KHONG_BU = re.compile(r'^(?:kính\s+gửi|căn\s+cứ|theo\s+đề\s+nghị|phụ\s+lục|mục\s+\d|hiệu\s+lực|thi\s+hành|họp\b|nơi\s+nhận|đồng\s+gửi|gửi\b|(?:quy\s+chế|quy\s+định|điều\s+lệ)[^:\n]{4,90}?:?\s*(?:ban\s+hành\s+)?kèm\s|[^\n]*(?:cùng\s+đi|dự(?:\s+họp)?|tham\s+dự|thành\s+phần)\s*:)', re.I)
+def bu_y_thieu(bai, loai, cq, trich_yeu, y):
+    """Công văn, thông báo, công điện bỏ sót nguyên một dòng việc được giao: đưa thẳng câu ấy vào đúng thứ tự. Sót từ 60% số dòng (mô hình lạc đề) thì dựng lại cả thân bài từ yêu cầu. Trả (bài, [dòng đã đưa thêm], đã dựng lại)."""
+    v = NOI_NHAN.search(bai)
+    if not v or loai.startswith('Quyết định'): return bai, [], False
+    L = [d for d in (_gon(re.sub(r'^\s*[-–+•*]\s*', '', x)) for x in y.split('\n') if re.match(r'\s*[-–+•*]\s', x)) if len(d.split()) >= 5 and not _KHONG_BU.match(d)]
+    if not L: return bai, [], False
+    nn = bai[v.start():]
+    m = re.search(r'\s+'.join(re.escape(w) for w in _gon(trich_yeu).split()[-4:]), bai[:v.start()]); kg = re.search(r'(?m)^[ \t]*Kính\s+gửi[^\n]*(?:\n[ \t]*[-+•][^\n]*)*', bai[:v.start()])
+    a = kg.end() if kg else (bai.find('\n\n', m.end()) if m else -1)
+    if a < 0: return bai, [], False
+    P = [p.strip() for p in re.split(r'\n[ \t]*\n+', bai[a:v.start()]) if p.strip()]; W = lambda t: do_phu._tieng(t); WP = [W(p) for p in P]; tat = set().union(*WP) if WP else set()
+    def vi_tri(d):
+        w = W(d); q = [len(w & p) / max(1, len(w)) for p in WP]; k = max(range(len(q)), key=q.__getitem__) if q else -1; return (k, q[k] if q else 0.0, len(w & tat) / max(1, len(w)))
+    VT = [vi_tri(d) for d in L]; sot = [n for n, (k, q, c) in enumerate(VT) if q < 0.4 and c < 0.62]
+    if not sot: return bai, [], False
+    cau = lambda d: (d[:1].upper() + d[1:]).rstrip(' .;') + '.'
+    ket = P[-1] if P and re.search(r'\./\.\s*$|thông\s+báo\s+(?:để|kết\s+quả)|Trên\s+đây', P[-1]) and len(P[-1]) < 420 else ''
+    if len(L) >= 3 and len(sot) >= 0.6 * len(L):
+        t = re.sub(r'^(?:V/v|Về\s+việc|Thông\s+báo)\s+', '', _gon(trich_yeu)).strip(' .'); kl = re.match(r'(?:ý\s+kiến\s+)?kết\s+luận\s+của\s+(.+?),?\s+(?:tại|về)\s', t, re.I)
+        viec = [d for d in L if not (loai == 'Công điện' and not re.match(r'(?:Bộ|Ủy ban|Chủ tịch|Ngân hàng|Đề nghị|Văn phòng|Các|Giao|Yêu cầu|Thanh tra|Tập đoàn|Công an|Đài)\s', d))]
+        if loai == 'Thông báo': mo = [f'{kl[1]} kết luận như sau:' if kl else f'{cq} thông báo {t} như sau:']; so = [f'{n}. {cau(d)}' for n, d in enumerate(L, 1)]
+        elif loai == 'Công điện': mo = [cau(d) for d in L if d not in viec] + [f'Để thực hiện việc {t[:1].lower()}{t[1:]}, Thủ tướng Chính phủ yêu cầu:' if 'Thủ tướng' in cq else f'{cq} yêu cầu:']; so = [f'{n}. {cau(d)}' for n, d in enumerate(viec, 1)]
+        else: mo, so = [], [cau(d) for d in L]
+        return bai[:a].rstrip() + '\n\n' + '\n\n'.join(mo + so + ([ket] if ket else [])) + '\n\n' + nn.lstrip('\n'), [L[n] for n in sot], True
+    chen = {}                                                                        # chèn sau đoạn khớp với dòng liền trước có mặt trong bài
+    for n in sot:
+        tr = [VT[k][0] for k in range(n - 1, -1, -1) if k not in sot][:1]; sa = [VT[k][0] for k in range(n + 1, len(L)) if k not in sot][:1]
+        k = tr[0] if tr else (sa[0] - 1 if sa else len(P) - 1); k = min(k, len(P) - (2 if ket else 1)); chen.setdefault(max(k, 0), []).append(cau(L[n]))
+    ra = []
+    for k, p in enumerate(P):
+        ra.append(p)
+        for c in chen.get(k, []): ra.append('§' + c)
+    danh = sum(bool(re.match(r'\d+\.\s', p)) for p in P) >= 2; n = 0; kq = []
+    for p in ra:
+        if danh and (re.match(r'\d+\.\s', p) or p[0] == '§' and (n or kq and kq[-1].rstrip().endswith(':'))): n += 1; p = f'{n}. ' + re.sub(r'^(?:\d+\.\s+|§)', '', p)
+        kq.append(p.lstrip('§'))
+    return bai[:a].rstrip() + '\n\n' + '\n\n'.join(kq) + '\n\n' + nn.lstrip('\n'), [L[n] for n in sot], False
