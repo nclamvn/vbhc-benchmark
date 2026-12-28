@@ -209,6 +209,9 @@ def chuan(y, loai=''):
     if kp and not kp['ten']: ky = kp
     elif not (ky and ky['ten']):
         k2 = nguoi_ky(' . '.join(dan)); ky = k2 if k2 and (k2['ten'] or not ky) else ky
+    if ky and not ky.get('ten') and re.match(r'(?:P|Phó)', ky['chuc']):                    # "Trình PCN ký thay" + dòng "PCN phụ trách: đ/c Nguyễn Văn A"
+        g = re.search(r'(?:PCN|PCT|PCVP|PGĐ|Phó\s+(?:Chủ\s+nhiệm|Chủ\s+tịch|Chánh\s+Văn\s+phòng|Giám\s+đốc))\s+phụ\s+trách\s*(?::|là|-|–)?\s*(?:đ/c|đồng\s+chí|Đ/c|Đồng\s+chí|ông|bà)?\s*' + _TEN_NG, y)
+        if g: ky = dict(ky, ten=re.sub(r'\s+', ' ', g[1]).strip())
     if ky and ky['ten']: ky['ten'] = re.sub(r'^(?:Sở|Cục|Ban|Viện|Bộ|Tỉnh|Huyện)\s+(?=\S+\s+\S+)', '', ky['ten'])      # "Giám đốc Sở Đặng Văn Huy ký"
     ra = '\n'.join(con).strip()
     if dan and loai in ('Công văn', 'Công điện'):                       # nơi gửi trong câu dặn là nội dung thật của "Kính gửi"
