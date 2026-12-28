@@ -1886,3 +1886,6 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
   3. Căn cứ ghi gọn ("NĐ 102/2024 (30/7/2024), 151/2025 (…)", "QĐ của tỉnh: 1300 (28/4/2021)") nay mở thành số hiệu đủ; số lẻ đề cho mà không ghi đơn vị ("giao thông 534,76") không bị xóa nữa.
   - 182 phép kiểm đạt.
 - **Bộ đề xác nhận thứ ba** đang do một AI khác viết từ 30 văn bản chưa đụng tới (hạt giống 20261230), yêu cầu nhiều giọng ghi khác nhau. Người sửa phần mềm **không đọc** bộ này trước khi đo, chỉ chạy kiểm máy.
+
+## Che thêm thông tin cá nhân (28/12/2026)
+- `m12/dap_an.jsonl` (M12-0128) và `m3/test_de.jsonl` (T2-0009): một thông báo trúng thưởng hóa đơn của cơ quan thuế có họ tên và mã số thuế của 21 người dân. Đã thay bằng `[HỌ TÊN]`, `[SỐ GIẤY TỜ]`. Nguồn là văn bản đã công khai, nhưng không có lý do giữ trong kho thử. Bản cũ còn trong lịch sử git.
