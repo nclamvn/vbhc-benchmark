@@ -1968,3 +1968,18 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Một lỗi nặng do phần mềm dựng gây ra** (M12-0122): "Ủy ban nhân dân tỉnh Trần Tiến Dũng", lấy nhầm tên Chủ tịch làm tên tỉnh. Nay chỉ nhận tên trong danh sách tỉnh, thành phố.
 - **Đã sửa sau khi đọc:** các lỗi trên (trừ hai lỗi cuối của danh sách); khối ký "cấp phó ký thay Bộ trưởng, Chủ nhiệm" từng ra tên Phó Thủ tướng (M12-0150), "Phó Cục trưởng" ra "Phó Giám đốc" (M12-0128); nơi nhận bỏ bộ, tỉnh, Ngân hàng Nhà nước mà yêu cầu không nhắc và dòng còn chỗ trống; hạn ghi riêng cho "việc thứ hai" gắn vào đúng việc. 289 phép kiểm đạt. Các sửa này mới tính lại, chưa chạy với mô hình thật.
 - **Ý nghĩa với việc huấn luyện:** chỗ mô hình quyết định chất lượng nay là bước đổi ghi chú thành câu hành chính. Vòng huấn luyện sau nên dạy và đo riêng bước này.
+
+### QĐ-90 · Bộ thứ hai `k3mp_b` với mô hình thật (29/12/2026, 02:15)
+- 30 đề, phần mềm `838e565`, máy của Lâm: rơi 6/154 hạn và số liệu (B9 soạn trọn ở QĐ-86: 18), còn nhãn của người giao ở 3 bài (15), chữ viết tắt lạ 3 bài (21), lời dặn 0 (4), lời nói thường 0 (6); 108 giây mỗi bài. Đây là đề để sửa lỗi, không phải lượt xác nhận.
+- **Ý vắng 27/444, nhiều hơn 19 của QĐ-86.** Tìm ra lý do: 15 trong 27 là các mục của Phụ lục ở M12-0107; phụ lục có đủ trong bài nhưng thước chỉ đọc phần trước "Nơi nhận". Trừ phần ấy còn 12. **Không đổi thước**, chỉ ghi rõ để khỏi hiểu nhầm.
+- **Lỗi nặng do phần mềm, đã sửa:** luật tìm lời dặn "cc cho …" khớp nhầm vào "PC**CC cho** học sinh" và cắt mất nội dung thật. Soát lại mọi chỗ bị cắt trên 90 đề: nay chỉ còn lời dặn thật.
+- **Câu viết lại bị đổi nghĩa, nay phần mềm trả về:** "phải làm" thành "đã làm", "gửi Bộ A" thành "trình Bộ A", mất tên cơ quan đứng đầu việc, "trong thẩm quyền" thành "thuộc thẩm quyền", tự thêm "lãnh đạo tỉnh". Đồng thời bớt 11 câu trước đây bị trả về nhầm.
+- **Quyết định vẫn là loại yếu nhất** vì mô hình soạn trọn bài. Sửa bằng luật chung: căn cứ còn "số …" thì điền số đề đã kê hoặc bỏ; thêm báo cáo, tờ trình đề có nhắc mà bài bỏ quên; thêm phần thi hành khi thiếu; bỏ danh sách thi hành lặp; bỏ tên người máy tự nhớ ra ở nơi nhận (M12-0102 ghi tên sáu người không liên quan); "SỞ TRƯỞNG" thành "GIÁM ĐỐC SỞ". Các sửa này mới tính lại, chưa chạy với mô hình thật.
+- 294 phép kiểm đạt.
+
+## QĐ-91 (29/12/2026, 02:50): mô hình tự soát lại nghĩa câu đã viết. Mốc ghi trước khi đo
+- **Vì sao:** lỗi nặng còn lại phần lớn là câu viết lại trôi chảy nhưng đổi nghĩa. Luật chữ chỉ bắt được kiểu đổi nghĩa đã gặp.
+- **Thử gì:** đưa cặp câu gốc và câu viết lại cho chính mô hình gốc 14B hỏi nghĩa có đổi không (`viet_lai.soat_nghia`), hỏi năm cặp một lần và hỏi từng cặp. Đo trên 90 cặp đã gắn nhãn (`ket_qua/qd90/cap_nghia.jsonl`: 18 sai, 72 đúng; AI gắn nhãn, không phải người).
+- **Mốc dùng:** (a) được quyền **trả câu về** khi bắt ít nhất 9/18 câu sai và báo nhầm không quá 3/72 câu đúng; (b) chỉ được **hiện cờ** cho người soạn khi bắt ít nhất 9/18 và báo nhầm không quá 11/72; (c) không đạt thì không dùng, chỉ giữ nhật ký.
+- **Điều phải nhớ khi đọc kết quả:** 90 cặp lấy từ các bộ đề đã dùng để sửa lỗi và người viết câu hỏi đã thấy chúng, nên con số sẽ đẹp hơn thực tế. Nếu đạt, phải thấy nó bắt được lỗi mới ở lượt viết lại sau thì mới bật.
+

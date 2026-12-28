@@ -10,8 +10,9 @@ KIEU = [
     ('giao soạn', re.compile(r'(?<!biên )(?<!hội )(?<!dự )(?:soạn|thảo|chắp\s+bút|viết\s+giúp|làm\s+giúp|soạn\s+giúp|viết\s+hộ)\s*(?:[.;,]|$|\s+(?:giúp|nhé|nha|gấp|hộ))')),
     ('người ký', re.compile(r'(?<![\wÀ-ỹ])(?:trình|để|xong\s+trình|sẽ|do)?\s*[^.;\n]{0,60}?\bký(?:\s+(?:thay|thừa\s+lệnh|thừa\s+ủy\s+quyền|ban\s+hành))?\s*(?:Bộ\s+trưởng|Chủ\s+nhiệm|Thủ\s+tướng|BTCN|TTg|Chủ\s+tịch|Giám\s+đốc|[.;,]|$)(?![^.;\n]{0,40}(?:hợp\s+đồng|kết\s+hiệp|cam\s+kết))')),
     ('cách trình bày', re.compile(r'(?:trong\s+)?' + _LOAI + r'\s+(?:này\s+)?(?:chỉ\s+|cần\s+|nhớ\s+)?(?:nói|nêu|viết|nhắc)\s+(?:rõ\s+|đủ\s+|lại\s+|gọn\s+)?(?:tên|là|thôi|một|ngắn|gọn)|gọi\s+tắt\s+là\s+[^.;,\n]{2,20}$|(?:[Cc]hỉ\s+cần|[Nn]hớ|[Cc]ứ)\s+(?:nói|ghi|nêu|viết)\s')),
-    ('nơi nhận', re.compile(r'(?:nơi\s+nhận\s+(?:nhớ|thêm|có|gồm|ghi|như)|(?:đồng\s+)?gửi\s+luôn\s+cho|cc\s+cho)', re.I)),
+    ('nơi nhận', re.compile(r'(?:nơi\s+nhận\s+(?:nhớ|thêm|có|gồm|ghi|như)|(?:đồng\s+)?gửi\s+luôn\s+cho|(?<![\wÀ-ỹ])cc\s+cho)', re.I)),
     ('không có hạn', re.compile(r'(?<![\wÀ-ỹ])(?:[Kk]hông|[Kk]o|[Cc]hưa)\s+(?:thấy\s+)?(?:đặt|ấn\s+định|định|kèm|nêu|ghi|có|cho|chốt|giao|quy\s+định)\s+(?:thêm\s+|cụ\s+thể\s+)?(?:thời\s+|ngày\s+)?(?:hạn|mốc)(?![\wÀ-ỹ]*\s+(?:chế|mức|ngạch|mặn))')),
+    ('nơi nhận', re.compile(r'(?<![\wÀ-ỹ])[Kk]hông\s+(?:giao|gửi|mời|nêu|nhắc)\s+thêm\s+(?:bộ|cơ\s+quan|đơn\s+vị|nơi|ai|người)(?:\s+(?:nào|khác))?\s*[.;,]?\s*$')),
     ('không có hạn', re.compile(r'(?:chỉ\s+đạo|văn\s+bản|công\s+thư|ý\s+kiến)\s+không\s+(?:ấn\s+định|nêu|đặt|ghi)\s+(?:thời\s+)?hạn')),
 ]
 _LUAT = re.compile(r'(?:kể\s+từ\s+ngày\s+(?:được\s+)?ký|từ\s+ngày\s+ký|ngày\s+ký|thư\s+ký|ký\s+kết|chữ\s+ký|ký\s+hiệu|ký\s+hợp\s+đồng|ký\s+cam\s+kết|ký\s+(?:ban\s+hành|quyết\s+định|số|sinh)|đăng\s+ký|tự\s+ký|nhật\s+ký|ngày\s+ký|kể\s+từ\s+ngày|có\s+hiệu\s+lực)', re.I)
