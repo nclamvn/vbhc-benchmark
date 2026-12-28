@@ -1889,3 +1889,10 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 
 ## Che thêm thông tin cá nhân (28/12/2026)
 - `m12/dap_an.jsonl` (M12-0128) và `m3/test_de.jsonl` (T2-0009): một thông báo trúng thưởng hóa đơn của cơ quan thuế có họ tên và mã số thuế của 21 người dân. Đã thay bằng `[HỌ TÊN]`, `[SỐ GIẤY TỜ]`. Nguồn là văn bản đã công khai, nhưng không có lý do giữ trong kho thử. Bản cũ còn trong lịch sử git.
+
+### QĐ-87, bổ sung khi đọc lượt thử (28/12/2026, AI kiểm, mô phỏng, không phải người)
+- Đọc năm bài đầu của lượt thử 16 đề. Việc viết ghi chú thành câu làm mất hẳn giọng ghi chú ở bốn bài; bài thông báo PC-COVID còn một mục "Chưa được: …" vì phần mềm trả lại câu viết lại do khác chữ phủ định.
+- Lỗi mới thấy và đã sửa: câu viết lại tự thêm việc ("chuẩn bị hồ sơ", "theo dõi, đôn đốc") nay bị trả lại; số nghị định ghi cụt ("Nghị định 35") bị mô hình đoán sai năm, nay lấy đúng số ở dòng căn cứ; "Dẫn chiếu …: Điều 10 (…)" thành câu; câu bị trả lại được viết lại riêng một lần nữa.
+- Quyết định mở như thông báo ("… có ý kiến như sau:") và thiếu dòng "QUYẾT ĐỊNH:" thì phần mềm dựng lại. Bài tự kể nội dung một điều luật mà đề không cho thì cắm cờ để đối chiếu.
+- Cách A (QĐ-81) đo thêm trên B9, chỉ để biết: đủ phần kết 17/18 và 21/21; bài hỏng duy nhất (khối ký nằm trên Nơi nhận) đã sửa bằng phần mềm.
+- Sáu cổng chọn mô hình ở QĐ-86 giữ nguyên, sẽ áp trên bộ đề thứ ba chưa ai đọc.
