@@ -5,6 +5,7 @@ _LOAI = r'(?:công\s+văn|công\s+điện|thông\s+báo|quyết\s+định|văn\s
 _DV = r'(?:Vụ|Phòng|Cục|Chi\s+cục|Tổ|VP|Văn\s+phòng|Sở|Ban|Trung\s+tâm|Bộ\s+phận|Chuyên\s+viên|CV|Anh|Chị|anh|chị|KTTH|KGVX|NC|CN|NN|TH|QHĐP|QHQT|PL|ĐMDN)'
 _SOAN = r'(?:soạn|thảo|dự\s+thảo|chắp\s+bút|viết|lên|dựng|làm|chuẩn\s+bị|ra|hoàn\s+thiện|hoàn\s+chỉnh|lo|tham\s+mưu)'
 KIEU = [
+    ('không có hạn', re.compile(r'(?<![\wÀ-ỹ])[Hh]ạn(?![\wÀ-ỹ])[^.;:\n]{0,40}[:>–]\s*(?:không|chưa|ko)\s+(?:có|ấn\s+định|đặt|nêu|ghi|định)')),
     ('giao soạn', re.compile(r'(?:^|(?:đề\s+nghị|giao|nhờ|phiền|chuyển|;|,)\s+)' + _DV + r'(?![\wÀ-ỹ])[^.;:\n]{0,60}?\s' + _SOAN + r'\s+(?:giúp\s+|gấp\s+|cho\s+(?:tôi|xong)\s+)?(?:(?:cái|một|bản|dự\s+thảo)\s+){0,2}' + _LOAI + r'(?![\wÀ-ỹ])(?!\s+(?:hướng\s+dẫn|quy\s+phạm|chi\s+tiết))')),
     ('giao soạn', re.compile(r'(?<!biên )(?<!hội )(?<!dự )(?:soạn|thảo|chắp\s+bút|viết\s+giúp|làm\s+giúp|soạn\s+giúp|viết\s+hộ)\s*(?:[.;,]|$|\s+(?:giúp|nhé|nha|gấp|hộ))')),
     ('người ký', re.compile(r'(?<![\wÀ-ỹ])(?:trình|để|xong\s+trình|sẽ|do)?\s*[^.;\n]{0,60}?\bký(?:\s+(?:thay|thừa\s+lệnh|thừa\s+ủy\s+quyền|ban\s+hành))?\s*(?:Bộ\s+trưởng|Chủ\s+nhiệm|Thủ\s+tướng|BTCN|TTg|Chủ\s+tịch|Giám\s+đốc|[.;,]|$)(?![^.;\n]{0,40}(?:hợp\s+đồng|kết\s+hiệp|cam\s+kết))')),

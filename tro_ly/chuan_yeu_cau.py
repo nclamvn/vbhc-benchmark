@@ -145,7 +145,7 @@ def noi_nhan_tu_do(t):
     return '\n'.join(ra)
 def de_muc(t):
     """Dòng tên cơ quan viết hoa cả dòng → "Bộ Xây dựng:"; dòng "Phần kính gửi: …" đã có ở câu dặn thì bỏ; "Chủ trì, có A phối hợp" → "Chủ trì, phối hợp với A"; "cùng A …" ở đầu việc → "phối hợp với A"."""
-    ra = []; co_kg = bool(re.search(r'(?m)^\s*-\s*Kính gửi:', t))
+    t = re.sub(r'(?m)^(\s*(?:[-–+•*]\s*)?(?:Bộ|Ủy ban|Ngân hàng|Văn phòng|Các|Tập đoàn|Sở|Cục|Ban|Hiệp hội|Chủ tịch|Tỉnh)[^–:;.\n]{0,70}?)\s+[–-]\s*$', r'\1:', t); ra = []; co_kg = bool(re.search(r'(?m)^\s*-\s*Kính gửi:', t))
     for d in t.split('\n'):
         g = re.sub(r'^\s*(?:[-–+•*]\s*|\d{1,2}[.)]\s*)?', '', d).strip(); chu = re.sub(r'Ủy ban nhân dân|Hội đồng nhân dân|thành phố', '', g)
         if 1 < len(g.split()) <= 14 and re.search('[A-ZĐ]{2}', chu) and chu == chu.upper() and re.match(r'(?:CHỦ TỊCH|BỘ|SỞ|CỤC|VỤ|BAN|CÁC|NGÂN HÀNG|Ủy ban|ỦY BAN|THANH TRA|CÔNG AN|VĂN PHÒNG|PHÓ)', g):
@@ -177,6 +177,7 @@ def chuan(y, loai=''):
     if dan and loai in ('Công văn', 'Công điện'):                       # nơi gửi trong câu dặn là nội dung thật của "Kính gửi"
         g = gui_ai(' '.join(dan))
         g = re.sub(r'\s+và\s+(?:đồng\s+)?gửi\s+(?:luôn\s+)?(?:cho\s+)?', ', ', g)
+        g = re.sub(r'\s+(?:với|\+|&)\s+(?=(?:Bộ|Ủy|UBND|Sở|B[A-Z]|Ngân|Công|Tập|Tổng|tỉnh|thành))', ', ', g)
         if len(g) > 2: ra = '- Kính gửi: ' + g + '.\n' + ra
     def rieng(m):                                                                  # "Người ký: …", "… phụ trách: …" là dặn nội bộ
         nonlocal ky

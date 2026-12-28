@@ -9,7 +9,7 @@ def _D():
     for g in D['cum']: I.setdefault(''.join(map(_dau, g.split())), []).append(g)
     return D['cum'], I, D['doi']
 _dau = lambda x: 'Đ' if x[0] == 'đ' else unicodedata.normalize('NFD', x[0])[0].upper()
-GIU = set('EVN PVN PVC VNPT VNPAY HIV AIDS GDP CPI AI PPP VAT WHO COVAX STT MW GW KV FDI ODA WTO USD VND EUR OCOP ISO QCVN TCVN COVID ICAO IAEA UNESCO APEC TNHH BOT BTO BT VCCI TTXVN VTV VOV IUU ASEAN EU VNA PC QR SMS SIM LNG KWH ATM CEO ID IT PDF UAV ACV VEC PCI PAPI VNEID DTI OK SEA HDI IMF WB ADB JICA QH14 QH15 VARSI BOO HACCP SOS HCM KN CK NGO LED CCTV GPS GIS BIM IOC VNR SCIC SAWACO EVNHANOI BIDV MB'.split())
+GIU = set('PGS THS EVN PVN PVC VNPT VNPAY HIV AIDS GDP CPI AI PPP VAT WHO COVAX STT MW GW KV FDI ODA WTO USD VND EUR OCOP ISO QCVN TCVN COVID ICAO IAEA UNESCO APEC TNHH BOT BTO BT VCCI TTXVN VTV VOV IUU ASEAN EU VNA PC QR SMS SIM LNG KWH ATM CEO ID IT PDF UAV ACV VEC PCI PAPI VNEID DTI OK SEA HDI IMF WB ADB JICA QH14 QH15 VARSI BOO HACCP SOS HCM KN CK NGO LED CCTV GPS GIS BIM IOC VNR SCIC SAWACO EVNHANOI BIDV MB'.split())
 THUONG = {'ko': 'không', 'k': 'không', 'kg': 'không', 'dc': 'được', 'đc': 'được', 'đx': 'đã', 'vs': 'với', 'ntn': 'như thế nào', 'cq': 'cơ quan', 'nv': 'nhiệm vụ', 'đv': 'đơn vị'}
 _GACH2 = {'b/c': 'báo cáo', 't/kỳ': 'thường kỳ', 't/thần': 'tinh thần', 'đ/c': 'đồng chí', 'đ/b': 'đặc biệt', 't/h': 'thực hiện', 'c/đ': 'chỉ đạo', 'đ/n': 'đề nghị', 'y/c': 'yêu cầu', 'p/h': 'phối hợp', 'k/t': 'kiểm tra', 'x/l': 'xử lý', 'g/q': 'giải quyết', 'q/l': 'quản lý', 'n/v': 'nhiệm vụ', 'c/b': 'chuẩn bị', 'h/d': 'hướng dẫn', 'k/n': 'kiến nghị', 'c/s': 'chính sách', 'đ/v': 'đối với', 'v/v': 'về việc', 'đ/k': 'điều kiện'}
 _tieng = lambda t: re.findall(r'[\wÀ-ỹ]+|[^\s\w]', t)
