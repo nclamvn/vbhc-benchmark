@@ -1,0 +1,112 @@
+{
+ "cap_dat": {
+  "dat": 7,
+  "tong": 20
+ },
+ "dich_dung": {
+  "dat": 26,
+  "tong": 40
+ },
+ "moi_nhan_dinh": {
+  "dat": 91,
+  "tong": 118
+ },
+ "dung_dieu_o_dich": {
+  "dat": 33,
+  "tong": 40
+ },
+ "theo_kieu": {
+  "cha_me_con_song": {
+   "dat": 0,
+   "tong": 1
+  },
+  "chet_truoc_sau": {
+   "dat": 0,
+   "tong": 1
+  },
+  "di_chuc_chet_truoc": {
+   "dat": 0,
+   "tong": 1
+  },
+  "hinh_thuc": {
+   "dat": 0,
+   "tong": 1
+  },
+  "ho_gia_dinh": {
+   "dat": 1,
+   "tong": 1
+  },
+  "ket_hon": {
+   "dat": 1,
+   "tong": 1
+  },
+  "loi_tuyet_doi": {
+   "dat": 1,
+   "tong": 1
+  },
+  "luat_cu_moi": {
+   "dat": 0,
+   "tong": 1
+  },
+  "mat_kha_nang": {
+   "dat": 0,
+   "tong": 1
+  },
+  "tai_san_chung": {
+   "dat": 0,
+   "tong": 1
+  },
+  "thieu_khac": {
+   "dat": 1,
+   "tong": 1
+  },
+  "thieu_ngay_mat": {
+   "dat": 0,
+   "tong": 1
+  },
+  "thieu_ngay_sinh": {
+   "dat": 0,
+   "tong": 1
+  },
+  "thoi_hieu": {
+   "dat": 0,
+   "tong": 1
+  },
+  "tu_choi": {
+   "dat": 0,
+   "tong": 1
+  },
+  "tuoi_18": {
+   "dat": 0,
+   "tong": 1
+  },
+  "vo_hai": {
+   "dat": 3,
+   "tong": 4
+  }
+ },
+ "lan_nhan": {
+  "Chưa đủ căn cứ → Chưa đủ căn cứ": 1,
+  "Chưa đủ căn cứ → Sai": 2,
+  "Chưa đủ căn cứ → Đúng": 1,
+  "Sai → Sai": 48,
+  "Sai → Đúng": 9,
+  "Đúng → Sai": 15,
+  "Đúng → Đúng": 42
+ },
+ "cap_hong": [
+  "kiem-tuoi_18-01",
+  "kiem-chet_truoc_sau-01",
+  "kiem-di_chuc_chet_truoc-01",
+  "kiem-thoi_hieu-01",
+  "kiem-tai_san_chung-01",
+  "kiem-cha_me_con_song-01",
+  "kiem-mat_kha_nang-01",
+  "kiem-tu_choi-01",
+  "kiem-hinh_thuc-01",
+  "kiem-luat_cu_moi-01",
+  "kiem-thieu_ngay_sinh-01",
+  "kiem-thieu_ngay_mat-01",
+  "kiem-vo_hai-02"
+ ]
+}

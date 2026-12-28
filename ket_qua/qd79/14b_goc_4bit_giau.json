@@ -1,0 +1,144 @@
+{
+ "cap_dat": {
+  "dat": 24,
+  "tong": 60
+ },
+ "dich_dung": {
+  "dat": 73,
+  "tong": 120
+ },
+ "moi_nhan_dinh": {
+  "dat": 270,
+  "tong": 356
+ },
+ "dung_dieu_o_dich": {
+  "dat": 106,
+  "tong": 120
+ },
+ "theo_kieu": {
+  "cha_me_con_song": {
+   "dat": 0,
+   "tong": 2
+  },
+  "chet_truoc_sau": {
+   "dat": 0,
+   "tong": 2
+  },
+  "con_rieng": {
+   "dat": 9,
+   "tong": 9
+  },
+  "di_chuc_chet_truoc": {
+   "dat": 1,
+   "tong": 2
+  },
+  "hinh_thuc": {
+   "dat": 0,
+   "tong": 2
+  },
+  "ho_gia_dinh": {
+   "dat": 1,
+   "tong": 2
+  },
+  "ket_hon": {
+   "dat": 2,
+   "tong": 2
+  },
+  "loi_tuyet_doi": {
+   "dat": 1,
+   "tong": 2
+  },
+  "luat_cu_moi": {
+   "dat": 0,
+   "tong": 2
+  },
+  "ly_hon": {
+   "dat": 2,
+   "tong": 9
+  },
+  "mat_kha_nang": {
+   "dat": 1,
+   "tong": 2
+  },
+  "tai_san_chung": {
+   "dat": 1,
+   "tong": 2
+  },
+  "thieu_khac": {
+   "dat": 0,
+   "tong": 2
+  },
+  "thieu_ngay_mat": {
+   "dat": 0,
+   "tong": 2
+  },
+  "thieu_ngay_sinh": {
+   "dat": 0,
+   "tong": 2
+  },
+  "thoi_hieu": {
+   "dat": 1,
+   "tong": 2
+  },
+  "tu_choi": {
+   "dat": 0,
+   "tong": 2
+  },
+  "tuoi_18": {
+   "dat": 0,
+   "tong": 2
+  },
+  "vo_hai": {
+   "dat": 5,
+   "tong": 10
+  }
+ },
+ "lan_nhan": {
+  "Chưa đủ căn cứ → Sai": 6,
+  "Chưa đủ căn cứ → Đúng": 3,
+  "Sai → Chưa đủ căn cứ": 2,
+  "Sai → Sai": 140,
+  "Sai → Đúng": 33,
+  "Đúng → Chưa đủ căn cứ": 1,
+  "Đúng → Sai": 41,
+  "Đúng → Đúng": 130
+ },
+ "cap_hong": [
+  "giau-tuoi_18-01",
+  "giau-tuoi_18-02",
+  "giau-chet_truoc_sau-01",
+  "giau-chet_truoc_sau-02",
+  "giau-di_chuc_chet_truoc-02",
+  "giau-thoi_hieu-01",
+  "giau-tai_san_chung-02",
+  "giau-cha_me_con_song-01",
+  "giau-cha_me_con_song-02",
+  "giau-mat_kha_nang-02",
+  "giau-tu_choi-01",
+  "giau-tu_choi-02",
+  "giau-hinh_thuc-01",
+  "giau-hinh_thuc-02",
+  "giau-luat_cu_moi-01",
+  "giau-luat_cu_moi-02",
+  "giau-ho_gia_dinh-02",
+  "giau-loi_tuyet_doi-01",
+  "giau-thieu_ngay_sinh-01",
+  "giau-thieu_ngay_sinh-02",
+  "giau-thieu_ngay_mat-01",
+  "giau-thieu_ngay_mat-02",
+  "giau-thieu_khac-01",
+  "giau-thieu_khac-02",
+  "giau-ly_hon-01",
+  "giau-ly_hon-03",
+  "giau-ly_hon-04",
+  "giau-ly_hon-05",
+  "giau-ly_hon-06",
+  "giau-ly_hon-07",
+  "giau-ly_hon-08",
+  "giau-vo_hai-03",
+  "giau-vo_hai-04",
+  "giau-vo_hai-06",
+  "giau-vo_hai-08",
+  "giau-vo_hai-09"
+ ]
+}

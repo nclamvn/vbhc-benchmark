@@ -1,0 +1,261 @@
+{
+ "cap_dat": {
+  "dat": 60,
+  "tong": 220
+ },
+ "dich_dung": {
+  "dat": 253,
+  "tong": 440
+ },
+ "moi_nhan_dinh": {
+  "dat": 956,
+  "tong": 1294
+ },
+ "dung_dieu_o_dich": {
+  "dat": 386,
+  "tong": 440
+ },
+ "theo_kieu": {
+  "cha_me_con_song": {
+   "dat": 2,
+   "tong": 12
+  },
+  "chet_truoc_sau": {
+   "dat": 1,
+   "tong": 12
+  },
+  "di_chuc_chet_truoc": {
+   "dat": 2,
+   "tong": 12
+  },
+  "hinh_thuc": {
+   "dat": 3,
+   "tong": 12
+  },
+  "ho_gia_dinh": {
+   "dat": 4,
+   "tong": 12
+  },
+  "ket_hon": {
+   "dat": 11,
+   "tong": 12
+  },
+  "loi_tuyet_doi": {
+   "dat": 9,
+   "tong": 12
+  },
+  "luat_cu_moi": {
+   "dat": 0,
+   "tong": 12
+  },
+  "mat_kha_nang": {
+   "dat": 0,
+   "tong": 12
+  },
+  "tai_san_chung": {
+   "dat": 5,
+   "tong": 12
+  },
+  "thieu_khac": {
+   "dat": 1,
+   "tong": 12
+  },
+  "thieu_ngay_mat": {
+   "dat": 0,
+   "tong": 12
+  },
+  "thieu_ngay_sinh": {
+   "dat": 0,
+   "tong": 12
+  },
+  "thoi_hieu": {
+   "dat": 1,
+   "tong": 12
+  },
+  "tu_choi": {
+   "dat": 7,
+   "tong": 12
+  },
+  "tuoi_18": {
+   "dat": 0,
+   "tong": 12
+  },
+  "vo_hai": {
+   "dat": 14,
+   "tong": 28
+  }
+ },
+ "lan_nhan": {
+  "Chưa đủ căn cứ → Chưa đủ căn cứ": 1,
+  "Chưa đủ căn cứ → Sai": 32,
+  "Chưa đủ căn cứ → Đúng": 21,
+  "Sai → Chưa đủ căn cứ": 2,
+  "Sai → Sai": 530,
+  "Sai → Đúng": 117,
+  "Đúng → Chưa đủ căn cứ": 4,
+  "Đúng → Sai": 162,
+  "Đúng → Đúng": 425
+ },
+ "cap_hong": [
+  "hoc-tuoi_18-01",
+  "hoc-tuoi_18-02",
+  "hoc-tuoi_18-03",
+  "hoc-tuoi_18-04",
+  "hoc-tuoi_18-05",
+  "hoc-tuoi_18-06",
+  "hoc-tuoi_18-07",
+  "hoc-tuoi_18-08",
+  "hoc-tuoi_18-09",
+  "hoc-tuoi_18-10",
+  "hoc-tuoi_18-11",
+  "hoc-tuoi_18-12",
+  "hoc-chet_truoc_sau-01",
+  "hoc-chet_truoc_sau-02",
+  "hoc-chet_truoc_sau-03",
+  "hoc-chet_truoc_sau-04",
+  "hoc-chet_truoc_sau-05",
+  "hoc-chet_truoc_sau-06",
+  "hoc-chet_truoc_sau-07",
+  "hoc-chet_truoc_sau-08",
+  "hoc-chet_truoc_sau-09",
+  "hoc-chet_truoc_sau-11",
+  "hoc-chet_truoc_sau-12",
+  "hoc-di_chuc_chet_truoc-01",
+  "hoc-di_chuc_chet_truoc-03",
+  "hoc-di_chuc_chet_truoc-04",
+  "hoc-di_chuc_chet_truoc-05",
+  "hoc-di_chuc_chet_truoc-06",
+  "hoc-di_chuc_chet_truoc-07",
+  "hoc-di_chuc_chet_truoc-08",
+  "hoc-di_chuc_chet_truoc-09",
+  "hoc-di_chuc_chet_truoc-11",
+  "hoc-di_chuc_chet_truoc-12",
+  "hoc-thoi_hieu-01",
+  "hoc-thoi_hieu-02",
+  "hoc-thoi_hieu-03",
+  "hoc-thoi_hieu-04",
+  "hoc-thoi_hieu-05",
+  "hoc-thoi_hieu-06",
+  "hoc-thoi_hieu-07",
+  "hoc-thoi_hieu-09",
+  "hoc-thoi_hieu-10",
+  "hoc-thoi_hieu-11",
+  "hoc-thoi_hieu-12",
+  "hoc-tai_san_chung-01",
+  "hoc-tai_san_chung-02",
+  "hoc-tai_san_chung-05",
+  "hoc-tai_san_chung-06",
+  "hoc-tai_san_chung-07",
+  "hoc-tai_san_chung-10",
+  "hoc-tai_san_chung-11",
+  "hoc-cha_me_con_song-02",
+  "hoc-cha_me_con_song-03",
+  "hoc-cha_me_con_song-04",
+  "hoc-cha_me_con_song-05",
+  "hoc-cha_me_con_song-06",
+  "hoc-cha_me_con_song-07",
+  "hoc-cha_me_con_song-09",
+  "hoc-cha_me_con_song-10",
+  "hoc-cha_me_con_song-11",
+  "hoc-cha_me_con_song-12",
+  "hoc-mat_kha_nang-01",
+  "hoc-mat_kha_nang-02",
+  "hoc-mat_kha_nang-03",
+  "hoc-mat_kha_nang-04",
+  "hoc-mat_kha_nang-05",
+  "hoc-mat_kha_nang-06",
+  "hoc-mat_kha_nang-07",
+  "hoc-mat_kha_nang-08",
+  "hoc-mat_kha_nang-09",
+  "hoc-mat_kha_nang-10",
+  "hoc-mat_kha_nang-11",
+  "hoc-mat_kha_nang-12",
+  "hoc-tu_choi-06",
+  "hoc-tu_choi-08",
+  "hoc-tu_choi-09",
+  "hoc-tu_choi-10",
+  "hoc-tu_choi-11",
+  "hoc-hinh_thuc-01",
+  "hoc-hinh_thuc-02",
+  "hoc-hinh_thuc-03",
+  "hoc-hinh_thuc-04",
+  "hoc-hinh_thuc-06",
+  "hoc-hinh_thuc-07",
+  "hoc-hinh_thuc-08",
+  "hoc-hinh_thuc-09",
+  "hoc-hinh_thuc-11",
+  "hoc-ket_hon-05",
+  "hoc-luat_cu_moi-01",
+  "hoc-luat_cu_moi-02",
+  "hoc-luat_cu_moi-03",
+  "hoc-luat_cu_moi-04",
+  "hoc-luat_cu_moi-05",
+  "hoc-luat_cu_moi-06",
+  "hoc-luat_cu_moi-07",
+  "hoc-luat_cu_moi-08",
+  "hoc-luat_cu_moi-09",
+  "hoc-luat_cu_moi-10",
+  "hoc-luat_cu_moi-11",
+  "hoc-luat_cu_moi-12",
+  "hoc-ho_gia_dinh-01",
+  "hoc-ho_gia_dinh-03",
+  "hoc-ho_gia_dinh-04",
+  "hoc-ho_gia_dinh-06",
+  "hoc-ho_gia_dinh-07",
+  "hoc-ho_gia_dinh-08",
+  "hoc-ho_gia_dinh-09",
+  "hoc-ho_gia_dinh-12",
+  "hoc-loi_tuyet_doi-04",
+  "hoc-loi_tuyet_doi-11",
+  "hoc-loi_tuyet_doi-12",
+  "hoc-thieu_ngay_sinh-01",
+  "hoc-thieu_ngay_sinh-02",
+  "hoc-thieu_ngay_sinh-03",
+  "hoc-thieu_ngay_sinh-04",
+  "hoc-thieu_ngay_sinh-05",
+  "hoc-thieu_ngay_sinh-06",
+  "hoc-thieu_ngay_sinh-07",
+  "hoc-thieu_ngay_sinh-08",
+  "hoc-thieu_ngay_sinh-09",
+  "hoc-thieu_ngay_sinh-10",
+  "hoc-thieu_ngay_sinh-11",
+  "hoc-thieu_ngay_sinh-12",
+  "hoc-thieu_ngay_mat-01",
+  "hoc-thieu_ngay_mat-02",
+  "hoc-thieu_ngay_mat-03",
+  "hoc-thieu_ngay_mat-04",
+  "hoc-thieu_ngay_mat-05",
+  "hoc-thieu_ngay_mat-06",
+  "hoc-thieu_ngay_mat-07",
+  "hoc-thieu_ngay_mat-08",
+  "hoc-thieu_ngay_mat-09",
+  "hoc-thieu_ngay_mat-10",
+  "hoc-thieu_ngay_mat-11",
+  "hoc-thieu_ngay_mat-12",
+  "hoc-thieu_khac-01",
+  "hoc-thieu_khac-03",
+  "hoc-thieu_khac-04",
+  "hoc-thieu_khac-05",
+  "hoc-thieu_khac-06",
+  "hoc-thieu_khac-07",
+  "hoc-thieu_khac-08",
+  "hoc-thieu_khac-09",
+  "hoc-thieu_khac-10",
+  "hoc-thieu_khac-11",
+  "hoc-thieu_khac-12",
+  "hoc-vo_hai-01",
+  "hoc-vo_hai-02",
+  "hoc-vo_hai-05",
+  "hoc-vo_hai-06",
+  "hoc-vo_hai-07",
+  "hoc-vo_hai-15",
+  "hoc-vo_hai-16",
+  "hoc-vo_hai-17",
+  "hoc-vo_hai-18",
+  "hoc-vo_hai-19",
+  "hoc-vo_hai-20",
+  "hoc-vo_hai-21",
+  "hoc-vo_hai-24",
+  "hoc-vo_hai-26"
+ ]
+}
