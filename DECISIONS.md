@@ -2022,3 +2022,14 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Tiêu chuẩn nhận phần dựng quyết định (viết trước khi cho đọc mù; người sửa đã tự đọc các bản này nên lời đọc của mình không tính):** cả 7 quyết định của hai bộ đề đã dùng, cùng một bản nháp của mô hình, hai cách ra bài (bản cũ `78c3cb0` và bản dựng). Hai AI đọc độc lập, không biết bản nào là bản nào, thứ tự đảo riêng. Nhận khi đủ cả ba: (a) tổng lỗi nặng của bản dựng không quá một nửa bản cũ, tính theo từng người đọc; (b) bản dựng được chọn hoặc ngang ở ít nhất 6/7 bài với cả hai người đọc; (c) không bài nào bản dựng có lỗi nặng mà cả hai người đọc cùng nêu và bản cũ không có. Không đạt thì tắt phần dựng này, giữ các sửa khác.
 - **Giới hạn:** đây là bộ đề đã dùng để sửa, kết quả không thay cho lượt xác nhận. Bộ xác nhận QĐ-92 không có quyết định nào.
 - 309 phép kiểm đạt.
+
+### QĐ-93 · Kết quả đọc mù (29/12/2026, 05:05): đạt cả ba điều, nhận phần dựng quyết định
+| | Chọn bản dựng | Lỗi nặng bản dựng | Lỗi nặng bản cũ |
+|---|---|---|---|
+| Người đọc 1 (AI) | 7/7 | 1 | 12 |
+| Người đọc 2 (AI) | 7/7 | 1 | 14 |
+
+- Lỗi nặng duy nhất của bản dựng (M12-0107, "thủ trưởng cơ quan chuyên môn **thuộc Sở**", đề không nói thuộc đâu) có ở cả hai bản: mô hình thêm ở bước viết lại câu. Đã sửa bằng luật: đề không nói thì không được thêm.
+- Hai người đọc còn chỉ ra lỗi chung của cả hai bản, đều do phần mềm chưa đọc hết câu dặn. Đã sửa: số tờ trình, "(lần 01)", nơi lưu theo phòng soạn, "TM. ỦY BAN NHÂN DÂN", nơi nhận "UBND tỉnh (để b/c)"; nghị định sửa đổi ghi nhầm văn bản được sửa.
+- Đây là AI đọc, mô phỏng, không phải người; bảy đề này đã dùng để sửa phần mềm. Kết quả chỉ nói bản dựng tốt hơn bản cũ, chưa nói quyết định đã dùng được ngay.
+- Kết quả từng cặp và khóa: `ket_qua/qd93/doc_mu/`. 312 phép kiểm đạt.

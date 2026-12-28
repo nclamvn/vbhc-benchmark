@@ -27,7 +27,7 @@ def _cat(t):
 def _dau_dieu_1(trich_yeu):
     ty = _gon(re.sub(r'^(?:V/v|[Vv]ề\s+việc)\s+', '', _gon(trich_yeu))).rstrip('.;:')
     if re.match(r'(?:giải\s+quyết\s+(?:khiếu|tố)|xử\s+phạt|kỷ\s+luật)', ty, re.I): return ''
-    return _hoa(ty) if re.match(r'(?:thành\s+lập|kiện\s+toàn|giao|chấp\s+thuận|ủy\s+quyền|công\s+bố|điều\s+chỉnh|cho\s+phép|cho\s+thuê|phê\s+duyệt|ban\s+hành|bãi\s+bỏ|thu\s+hồi|bổ\s+sung|sửa\s+đổi|gia\s+hạn|công\s+nhận|phân\s+công)\s', ty, re.I) else ''
+    return _hoa(ty) if re.match(r'(?:thành\s+lập|kiện\s+toàn|giao|chấp\s+thuận|ủy\s+quyền|công\s+bố|điều\s+chỉnh|cho\s+phép|cho\s+thuê|phê\s+duyệt|ban\s+hành|bãi\s+bỏ|thu\s+hồi|bổ\s+sung|sửa\s+đổi|gia\s+hạn|công\s+nhận|phân\s+công|bổ\s+nhiệm|miễn\s+nhiệm|điều\s+động|luân\s+chuyển|cử|tiếp\s+nhận|khen\s+thưởng|tặng|hủy\s+bỏ|chuyển\s+(?:mục\s+đích|đổi)|giải\s+thể|sáp\s+nhập|đổi\s+tên|tổ\s+chức\s+lại|phân\s+bổ|cấp|hỗ\s+trợ|quy\s+định|triển\s+khai|thực\s+hiện)\s', ty, re.I) else ''
 
 
 def _dieu_cuoi(L, vao):

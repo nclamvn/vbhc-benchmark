@@ -30,7 +30,8 @@ def doc(y):
         for rx, k in _CAP:
             m = rx.match(d)
             if m: c, t = k, d[m.end():]; break
-        t = _gon(t)
+        t = _gon(t); t = re.sub(r'\s*(?:→|=>|->)\s*(?=(?:vẫn|phải|nên|cần)\s)', ', do đó ', t); t = re.sub(r'\s*(?:→|=>|->)\s*', ', ', t)      # mũi tên trong ghi chú
+        t = re.sub(r'^((?:Phiên|Cuộc|Buổi|Lễ)\s+[^:,;.]{2,60}|Hội\s+(?:nghị|thảo))\s*:\s+((?:dự\s+kiến\s+)?(?:từ\s+)?ngày\s+\d)', r'\1 tổ chức \2', t)      # "Phiên họp: ngày 26/8/2026."
         if c == 3 and N and not N[-1]['mo'] and not N[-1]['con'] and N[-1]['cap'] < 3 and re.match(r'\s*[-–*•▪●]?\s*\((?:i|1|a)\)', d): N[-1]['mo'] = True; N[-1]['t'] = N[-1]['t'].rstrip(' .;') + ':'      # "… viết rõ hơn." rồi "(i) …"
         if N and N[-1]['mo'] and c > N[-1]['cap']: N[-1]['con'].append(t); continue
         N.append({'t': t, 'cap': c, 'con': [], 'mo': t.endswith(':')})
