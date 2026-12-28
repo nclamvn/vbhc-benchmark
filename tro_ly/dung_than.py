@@ -98,6 +98,11 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         M.append(n)
     N = M
     for n in N: n['t'] = re.sub(r'^(?:Mở\s+đầu\s+(?:có|bằng)\s+(?:lời\s+)?|Có\s+lời\s+|Gửi\s+lời\s+)((?:thăm\s+hỏi|chia\s+buồn)(?:,\s+(?:thăm\s+hỏi|chia\s+buồn))?)\s+(?:với|đến|tới)\s+', lambda m: (cq if 'Thủ tướng' in cq else ten_goc(dan) or cq) + ' gửi lời ' + m[1] + ' đến ', n['t'])      # "Mở đầu có lời thăm hỏi, chia buồn với gia đình nạn nhân"
+    N2 = []
+    for n in N:                                                                      # "Thành viên Chính phủ đã cho ý kiến, …; Bộ trưởng Bộ X tiếp thu ý kiến, hoàn thiện Báo cáo": vế sau là việc giao, không phải bối cảnh
+        g = re.match(r'([^;]*?(?<![\wÀ-ỹ])đã\s[^;]*);\s+((?:Bộ\s+trưởng\s+|Chủ\s+tịch\s+)?(?:Bộ|Sở|Ủy\s+ban\s+nhân\s+dân)\s+(?!đã\s|có\s)[^;,]{3,60}?\s(?:tiếp\s+thu|hoàn\s+thiện|rà\s+soát|khẩn\s+trương|nghiên\s+cứu)\s[^;]+)$', n['t']) if not n['con'] and loai == 'Công văn' else None
+        N2 += [dict(n, t=_cau(g[1])), dict(n, t=_cau(g[2]), con=[])] if g else [n]
+    N = N2
     viec_ = [n for n in N if la_viec(n['t']) and not re.match(r'Hạn\s', n['t'])]
     for n in [n for n in N if not n['con']]:                                          # "Hạn việc thứ hai là trình Chính phủ ngay trong ngày …": gắn vào đúng việc thứ hai
         g = re.match(r'Hạn(?:\s+chót|\s+cuối)?\s+(?:của\s+|thực\s+hiện\s+|cho\s+)?việc\s+thứ\s+(nhất|hai|ba|tư|\d)\s*(?:là|:|,)?\s+(.{8,})$', n['t']); k = {'nhất': 1, 'hai': 2, 'ba': 3, 'tư': 4}.get(g[1]) or int(g[1]) if g else 0

@@ -728,6 +728,14 @@ def dan_y_kien(bai, loai, dan, y):
     return bai[:a] + '\n\n' + P[0].strip() + '\n\n' + cau + '\n\n' + '\n\n'.join(p.strip('\n') for p in P[1:]) + '\n\n' + bai[v.start():].lstrip('\n'), cau
 
 
+def dem_cho_trong(co, bai):
+    """Đếm lại chỗ trống trên bài cuối: tên người ký, bộ đã điền ở bước sau thì không còn báo trống nữa."""
+    import loi
+    ct = [m[0] for m in loi.RE_CHO_TRONG.finditer(bai)]; ra = [c for c in co if c.get('nhom') != 'cho_trong']; k = next((i for i, c in enumerate(co) if c.get('nhom') == 'cho_trong'), 0)
+    if ct: ra.insert(min(k, len(ra)), {'nhom': 'cho_trong', 'ma': 'cho_trong', 'doi_tuong': ', '.join(dict.fromkeys(ct))[:80], 'giai_thich': f'bản còn {len(ct)} chỗ trống chưa điền hoặc dấu chấm thừa'})
+    return ra
+
+
 def dau_ket(bai):
     """Hết nội dung phải có dấu "./.". Chỉ thêm khi đoạn cuối là câu văn đã hết."""
     v = list(NOI_NHAN.finditer(bai))
@@ -1079,6 +1087,98 @@ def don_can_cu(bai, loai, y=''):
     giu = [d + (';' if k < len(giu) - 1 else '.') for k, d in enumerate(giu)]
     dau = re.sub(r'(?m)(^[ \t]*QUYẾT\s+ĐỊNH[ \t]*\n+[ \t]*)([a-zà-ỹđ])', lambda g: g[1] + g[2].upper(), dau, count=1)
     return dau.rstrip() + '\n\n' + '\n\n'.join(giu) + '\n\n' + sau, gc
+
+
+_LOAI_SO = r'(?:Nghị\s+quyết|Nghị\s+định|Thông\s+tư(?:\s+liên\s+tịch)?|Quyết\s+định|Chỉ\s+thị)'
+_SO_HIEU = r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*'
+def _ds_can_cu(y):
+    """Các căn cứ người giao đã kê ("- Căn cứ Luật A ngày …; Nghị định số …, sửa bởi Nghị định số …") → [{'loai','so','ngay','ten'}] theo thứ tự."""
+    ra, thay = [], set()
+    for d in re.sub(r'ngày\s+ngày(?=\s+\d)', 'ngày', y).split('\n'):
+        g = re.match(r'\s*[-–+•*]?\s*(?:Căn\s+cứ(?:\s+(?:luật|pháp\s+lý|của\s+tỉnh|của\s+trung\s+ương))?\s*:?|Quyết\s+định\s+(?:của\s+tỉnh|gốc)\s*:)\s+(.+)$', d)
+        if not g and re.match(r'\s*[-–+•*]?\s*Quyết\s+định\s+số\s+\S+\s+ngày\s+[^;]+;\s+Quyết\s+định\s+số\s', d): g = re.match(r'\s*[-–+•*]?\s*(.+)$', d)      # dòng "Quyết định của tỉnh: …" sau khi viết lại
+        if not g or re.match(r'(?:Báo\s+cáo|Biên\s+bản|kết\s+quả)', g[1]): continue
+        S, truoc = [], 'Quyết định' if re.match(r'\s*[-–+•*]?\s*Quyết\s+định', d) else ''; g = (d, re.sub(r'(' + _LOAI_SO + r')\s+của\s+(?:Ủy\s+ban\s+nhân\s+dân|UBND)\s+tỉnh\s+(?=số\s)', r'\1 ', re.sub(r'(' + _LOAI_SO + r'\s+số\s+\S+)\s+và\s+(' + _LOAI_SO + r'\s+số\s+\S+?),\s+đều\s+(ngày\s+[\d/]+)', r'\1 \3; \2 \3', g[1])))
+        for s in re.split(r';\s+|,?\s+(?:được\s+)?sửa\s+(?:đổi\s+)?bởi\s+|,?\s+theo\s+(?=' + _LOAI_SO + r'\s+số)|(?:,|\s+và|\s+hoặc)\s+(?=(?:' + _LOAI_SO + r'\s+số|Luật)\s)|,\s+(?=(?:số\s+)?\d+[a-z]?/(?:\d{4}|[A-ZĐ]))', g[1].rstrip(' .')):
+            s = re.sub(r'^(?:các|và)\s+', '', s.strip(' .,;'))
+            if S and re.match(r'Luật\s', s) and re.match(r'Luật\s+sửa\s+đổi[^\d]*$', S[-1]): S[-1] += ', ' + s; continue      # "Luật sửa đổi Luật A, Luật B ngày …" là một luật
+            S.append(s)
+        for s in S:
+            lo0 = re.match(_LOAI_SO, s); truoc = _gon(lo0[0]) if lo0 else ('' if s.startswith('Luật') else truoc); s0 = s if lo0 or s.startswith('Luật') or not truoc else truoc + ' số ' + re.sub(r'^số\s+', '', s)
+            n = re.match(r'(' + _LOAI_SO + r')\s+(?:số\s+)?(\d+[a-z]?/\d{4})(?!/)(.*)$', s0)
+            if n:                                                                      # "Nghị định số 63/2010/NĐ-CP, 92/2017": số ghi cụt, đủ biết loại thì viết đủ
+                duoi = 'NĐ-CP' if n[1] == 'Nghị định' else 'TT-VPCP' if n[1] == 'Thông tư' and re.search(r'của\s+Văn\s+phòng\s+Chính\s+phủ', g[1]) else ''
+                if not duoi: return []
+                s0 = f'{n[1]} số {n[2]}/{duoi}' + n[3]
+            m = re.match(r'(' + _LOAI_SO + r')\s+(?:số\s+)?(' + _SO_HIEU + r')(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}))?\s*(.*)$', s0)
+            if m: x = {'loai': _gon(m[1]), 'so': m[2], 'ngay': m[3] or '', 'ten': re.sub(r'^của\s+Văn\s+phòng\s+Chính\s+phủ$', '', _gon(re.sub(r'\s*\(([^)]*)\)$', lambda p: '' if m[4].strip()[:1] != '(' or re.search(r'\d+/|thủ\s+tục\s+hành\s+chính\s+mới|tồn\s+đọng|^Luật', p[1]) or len(p[1].split()) < 3 else ' về ' + p[1], m[4])).strip(' ,'))}
+            else:
+                m = re.match(r'(Luật(?:\s+[^\d();]*?)?(?:\s+(?:năm\s+)?(?:19|20)\d\d(?![\d/]))?)(?:\s+(?:số\s+)?(\d+/\d{4}/QH\d+))?(?:\s+(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4}))?\s*(?:\([^)]*\))?$', s0)
+                if not m: return []                                                    # có mục không đọc chắc được thì không đụng tới phần căn cứ
+                ten = re.sub(r'(?<!năm)\s+((?:19|20)\d\d)$', r' năm \1', _gon(m[1])); cu = next((e['ten'] for e in reversed(ra) if e['loai'] == 'Luật' and not re.match(r'Luật\s+sửa', e['ten'])), '')
+                if ten in ('Luật sửa đổi', 'Luật sửa đổi, bổ sung') and cu: ten = 'Luật sửa đổi, bổ sung một số điều của ' + cu
+                x = {'loai': 'Luật', 'so': m[2] or '', 'ngay': m[3] or '', 'ten': ten}
+            k = x['so'] or (x['ten'].lower(), x['ngay'])
+            if x['loai'] and k not in thay: thay.add(k); ra.append(x)
+    return ra
+
+
+def can_cu_theo_de(bai, loai, y, co_quan=''):
+    """Người giao đã kê từ ba căn cứ trở lên: phần căn cứ gồm đúng các văn bản ấy, đúng số, đúng ngày, không thêm văn bản máy tự nhớ ra; giữ lời tả mô hình viết khi không trái đề. → (bài, [ghi chú])"""
+    import chuan_yeu_cau as CY
+    if loai.startswith('Quyết định') and not re.search(r'(?m)^[ \t]*QUYẾT\s+ĐỊNH\s*:', bai):      # "Xét đề nghị của …, UBND tỉnh quyết định:" thay cho dòng QUYẾT ĐỊNH:
+        bai = re.sub(r'(?m)^([ \t]*(?:Căn\s+cứ|Xét|Theo)\s[^\n]*?),?\s+(?:UBND|Ủy\s+ban\s+nhân\s+dân|Chủ\s+tịch|Giám\s+đốc)\s[^\n,;]{0,50}?quyết\s+định\s*:?[ \t]*\n+(?=[ \t]*Điều\s+1)', r'\1.\n\nQUYẾT ĐỊNH:\n\n', bai, count=1)
+    m = re.search(r'(?m)^[ \t]*Căn\s+cứ\s', bai); q = re.search(r'(?m)^[ \t]*QUYẾT\s+ĐỊNH\s*:', bai); L = _ds_can_cu(y) if loai.startswith('Quyết định') else []
+    if len(L) < 3 or not m or not q or q.start() < m.start(): return bai, []
+    ngay = lambda s: re.sub(r'(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', r'\1/\2/\3', s); chuan_ng = lambda s: '/'.join(str(int(a)) for a in s.split('/')) if s else ''
+    so = lambda s: [re.sub(r'\s', '', a) for a in re.findall(_SO_HIEU + r'|\d+/\d{4}/QH\d+', s)]; yg = re.sub(r'\s', '', y)
+    M = []                                                                             # từng căn cứ mô hình đã viết
+    for d in [x.strip() for x in bai[m.start():q.start()].split('\n') if x.strip()]:
+        if re.match(r'(?:Xét|Theo|Trên\s+cơ\s+sở)\s', d): M.append(re.sub(r'\s+tại\s+(?:Tờ\s+trình|[Vv]ăn\s+bản|[Cc]ông\s+văn)\s+số\s+…[^;]*$', '', d.strip(' ;.')).strip(' ;.')); continue
+        M += ['Căn cứ ' + re.sub(r'^(?:Căn\s+cứ\s+)?(?:các\s+)?', '', x.strip(' ;.')) for x in re.split(r';\s+(?=(?:Căn\s+cứ\s+)?(?:' + _LOAI_SO + r'|Luật)\s)|(?<=\d{4})\s+và\s+(?=Luật\s)', d) if x.strip(' ;.')]
+    dung, ra = set(), []
+    for x in L:
+        hop = None
+        for i, d in enumerate(M):
+            if i in dung or not d.startswith('Căn cứ '): continue
+            dn = ngay(d)
+            if x['so'] and x['loai'] != 'Luật':
+                g = re.match(r'Căn cứ\s+' + _LOAI_SO + r'\s+(?:số\s+)?(' + _SO_HIEU + r')(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}|[…/\s]+))?\s*(.*)$', dn)
+                if g and g[1] == x['so']: hop = (i, g[3]); break
+            elif x['loai'] == 'Luật' and x['so'] and x['so'] in d and re.match(r'Căn cứ\s+Luật\s', d) and len(so(d)) == 1:
+                g = re.match(r'Căn cứ\s+(Luật\s+[^\d…]*?)\s+số\s+\d', dn); hop = (i, ''); x['ten'] = _gon(g[1]) if g and x['ten'] == 'Luật' and len(g[1].split()) > 2 else x['ten']; break
+            elif x['loai'] == 'Luật':
+                g = re.match(r'Căn cứ\s+(Luật\s+[^\d…]*?)(?=\s+số\s+[\d…]|\s+ngày\s|[;]|$)(?:\s+số\s+\S+)?(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}|[…/\s]+))?(.*)$', dn)
+                if g and (chuan_ng(x['ngay']) == chuan_ng(g[2] if g[2] and '…' not in g[2] else '') and x['ngay'] and _gon(g[1]).lower()[:12] == x['ten'].lower()[:12] or _gon(g[1]).lower() == x['ten'].lower()): hop = (i, ''); break
+        if hop: dung.add(hop[0])
+        ta = _gon(hop[1]).strip(' ,;.') if hop else ''
+        if '…' in ta or '[' in ta or any(s not in yg for s in so(ta)): ta = ''
+        kh = x['so']; bo = re.search(r'/(?:TT|QĐ)-B([A-ZĐ&]+)$', kh)
+        cq = 'của Chính phủ' if kh.endswith('NĐ-CP') or kh.endswith('NQ-CP') else 'của Quốc hội' if re.search(r'/(?:NQ-)?QH\d+$|/NQ-UBTVQH', kh) else 'của Thủ tướng Chính phủ' if kh.endswith('-TTg') else 'của Bộ trưởng Bộ ' + CY.BO[bo[1]] if bo and CY.BO.get(bo[1]) else 'của ' + re.sub(r'^UBND', 'Ủy ban nhân dân', _gon(co_quan)) if kh.endswith('QĐ-UBND') and re.match(r'(?:UBND|Ủy\s+ban)\s+\S', _gon(co_quan)) else ''
+        if not ta: ta = (cq + ' ' if cq and not x['ten'].startswith('của ') else '') + x['ten'] if x['loai'] != 'Luật' else ''
+        ra.append(_gon(f"Căn cứ {x['ten'] if x['loai'] == 'Luật' else x['loai']}" + (f" số {kh}" if kh else '') + (f" ngày {x['ngay']}" if x['ngay'] else '') + ' ' + ta))
+    hang = lambda d: 0 if d.startswith('Căn cứ Luật') else 1 if re.search(r'^Căn cứ Nghị quyết số \S+/QH\d+', d) else 2 if re.match(r'Căn cứ Nghị (?:định|quyết)', d) else 3 if re.match(r'Căn cứ \S+ \S+ số \S+-TTg', d) else 4 if d.startswith('Căn cứ Thông tư') else 5 if re.match(r'Căn cứ Quyết định số \S+/QĐ-B[A-ZĐ]', d) else 6
+    ra.sort(key=hang); khac, dn_, bo_ = [], [], []
+    for i, d in enumerate(M):
+        if i in dung: continue
+        if re.match(r'(?:Theo|Xét)\s', d) and '…' in d:                               # "tại văn bản số …/CV-A ngày 09/12/2025": ngày thật thì giữ ngày; vế còn trống thì chỉ bỏ vế ấy
+            d = re.sub(r'\s+số\s+…\S*(?=\s+ngày\s+\d)', '', d); V = [v for v in re.split(r';\s+', d) if '…' not in v]; d = '; '.join(V) if V and re.match(r'(?:Theo|Xét)\s', V[0]) else d
+        g = re.match(r'Căn cứ\s+(Tờ\s+trình\s+số\s+\S+\s+ngày\s+[^;]{8,24}?)\s+của\s+(Sở\s[^;,]+)$', d)
+        if g and so(g[1]) and so(g[1])[0] in yg: dn_.append(f'Theo đề nghị của Giám đốc {g[2]} tại {g[1]}'); continue
+        xau = '…' in d or '[' in d or re.search(r'có\s+ý\s+kiến|như\s+sau', d) or any(s not in yg for s in so(d)) or re.match(r'Căn cứ\s+(?:' + _LOAI_SO + r'|Luật)\s', d) and not so(d) and not (re.match(r'Căn cứ\s+Luật\s', d) and re.sub(r'\s+(?:số|ngày)\s.*$', '', d[7:]).lower().strip() in y.lower() and not any(x['ten'].lower().replace(' năm ', ' ').startswith(re.sub(r'\s+(?:số|ngày)\s.*$', '', d[7:]).lower().replace(' năm ', ' ').strip()) for x in L))
+        if xau: bo_.append(d[:110])
+        elif re.match(r'(?:Theo|Xét)\s+đề\s+nghị', d): dn_.append(d)
+        else: khac.append(d)
+    coq = lambda s: (re.search(r'(?:Giám\s+đốc\s+)?((?:Sở|Chi\s+cục|Công\s+ty|Bộ|Ban)\s+(?:[A-ZĐÀ-Ỹa-zà-ỹ,-]+\s*){1,9})', s) or [s, s])[1].lower()[:18]; dn2 = []
+    for d in dn_:                                                                      # hai dòng đề nghị của cùng một cơ quan: giữ dòng có số tờ trình
+        k = next((k for k, e in enumerate(dn2) if coq(e) == coq(d)), None)
+        if k is None: dn2.append(d)
+        elif so(d) and not so(dn2[k]): dn2[k] = d
+    if not any(d.startswith('Theo đề nghị') for d in dn2):
+        g = re.search(r'(Tờ\s+trình\s+số\s+\S+\s+ngày\s+\d{1,2}/\d{1,2}/\d{4})(?:\s+của\s+((?:Sở|Phòng|Ban)\s[^;.,\n]+))?', y)
+        if g and re.sub(r'\s', '', g[1].split(' ngày')[0].split()[-1]) not in re.sub(r'\s', '', ' '.join(khac + dn2)): dn2.append(f'Theo đề nghị của Giám đốc {g[2]} tại {g[1]}' if g[2] and g[2].startswith('Sở') else f'Theo đề nghị tại {g[1]}')
+    giu = ra + khac + sorted(dn2, key=lambda d: d.startswith('Theo')); giu = [d + (';' if k < len(giu) - 1 else '.') for k, d in enumerate(giu)]
+    return bai[:m.start()].rstrip() + '\n\n' + '\n\n'.join(giu) + '\n\n' + bai[q.start():], [f'Căn cứ: đúng {len(ra)} văn bản bạn đã kê'] + ['Căn cứ: đã bỏ vì ngoài danh sách bạn giao: ' + x for x in bo_]
 
 
 def nn_la(bai, vao):

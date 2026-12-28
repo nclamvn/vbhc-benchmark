@@ -2000,3 +2000,8 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - 30 đề: rơi 1/145 hạn và số liệu; ý vắng 26/471; còn lời nói thường 2 bài, nhãn 2 bài; 87 giây mỗi bài (bản trước 105).
 - Đọc cả 30 bài: công văn, thông báo, công điện phần lớn dùng được sau khi sửa nhẹ. Lỗi mới sửa: dòng thẩm quyền ban hành của quyết định viết sai chữ (M12-0096 ghi "STNMT TỈCH THÁI NGUYÊN"), "báo cáo tiến độ cho người dân", "làm cơ quan chủ quản" thành "xác định cơ quan chủ quản", bốn kiểu trả câu về nhầm. 299 phép kiểm đạt.
 
+### QĐ-90 · Phần căn cứ của quyết định dựng theo danh sách người giao (29/12/2026, 04:30)
+- Khi người giao đã kê từ ba căn cứ trở lên, phần căn cứ gồm **đúng các văn bản ấy**: đúng loại, số, ngày; xếp luật, nghị quyết, nghị định, thông tư, quyết định; tên văn bản lấy từ chỉ mục công khai khi số và ngày khớp. Văn bản mô hình tự nhớ thêm thì bỏ và ghi lại cho người soạn biết.
+- Tính lại trên 12 quyết định của hai bộ đề đã dùng: bỏ được các căn cứ tự thêm (kể cả hai luật có thật nhưng không được giao và một câu "Phó Thủ tướng … có ý kiến như sau" lạc vào phần căn cứ), thêm lại các nghị định đề có kê mà bài bỏ sót. Không làm rơi thêm hạn hay số liệu nào. Chưa chạy với mô hình thật.
+- 302 phép kiểm đạt.
+
