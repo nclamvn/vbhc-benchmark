@@ -24,8 +24,9 @@ def doan(w, tr, sa, nen):
     m = max(x for _, x in L); Z = sum(math.exp(x - m) for _, x in L); return sorted(((g, math.exp(x - m) / Z) for g, x in L), key=lambda x: -x[1])
 def da_mo(w, cau):
     """Chữ viết tắt w đã được viết đủ trong câu: có một cụm tiếng liền nhau mà chữ cái đầu ghép lại đúng là w."""
+    w = w.replace('-', '')
     if not re.fullmatch('[A-ZĐ]{2,7}', w): return False
-    d = ''.join(_dau(x.lower()) if x[0].isalpha() else ' ' for x in re.findall(r'[^\W_]+|[^\w\s]', cau)); return w in d
+    d = ''.join(_dau(x.lower()) if x[0].isalpha() else '' if x in '-–' else ' ' for x in re.findall(r'[^\W_]+|[^\w\s]', cau)); return w in d
 def _ngan(m, t):
     """ "k/nghị", "m/tiêu": tiếng sau viết đủ thì tra đôi tiếng hay gặp."""
     a, b = m[1], m[2]; k = (a + '/' + b).lower()

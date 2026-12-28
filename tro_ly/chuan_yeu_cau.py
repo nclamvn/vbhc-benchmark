@@ -126,7 +126,7 @@ def nguoi_ky(dan):
         k = re.search(r'\bký\b(?!\s+(?:hiệu|kết|số))', c)
         if not k: continue
         tr = c[:k.start()]; X = [(m.start(), m[1], m[2]) for m in re.finditer('(' + _CHUC_DU + r')(?:\s+(?:Thường\s+trực|phụ\s+trách))?\s+' + _TEN_NG, tr)] + [(m.start(), m[2], m[1]) for m in re.finditer(_TEN_NG + r'\s*(?:,|\()\s*(' + _CHUC_DU + r')\b', tr)]
-        X = [x for x in X if not re.match(_CHUC_DU + r'|(?:Bộ|Sở|Văn|Ủy|Cục|Ban|Hội|Tỉnh|Thành)\b', x[2])]; cuoi = max((m.start() for m in re.finditer(_CHUC_DU, tr)), default=-1)
+        X = [(a, b, re.sub(r'^(?:Anh|Chị|Ông|Bà)\s+(?=\S+\s+\S)', '', n)) for a, b, n in X]; X = [x for x in X if not re.match(_CHUC_DU + r'|(?:Bộ|Sở|Văn|Ủy|Cục|Ban|Hội|Tỉnh|Thành)\b', x[2])]; cuoi = max((m.start() for m in re.finditer(_CHUC_DU, tr)), default=-1)
         if X and re.search(r'Bộ\s+trưởng,\s+$', tr[:max(X)[0]]): X = [(a, 'BTCN' if b == 'Chủ nhiệm' else b, n) for a, b, n in X]
         if X and cuoi - max(X)[0] < 45: _, ch, ten = max(X); return {'chuc': re.sub(r'\s+', ' ', ch), 'ten': re.sub(r'\s+', ' ', ten).strip()}
         m = re.search('(' + _CHUC_DU + r')[^,;.]{0,12}$', tr) or re.search('(' + _CHUC_DU + r')\s+(?:sẽ\s+)?$', tr)
@@ -154,6 +154,8 @@ def de_muc(t):
                 s = re.sub(r'[A-ZĐÀ-Ỹ]{2,}', lambda x: x[0].lower(), g.rstrip(' :.')); b = next((x for x in BO.values() if x.lower() in s), ''); s = s.replace(b.lower(), b) if b else s; s = re.sub(r'(tỉnh|thành phố|huyện|xã)\s+(.+)$', lambda x: x[1] + ' ' + x[2].title(), s)
             ra.append(s[0].upper() + s[1:] + ':'); continue
         if co_kg and re.match(r'\s*(?:[-–+•*]\s*)?(?:(?:\[[^\]\n]{1,20}\]|[A-ZĐ]{1,2}\d{1,2})\s*[,:–>-]\s*)?[Pp]hần\s+kính\s+gửi\b', d): continue
+        d = re.sub(r'^(\s*(?:[-–+•*]\s*)?)(?:Mở\s+đầu|Phần\s+đầu|Đầu\s+bài)\s+(?:nhắc|nêu|nói|ghi|viết)\s+(?:lại\s+|rõ\s+|là\s+)*', r'\1', d)
+        d = re.sub(r'^\s*(?:[-–+•*]\s*)?(?:Người\s+(?:chỉ\s+đạo|cho\s+ý\s+kiến|kết\s+luận))\s*[:>–-]\s*((?:Phó\s+)?(?:Thủ\s+tướng|Chủ\s+tịch|Bộ\s+trưởng)[^.;:\n]{3,60})[.;]?\s*$', r'\1 có ý kiến như sau:', d)      # nhãn "Người chỉ đạo > …"
         d = re.sub(r'(?<![\wÀ-ỹ])([Cc]hủ trì),\s+có\s+([^;.\n]+?)\s+(?:cùng\s+)?phối hợp(?=[;.,]|$)', r'\1, phối hợp với \2', d); d = re.sub(r'(?<![\wÀ-ỹ])([Cc]hủ trì),\s+(?:cùng|làm cùng|đi cùng)\s+(?=(?:các\s+)?[A-ZĐ])', r'\1, phối hợp với ', d)
         d = re.sub(r'^(\s*(?:[-–+•*]|\d{1,2}[.)]|[a-zđ][.)])\s*)Cùng\s+(?=(?:các\s+)?(?:Bộ|Sở|Ủy|Văn phòng|Ban|Ngân hàng)\s)', r'\1Phối hợp với ', d); ra.append(d)
     return '\n'.join(ra)
@@ -162,7 +164,7 @@ KHONG_NEU = re.compile(r'(?:(?<=^)|(?<=[.;]\s)|(?<=[-–+•*]\s))((?:(?:Ý\s+)?
 def chuan(y, loai=''):
     y = (y or '').strip(); dan, ky, bao, con = [], None, [], []
     for i, d in enumerate(y.split('\n')):
-        if (i == 0 or dan and len(con) == 0) and DAN.match(d): dan.append(d.strip())
+        if (i == 0 or dan and len(con) == 0) and DAN.match(d) and (i == 0 or loi_dan.la_dan(d) in ('giao soạn', 'người ký', 'nơi nhận') or len(d.split()) <= 14): dan.append(d.strip())      # dòng thứ hai trở đi phải đúng là lời dặn: "… không dám tham mưu, không dám quyết …" là nội dung
         else: con.append(d)
     con2, bo = loi_dan.tach(re.sub(r'(?m)^(\s*(?:[-–+•*]\s*)?)(?:\[[^\]\n]{1,20}\]|[A-Z]{1,2}\d{1,2})\s*[–:-]\s*(?=(?:Nơi\s+nhận|Đồng\s+gửi)[^\n]*)', r'\1', '\n'.join(con)), 0 if dan else 2); con = con2.split('\n'); dan += bo      # QĐ-89: lời dặn viết kiểu khác, hoặc lẫn giữa câu
     con = '\n'.join(con); con = re.sub(r'(?m)^\s*(?:[-–+•*]\s*)?Kết\s*[:–>-]\s*(?:VPCP|Văn\s+phòng\s+Chính\s+phủ|UBND|Ủy\s+ban)[^\n]{0,60}?\s(?:thông\s+)?báo\s[^\n]*(?:biết|làm|thực\s+hiện)[^\n]*\n?', lambda m: dan.append(m[0].strip()) or '', con).split('\n')      # "Kết: VPCP báo … biết, làm": câu kết đã có khuôn, để lại thì bài kết hai lần
@@ -200,7 +202,7 @@ def chuan(y, loai=''):
     ra, _da, ngo = chu_tat.mo(ra, ' '.join(dan) + ' ' + ' '.join(nn), loai_tru=list(bao) + list(HAI_NGHIA))      # QĐ-89: chữ viết tắt chưa có trong bảng: chắc thì viết đủ, chưa chắc thì đưa các nghĩa có thể cho bước viết lại chọn
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
         if w not in DUOC_GIU and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and not re.search(r'[A-ZĐ]{2,}\s+' + re.escape(w) + r'|' + re.escape(w) + r'\s+[A-ZĐ]{3,}', ra): bao.append(w)
-    return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': du, 'kiem_lai': kiem_lai, 'chua_ro': bao, 'ngo': ngo}
+    return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': du, 'kiem_lai': kiem_lai, 'chua_ro': bao, 'ngo': {**ngo, **{w: [] for w in bao if w not in ngo and w not in HAI_NGHIA and re.search(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', ra) and not re.search(r'(?:là|nghĩa\s+là)\s[^;,)\n]{4,30}', ra[ra.find(w) + len(w):ra.find(w) + len(w) + 8])}}}
 
 
 _HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
@@ -229,6 +231,13 @@ def so_hieu_ngan(t):
         D = {re.sub(r'\s', '', x) for x in re.findall(r'(?<![\w/])' + m[2] + r'/(?:\d{4}/)?(?:' + _DUOI[m[1][:1].upper() + m[1][1:]] + r')(?![\w-])', t)}
         return f'{m[1][:1].upper() + m[1][1:]} số {next(iter(D))}' if len(D) == 1 else m[0]
     t = re.sub(r'(Nghị định|Thông tư|Quyết định|Nghị quyết|(?<= )(?:nghị định|thông tư|quyết định|nghị quyết))(?:\s+số)?\s+(\d+[a-z]?)(?![\w/.,]*\d|/|\w)', f, t)
+    def g(m):                                                                        # "CV 522", "Công văn 522" mà đề có đúng một văn bản số 522/…
+        D = {re.sub(r'\s', '', x) for x in re.findall(r'(?<![\w/])' + m[2] + r'/(?!QĐ|NĐ|TT-|NQ)[A-ZĐ][\w&Đ-]*', t)}
+        return f"{ {'CV': 'Công văn', 'TTr': 'Tờ trình', 'BC': 'Báo cáo', 'VB': 'văn bản'}.get(m[1], m[1]) } số {next(iter(D))}" if len(D) == 1 else m[0]
+    t = re.sub(r'(?<![\wÀ-ỹ])(CV|TTr|VB|[Cc]ông văn|[Tt]ờ trình|[Vv]ăn bản|[Bb]áo cáo)(?:\s+số)?\s+(\d+[a-z]?)(?![\w/.,]*\d|/|\w|\s+(?:tháng|vụ|bộ|tỉnh|trang|%|ngày|lần|năm))', g, t)
+    t = re.sub(r'(?<![\wÀ-ỹ])(?:xin|đề\s+nghị)\s*:\s*(?=(?:Tờ\s+trình|Công\s+văn|văn\s+bản|Báo\s+cáo)\s+số)', 'đề nghị tại ', t); t = re.sub(r'(có\s+ý\s+kiến|trả\s+lời|báo\s+cáo)\s*:\s*(?=(?:Tờ\s+trình|Công\s+văn|văn\s+bản|Báo\s+cáo)\s+số)', r'\1 tại ', t)
+    t = re.sub(r'(?<=[:;,] )dự (?=(?:khởi\s+công|khánh\s+thành|động\s+thổ))', 'dự lễ ', t); t = re.sub(r'(?m),?\s*(?:việc\s+tới\s+là|các\s+việc\s+là|việc\s+cần\s+làm\s+là)\s*$', '.', t)
+    if re.search(r'(?mi)^\s*một,\s', t) and re.search(r'(?mi)^\s*hai,\s', t): t = re.sub(r'(?mi)^\s*(một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười),\s+(\S)', lambda m: str('một hai ba bốn năm sáu bảy tám chín mười'.split().index(m[1].lower()) + 1) + '. ' + m[2].upper(), t)
     t = re.sub(r'(Quyết định số (\d+)(/QĐ-[A-ZĐ]+) và )(\d+)(?![\w/])', lambda m: m[1] + 'Quyết định số ' + m[4] + m[3] if re.search(r'(?<!\d)' + m[4] + re.escape(m[3]), t) else m[0], t)      # "Quyết định 3001 và 1630"
     t = re.sub(r',\s*ghi\s+là\s+([^(),;\n]{4,40})\)', r', \1)', t)
     def dan_chieu(m):                                                                # "Dẫn chiếu Nghị định số …: Điều 10 (trách nhiệm …), Điều 11 (Chủ tịch)" → câu nói thực hiện theo điều nào

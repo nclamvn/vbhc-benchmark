@@ -165,9 +165,12 @@ class MaySoan(loi.May):
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y
         self.viet, self.can_cu_ngoai, self.hieu_la = [], [], []
         if self.yc and self.yc['y'] and self.viet_lai_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False):
+            ve_ = str(a[4] if len(a) > 4 else k.get('trich_yeu', '')); hl0 = []
+            try: self.yc['y'], hl0 = viet_lai.giai_tat(self._sinh_goc, self.yc['y'], self.yc.get('ngo'), ve=ve_); self.yc['ngo'] = {w: L for w, L in (self.yc.get('ngo') or {}).items() if w not in dict(hl0)}; self.yc['chua_ro'] = [w for w in self.yc.get('chua_ro') or [] if w not in dict(hl0)]
+            except Exception: hl0 = []
             try: k['y_chi_dao'], self.viet = viet_lai.viet_lai(self._sinh_goc, self.yc['y'], a[0] if a else k.get('loai', ''), nen=(self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ve=str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ngo=self.yc.get('ngo'))
             except Exception as e: self.viet = [{'goc': '', 'moi': '', 'giu': 'không viết lại được: ' + str(e)[:80]}]; k['y_chi_dao'] = self.yc['y']
-            k['y_chi_dao'], self.hieu_la, _ = chu_tat.mo(k['y_chi_dao'], (self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), loai_tru=list(chuan_yeu_cau.HAI_NGHIA), ep=True)      # chữ viết tắt còn sót: viết đủ theo nghĩa hợp nhất, có báo
+            k['y_chi_dao'], self.hieu_la, _ = chu_tat.mo(k['y_chi_dao'], (self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), loai_tru=list(chuan_yeu_cau.HAI_NGHIA), ep=True); self.hieu_la = hl0 + self.hieu_la      # chữ viết tắt còn sót: viết đủ theo nghĩa hợp nhất, có báo
         elif self.yc and getattr(self, 'viet_san', None): k['y_chi_dao'], self.viet = viet_lai.ap(self.yc['y'], self.viet_san), self.viet_san      # tính lại từ nhật ký, không cần mô hình
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')

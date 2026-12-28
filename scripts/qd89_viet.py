@@ -10,9 +10,11 @@ def chay(sinh, de, ra):
     for n, v in enumerate(V, 1):
         if v['id'] in xong: continue
         t0 = time.time(); yc = chuan_yeu_cau.chuan(v['y_chi_dao'], v['loai'])
+        try: yc['y'], hl = viet_lai.giai_tat(sinh, yc['y'], yc.get('ngo'), ve=v['trich_yeu']); yc['ngo'] = {w: L for w, L in (yc.get('ngo') or {}).items() if w not in dict(hl)}
+        except Exception as e: hl = [('lỗi', str(e)[:80])]
         try: moi, nk = viet_lai.viet_lai(sinh, yc['y'], v['loai'], nen=(yc.get('dan') or '') + ' ' + v['trich_yeu'], ve=v['trich_yeu'], ngo=yc.get('ngo'))
         except Exception as e: moi, nk = yc['y'], [{'goc': '', 'moi': '', 'giu': 'lỗi: ' + str(e)[:120]}]
-        r = {'id': v['id'], 'loai': v['loai'], 'y': yc['y'], 'dan': yc.get('dan'), 'y_moi': moi, 'viet_lai': nk, 'giay': round(time.time() - t0, 1)}
+        r = {'id': v['id'], 'loai': v['loai'], 'y': yc['y'], 'dan': yc.get('dan'), 'hieu_la': hl, 'con_ngo': list(yc.get('ngo') or {}), 'y_moi': moi, 'viet_lai': nk, 'giay': round(time.time() - t0, 1)}
         with open(ra, 'a', encoding='utf-8') as f: f.write(json.dumps(r, ensure_ascii=False) + '\n')
         print(f'{n}/{len(V)} {v["id"]} {len(nk)} câu, giữ gốc {sum(1 for x in nk if x["giu"])}, {r["giay"]} giây', flush=True)
 
