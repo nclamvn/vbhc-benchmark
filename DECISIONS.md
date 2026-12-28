@@ -1836,3 +1836,32 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Sửa** (tất định): báo con số đi với việc khác; trả lại chữ "trên", "khoảng"; đổi danh sách tỉnh tự đoán thành "có liên quan"; bỏ dòng nơi nhận của cơ quan khác; để trống hạn theo tháng máy tự đặt; "ĐKKD" xét theo ngữ cảnh, không rõ thì hỏi lại; báo cụm lời đệm lặp từ bốn lần.
 - **Kiểm:** 162 phép kiểm đạt. Trên 30 văn bản thật: 45 số liệu, báo nhầm 1.
 - **Chưa sửa được bằng phần mềm:** B9 giữ nguyên giọng ghi chú của đề thành văn bản ("Bộ Quốc phòng: đất quốc phòng."), chưa viết thành câu giao việc đầy đủ. Phần này phải sửa ở dữ liệu huấn luyện lượt sau.
+
+## QĐ-86 · Kết quả so B9 với v1.1 trên 30 đề bút phê, và lượt xác nhận trên đề mới
+- **Ngày:** 28/12/2026, 16:40. Tệp: `ket_qua/qd83/`. Người đọc là AI (mô phỏng, không phải người).
+- **Kết quả theo mốc ghi trước (QĐ-82, QĐ-83), phần mềm lúc chạy:**
+
+| Mốc | v1.1 | B9 | |
+|---|---|---|---|
+| 1. Hạn, số liệu rơi, B9 không quá nửa v1.1 | 76/132 | 25/132 | đạt |
+| 2. Ý vắng, B9 không hơn v1.1 | 49/358 | 9/358 | đạt |
+| 3. Bài có thông tin ngoài đề, B9 không hơn v1.1 quá 3 | 23 | 14 | đạt |
+| 4a. Đọc mù, B9 thắng từ 60% | | người 1: 23/30, người 2: 24/30 | đạt |
+| 4b. Không hạn nào điền sai chỗ ở cả hai bản | **1 chỗ** | 0 | **không đạt** |
+| 5. Lọt câu dặn, còn chữ viết tắt, mỗi loại không quá 1 | 0, 0 | 0, 1 | đạt |
+
+  - **4b không đạt:** M12-0048, bản của v1.1. Phần mềm điền hạn 15/01/2025 (việc của Bộ Xây dựng) vào mục máy tự giao cho Bộ Tài chính. Cả hai người đọc đều thấy; lượt AI tự soát trước đó đã bỏ sót. Lỗi nằm ở phần mềm điền hạn, không ở B9, nhưng mốc ghi "cả hai bản" nên **không nới: chưa chọn B9**, xác nhận lại trên đề mới.
+  - Hai người đọc trùng nhau 29/30 cặp: 23 cặp B9, 6 cặp v1.1. v1.1 hơn chủ yếu ở chỗ B9 tự thêm chuyện hoặc thêm lời khen chê.
+  - **B9 vẫn chưa gửi đi ngay được:** người đọc thấy lỗi nặng (bịa hoặc sai) ở 19/30 bài của B9, 22 và 26 bài của v1.1. Phần lớn là tự dẫn văn bản không số.
+- **Sửa ngay** (tất định): hạn chung của việc do Bộ A chủ trì không điền vào mục giao Bộ B; bỏ văn bản không số mô hình tự dẫn khi đề không giao văn bản nào cùng loại (dòng căn cứ, "tại Nghị quyết số …", ngoặc đơn), luật và nghị định làm căn cứ chung thì giữ; chỗ còn lại báo để điền hoặc xóa; câu máy tự khen, tự chê hiện khung đỏ; lời tự nhắc của người soạn mà mô hình chép vào bài thì bỏ. 166 phép kiểm đạt.
+- **Lượt xác nhận trên 30 đề mới** (`scripts/do_qd86_mac.sh`): 30 văn bản m12 chưa dùng làm đề bút phê (rút ngẫu nhiên, hạt giống 20261229: 9 công văn, 8 thông báo, 7 công điện, 6 quyết định), hồ sơ việc do một AI khác viết từ văn bản thật, không biết phần mềm sửa gì. Chỉ để thử, không đưa vào huấn luyện. Cả hai mô hình soạn lại từ đầu bằng phần mềm mới nhất.
+- **Mốc ghi trước khi đo, chọn B9 khi đủ cả sáu:**
+  1. hạn, số liệu rơi của B9 không quá một nửa của v1.1;
+  2. ý vắng của B9 không nhiều hơn v1.1;
+  3. số bài phải để trống hoặc còn cờ ngoài đề của B9 không hơn v1.1 quá ba bài;
+  4. hai AI đọc mù độc lập: B9 thắng từ 60% ở cả hai người; và không ngày, hạn, số hiệu nào do phần mềm điền bị sai chỗ, ở cả hai bản;
+  5. bản B9 không quá 1/30 bài lọt câu dặn, không quá 1/30 bài còn chữ viết tắt bút phê;
+  6. số bài có lỗi nặng của B9 không quá 10/30 ở mỗi người đọc (lượt này 19/30).
+  - Đủ điều 1 đến 5 mà thiếu điều 6: B9 thay v1.1 trong ứng dụng thử, nhưng chưa được coi là dùng được cho cán bộ. Thiếu một trong năm điều đầu thì giữ v1.1.
+  - Nghiệm thu cuối là của Lâm.
+- **Trước khi đo, chạy khô phần mềm trên 30 văn bản thật của bộ mới:** thấy phần "bỏ văn bản không số" bỏ nhầm căn cứ của đề ghi kiểu "QĐ 1300 (28/4/2021)"; đã sửa (ngày có trong đề thì giữ). Thước đếm ý bỏ dòng dặn nơi nhận và câu "không nêu hạn". Ngoài hai điểm này, phần mềm giữ nguyên, kể cả bảng chữ viết tắt, để bộ đề mới còn là đề chưa thấy.

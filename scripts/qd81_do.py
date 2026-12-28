@@ -69,9 +69,15 @@ def chay_ket(m, ten, ra, TuChoi, cach='AB'):
     m._sinh, m.cach = goc, 'A'
 
 
-def chay_y(m, ra, TuChoi):
+def viec_y(bo=''):
+    """30 đề bút phê: bộ cũ (k3mp) hoặc bộ mới của QĐ-86 (k3mp_b)."""
     import m13_y_chi_dao as Y
-    xong = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); V = [v for v in Y.viec() if v['y_chi_dao']]; goc = m._sinh
+    if not bo: return [v for v in Y.viec() if v['y_chi_dao']]
+    return [json.loads(l) for l in open(bo, encoding='utf-8')]
+
+
+def chay_y(m, ra, TuChoi, bo=''):
+    xong = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); V = viec_y(bo); goc = m._sinh
     for n, v in enumerate(V, 1):
         if v['id'] in xong: continue
         g = {}; t0 = time.time()
@@ -123,7 +129,7 @@ def cham(tep, ra=None):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'cham': cham(*sys.argv[2:4]); sys.exit()
-    p = argparse.ArgumentParser(); p.add_argument('viec', choices=('ket', 'y')); p.add_argument('--ten'); p.add_argument('--model'); p.add_argument('--adapter'); p.add_argument('--ra'); p.add_argument('--cach', default='AB'); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('viec', choices=('ket', 'y')); p.add_argument('--ten'); p.add_argument('--model'); p.add_argument('--adapter'); p.add_argument('--ra'); p.add_argument('--cach', default='AB'); p.add_argument('--de', default=''); a = p.parse_args()
     a.ra = os.path.abspath(os.path.expanduser(a.ra)); import may_chu as S, mo_hinh
     m = S.MaySoan(mo_hinh.MoHinh(os.path.expanduser(a.model), os.path.expanduser(a.adapter)))
-    chay_ket(m, a.ten, a.ra, S.loi.TuChoi, a.cach) if a.viec == 'ket' else chay_y(m, a.ra, S.loi.TuChoi); cham(a.ra)
+    chay_ket(m, a.ten, a.ra, S.loi.TuChoi, a.cach) if a.viec == 'ket' else chay_y(m, a.ra, S.loi.TuChoi, a.de); cham(a.ra)

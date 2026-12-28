@@ -120,6 +120,7 @@ _KHUON = re.compile(r'thông\s+báo\s+để|như\s+sau\s*:?\s*$|Sau\s+khi\s+nghe
 _DEM = set('quy định pháp luật chủ động phối hợp chặt chẽ triển khai thực hiện nghiêm túc bảo đảm tăng cường địa bàn kịp thời theo đúng khẩn trương tập trung công tác nhiệm vụ giải pháp biện pháp hiệu quả chỉ đạo tổ chức xử lý vi phạm liên quan nếu kết quả tình hình các những trường hợp cá nhân tiếp tục đồng thời nhất cơ quan đơn vị ngành địa phương bộ nhằm qua việc nâng cao năm hiện nay đó thuộc trên dưới như không để xảy ra trách nhiệm chính quyền cấp thẩm quyền khó khăn vướng mắc rà soát đánh giá hướng dẫn đôn đốc kiểm tra giám sát chịu toàn chức năng quản lý nhà nước được giao cụ thể đầy đủ thủ tướng chính phủ ủy ban nhân dân tỉnh thành phố'.split())
 _VIEC = re.compile(r'\b(?:đã|vừa|sáng nay|chiều nay|hôm nay)\b|đi\s+kiểm\s+tra|bị\s+thương|tử\s+vong|\bchết\b|thiệt\s+mạng|thiệt\s+hại|đến\s+hiện\s+trường|chủ\s+trì\s+cuộc|tham\s+dự', re.I)
 _SV_NANG = re.compile(r'bị\s+thương|tử\s+vong|\bchết\b|thiệt\s+mạng|đi\s+kiểm\s+tra|đến\s+hiện\s+trường|đã\s+(?:giao|chỉ\s+đạo|chủ\s+trì|có\s+ý\s+kiến|đồng\s+ý|quyết\s+định|nhận\s+được|yêu\s+cầu)', re.I)
+_CHE = re.compile(r'bị\s+động|chưa\s+(?:chủ\s+động|quyết\s+liệt|nghiêm\s+túc|kịp\s+thời)|chủ\s+động\s+hơn|(?:thiếu|buông\s+lỏng)\s+(?:trách\s+nhiệm|quản\s+lý)|yếu\s+kém|phê\s+bình|đột\s+phá|biểu\s+dương|đánh\s+giá\s+cao|khen\s+ngợi', re.I)   # máy tự khen, tự chê thay người ký
 def cau_tu_them(bai, de):
     v = NOI_NHAN.search(bai); than = do_phu.bo_dia_danh(bai[:v.start()] if v else bai); d = re.search(r'^[ \t]*(?:THÔNG\s+BÁO|CÔNG\s+ĐIỆN|QUYẾT\s+ĐỊNH|Kính\s+gửi[^\n]*)[ \t]*\n', than, re.M); than = than[than.find('\n\n', d.end()):] if d and than.find('\n\n', d.end()) > 0 else than
     co = do_phu._tieng(de); co_cum = _gon(de).lower(); ra = []
@@ -129,7 +130,8 @@ def cau_tu_them(bai, de):
         w = {x for x in do_phu._tieng(do_phu._KH.sub(' ', c)) if not x.isdigit()} - _DEM; moi = w - co
         nang = [m[0] for m in _SV_NANG.finditer(c) if _gon(m[0]).lower() not in co_cum and re.sub(r'^đã\s+', '', _gon(m[0]).lower()) not in co_cum]
         if _KHUON.search(c) and not (nang and re.search(r'đi\s+kiểm\s+tra|nhận\s+được|bị\s+thương|chết|tử\s+vong|hiện\s+trường', c)): continue
-        if nang and len(moi) >= 2 or len(moi) >= 5 and len(moi) >= 0.45 * len(w): ra.append({'cau': c, 'su_viec': bool(nang) or bool(_VIEC.search(c)) and len(moi) >= 5})
+        che = [m[0] for m in _CHE.finditer(c) if _gon(m[0]).lower() not in co_cum]
+        if (nang or che) and len(moi) >= 2 or len(moi) >= 5 and len(moi) >= 0.45 * len(w): ra.append({'cau': c, 'su_viec': bool(nang) or bool(_VIEC.search(c)) and len(moi) >= 5 or bool(che)})
     return sorted(ra, key=lambda x: not x['su_viec'])
 
 
@@ -238,3 +240,38 @@ def nn_vpcp_trong_ubnd(bai, co_quan):
     v = NOI_NHAN.search(bai)
     if not v or not re.search(r'UBND|Ủy\s+ban\s+nhân\s+dân', co_quan, re.I): return bai, []
     da = []; return bai[:v.start()] + re.sub(r'(?m)^[ \t]*-[^\n]*\b(?:Trợ\s+lý\s+TTg|TGĐ\s+Cổng\s+TTĐT|BTCN)[^\n]*\n', lambda m: da.append(_gon(m[0])) or '', bai[v.start():]), da
+
+
+# ---------- QĐ-86: văn bản không số mà đề không hề giao
+_LOAI = r'(?:Quyết\s+định|Nghị\s+quyết|Thông\s+báo(?:\s+kết\s+luận)?|Công\s+văn|[Vv]ăn\s+bản|Kết\s+luận|Báo\s+cáo|Tờ\s+trình|Chỉ\s+thị|Kế\s+hoạch|Công\s+điện)'
+_REF = _LOAI + r'\s+số\s+…\s*(?:/\s*…\s*)?[/-]?\s*(?P<duoi>[A-ZĐ][\w&Đ-]*(?:(?<=-)\s+[A-ZĐ]\w*)?(?:/[A-ZĐ]\w*)?)(?:\s+ngày\s+(?:…\s+tháng\s+…\s+năm\s+…|…\s*/\s*…\s*/\s*…|…))?'
+def bo_van_ban_tu_dan(bai, y):
+    """Mô hình tự dẫn "Nghị quyết số …/NQ-CP ngày …" khi đề không giao văn bản nào như thế: bỏ dòng căn cứ, chữ "tại …", "theo …", ngoặc đơn. Đề còn văn bản cùng đuôi chưa có trong bài thì để nguyên cho cán bộ điền."""
+    v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); gon = lambda x: re.sub(r'\s', '', x).upper(); co = gon(bai[:het]); da = []
+    con = {gon(m[2]) for m in re.finditer(r'(\d+[a-z]?)\s*/\s*((?:\d{4}\s*/\s*)?[A-ZĐ][\w&Đ-]*)', y) if gon(m[0]) not in co}
+    if not y.strip(): return bai, da
+    ngay_y = {(int(a), int(b), c) for a, b, c in re.findall(r'(?<![\d/])(\d{1,2})/(\d{1,2})/(\d{4})', y)}
+    dau, than = bai[:bai.find('\n\n') + 1], bai[bai.find('\n\n') + 1:het]
+    def bo(rx, giu=lambda m: ''):
+        nonlocal than
+        def f(m):
+            if gon(m['duoi']) in con: return m[0]
+            da.append(_gon(m[0]).strip(' (),;')); return giu(m)
+        than = re.sub(rx, f, than)
+    def can_cu(m):                                                                  # dòng căn cứ: bỏ từng văn bản không số, giữ văn bản đề có giao
+        co_ngay = lambda x: any((int(a), int(b), c) in ngay_y for a, b, c in re.findall(r'ngày\s+(\d{1,2})(?:/|\s+tháng\s+)(\d{1,2})(?:/|\s+năm\s+)(\d{4})', x))   # "QĐ 1300 (28/4/2021)": đề có văn bản mang ngày ấy, để cán bộ điền số
+        P = re.split(r';\s*', m[0].strip().rstrip(';')); X = [x for x in P if (k := re.match(r'(?:Căn\s+cứ\s+)?' + _REF, x)) and gon(k['duoi']) not in con and not co_ngay(x)]
+        if not X: return m[0]
+        da.extend(_gon(x)[:160] for x in X); giu = [x for x in P if x not in X]
+        if not giu: return ''
+        giu[0] = re.sub(r'^(?!Căn\s+cứ|Theo|Xét)', 'Căn cứ ', giu[0]); return '; '.join(giu) + ';\n\n'
+    than = re.sub(r'(?m)^[ \t]*Căn\s+cứ\s[^\n]*(?:\n(?!\s*(?:\n|Căn\s+cứ|Theo\s|Xét\s|QUYẾT\s+ĐỊNH|Điều\s+\d|\d+\s*[.)]|[-–+•]))[^\n]+)*\n+', can_cu, than)
+    bo(r'\s*\(\s*' + _REF + r'\s*\)')
+    bo(r'(?:,)?\s+tại\s+(?:(?:khoản\s+\d+\s+)?Điều\s+\d+\s+)?' + _REF)
+    bo(r',?(?<!kèm)\s+theo\s+(?:đúng\s+)?' + _REF + r'(?:\s+của\s+[A-ZĐÀÁẢÃẠĂÂÈÉÊÌÍÒÓÔƠÙÚƯÝỦỨ][^,;.\n]{2,60})?(?=\s*[;,.\n]|\s*$)')
+    return dau + than + bai[het:], da
+
+
+def van_ban_khong_so(bai, y):
+    """Những chỗ còn dẫn văn bản không số sau khi đã bỏ: để cán bộ điền số hoặc xóa."""
+    v = NOI_NHAN.search(bai); return [_gon(m[0]) for m in re.finditer(_REF, bai[bai.find('\n\n') + 1:v.start() if v else len(bai)])]

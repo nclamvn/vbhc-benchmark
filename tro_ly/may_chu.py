@@ -92,6 +92,7 @@ class MaySoan(loi.May):
         for x in yc.get('kiem_lai') or []: kq['co'].append({'nhom': 'chua_xong', 'ma': 'ban_dan_kiem_lai', 'doi_tuong': '', 'giai_thich': 'bạn tự nhắc trong yêu cầu, máy không đưa vào bài: ' + x})
         kq['da_de_trong'] = list(kq.get('da_de_trong') or []) + [{'loai': 'ngay', 'da_bo': x} for x in getattr(self, 'bo_thang', [])]
         for a_, b_ in (do_phu.so_lech(y, kq['ban_nhap']) if y else [])[:6]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'so_lieu_doi_nghia', 'doi_tuong': b_[:120], 'giai_thich': f'con số đúng nhưng đi với việc khác: đề ghi “{a_[:120]}”, bài ghi “{b_[:120]}”'})
+        for x in (su_viec.van_ban_khong_so(kq['ban_nhap'], y) if y else [])[:8]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'van_ban_khong_so', 'doi_tuong': x[:100], 'giai_thich': f'“{x[:100]}”: đề không cho số; điền số thật hoặc xóa'})
         cl = su_viec.cum_lap(kq['ban_nhap']) if y else None
         if cl: kq['co'].append({'nhom': 'chua_xong', 'ma': 'loi_dem_lap', 'doi_tuong': cl[0][:80], 'giai_thich': f'cụm “{cl[0]}…” lặp {cl[1]} lần: lời đệm, nên bỏ bớt'})
         if kq.get('cau_chep'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_bo_cau_chep', 'doi_tuong': '', 'giai_thich': f"đã bỏ {len(kq['cau_chep'])} câu mô hình viết lại y nguyên"})
@@ -115,12 +116,14 @@ class MaySoan(loi.May):
             tho, cc = su_viec.them_can_cu(tho, lo, y, dan); tho, hl = su_viec.dung_hieu_luc(tho, y); tho, vp = su_viec.dung_van_phong_minh(tho, lo, cb['truong'][1])
             sv = (['Đoạn mở đầu dựng lại từ trích yếu và dòng họp trong yêu cầu'] if mo else []) + (['Người cho ý kiến: ' + ng.split(' có ý')[0].split(' đã có')[0]] if ng else []) + cc + (['Hiệu lực: từ ' + hl] if hl else []) + ['Cơ quan ban hành: ' + x for x in vp]
         tho, chep = su_viec.bo_cau_chep(tho)
+        i = phan_ket.NOI_NHAN.search(tho); i = i.start() if i else len(tho); tho = re.sub(r'\.[ \t]+\.(?=\s)', '.', chuan_yeu_cau.TU_NHAC.sub('', tho[:i])) + tho[i:]      # lời tự nhắc mô hình chép vào thân bài
         if y:                                                                       # QĐ-85
             vao = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, mu = do_phu.giu_muc(y, tho); tho, ti = su_viec.noi_nhan_tinh(tho, vao); tho, vc = su_viec.nn_vpcp_trong_ubnd(tho, cb['truong'][1]); tho, hy = su_viec.hai_yeu_cau(tho); tho, self.bo_thang = su_viec.han_thang_tu_them(tho, vao)
             sv += ['Giữ đúng mức đề ghi: ' + x for x in mu] + ['Nơi nhận: bỏ danh sách tỉnh máy tự đoán (' + x[:80] + ')' for x in ti] + ['Nơi nhận: bỏ dòng của Văn phòng Chính phủ (' + x[:60] + ')' for x in vc] + (['Bỏ một câu "yêu cầu:" thừa ở đoạn mở đầu'] if hy else [])
         a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
-        b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
+        moi, vb = su_viec.bo_van_ban_tu_dan(moi, y) if y else (moi, []); sv += ['Bỏ văn bản không số máy tự dẫn: ' + x[:150] for x in vb]      # QĐ-86: sau khi số máy tự đoán đã thành chỗ trống
+        b = super().hau_xu_ly(moi, cb) if bo or vb else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
         goc_y = k.get('y_chi_dao') or ''; self.yc = chuan_yeu_cau.chuan(goc_y, a[0] if a else k.get('loai', '')) if goc_y.strip() else None
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y

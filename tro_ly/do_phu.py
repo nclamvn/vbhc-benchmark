@@ -40,15 +40,18 @@ _HANH_CHINH = re.compile(r'^kính\s+gửi|^(?:đồng\s+)?gửi\b|^người\s+k�
 _DV = re.compile(r'^(?:Giao\s+)?((?:Bộ|Sở|Ban|Cục|Vụ|UBND|HĐND|Ủy\s+ban|Hội\s+đồng|Công\s+an|Thanh\s+tra|Ngân\s+hàng|Văn\s+phòng|Tổng\s+cục|Tập\s+đoàn|CT\s+UBND|Chủ\s+tịch\s+UBND)(?:\s+(?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][\wÀ-ỹ&]*|và|các|tỉnh|xã|huyện|phường|thành|phố|cán|sự|nhân|dân|tế|dựng|chính|vận|tải)\b)*|B[A-ZĐ&]{1,9}(?:,\s*B[A-ZĐ&]{1,9})*|EVN|PVN|VPCP|NHNN|Hà\s+Nội|TP\.?HCM|TP\.\s*HCM)(?=[\s,])')
 def _don_vi(d):
     m = _DV.match(d); return m[1] if m else ''
+_KHONG_NEU = re.compile(r'^(?:[^,;.]{0,40}\s)?(?:không|chưa)\s+(?:kèm|nêu|ấn\s+định|ghi|có|đặt|giao\s+thêm)\s+(?:thêm\s+)?(?:hạn|mốc|thời\s+hạn|bộ\s+nào|ai)\b', re.I)
 def cac_y(y):
     """Tách ô yêu cầu thành từng ý: mỗi gạch đầu dòng một ý, câu dài thì tách theo dấu chấm phẩy, dấu chấm. Bỏ dòng dặn người soạn (vụ nào dự thảo, trình ai ký)."""
     ra = []
     for d in y.split('\n'):
         d = re.sub(r'^\s*[-–+•*]\s*', '', d).strip()
         if not d or re.search(r'dự thảo|(?:trình|để)\s+[^.;]{0,40}\bký\b|soạn\s+(?:công|thông|quyết|văn)', d, re.I) and len(d) < 260 and not ra: continue
+        if re.match(r'(?:kính\s+gửi|(?:đồng\s+)?gửi|nơi\s+nhận)\s*:', d, re.I) and not _NG.search(d): continue      # cả dòng là dặn nơi nhận
         dau = re.match(r'([^:;.]{2,60}):\s+', d); goc = dau[1] if dau else _don_vi(d)
         for i, c in enumerate(re.split(r';\s+|(?<=[^\d.][^\d.])\.\s+(?=[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])', d)):
             c = c.strip(' .;')
+            if _KHONG_NEU.search(c) and not _NG.search(c): continue                        # "không nêu hạn": lời báo cho người soạn, không phải ý phải đưa vào bài
             if len(_tieng(c)) >= 4 and not (_HANH_CHINH.search(c) and not _NG.search(c)) or _NG.search(c) and re.match(r'(?:báo\s+cáo|trình|hoàn\s+thành|xong|gửi)\b', c, re.I): ra.append((goc + ': ' if i and goc else '') + c)
     return ra
 
@@ -125,6 +128,7 @@ def dien_han(y, bai, chac=0.6, hon=0.15):
             if k[0] == 'so' or k[0] == 'ngay' and (k[1], k[2]) in ngay or k[0] == 'thang' and (k[1], k[2]) in thang: continue
             i = c.find(goc); so = _SOVB.findall(c[max(0, i - 45):i]) if i >= 0 else []; viec.append((c, k, goc, so[-1] if so else '', i))
     so_han_y = sum(bool(_HAN.search(c[max(0, i - 30):i])) for c, k, goc, so, i in viec); so_han_bai = sum(bool(_HAN.search(bai[max(0, m.start() - 30):m.start()])) for m in _TRONG.finditer(bai, 0, het))
+    CT = [_ten_dv(m[1]) for m in re.finditer(r'((?:Bộ|Sở|Ban|Cục|Vụ|UBND|Ủy\s+ban|Tập\s+đoàn|Ngân\s+hàng|Thanh\s+tra|Công\s+an)\s[^,.;:\n]{2,60}?)\s+chủ\s+trì', y)]; chu_tri = CT[0] if len(CT) == 1 else set()
     dung = {}                                                                      # vị trí chỗ trống → (điểm, việc)
     for j, (c, k, goc, so, i) in enumerate(viec):
         cho = []
@@ -142,6 +146,7 @@ def dien_han(y, bai, chac=0.6, hon=0.15):
                 co_dv = bool(re.search(_DV_CO, _muc_lon(bai, a)))
                 if nv and co_dv and len(nv & muc) < 0.6 * min(len(nv), len(muc) or 99): continue
                 if nv and not co_dv and len(nv & w1) < 0.6 * len(nv): continue
+                if not nv and co_dv and chu_tri and len(chu_tri & muc) < 0.6 * min(len(chu_tri), len(muc) or 99): continue      # hạn chung của việc do Bộ A chủ trì, không điền vào mục máy tự giao cho Bộ B (M12-0048)
                 if not nv and co_dv and (so_han_bai > 1 or so_han_y > 1): continue      # yêu cầu không nói giao ai mà có nhiều hạn: không đoán
             cho.append((len(w & w2) / len(w) + 0.1 * len(w & w1) / max(1, len(w1)), m))
         cho.sort(key=lambda x: -x[0])

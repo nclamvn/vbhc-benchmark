@@ -5,7 +5,8 @@ Bài bị chặn lặp cắt giữa chừng thì tính từ bản đã viết ti
 import json, os, sys
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(GOC, x) for x in ('tro_ly', 'scripts', 'ban_soan_thao')]
 import may_chu as S, phan_ket as PK, m13_y_chi_dao as Y
-VV = {v['id']: v for v in Y.viec() if v['y_chi_dao']}
+VV = {v['id']: v for v in Y.viec() if v['y_chi_dao']}; _B = os.path.join(GOC, 'k3mp_b/de.jsonl')
+if os.path.exists(_B): VV.update({v['id']: v for v in map(json.loads, open(_B, encoding='utf-8'))})      # bộ đề mới của QĐ-86
 
 
 class M(S.MaySoan):

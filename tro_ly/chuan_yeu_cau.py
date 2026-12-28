@@ -59,6 +59,7 @@ def mo_viet_tat(t, bao=None, than_bai=False):
 DAN = re.compile(r'^(?!\s*[-–+•*])(?=.*\b(?:soạn|dự\s+thảo|hoàn\s+thiện|tham\s+mưu)\b).*$|^(?!\s*[-–+•*])\s*(?:Đề\s+nghị\s+)?(?:trình|để)\s+.{2,70}\bký\b.*$', re.I | re.M)
 _CHUC = r'(PTTg\s+Thường\s+trực|PTTg|TTg|PCN|BT-CN|BTCN|PCT\s+Thường\s+trực|PCT|CT|TT|BT|PGĐ|GĐ|Chủ tịch|Phó Chủ tịch|Thủ tướng|Phó Thủ tướng|Phó Chủ nhiệm|Giám đốc|Phó Giám đốc|đ/c)'
 KY = re.compile(r'(?:[Tt]rình|[Đđ]ể|\.|;|^)\s*' + _CHUC + r'(?:\s+((?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][a-zà-ỹđ]+\s*){2,5}))?\s*ký', re.M)
+TU_NHAC = re.compile(r'\s*\(([^()\n]*(?:số đọc từ|đọc từ bản chụp|đối chiếu lại|kiểm tra lại|xem lại|chưa chắc|cần xác minh|hỏi lại|kèm bản chụp|kèm bản sao|xem kèm|có kèm)[^()\n]*)\)')
 def chuan(y, loai=''):
     y = (y or '').strip(); dan, ky, bao, con = [], None, [], []
     for i, d in enumerate(y.split('\n')):
@@ -77,7 +78,7 @@ def chuan(y, loai=''):
         if g and not (ky and ky['ten']): ky = {'chuc': (ky or {}).get('chuc') or '', 'ten': g[1].strip()}
         dan.append(m[1].strip()); return ''
     kiem_lai = []                                                                  # "(số đọc từ bản chụp, đối chiếu …)": lời tự nhắc, không phải nội dung
-    ra = re.sub(r'\s*\(([^()\n]*(?:số đọc từ|đọc từ bản chụp|đối chiếu lại|kiểm tra lại|xem lại|chưa chắc|cần xác minh|hỏi lại|kèm bản chụp|kèm bản sao|xem kèm|có kèm)[^()\n]*)\)', lambda m: kiem_lai.append(m[1].strip()) or '', ra)
+    ra = TU_NHAC.sub(lambda m: kiem_lai.append(m[1].strip()) or '', ra)
     ra = re.sub(r'(?im)^\s*[-–+•*]\s*((?:người\s+ký|(?:PCN|PCT|PGĐ|phó\s+\S+(?:\s+\S+)?)\s+phụ\s+trách)\s*:[^\n]*)\n?', rieng, ra)
     ra, nn = tach_noi_nhan(doi_nhan(mo_viet_tat(ra, bao)))
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
