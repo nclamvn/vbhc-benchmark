@@ -103,6 +103,26 @@ def de_trong_():
     kq = M().soan_nhap('Công văn', 'Ủy ban nhân dân xã', '12/UBND-VP', '2026-12-24', 'tổng vệ sinh trước Tết')
     k('đường soạn thật có luật để trống và danh sách chỗ đã bỏ', 'Đồng Nai' not in kq['ban_nhap'] and '1234' not in kq['ban_nhap'] and {b['loai'] for b in kq['da_de_trong']} == {'co_quan', 'so_hieu'} and not any('1234' in c['doi_tuong'] or 'Đồng Nai' in c['doi_tuong'] for c in kq['co']), kq)
 
+    phan_ket_(S)
+
+
+def phan_ket_(S):
+    import json, phan_ket as PK
+    q = 'Quyết định (cá biệt)'; dau = 'QUYẾT ĐỊNH\nVề việc thu hồi đất\n\nCăn cứ Luật Đất đai;\nCăn cứ Quyết định số …/QĐ-UBND;\nCăn cứ Quyết định số …/QĐ'
+    so, t = PK.khung(q, dau); k('phần kết: dừng ở căn cứ thì viết tiếp từ Điều 1, bỏ căn cứ dở', so == 1 and t.endswith('/QĐ-UBND;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. '), t)
+    so, t = PK.khung(q, dau[:-24].rstrip() + '\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Thu hồi 200 m2 đất.\n\nĐiều 2. Giao đất.'); k('phần kết: có điều nhưng chưa có điều thi hành thì viết thêm một điều', so == 3 and t.endswith('Giao đất.\n\nĐiều 3. '), t)
+    k('phần kết: có điều thi hành thì không thêm', PK.khung(q, 'Căn cứ A;\nQUYẾT ĐỊNH:\nĐiều 1. X.\nĐiều 2. Các ông, bà chịu trách nhiệm thi hành Quyết định này.') is None)
+    k('phần kết: bài đủ Nơi nhận hoặc loại khác thì không đụng', PK.khung(q, dau + '\n\nNơi nhận:\n- Như trên;') is None and PK.khung('Công văn', dau) is None and PK.khung('Thông báo', dau) is None)
+    k('phần kết: chưa có cả căn cứ thì không vá', PK.khung(q, 'QUYẾT ĐỊNH\nVề việc') is None)
+    class M(S.MaySoan):
+        def __init__(self, ra): S.loi.Loi.__init__(self); self.ra, self.goi_ = list(ra), []
+        def _sinh(self, u, n, tien_do=None, tien_to='', **kk): self.goi_.append(tien_to); return self.ra.pop(0)
+    vao = (q, 'Ủy ban nhân dân xã', '12/QĐ-UBND', '2026-12-24', 'về việc thu hồi đất')
+    m = M([dau, 'Thu hồi 200 m2 đất nông nghiệp.\n', 'Chánh Văn phòng chịu trách nhiệm thi hành Quyết định này.\n', '- Như Điều 2;\n- Lưu: VT.\n']); b = m.soan_nhap(*vao); v = b['ban_nhap']
+    k('phần kết: đường soạn thật ra đủ hai điều rồi mới tới Nơi nhận', 0 < v.find('Điều 1.') < v.find('Điều 2.') < v.find('Nơi nhận') and v.count('Nơi nhận:') == 1 and any(c['ma'] == 'da_viet_tiep_dieu' and c['doi_tuong'] == 'Điều 1, 2' for c in b['co']), v)
+    m = M([dau, '', '- Lưu: VT.\n']); v = m.soan_nhap(*vao); k('phần kết: mô hình không viết được điều nào thì về đường cũ, không để lại khung trống', 'Điều 1.' not in v['ban_nhap'] and 'Nơi nhận:' in v['ban_nhap'] and not any(c['ma'] == 'da_viet_tiep_dieu' for c in v['co']), v['ban_nhap'])
+    du = 'QUYẾT ĐỊNH\n\nCăn cứ A;\n\nQUYẾT ĐỊNH:\n\nĐiều 1. X.\n\nNơi nhận:\n- Lưu: VT.\n'; m = M([du]); m.soan_nhap(*vao); k('phần kết: bài đủ thì chỉ sinh một lần', len(m.goi_) == 1)
+
 
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])

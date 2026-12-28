@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chong_lap, cong_cu, cong_mang, de_trong, luat_cung as L, tu_van, vu_viec
+import chong_lap, cong_cu, cong_mang, de_trong, luat_cung as L, phan_ket, tu_van, vu_viec
 import loi, xuat_docx
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -42,13 +42,25 @@ class MaySoan(loi.May):
                 c = loi.chan_lap.khoi_lap(t) if '\n' in r.text else None; m = t[:c] if c is not None else chong_lap.cat(t[:t.rfind('\n') + 1] if '\n' in r.text else t)
                 if m is not None and len(m) >= len(tien_to): t = m; break
         return t[len(tien_to):]
+    def viet_tiep_cuoi(self, cb, tho, cham_het=False, tien_do=None):
+        """QĐ-80: quyết định bị chặn lặp cắt giữa chừng thì viết tiếp các điều trước khi viết "Nơi nhận" (bản cũ nhảy thẳng xuống Nơi nhận).
+        Phần mềm chỉ đặt khung "QUYẾT ĐỊNH:" và "Điều n.", chữ trong điều do mô hình viết; viết không ra thì trả về đường cũ."""
+        self.noi_dieu = []; t = phan_ket.khung(cb['truong'][0], tho)
+        for _ in range(2):   # lần 1: chưa có điều nào; lần 2: chưa có điều thi hành
+            if t is None: break
+            so, dau = t; them = self._sinh(cb['loi_yeu_cau'], 1200 if so == 1 else 300, tien_do, tien_to=dau)
+            if len(them.strip()) < 20: break
+            tho = dau + them; self.noi_dieu.append(so); t = phan_ket.khung(cb['truong'][0], tho)
+        kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return kq, da or bool(self.noi_dieu)
     def hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
         a = super().hau_xu_ly(tho, cb); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'], cb['truong'][3])
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
         b = super().hau_xu_ly(moi, cb) if bo else a; b.update(ban_nhap_tho=tho, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
-        kq = super().soan_nhap(*a, **k); vao = ' '.join(str(x) for x in (*a, *k.values()) if isinstance(x, str))
+        self.noi_dieu = []; kq = super().soan_nhap(*a, **k)
+        if self.noi_dieu: kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_viet_tiep_dieu', 'doi_tuong': 'Điều ' + ', '.join(map(str, self.noi_dieu)), 'giai_thich': f'bản nháp bị dừng giữa chừng (máy chặn đoạn lặp); máy viết tiếp từ Điều {self.noi_dieu[0]}: đọc kỹ các điều từ đó trở đi và phần căn cứ ngay phía trên'})
+        vao = ' '.join(str(x) for x in (*a, *k.values()) if isinstance(x, str))
         kq['ban_nhap'] = re.sub(r'\[Họ và tên\]\s+((?:[' + loi.HOA_VIET + '][' + loi.THUONG_VIET + r']+\s?){2,4})', lambda m: m.group(1) if m.group(1).strip() in vao else m.group(0), kq['ban_nhap']); return kq
 
 

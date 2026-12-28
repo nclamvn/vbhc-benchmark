@@ -1718,3 +1718,11 @@ B2 và B1 khác nhau hai điều (cỡ mô hình và điểm xuất phát: B1 ti
 - **Áp luật chọn dữ liệu học đã ghi trước** (đạt từ 11/12 trên phần học thì chỉ giữ hai cặp): chỉ kiểu đăng ký kết hôn (11/12) được giảm. 15 kiểu còn lại đều cần dạy.
 - **Lưu ý về cổng, không đổi cổng:** trong 18 cặp của hai kiểu chưa học, bản gốc đã đạt 11 (con riêng 9/9, ly hôn 2/9), nên mốc 12/18 gần như không đo được khả năng áp dụng sang chỗ mới. Khi báo cáo phải nêu riêng ly hôn.
 - **Việc tiếp (đã làm 28/12):** đo 14B gốc trên cả 300 cặp bằng `scripts/do_m25_mac.sh` sau khi B9 xong; dựa vào đó chọn kiểu cần dạy.
+
+## QĐ-80 · Quyết định bị chặn lặp cắt giữa chừng thì phải viết tiếp các điều
+- **Ngày:** 28/12/2026. Chỉ sửa đường soạn của trợ lý (`tro_ly/phan_ket.py`, `tro_ly/may_chu.py`). Giao thức đo mô hình và Bàn soạn thảo giữ nguyên.
+- **Đính chính QĐ-75:** câu "bài mất luôn phần kết, Nơi nhận và khối ký" chỉ đúng với giao thức đo. Trong ứng dụng, phần từ "Nơi nhận" đã được viết tiếp từ QĐ-32.
+- **Lỗi thật trong ứng dụng:** quyết định bị cắt ngay ở phần căn cứ thì ứng dụng nhảy thẳng tới "Nơi nhận", bài không có điều nào. Trên 194 đề soạn thảo, v1.1 có 46 bài bị cắt, 6 bài là quyết định, 2 bài chưa tới Điều 1 (M12-0097, M12-0105); một bài dừng giữa Điều 1 (M12-0107). B4 và B9 không có bài nào thuộc diện này, B10 có một bài.
+- **Cách sửa:** quyết định chưa có Nơi nhận thì (1) chưa có điều nào: bỏ căn cứ dở câu, đặt khung "QUYẾT ĐỊNH:" và "Điều 1." cho mô hình viết tiếp; (2) có điều nhưng chưa có điều thi hành: đặt khung điều kế tiếp cho mô hình viết. Phần mềm chỉ thêm chữ khung. Mô hình không viết được thì về đường cũ. Bài có cờ "đọc kỹ từ Điều …". Luật để trống QĐ-76 vẫn chạy sau cùng.
+- **Chưa sửa:** công văn, thông báo, công điện bị cắt giữa chừng vẫn chỉ được nối phần Nơi nhận.
+- **Mốc ghi trước khi thử với mô hình thật** (13 đề quyết định của m12, `scripts/thu_phan_ket_mac.sh`, v1.1 và B9): 13/13 bài có điều, đánh số liền mạch, có Nơi nhận; bài không bị cắt phải trùng bản cũ; AI đọc từng bài được viết tiếp, điều viết thêm lạc trích yếu ở quá một bài thì không nhận.
