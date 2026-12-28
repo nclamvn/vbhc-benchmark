@@ -5,7 +5,7 @@ import chu_tat, do_phu, loi_dan
 HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
 _GACH = re.compile(r'^\s*(?:[-–+•*▪►●○]\s*|\d{1,2}[.)]\s+|[a-zđ][.)]\s+)?')      # QĐ-89: mọi dòng, không chỉ dòng gạch đầu dòng
 _NHAN = re.compile(r'^\s*(?:\[([^\]\n]{1,40})\]|((?:KN|B|M|Ý|Việc|Mục|Phần|Bước|Kiến nghị|Khoản)\s?\d{1,2})(?=[\s,:–>-])|([^:>\n;.–]{2,40}?)(?=\s*[:>]\s|\s+[–-]\s))\s*[:>–,-]?\s*')
-_BO_QUA = re.compile(r'^(?:kính\s+gửi|căn\s+cứ|theo\s+đề\s+nghị\s+tại|phụ\s+lục|hiệu\s+lực|thi\s+hành|họp\b|mục\s+\d|[^\n]*(?:cùng\s+đi|đi\s+cùng|dự(?:\s+họp)?|tham\s+dự|thành\s+phần)\s*:|xét\s+đề\s+nghị\s|(?:quy\s+chế|quy\s+định|điều\s+lệ|đề\s+án|kế\s+hoạch)[^:\n]{4,90}:\s*(?:ban\s+hành\s+)?kèm\s)', re.I)       # đã có phần mềm đặt đúng chỗ, hoặc là danh mục số liệu
+_BO_QUA = re.compile(r'^(?:kính\s+gửi|cuộc\s+họp|buổi\s+(?:họp|làm\s+việc)|hội\s+nghị\s+(?:ngày|diễn)|chủ\s+trì\s*:|căn\s+cứ|theo\s+đề\s+nghị\s+tại|phụ\s+lục|hiệu\s+lực|thi\s+hành|họp\b|mục\s+\d|[^\n]*(?:cùng\s+đi|đi\s+cùng|dự(?:\s+họp)?|tham\s+dự|thành\s+phần)\s*:|xét\s+đề\s+nghị\s|(?:quy\s+chế|quy\s+định|điều\s+lệ|đề\s+án|kế\s+hoạch)[^:\n]{4,90}:\s*(?:ban\s+hành\s+)?kèm\s)', re.I)       # đã có phần mềm đặt đúng chỗ, hoặc là danh mục số liệu
 HE_THONG = 'Bạn là chuyên viên văn phòng cơ quan nhà nước Việt Nam, viết văn bản hành chính chuẩn mực, ngắn gọn.'
 LOI = '''Dưới đây là các ý ghi nhanh của lãnh đạo. Viết lại từng ý thành câu văn hành chính hoàn chỉnh để đưa thẳng vào {loai}{ve}.
 
@@ -113,6 +113,8 @@ def dat(goc, moi, nen='', muc=''):
     viec = [m[0] for a, b in _VIEC if (m := a.search(moi)) and not b.search(goc)]
     if viec: return 'thêm việc: ' + ', '.join(viec)[:60]
     if 'ủy ban nhân dân' in M and 'ủy ban nhân dân' not in G and not re.search(r'tỉnh|địa phương|thành phố|huyện|xã|phường|ubnd', G): return 'thêm cơ quan: Ủy ban nhân dân'
+    cqn = re.match(r'\[?((?:Hiệp hội|Tập đoàn|Tổng công ty|Tỉnh|Thành phố|Bộ|Sở|Ngân hàng|Ủy ban|Văn phòng|Xã|Báo chí)(?:\s+[' + HOA + r'][\wÀ-ỹ]*)*)(?=[\s,]*[\w ]{0,12}\]?\s*[:–-]\s)', goc0)
+    if cqn and cqn[1].lower() not in M and not chu_tat.da_mo(cqn[1], moi): return 'mất cơ quan: ' + cqn[1]      # "Hiệp hội – nắm khó khăn …": bỏ nhãn nhưng không được bỏ mất ai làm
     if goc != goc0 and re.search(r'(?:kiến nghị|kết luận|mục|ý|việc)\s+(?:số\s+)?\d{1,2}(?![\d/%])', M) and not re.search(r'(?:kiến nghị|kết luận|mục|ý|việc)\s+(?:số\s+)?\d{1,2}(?![\d/%])', G): return 'chép lại nhãn'
     if re.search(r'[\u3400-\u9fff]|```|\*\*', moi): return 'ký tự lạ'
     return ''
@@ -186,12 +188,13 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         for k in [k for k in hong if LY[k]][:6]:                                          # lần cuối: từng câu một, không để câu khác làm nhiễu
             c = doc(sinh(hoi(ghep([k])), int(len(goc[k - 1]) * 0.9) + 120)).get(k, ''); l3 = dat(goc[k - 1], c, nen_, muc.get(chon[k - 1], ''))
             if not l3: L[k], LY[k] = c, ''
+    lan_cap = any(re.match(r'\s*[-–+•*▪●]\s', d) and not re.match(r'\s*-\s*(?:Kính gửi|Nơi nhận)', d) for d in D)      # yêu cầu có cả dòng thường lẫn dòng gạch đầu dòng: giữ thứ bậc
     nk = []
     for k, i in enumerate(chon, 1):
         nk.append({'goc': goc[k - 1], 'moi': L.get(k, ''), 'giu': LY[k]})
-        dau = _GACH.match(D[i])[0] if _GACH.match(D[i])[0].strip() else '- '
+        dau = _GACH.match(D[i])[0] if _GACH.match(D[i])[0].strip() else '' if lan_cap else '- '
         if not LY[k]: D[i] = '' if re.fullmatch(r'BỎ[ .]*', L[k]) else dau + L[k]
-        elif goc[k - 1] in D[i] and not _GACH.match(D[i])[0].strip(): D[i] = '- ' + D[i].strip()
+        elif goc[k - 1] in D[i] and not _GACH.match(D[i])[0].strip() and not lan_cap: D[i] = '- ' + D[i].strip()
     while len('\n'.join(D)) > toi_da:                                                    # đường soạn nhận tối đa 3.000 ký tự: trả câu dài thêm nhiều nhất về nguyên gốc
         X = [(len(D[i]) - len(g) - 2, k) for k, (i, g) in enumerate(zip(chon, goc)) if not nk[k]['giu']]
         if not X or max(X)[0] <= 0: break
@@ -202,5 +205,6 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
 def ap(y, nk):
     """Áp lại nhật ký viết lại đã có lên yêu cầu (tính lại không cần mô hình)."""
     T = {x['goc']: x['moi'] for x in nk if x['goc'] and not x['giu']}; T.update({chu_tat.mo(g)[0]: m for g, m in list(T.items())})
-    ra = [((_GACH.match(d)[0] if _GACH.match(d)[0].strip() else '- ') + T[g] if not re.fullmatch(r'BỎ[ .]*', T[g]) else '') if (g := _GACH.sub('', d).strip()) in T else d for d in y.split('\n')]
+    lan_cap = any(re.match(r'\s*[-–+•*▪●]\s', d) and not re.match(r'\s*-\s*(?:Kính gửi|Nơi nhận)', d) for d in y.split('\n'))
+    ra = [((_GACH.match(d)[0] if _GACH.match(d)[0].strip() else '' if lan_cap else '- ') + T[g] if not re.fullmatch(r'BỎ[ .]*', T[g]) else '') if (g := _GACH.sub('', d).strip()) in T else d for d in y.split('\n')]
     return '\n'.join(d for d in ra if d.strip())

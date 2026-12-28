@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, giong, loi_dan, luat_cung as L, phan_ket, su_viec, viet_lai, tu_van, vu_viec
+import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, dung_than, giong, loi_dan, luat_cung as L, phan_ket, su_viec, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -52,6 +52,7 @@ class MaySoan(loi.May):
         if phan_ket.NOI_NHAN.search(tho): return tho, False
         qd = cb['truong'][0].startswith('Quyết định'); tho = (self._cac_dieu if qd else self._than_va_ket)(cb, tho, tien_do)
         kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return phan_ket.cat_sau_ky(kq), True
+    dung_than_bat = True   # QĐ-90: dựng thân bài từ câu đã viết lại, không để mô hình viết lại lần nữa
     viet_lai_bat = True   # QĐ-87: viết bút phê thành câu đủ trước khi soạn
     def _sinh_goc(self, tin, toi_da):
         "Mô hình gốc, tắt phần huấn luyện, không suy nghĩ thành lời: chỉ để viết lại câu chữ của yêu cầu."
@@ -133,18 +134,21 @@ class MaySoan(loi.May):
     def _hau_xu_ly(self, tho, cb):
         """Luật cứng QĐ-76: chỗ nào đầu vào không có thì để trống và ghi lại đã bỏ gì; cờ được tính lại trên bản đã để trống."""
         goc = tho; tho, ct = chinh_ta.sua(tho.replace('\x0c', ''), ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); y = (cb.get('y_chi_dao') or '').strip(); tho = self._mo_than(tho) if y else tho; tho, han = do_phu.dien_han(y, tho) if y else (tho, [])
-        self.bo_thang = []; yc, sv = getattr(self, 'yc', None) or {}, []; lo, ty, dan = cb['truong'][0], cb['truong'][4], chuan_yeu_cau.mo_viet_tat(yc.get('dan') or '')
+        self.bo_thang = []; yc, sv = getattr(self, 'yc', None) or {}, []; self.da_dung = False; lo, ty, dan = cb['truong'][0], cb['truong'][4], chuan_yeu_cau.mo_viet_tat(yc.get('dan') or '')
+        if y and self.dung_than_bat:                                                # QĐ-90: thân bài lấy thẳng từ câu đã viết lại và đã soát; mô hình chỉ góp khung
+            d_ = dung_than.dung(tho, lo, cb['truong'][1], ty, y, dan)
+            if d_: tho, self.da_dung = d_, True; sv.append('Thân bài dựng thẳng từ yêu cầu của bạn đã viết thành câu, máy không tự thêm việc')
         if y:                                                                       # QĐ-84: phần kể sự việc lấy từ đề
             tho, kn = su_viec.khai_niem(tho, y + ' ' + ty); tho, sd = su_viec.dien_so_theo_dieu(tho, y); han = han + sd; tho, bv = su_viec.bo_ve_them(tho, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan)
             tho, ls = su_viec.dien_luat_sua(tho, y); han = han + ls; tho, qh0 = su_viec.bo_quan_he_ma(tho); tho, _m = su_viec.mo_ta_theo_de(tho, y)
-            tho, bu, dl = su_viec.bu_y_thieu(tho, lo, cb['truong'][1], ty, y)
+            tho, bu, dl = su_viec.bu_y_thieu(tho, lo, cb['truong'][1], ty, y) if not self.da_dung else (tho, [], False)
             tho, mo = su_viec.mo_dau_hop(tho, lo, ty, y, yc.get('dan') or ''); tho, dk = su_viec.dan_y_kien(tho, lo, dan, y); tho, ng = su_viec.nguoi_cho_y_kien(tho, lo, y, dan); tho, sh = su_viec.dien_so_hieu(y, tho); han = han + sh
             tho, lq = su_viec.lenh_quyet_dinh(tho, lo); tho, cc = su_viec.them_can_cu(tho, lo, y, dan); tho, hl = su_viec.dung_hieu_luc(tho, y); tho, vp = su_viec.dung_van_phong_minh(tho, lo, cb['truong'][1])
             sv = ['Sửa khái niệm: ' + x for x in kn] + ['Bỏ vế máy tự thêm, đề không có: “' + x[:200] + '”' for x in bv] + ((['Mô hình lạc đề: phần mềm dựng lại thân bài từ yêu cầu, đọc kỹ cả bài'] if dl else ['Mô hình bỏ sót, phần mềm đưa thẳng vào: “' + x[:160] + '”' for x in bu]) if bu else []) + (['Đoạn mở đầu dựng lại từ trích yếu và dòng họp trong yêu cầu'] if mo else []) + (['Người cho ý kiến: ' + ng.split(' có ý')[0].split(' đã có')[0]] if ng else []) + cc + (['Hiệu lực: từ ' + hl] if hl else []) + ([lq] if lq else []) + (['Thêm câu dẫn: ' + dk] if dk else []) + ['Cơ quan ban hành: ' + x for x in vp]
             tho = su_viec.noi_dong_do(tho); tho, nt = su_viec.bo_cau_noi_them(tho, y, ty); sv += ['Bỏ câu máy tự thêm, đề không có: “' + x[:200] + '”' for x in nt]; tho, hl2 = su_viec.them_hieu_luc(tho, lo, y); sv += ['Thêm câu hiệu lực từ ngày ký theo yêu cầu'] if hl2 else []
             tho, dq = su_viec.don_quyet_dinh(tho, lo, y); tho, xd = su_viec.xet_de_nghi_cua(tho, lo, y); tho, dy = su_viec.them_dong_y(tho, y); sv += ['Quyết định: ' + x for x in dq] + ([xd] if xd else []) + (['Thêm ý kiến: ' + dy] if dy else [])
             tho, _k = su_viec.kinh_gui_deu(tho); vao0 = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, bc = su_viec.nn_bo_cu(tho, cb['truong'][3], vao0); sv += ['Nơi nhận: bỏ bộ đã sáp nhập (' + x + ')' for x in bc]; tho, la = su_viec.cau_ket_co_quan(tho, vao0); sv += ['Câu kết: bỏ cơ quan đề không nhắc (' + ', '.join(la)[:120] + ')'] if la else []
-            tho, ml = su_viec.bo_muc_lap(tho); sv += ['Bỏ mục nhắc lại việc đã nêu: “' + x[:120] + '”' for x in ml]; tho, vp2 = su_viec.van_phong(tho); tho, ds = su_viec.danh_so_muc(tho, y); sv += [f'Đánh số lại các mục ({ds} mục quên số)'] if ds else []
+            tho, ml = su_viec.bo_muc_lap(tho); sv += ['Bỏ mục nhắc lại việc đã nêu: “' + x[:120] + '”' for x in ml]; tho, vp2 = su_viec.van_phong(tho); tho, ds = su_viec.danh_so_muc(tho, y) if not self.da_dung else (tho, 0); sv += [f'Đánh số lại các mục ({ds} mục quên số)'] if ds else []
             tho, kt = su_viec.kem_theo(tho, y); sv += kt; tho, ck = su_viec.them_cau_ket(tho, lo, cb['truong'][1], ty); sv += ['Thêm câu kết: ' + ck] if ck else []; tho, tn = su_viec.ten_van_ban_nay(tho, ty); sv += ['Ghi đủ tên: ' + tn] if tn else []
             tho, tt = su_viec.ten_truong(tho, ty); sv += ['Ghi đủ tên: ' + tt] if tt else []
         tho, chep = su_viec.bo_cau_chep(tho)

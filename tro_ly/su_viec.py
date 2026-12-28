@@ -11,7 +11,20 @@ NOI_NHAN = re.compile(r'^\s*N[ơo]i\s+nh[ậa]n\s*:', re.M)
 _gon = lambda x: re.sub(r'\s+', ' ', x).strip()
 
 
+_DONG_HOP = re.compile(r'(?m)^\s*(?:[-–+•*]\s*)?(?:Họp(?!\s+báo)|Cuộc\s+họp|Buổi\s+(?:họp|làm\s+việc)|Phiên\s+họp|Hội\s+nghị\s+(?:ngày|giao\s+ban|diễn)|Chủ\s+trì\s*:|Dự(?:\s+họp)?\s*:|Trong\s+(?:hai|ba)\s+ngày)[^\n]*', re.I)
+def dong_hop(y):
+    "Các dòng kể ngày, nơi, thành phần họp ở đầu yêu cầu (tối đa bốn dòng đầu)."
+    return [d for d in [x for x in y.split('\n') if x.strip()][:4] if _DONG_HOP.match(d)]
 def _ngay_hop(y, dan):
+    n = _ngay_hop0(y, dan)
+    if n and '…' not in n: return n
+    for s in dong_hop(y) + [dan]:                                                    # "Cuộc họp diễn ra ngày …", "Hội nghị ngày …", "làm việc … trong hai ngày 08 và 09/11/2025"
+        m = re.search(r'(?:họp|hội\s+nghị|làm\s+việc)[^\n;]{0,80}?(?:(sáng|chiều|tối)\s+)?(?:(trong\s+hai\s+ngày\s+\d{1,2}\s+và)\s+|ngày\s+)?(?<!\d)(\d{1,2})/(\d{1,2})/(\d{4})', s, re.I)
+        if m:
+            t = f'{int(m[3]):02d} tháng {int(m[4]):02d} năm {m[5]}' if int(m[4]) < 3 else f'{int(m[3]):02d} tháng {int(m[4])} năm {m[5]}'
+            return f'{m[2][0].upper() + m[2][1:].lower()} {t}' if m[2] else (f'{m[1].capitalize()} ngày {t}' if m[1] else f'Ngày {t}')
+    return n
+def _ngay_hop0(y, dan):
     m = re.search(r'\bhọp\s+(sáng\s+|chiều\s+|tối\s+)?(?:ngày\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{4}))?', y, re.I) or re.search(r'\bhọp\s+(sáng\s+|chiều\s+|tối\s+)?(?:ngày\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{4}))?', dan, re.I)
     if not m:
         k = re.search(r'(?:kiểm\s+tra|thực\s+địa|đi)\s+(?:trong\s+)?(?:ngày\s+)?(?:(\d{1,2})/)?(\d{1,2})/(\d{4})|(?:trong\s+)tháng\s+(\d{1,2})/(\d{4})', y, re.I)
@@ -22,10 +35,20 @@ def _ngay_hop(y, dan):
 
 
 def _noi_hop(y):
-    m = re.search(r'(?:^|\n)\s*[-–+•*]\s*Họp[^\n]*?((?:tại\s+)?trụ\s+sở\s+[^;,.\n(]+)', y, re.I); return re.sub(r'^tại\s+', '', _gon(m[1]), flags=re.I) if m else ''
+    m = re.search(r'(?:^|\n)\s*[-–+•*]\s*Họp[^\n]*?((?:tại\s+)?trụ\s+sở\s+[^;,.\n(]+)', y, re.I) or re.search(r'(?:tại|ở)\s+(trụ\s+sở\s+[^;,.\n(]+)', '\n'.join(dong_hop(y)), re.I); return re.sub(r'^tại\s+', '', _gon(m[1]), flags=re.I) if m else ''
 
 
 def _du_hop(y):
+    d = _du_hop0(y)
+    if d: return d
+    s = ' '.join(re.sub(r'^\s*[-–+•*]\s*', '', x) for x in dong_hop(y)); X = []      # "… có mặt. Các Bộ A, B cử lãnh đạo dự; Bộ C cử đại diện", ", có Thứ trưởng …"
+    m = re.search(r'(?:^|[.;]\s+)([^.;]{6,120}?)\s+có\s+mặt', s); X += [m[1]] if m else []
+    m = re.search(r'(?:^|[.;]\s+)([^.;]{6,400}?)\s+cử\s+lãnh\s+đạo(?:\s+dự)?', s); X += ['lãnh đạo ' + m[1][0].lower() + m[1][1:] if m[1].startswith('Các') else 'lãnh đạo ' + m[1]] if m else []
+    m = re.search(r'(?:^|[.;]\s+)([^.;]{6,300}?)\s+cử\s+đại\s+diện', s); X += ['đại diện ' + m[1]] if m else []
+    if not X:
+        m = re.search(r'chủ\s+trì,\s+(?:cùng\s+)?có\s+(?:hai\s+|ba\s+)?(.+?)(?:[.,;]\s*$|\.\s)', s); X = [re.sub(r'^Phó\s+Trưởng\s+Ban\s+là\s+', 'các Phó Trưởng Ban: ', m[1])] if m else []
+    return _gon('; '.join(X)).rstrip(' .;,')
+def _du_hop0(y):
     m = re.search(r'(?:^\s*[-–+•*]\s*|[;.]\s*|\n\s*[-–+•*]\s*)(?:tham\s+)?dự(?:\s+họp)?\s*:\s*([^\n]+?)(?:\.\s+(?=[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])|\.?\s*(?:\n|$))', y, re.I)
     if m: return _gon(m[1]).rstrip(' .;')
     m = re.search(r'(?:cùng\s+đi|đi\s+cùng)(?:\s+có\s*:?|\s*:)\s*([^\n]+?)\.?\s*(?:\n|$)', y, re.I)
@@ -46,7 +69,7 @@ def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
     """→ (bài, đoạn mở đầu đã dựng hoặc ''). Chỉ làm khi trích yếu nói rõ ai kết luận và mô hình có đoạn dẫn "… như sau:"."""
     m = re.match(r'\s*(?:Thông báo\s+)?(?:ý\s+kiến\s+)?kết\s+luận\s+của\s+(.+?),?\s+(tại|về)\s+(.+)$', _gon(trich_yeu), re.I)
     if loai != 'Thông báo' or not m or not (y or '').strip(): return bai, ''
-    ai, viec = m[1].strip(' ,'), (m[3] if m[2] == 'tại' else 'cuộc họp về ' + m[3]).strip(' .'); v = NOI_NHAN.search(bai); het = v.start() if v else len(bai)
+    ai, viec = re.sub(r'\s+(?:đã\s+)?chủ\s+trì(?:\s+cuộc\s+họp)?$', '', m[1].strip(' ,')), (m[3] if m[2] == 'tại' else 'cuộc họp về ' + m[3]).strip(' .'); v = NOI_NHAN.search(bai); het = v.start() if v else len(bai)
     t0 = re.search(r'^[ \t]*THÔNG\s+BÁO[ \t]*\n', bai, re.M)
     if not t0: return bai, ''
     dau = bai.find('\n\n', t0.end()); k = re.search(r'(?:kết\s+luận|ý\s+kiến|chỉ\s+đạo|yêu\s+cầu)(?:\s+(?:chỉ\s+đạo|kết\s+luận))?\s+như\s+sau\s*:', bai[dau:het]) if 0 < dau < het else None

@@ -77,12 +77,17 @@ DAN = re.compile(r'^(?!\s*[-–+•*])\s*(?:Vụ|Phòng|Cục|Chi\s+cục|Tổ|V
 _CHUC = r'(PTTg\s+(?:Thường\s+trực|TT)|PTTg|TTg|PCN|BT-CN|BTCN|PCT\s+(?:Thường\s+trực|TT)|PCT|CT|TT|BT|PCVP|CVP|PGĐ|GĐ|Chủ tịch|Phó Chủ tịch|Thủ tướng|Phó Thủ tướng|Phó Chủ nhiệm|Giám đốc|Phó Giám đốc|đ/c)'
 KY = re.compile(r'(?:[Tt]rình|[Đđ]ể|\.|;|^)\s*' + _CHUC + r'(?:\s+((?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][a-zà-ỹđ]+\s*){2,5}))?\s*ký', re.M)
 TU_NHAC = re.compile(r'\s*\(([^()\n]*(?:số đọc từ|đọc từ bản chụp|đối chiếu lại|kiểm tra lại|xem lại|chưa chắc|cần xác minh|hỏi lại|kèm bản chụp|kèm bản sao|xem kèm|có kèm)[^()\n]*)\)')
-_DUNG_GUI = re.compile(r'\s*[;]\s.*$|\s*[,;]?\s+(?:(?:để\s+)?(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|trả\s+lời|đôn\s+đốc|yêu\s+cầu)\b|theo\s+(?:ý|đề|chỉ)|về\s+(?:việc|vụ|ý)|để\s|ra\s+trong|kèm\s|gấp\b|trong\s+ngày).*$', re.I | re.S)
+_DUNG_GUI = re.compile(r'\s*[;]\s+(?!(?:các\s|Các\s|Chủ\s+tịch|Ủy|UBND|CT\s|Thống|Bộ|Ngân|Công\s+ty|Tổng|Tập|Hiệp|Ban\s|Sở|Cục)).*$|\s*[,;]?\s+(?:(?:để\s+)?(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|trả\s+lời|đôn\s+đốc|yêu\s+cầu)\b|theo\s+(?:ý|đề|chỉ)|về\s+(?:việc|vụ|ý)|để\s|ra\s+trong|kèm\s|gấp\b|trong\s+ngày).*$', re.I | re.S)
+_DUNG_DIEN = re.compile(r'\s*[,;]?\s+(?:về\s+(?:việc|vụ)|để\s|(?:Thủ tướng|Phó Thủ tướng|LĐCP)[^,;]{0,40}\s+ký).*$', re.S)
 def gui_ai(dan):
     """"… gửi đích danh Bộ trưởng Bộ GTVT, báo ý kiến PTTg …" → "Bộ trưởng Bộ GTVT". Không nói gửi ai mà nói chuyển cho ai xử lý, trả lời ai thì lấy chỗ ấy."""
+    dien = re.search(r'(?:^|[.;]\s+)(?:Điện\s+(?:gửi\s+|tới\s+)?|điện\s+(?:gửi|tới)\s+)((?:(?!\.\s|:\s|\btrình\b).)+)', dan)      # "Điện BT, Thủ trưởng CQ ngang bộ; CT UBND …"
+    if dien and re.match(r'(?:BT|Bộ|Thủ trưởng|Chủ tịch|CT|Ban|Các|các|Ủy|UBND|Thống đốc)', dien[1]): return _DUNG_DIEN.sub('', dien[1]).strip(' .;,')
+    mt = re.search(r'(?:→|->)\s*((?:(?!\.\s).)+)', dan)      # "CĐ của TTg về vụ cháy → BT Bộ CA, CT UBND …"
+    if mt and re.match(r'(?:BT|Bộ|Thủ trưởng|Chủ tịch|CT|Ban|Các|các|Ủy|UBND|Thống đốc|B[A-Z]{1,5}\b)', mt[1]): return _DUNG_DIEN.sub('', mt[1]).strip(' .;,')
     m = re.search(r'(?:gửi|tới)\s+((?:(?!\.\s|\bvề\s+(?!việc)|\btrình\b|$).)+)', dan, re.I) or re.search(r'\bcho\s+((?:(?!\.\s).){3,120}?)\s+(?:xử\s+lý|giải\s+quyết|nghiên\s+cứu|xem\s+xét|tham\s+mưu)', dan) or re.search(r'trả\s+lời\s+((?:(?!\.\s).){3,80}?)\s+(?:theo|về|tại)\b', dan)
     if not m: return ''
-    x = _DUNG_GUI.sub('', m[1]).strip(' .;,'); x = re.sub(r'^(?:đích\s+danh|riêng|trực\s+tiếp|gấp|ngay)\s+', '', x, flags=re.I); x = re.sub(r'^\d+\s+(?:bộ|Bộ)\s*:\s*', 'các Bộ: ', x)
+    x = _DUNG_DIEN.sub('', _DUNG_GUI.sub('', m[1])).strip(' .;,'); x = re.sub(r'^(?:đích\s+danh|riêng|trực\s+tiếp|gấp|ngay)\s+', '', x, flags=re.I); x = re.sub(r'^\d+\s+(?:bộ|Bộ)\s*:\s*', 'các Bộ: ', x)
     return re.sub(r'^(?:BT|Bộ trưởng)\s+các\s+[Bb]ộ\s*:?\s+(?=[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ])', 'Bộ trưởng các Bộ: ', x)
 
 
@@ -139,7 +144,7 @@ def noi_nhan_tu_do(t):
     for d in t.split('\n'):
         m = _NN_TU_DO.match(d)
         if not m or re.match(r'\s*[-–+•*]\s*(?:Nơi\s+nhận|Đồng\s+gửi)[^:\n]{0,8}:', d): ra.append(d); continue
-        s = d[m.end():]; s = re.sub(r'^\s*(?:thêm|nhớ|có|gồm|thì|là|ghi|như|[:>–-])*\s*(?:ngoài\s+[^,;]{2,60}?\s+(?:thì\s+|nhớ\s+|còn\s+)*(?:thêm|có|gửi|nhớ)\s+)?(?:(?:thêm|nhớ|có|gồm|cho|tới|thì|là)\s+)*[:>–-]?\s*', '', s)
+        s = d[m.end():]; s = re.sub(r'^\s*(?:(?:thêm|khác|nhớ|có|gồm|thì|là|ghi|như)\s*|[:>–-]\s*)*\s*(?:ngoài\s+[^,;]{2,60}?\s+(?:thì\s+|nhớ\s+|còn\s+)*(?:thêm|có|gửi|nhớ)\s+)?(?:(?:thêm|nhớ|có|gồm|cho|tới|thì|là)\s+)*[:>–-]?\s*', '', s)
         s = re.sub(r'\s*\bđể\s+(?:báo\s+cáo|biết|b/c)\b', '', s); s = re.sub(r',?\s+(?:rồi|với|thêm)\s+(?=(?:các\s+)?[A-ZĐ])', ', ', s); s = re.sub(r'\s+và\s+(?=(?:các\s+)?(?:Bộ|Vụ|Ủy|Phó\s+Thủ|Cổng|Đài))', ', ', s); s = re.sub(r',\s*,', ',', s).strip(' .,;')
         if s: ra.append('- Nơi nhận: ' + s[0].upper() + s[1:] + '.')
     return '\n'.join(ra)
@@ -153,7 +158,9 @@ def de_muc(t):
             if not s:
                 s = re.sub(r'[A-ZĐÀ-Ỹ]{2,}', lambda x: x[0].lower(), g.rstrip(' :.')); b = next((x for x in BO.values() if x.lower() in s), ''); s = s.replace(b.lower(), b) if b else s; s = re.sub(r'(tỉnh|thành phố|huyện|xã)\s+(.+)$', lambda x: x[1] + ' ' + x[2].title(), s)
             ra.append(s[0].upper() + s[1:] + ':'); continue
-        if co_kg and re.match(r'\s*(?:[-–+•*]\s*)?(?:(?:\[[^\]\n]{1,20}\]|[A-ZĐ]{1,2}\d{1,2})\s*[,:–>-]\s*)?[Pp]hần\s+kính\s+gửi\b', d): continue
+        g = re.match(r'\s*(?:[-–+•*]\s*)?(?:(?:\[[^\]\n]{1,20}\]|[A-ZĐ]{1,2}\d{1,2})\s*[,:–>-]\s*)?[Pp]hần\s+kính\s+gửi\s*[:–>-]?\s*(.+)$', d)
+        if co_kg and g:                                                              # "Phần kính gửi: …" ghi rõ hơn câu dặn thì lấy nó
+            ra = ['- Kính gửi: ' + re.sub(r'\s*\([^()]*\)', '', g[1]).strip(' .') + '.' if re.match(r'\s*-\s*Kính gửi:', x) else x for x in ra]; continue
         d = re.sub(r'^(\s*(?:[-–+•*]\s*)?)(?:Mở\s+đầu|Phần\s+đầu|Đầu\s+bài)\s+(?:nhắc|nêu|nói|ghi|viết)\s+(?:lại\s+|rõ\s+|là\s+)*', r'\1', d)
         d = re.sub(r'^\s*(?:[-–+•*]\s*)?(?:Người\s+(?:chỉ\s+đạo|cho\s+ý\s+kiến|kết\s+luận))\s*[:>–-]\s*((?:Phó\s+)?(?:Thủ\s+tướng|Chủ\s+tịch|Bộ\s+trưởng)[^.;:\n]{3,60})[.;]?\s*$', r'\1 có ý kiến như sau:', d)      # nhãn "Người chỉ đạo > …"
         d = re.sub(r'(?<![\wÀ-ỹ])([Cc]hủ trì),\s+có\s+([^;.\n]+?)\s+(?:cùng\s+)?phối hợp(?=[;.,]|$)', r'\1, phối hợp với \2', d); d = re.sub(r'(?<![\wÀ-ỹ])([Cc]hủ trì),\s+(?:cùng|làm cùng|đi cùng)\s+(?=(?:các\s+)?[A-ZĐ])', r'\1, phối hợp với ', d)
@@ -177,7 +184,7 @@ def chuan(y, loai=''):
     if dan and loai in ('Công văn', 'Công điện'):                       # nơi gửi trong câu dặn là nội dung thật của "Kính gửi"
         g = gui_ai(' '.join(dan))
         g = re.sub(r'\s+và\s+(?:đồng\s+)?gửi\s+(?:luôn\s+)?(?:cho\s+)?', ', ', g)
-        g = re.sub(r'\s+(?:với|\+|&)\s+(?=(?:Bộ|Ủy|UBND|Sở|B[A-Z]|Ngân|Công|Tập|Tổng|tỉnh|thành))', ', ', g)
+        g = re.sub(r'^BT(?=\s*,|\s+(?:và|các)\s)', 'Bộ trưởng', g); g = re.sub(r'\s+(?:với|\+|&)\s+(?=(?:Bộ|Ủy|UBND|Sở|B[A-Z]|Ngân|Công|Tập|Tổng|tỉnh|thành))', ', ', g)
         if len(g) > 2: ra = '- Kính gửi: ' + g + '.\n' + ra
     def rieng(m):                                                                  # "Người ký: …", "… phụ trách: …" là dặn nội bộ
         nonlocal ky

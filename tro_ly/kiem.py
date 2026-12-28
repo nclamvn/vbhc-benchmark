@@ -376,7 +376,7 @@ def qd89_():
     k('soát câu viết lại: "hàng không", câu hỏi "có … không", "cái sau 12471" không phải phủ định, mức', D('Giao Bộ lập quy hoạch cho 02 cảng này.', 'Giao Bộ lập quy hoạch cho 02 cảng hàng không này.') == '' and D('Bộ gửi hai tờ trình, cái sau 12471/TTr-BGTVT ngày 15/11/2024, xem có hình thành được cảng không,', 'Bộ gửi hai tờ trình, trong đó có số 12471/TTr-BGTVT ngày 15/11/2024, về việc hình thành cảng.') == '', D('Bộ gửi hai tờ trình, cái sau 12471/TTr-BGTVT ngày 15/11/2024, xem có hình thành được cảng không,', 'Bộ gửi hai tờ trình, trong đó có số 12471/TTr-BGTVT ngày 15/11/2024, về việc hình thành cảng.'))
     k('soát câu viết lại: số trong tên đã có thì được, số hiệu bịa thì không', D('Quán triệt chỉ đạo của Đảng và Ban, giữ nội bộ sạch,', 'Quán triệt chỉ đạo của Đảng và Ban Chỉ đạo 389 quốc gia, giữ nội bộ trong sạch.', nen) == '' and 'số hiệu lạ' in D('Tỉnh dựa ý kiến Bộ ở CV 522 mà làm.', 'Tỉnh dựa ý kiến của Bộ tại Công văn số 522/NN-PTNT để thực hiện.', nen), (D('Quán triệt chỉ đạo của Đảng và Ban, giữ nội bộ sạch,', 'Quán triệt chỉ đạo của Đảng và Ban Chỉ đạo 389 quốc gia, giữ nội bộ trong sạch.', nen), D('Tỉnh dựa ý kiến Bộ ở CV 522 mà làm.', 'Tỉnh dựa ý kiến của Bộ tại Công văn số 522/NN-PTNT để thực hiện.', nen)))
     lan = []; m, _ = V.viet_lai(lambda tin, n: (lan.append(1), '1. Cốt để đủ vật liệu thi công, kịp tiến độ.' if len(lan) == 1 else '1. Bảo đảm đủ vật liệu thi công, kịp tiến độ.')[1], '- cốt để đủ vật liệu thi công, kịp tiến độ,', 'Công văn'); k('viết lại: còn lời nói thường thì thử lần nữa', 'Bảo đảm' in m and len(lan) == 2, (m, lan))
-    m, _ = V.viet_lai(lambda tin, n: '1. Bộ Xây dựng chủ trì rà soát công trình hư hỏng.\n2. Kiến nghị 1: Tỉnh rà soát văn bản, gửi Bộ Tư pháp tổng hợp.', 'Bộ Xây dựng:\n+ Rà công trình hư hỏng.\nKiến nghị 1, sửa văn bản: tỉnh rà văn bản, gửi Bộ Tư pháp tổng hợp.', 'Công điện'); k('viết lại: không nhắc lại tên ở đề mục, không chép lại nhãn', '+ Rà soát công trình' in m and '- Tỉnh rà soát văn bản' in m, m)
+    m, _ = V.viet_lai(lambda tin, n: '1. Bộ Xây dựng chủ trì rà soát công trình hư hỏng.\n2. Kiến nghị 1: Tỉnh rà soát văn bản, gửi Bộ Tư pháp tổng hợp.', 'Bộ Xây dựng:\n+ Rà công trình hư hỏng.\nKiến nghị 1, sửa văn bản: tỉnh rà văn bản, gửi Bộ Tư pháp tổng hợp.', 'Công điện'); k('viết lại: không nhắc lại tên ở đề mục, không chép lại nhãn', '+ Rà soát công trình' in m and '\nTỉnh rà soát văn bản' in m, m)
     k('không viết lại danh sách "Bộ X (2): Luật …"', not V.can_viet('+ Bộ Tài chính (2): Luật Đấu thầu (sửa đổi); Luật Trưng mua tài sản (sửa đổi).') and V.can_viet('Tám bộ có dự án luật – Bộ trưởng trực tiếp chỉ đạo, làm xong hồ sơ, trình Chính phủ trước 11 giờ ngày 24/8/2026; chịu trách nhiệm về chất lượng. Chia ra:'))
     r = C.chuan('Vụ NN soạn CV gửi Bộ Y tế. Trình PCN ký.\n- UBND tỉnh xin: TTr 174/TTr-UBND, 20/10/2020.\n- Bộ đã có ý kiến: CV 522/BNN-KHCN, 22/01/2021.\n- Tỉnh dựa CV 522 mà làm.', 'Công văn')['y']; k('số hiệu viết cụt "CV 522": lấy đúng số trong đề', 'dựa Công văn số 522/BNN-KHCN mà' in r and 'đề nghị tại Tờ trình số 174/TTr-UBND' in r and 'có ý kiến tại Công văn số 522/BNN-KHCN' in r, r)
     k('soát câu viết lại: "trong tháng 6" không thành "trước tháng 6"', 'đổi mốc' in D('Xây dựng xong dự thảo, hạn báo cáo Chính phủ là trong tháng 6/2023,', 'Xây dựng xong dự thảo, báo cáo Chính phủ trước tháng 6/2023.') and D('Xong hồ sơ, báo cáo Thủ tướng trước 26/7/2023.', 'Hoàn thành hồ sơ, báo cáo Thủ tướng trước ngày 26/7/2023.') == '')
@@ -405,6 +405,21 @@ def qd89_():
     k('soát chỗ phần mềm điền: số đi với việc khác thì trả lại chỗ trống', '…/BTC-PTHT ngày … tháng … năm …' in SV.soat_dien(b1, y, h)[0] and '908/BTC' in SV.soat_dien(b2, y, h)[0], (SV.soat_dien(b1, y, h), SV.soat_dien(b2, y, h)))
 
 
+def qd90_():
+    """Dựng thân bài thẳng từ câu đã viết lại."""
+    import dung_than as T, chuan_yeu_cau as C
+    khung = 'VĂN PHÒNG CHÍNH PHỦ\n\nSố: 1/VPCP-CN\nV/v cơ chế đất nuôi tôm\nKính gửi: Bộ Y tế.\n\nMô hình viết sai hết chỗ này.\n\nVăn phòng Chính phủ thông báo để các cơ quan biết, thực hiện./.\n\nNơi nhận:\n- Như trên;\n- Lưu: VT.'
+    y = '- Kính gửi: Bộ Nông nghiệp và Môi trường, Ủy ban nhân dân tỉnh Bạc Liêu.\n- Ủy ban nhân dân tỉnh đề nghị tại Tờ trình số 174/TTr-UBND ngày 20/10/2020.\n- Phó Thủ tướng Chính phủ Trịnh Đình Dũng cho ý kiến: giao tỉnh. Tỉnh dựa ý kiến của Bộ để hướng dẫn các cơ quan.\n- Phó Thủ tướng yêu cầu Bộ Nông nghiệp và Môi trường theo dõi.'
+    b = T.dung(khung, 'Công văn', 'Văn phòng Chính phủ', 'V/v cơ chế đất nuôi tôm', y)
+    k('dựng công văn: nơi gửi theo đề, câu dẫn, việc đúng cơ quan, giữ câu kết', all(x in b for x in ('- Bộ Nông nghiệp và Môi trường;\n- Ủy ban nhân dân tỉnh Bạc Liêu.', 'Ủy ban nhân dân tỉnh Bạc Liêu đề nghị tại Tờ trình', 'Về việc này, Phó Thủ tướng Chính phủ Trịnh Đình Dũng có ý kiến như sau:', 'Ủy ban nhân dân tỉnh Bạc Liêu dựa ý kiến', '\nBộ Nông nghiệp và Môi trường theo dõi.', 'biết, thực hiện./.')) and 'Mô hình viết sai' not in b, b)
+    khung = 'THỦ TƯỚNG CHÍNH PHỦ\n\nCÔNG ĐIỆN\nVề việc khắc phục sự cố thủy điện\n\nTHỦ TƯỚNG CHÍNH PHỦ điện:\n- Bộ Tài chính.\n\nSai.\n\n7. Văn phòng Chính phủ theo dõi./.\n\nNơi nhận:\n- Như trên.'
+    y = '- Kính gửi: Ban Chỉ đạo phòng thủ dân sự Quốc gia, Bộ trưởng các Bộ Công Thương, Bộ Xây dựng, Công an và Chủ tịch Ủy ban nhân dân tỉnh Kon Tum.\nGiàn giáo gặp sự cố, 3 người chết.\nChủ tịch Ủy ban nhân dân tỉnh Kon Tum:\n+ Chủ trì, phối hợp với các cơ quan liên quan.\n+ Cứu người bị thương.\nBộ Xây dựng:\n+ Tổ chức giám định.\n+ Xử lý nghiêm vi phạm.'
+    b = T.dung(khung, 'Công điện', 'Thủ tướng Chính phủ', 'Về việc khắc phục sự cố thủy điện', y)
+    k('dựng công điện: đề mục cơ quan giữ đúng việc, nơi điện theo đề', all(x in b for x in ('- Bộ trưởng các Bộ: Công Thương, Xây dựng, Công an;', '1. Chủ tịch Ủy ban nhân dân tỉnh Kon Tum:\n\na) Chủ trì, phối hợp', '2. Bộ Xây dựng:\n\na) Tổ chức giám định.', 'b) Xử lý nghiêm vi phạm./.')) and 'Tài chính' not in b and '7. Văn phòng' not in b, b)
+    k('dựng: quyết định và yêu cầu quá ngắn để mô hình soạn', T.dung(khung, 'Quyết định (cá biệt)', 'x', 'y', y) == '' and T.dung(khung, 'Công điện', 'Thủ tướng Chính phủ', 'Về việc khắc phục sự cố thủy điện', 'Khẩn trương khắc phục.') == '')
+    k('đọc ngày họp viết nhiều kiểu', [SV_._ngay_hop(a, b) for SV_ in [__import__('su_viec')] for a, b in (('Cuộc họp diễn ra ngày 02/01/2024 tại trụ sở Chính phủ.', ''), ('Khen: tốt.', 'Phó Thủ tướng làm việc với tỉnh trong hai ngày 08 và 09/11/2025'), ('Hội nghị ngày 14/10/2021, Phó Thủ tướng chủ trì.', ''))] == ['Ngày 02 tháng 01 năm 2024', 'Trong hai ngày 08 và 09 tháng 11 năm 2025', 'Ngày 14 tháng 10 năm 2021'])
+
+
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
     lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
@@ -416,6 +431,6 @@ def smol(m, a):
 
 
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)
