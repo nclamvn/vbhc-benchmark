@@ -1,17 +1,21 @@
 """QĐ-87 · Bút phê viết cộc ("Tiền: BTC chủ trì", "Giữ chắc QP, AN.") mà mô hình soạn thảo thì chép sát đề, nên văn bản ra cũng cộc. Trước khi soạn, nhờ chính mô hình gốc (tắt phần huấn luyện) viết từng ý thành câu văn hành chính đủ chủ ngữ, vị ngữ.
 Phần mềm soát từng câu: đủ mọi con số, tên riêng, chữ phủ định của ý gốc và không thêm số, tên nào; không đạt thì giữ nguyên ý gốc. Không gọi mạng, không dùng mô hình ngoài."""
 import re
-import do_phu
+import chu_tat, do_phu, loi_dan
 HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
-_GACH = re.compile(r'^\s*[-–+•*]\s*')
+_GACH = re.compile(r'^\s*(?:[-–+•*▪►●○]\s*|\d{1,2}[.)]\s+|[a-zđ][.)]\s+)?')      # QĐ-89: mọi dòng, không chỉ dòng gạch đầu dòng
+_NHAN = re.compile(r'^\s*(?:\[([^\]\n]{1,40})\]|((?:KN|B|M|Ý|Việc|Mục|Phần|Bước|Kiến nghị|Khoản)\s?\d{1,2})(?=[\s,:–>-])|([^:>\n;.–]{2,40}?)(?=\s*[:>]\s|\s+[–-]\s))\s*[:>–,-]?\s*')
 _BO_QUA = re.compile(r'^(?:kính\s+gửi|căn\s+cứ|theo\s+đề\s+nghị\s+tại|phụ\s+lục|hiệu\s+lực|thi\s+hành|họp\b|mục\s+\d|[^\n]*(?:cùng\s+đi|đi\s+cùng|dự(?:\s+họp)?|tham\s+dự|thành\s+phần)\s*:|xét\s+đề\s+nghị\s|(?:quy\s+chế|quy\s+định|điều\s+lệ|đề\s+án|kế\s+hoạch)[^:\n]{4,90}:\s*(?:ban\s+hành\s+)?kèm\s)', re.I)       # đã có phần mềm đặt đúng chỗ, hoặc là danh mục số liệu
 HE_THONG = 'Bạn là chuyên viên văn phòng cơ quan nhà nước Việt Nam, viết văn bản hành chính chuẩn mực, ngắn gọn.'
-LOI = '''Dưới đây là các ý ghi nhanh của lãnh đạo. Viết lại từng ý thành câu văn hành chính hoàn chỉnh để đưa thẳng vào {loai}.
+LOI = '''Dưới đây là các ý ghi nhanh của lãnh đạo. Viết lại từng ý thành câu văn hành chính hoàn chỉnh để đưa thẳng vào {loai}{ve}.
 
 Quy tắc bắt buộc:
 - Giữ nguyên mọi con số, ngày tháng, số hiệu văn bản, tên cơ quan, tên người, tên dự án. Không đổi, không thêm, không bớt.
 - Không thêm việc, thêm căn cứ, thêm nhận xét, thêm lời khen. Không bỏ việc nào. Giữ nguyên các chữ "không", "chưa", "trước", "trên", "khoảng".
-- Nhãn đầu dòng như "Tiền:", "Chốt:", "Việc mới:" thì bỏ, diễn đạt thành câu.
+- Nhãn đầu dòng như "Tiền:", "Chốt:", "Việc mới:", "[Vì sao]", "KN1,", "Chung –", "B2 – Đơn nói gì:" thì bỏ hẳn, diễn đạt thành câu. Nhãn là tên cơ quan ("Tỉnh:", "Bộ Y tế –") thì cơ quan ấy là chủ ngữ.
+- Lời nói thường ("cái", "nhé", "xem rồi", "cứ thế mà làm", "lo", "soi", "vá") thì đổi sang văn hành chính, giữ đúng nghĩa.
+- Ý nào đã là câu hành chính đủ rồi thì chép lại y nguyên.
+- Ý nào chỉ là lời dặn người soạn (ai soạn, ai ký, gửi cho ai, cách trình bày, không ấn định hạn) thì viết đúng một chữ: BỎ
 - Chữ nói tắt thì viết đủ: "rà" là "rà soát", "đốc" là "đôn đốc", "xử nghiêm" là "xử lý nghiêm", "báo" là "báo cáo", "gỡ" là "tháo gỡ".
 - Việc giao cho cơ quan nào thì câu bắt đầu bằng tên cơ quan đó.
 - Mỗi ý viết trên đúng một dòng, giữ đúng số thứ tự. Không viết gì ngoài các dòng đó.
@@ -21,14 +25,16 @@ Ví dụ:
 1. Tiền: Sở Tài chính lo, Sở Y tế phối hợp; thiếu thì báo UBND tỉnh trước 15/3/2024.
 2. Sở Xây dựng: rà lại 12 chung cư cũ, chỗ nào nguy hiểm thì di dời ngay, không để dân ở.
 3. Đánh giá: làm chậm, còn đùn đẩy.
+4. Anh Bình soạn giúp, trong văn bản chỉ cần nói gọn.
 Viết lại:
 1. Sở Tài chính chủ trì, phối hợp với Sở Y tế bố trí kinh phí thực hiện; trường hợp thiếu kinh phí thì báo cáo Ủy ban nhân dân tỉnh trước ngày 15/3/2024.
 2. Sở Xây dựng rà soát lại 12 chung cư cũ; đối với những nơi nguy hiểm, thực hiện di dời ngay, không để người dân tiếp tục ở.
 3. Việc triển khai thực hiện còn chậm, còn tình trạng đùn đẩy trách nhiệm.
+4. BỎ
 
 Ý ghi nhanh:
 {y}
-Viết lại:
+{goi_y}Viết lại:
 '''
 _SO = re.compile(r'\d+(?:[.,]\d+)*')
 _so = lambda t: {re.sub(r'^0+(?=\d)', '', x) for x in _SO.findall(t)}
@@ -50,17 +56,21 @@ _NHAN_DAU = re.compile(r'^[^:;.]{2,32}:\s+')
 def dat(goc, moi, nen=''):
     """→ '' nếu câu viết lại dùng được, ngược lại là lý do giữ câu gốc."""
     if not moi: return 'thiếu dòng'
+    if re.fullmatch(r'BỎ[ .]*', moi): return '' if loi_dan.la_dan(goc) else 'máy định bỏ cả ý'
+    n = _NHAN.match(goc); goc0 = goc
+    if n and re.search(r'\d', n[0]) and not re.search(r'\d{3}|/', n[0]): goc = goc[n.end():] or goc      # "KN1, …", "Tỉnh, việc 2: …"
     a, b = len(goc.split()), len(moi.split())
     if b > 2.3 * a + 12: return 'dài quá'
     if b < 0.6 * a: return 'ngắn quá'
     m1 = _SH.sub(lambda m: ' ' if m[0].split(' ngày')[0] in nen and m[0].split(' ngày')[0] not in goc and re.search(r'nghị định|thông tư|quyết định|nghị quyết|công văn|văn bản|tờ trình', goc, re.I) else m[0], moi)      # "nghị định này" viết rõ thành số hiệu đề có cho
     lech = {x for x in _so(goc) - _so(moi) if not (x in _CHU_SO and re.search(r'(?<![\wÀ-ỹ])' + _CHU_SO[x] + r'(?![\wÀ-ỹ])', moi, re.I))} | (_so(m1) - _so(goc))
     if lech: return 'khác con số: ' + ', '.join(sorted(lech))[:60]
-    G, M = goc.lower(), moi.lower(); mat = [x for x in _rieng(goc) if x.lower() not in M]
+    G, M = goc.lower(), moi.lower(); mat = [x for x in _rieng(goc) if x.lower() not in M and not chu_tat.da_mo(x, moi)]
     if mat: return 'mất tên: ' + ', '.join(mat)[:60]
     nen = nen.lower(); m2 = _CHUNG.sub(lambda m: ' ' if m[0].lower() in nen else m[0], moi)      # "Hội đồng", "Dự án" mà cả bản giao việc đang nói tới thì không phải thêm tên
-    them = [x for x in _rieng(_CUM_CHO.sub(' ', m2)) if x.lower() not in G and x not in _CHO_THEM]
-    dau = re.match(r'[' + HOA + r'][\wÀ-ỹ]*(?:\s+[' + HOA + r'][\wÀ-ỹ]*)+', moi); them += [x for x in (dau[0].split() if dau and not _CUM_CHO.match(moi) else []) if x.lower() not in G and x not in _CHO_THEM]
+    co_tat = {w for w in chu_tat.TAT.findall(goc)}; duoc = lambda x: x.lower() in G or x in _CHO_THEM or (re.search(r'(?<![\wÀ-ỹ])(?:Tỉnh|tỉnh|Bộ|Công ty|Dự án|Đề án|Quy chế|Luật|Kế hoạch|Thành phố|địa phương)(?![\wÀ-ỹ])', goc0) and x.lower() in nen) or any(chu_tat._dau(x.lower()) in w for w in co_tat)
+    them = [x for x in _rieng(_CUM_CHO.sub(' ', m2)) if not duoc(x)]
+    dau = re.match(r'[' + HOA + r'][\wÀ-ỹ]*(?:\s+[' + HOA + r'][\wÀ-ỹ]*)+', moi); them += [x for x in (dau[0].split() if dau and not _CUM_CHO.match(moi) else []) if not duoc(x)]
     if them: return 'thêm tên: ' + ', '.join(them)[:60]
     g0 = _NHAN_DAU.sub('', goc) if re.match(r'(?:chưa|không)\s+(?:được|đạt|tốt|ổn)\b', goc, re.I) else goc      # nhãn "Chưa được:" bỏ đi thì chữ "chưa" đi theo
     if {x.lower() for x in _PHU.findall(g0)} - {'chỉ', 'tuyệt đối'} != {x.lower() for x in _PHU.findall(moi)} - {'chỉ', 'tuyệt đối'} and not (g0 != goc and {x.lower() for x in _PHU.findall(goc)} - {'chỉ', 'tuyệt đối'} >= {x.lower() for x in _PHU.findall(moi)} - {'chỉ', 'tuyệt đối'} >= {x.lower() for x in _PHU.findall(g0)} - {'chỉ', 'tuyệt đối'}): return 'khác chữ phủ định'
@@ -80,36 +90,46 @@ def dat(goc, moi, nen=''):
     return ''
 
 
-def viet_lai(sinh, y, loai, toi_da=2900):
-    """sinh(tin nhắn, số mã tối đa) → chữ. Trả (yêu cầu đã viết lại, [{'goc','moi','giu'}])."""
-    D = y.split('\n'); chon = [i for i, d in enumerate(D) if _GACH.match(d) and not _BO_QUA.match(_GACH.sub('', d)) and len(d.split()) >= 5]
+def _so_lieu(d):
+    "Dòng danh mục số liệu (số hóa đơn, mã, ngày): không viết lại."
+    w = d.split(); return sum(bool(re.search(r'\d', x)) for x in w) >= 0.3 * len(w)
+def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
+    """sinh(tin nhắn, số mã tối đa) → chữ. nen: trích yếu, câu dặn (tên có ở đó thì câu viết lại được dùng). ngo: chữ viết tắt chưa chắc và các nghĩa có thể. Trả (yêu cầu đã viết lại, [{'goc','moi','giu'}])."""
+    D = y.split('\n'); chon = [i for i, d in enumerate(D) if not _BO_QUA.match(_NHAN.sub('', _GACH.sub('', d)) if _GACH.sub('', d)[:1] == '[' else _GACH.sub('', d)) and len(_GACH.sub('', d).split()) >= 5 and not _so_lieu(d)]
     if not chon: return y, []
     goc = [_GACH.sub('', D[i]).strip() for i in chon]; de = '\n'.join(f'{k}. {g}' for k, g in enumerate(goc, 1))
-    hoi = lambda de, them='': [{'role': 'system', 'content': HE_THONG}, {'role': 'user', 'content': LOI.format(loai=loai.lower().split(' (')[0], y=de) + them}]
+    goi = ''.join(f'(Chữ viết tắt "{w}" ở đây có thể là: {", ".join(L)}. Chọn nghĩa hợp với cả câu, viết đủ chữ.)\n' for w, L in (ngo or {}).items() if re.search(r'(?<![\wÀ-ỹ])' + w + r'(?![\wÀ-ỹ])', de)); ve_ = (' ' + ve.strip().rstrip('.')) if ve.strip() else ''; nen_ = y + ' ' + nen
+    hoi = lambda de, them='': [{'role': 'system', 'content': HE_THONG}, {'role': 'user', 'content': LOI.format(loai=loai.lower().split(' (')[0], y=de, ve=ve_, goi_y=goi) + them}]
     def bot(g, c):                                                                       # "Bộ Xây dựng: dứt điểm bản vẽ" không được thành "Bộ Xây dựng chủ trì, dứt điểm": đề không giao vai chủ trì
         if re.search(r'chủ\s+trì|đứng\s+ra|đầu\s+mối|thường\s+trực|(?<![\wÀ-ỹ])(?:lo|cùng|phối\s+hợp|với)(?![\wÀ-ỹ])', g, re.I): return c
         c = re.sub(r'^([^,;.]{3,70}?)\s+chủ\s+trì,\s+phối\s+hợp\s+với\s+các\s+(?:cơ\s+quan|đơn\s+vị|bộ|ngành)[^,;.]{0,30}?(?:liên\s+quan)\s+(?=[a-zà-ỹđ])', r'\1 ', c); return re.sub(r'^([^,;.]{3,70}?)\s+chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', r'\1 ', c)
     gon = lambda c: re.sub(r'^(?:Nhận định|Nhìn nhận|Đánh giá)\s+chung\s+là\s+(?=[^,;.]{3,40}?\slà\s)([a-zà-ỹđ])', lambda m: m[1].upper(), re.sub(r'\s+', ' ', c).strip())
     doc = lambda ra: {int(m[1]): gon(m[2]) for m in re.finditer(r'^\s*(\d+)\s*[.)]\s*(.+)$', ra, re.M)}; doc0 = doc; doc = lambda ra: {k: bot(goc[k - 1], c) if 0 < k <= len(goc) else c for k, c in doc0(ra).items()}
-    L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), y) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k]]
+    L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), nen_) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k]]
     if hong:                                                                             # câu bị giữ gốc: nhờ viết lại riêng những câu ấy một lần nữa, nói rõ sai gì
         de2 = '\n'.join(f'{k}. {goc[k - 1]}' for k in hong); ly = '; '.join(f'ý {k} lần trước {LY[k]}' for k in hong)
         L2 = doc(sinh(hoi(de2, f'(Lưu ý, lần viết trước bị trả lại: {ly}. Bám sát từng chữ của ý gốc hơn, chỉ sửa cho thành câu.)\nViết lại:\n'), int(len(de2) * 0.9) + 300))
         for k in hong:
-            l2 = dat(goc[k - 1], L2.get(k, ''), y)
+            l2 = dat(goc[k - 1], L2.get(k, ''), nen_)
             if not l2: L[k], LY[k] = L2[k], ''
+        for k in [k for k in hong if LY[k]][:8]:                                          # lần cuối: từng câu một, không để câu khác làm nhiễu
+            c = doc(sinh(hoi(f'{k}. {goc[k - 1]}'), int(len(goc[k - 1]) * 0.9) + 120)).get(k, ''); l3 = dat(goc[k - 1], c, nen_)
+            if not l3: L[k], LY[k] = c, ''
     nk = []
     for k, i in enumerate(chon, 1):
         nk.append({'goc': goc[k - 1], 'moi': L.get(k, ''), 'giu': LY[k]})
-        if not LY[k]: D[i] = '- ' + L[k]
+        dau = _GACH.match(D[i])[0] if _GACH.match(D[i])[0].strip() else '- '
+        if not LY[k]: D[i] = '' if re.fullmatch(r'BỎ[ .]*', L[k]) else dau + L[k]
+        elif goc[k - 1] in D[i] and not _GACH.match(D[i])[0].strip(): D[i] = '- ' + D[i].strip()
     while len('\n'.join(D)) > toi_da:                                                    # đường soạn nhận tối đa 3.000 ký tự: trả câu dài thêm nhiều nhất về nguyên gốc
         X = [(len(D[i]) - len(g) - 2, k) for k, (i, g) in enumerate(zip(chon, goc)) if not nk[k]['giu']]
         if not X or max(X)[0] <= 0: break
         k = max(X)[1]; D[chon[k]] = '- ' + goc[k]; nk[k]['giu'] = 'quá độ dài'
-    return '\n'.join(D), nk
+    return re.sub(r'\n{2,}', '\n', '\n'.join(D)).strip(), nk
 
 
 def ap(y, nk):
     """Áp lại nhật ký viết lại đã có lên yêu cầu (tính lại không cần mô hình)."""
-    T = {x['goc']: x['moi'] for x in nk if x['goc'] and not x['giu']}
-    return '\n'.join('- ' + T[g] if (g := _GACH.sub('', d).strip()) in T else d for d in y.split('\n'))
+    T = {x['goc']: x['moi'] for x in nk if x['goc'] and not x['giu']}; T.update({chu_tat.mo(g)[0]: m for g, m in list(T.items())})
+    ra = [((_GACH.match(d)[0] if _GACH.match(d)[0].strip() else '- ') + T[g] if not re.fullmatch(r'BỎ[ .]*', T[g]) else '') if (g := _GACH.sub('', d).strip()) in T else d for d in y.split('\n')]
+    return '\n'.join(d for d in ra if d.strip())

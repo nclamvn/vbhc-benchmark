@@ -886,3 +886,22 @@ def them_dong_y(bai, y):
     k = re.search(r'ý\s+kiến(?:\s+chỉ\s+đạo)?\s+như\s+sau\s*:[ \t]*\n+', bai[:het])
     if not m or not k or re.search(r'đồng\s+ý|chấp\s+thuận|thống\s+nhất\s+(?:với|theo)', bai[k.start():het], re.I): return bai, ''
     cau = re.sub(r'^đã\s+', '', _gon(m[1])); cau = cau[0].upper() + cau[1:].rstrip('.') + '.'; return bai[:k.end()] + cau + '\n\n' + bai[k.end():], cau
+
+
+# ---------- QĐ-89: soát lại mọi chỗ phần mềm đã điền
+_CHUNG_89 = set('và của các có theo về việc tại ngày tháng năm số văn bản công quyết định nghị thông tư báo cáo thủ tướng chính phủ phó bộ trưởng ủy ban nhân dân tỉnh thành phố trong đó cho với để được đã là này trên ý kiến thực hiện kết quả chỉ đạo yêu cầu gửi trước sau đến từ cơ quan địa phương ngành xét đề căn cứ'.split())
+def soat_dien(bai, y, han):
+    """Chỗ trống phần mềm đã điền: câu trong bài phải cùng nói một việc với câu trong yêu cầu chứa số ấy (ngoài tên cơ quan, chữ chung). Không thì trả lại chỗ trống và báo. → (bài, danh sách còn giữ, [đã trả lại])"""
+    bo_ten = lambda t: do_phu._TEN_CQ.sub(' ', re.sub(r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*|\d[\d/.]*', ' ', t)); nd = lambda t: {x for x in do_phu._tieng(bo_ten(t)) if x not in _CHUNG_89 and not x.isdigit()}
+    giu, tra = [], []; DY = [d for d in y.split('\n') if d.strip()]
+    for h in han:
+        moi, cau = str(h[0]), str(h[1]) if len(h) > 1 else ''; m = re.match(r'(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)(.*)$', moi, re.S)
+        if not m or bai.count(moi) != 1: giu.append(h); continue
+        i = bai.index(moi); _dut = r'\n\s*(?:\n|[-–+•*]\s|\d{1,2}[.)]\s|[a-zđ][.)]\s)|(?<=[^\d.\s][^\d.\s])[.;]\s'      # bản nháp có xuống dòng giữa câu
+        a = max((x.end() for x in re.finditer(_dut, bai[:i])), default=0); b = re.search(_dut, bai[i:]); c = bai[a:i + (b.start() if b else len(bai))]
+        L = [d for d in DY if m[1] in d]; N = set().union(*map(nd, L)) if L else nd(cau); C = nd(c)
+        duoi = m[1].split('/', 1)[1]; cung = len({x for x in re.findall(r'(\d+[a-z]?)/' + re.escape(duoi), y)})      # đề có hai văn bản cùng đuôi thì dễ nhầm, xét chặt
+        on = len(C & N) >= 2 if cung > 1 and len(N) >= 3 else (len(C) < 3 or len(N) < 4 or len(C & N) >= 1)
+        if on or not N or re.match(r'\s*(?:[-–+•*]\s*)?(?:Căn cứ|Theo đề nghị)', c): giu.append(h); continue
+        trong = '…/' + m[1].split('/', 1)[1] + re.sub(r'\d+', '…', m[2]); bai = bai.replace(moi, trong, 1); tra.append((moi, _gon(c)[:160]))
+    return bai, giu, tra

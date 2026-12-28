@@ -1,0 +1,39 @@
+"""QĐ-89 · Thước "giọng ghi chú": tìm trong thân văn bản những dấu vết của lời giao việc chép thẳng vào, kể cả kiểu chưa từng gặp. Không so với danh sách chữ đã biết mà so với cách viết của văn bản thật.
+soi(bài, yêu cầu gốc) → {'dan': [câu là lời dặn], 'tat': [chữ viết tắt], 'nhan': [nhãn đầu dòng của người giao], 'noi': [lời nói thường]}"""
+import re
+import chu_tat, loi_dan
+NN = re.compile(r'(?:Nơi|NƠI)\s+(?:nhận|NHẬN)\s*[:;.]|-?\s*Như\s+(?:trên|kính\s+gửi|Điều\s+\d)\s*[;,]')
+TAT_THAT = chu_tat.GIU | set('HĐND UBND MTTQ HTX THCS THPT TNCS KTTH BCĐ NĐ QĐ CP TTg NQ TT CT TB KH TW QH HĐTV HĐQT KCN KCX KTTĐ ATTP PCCC BHXH BHYT NSNN CSDL CNTT TTHC DNNN VBHN PGS TS ThS GS CN KS BS CKI CKII GTGT TNDN TNCN MST KT TM TL TUQ III VIII XIII'.split())
+NOI = re.compile(r'(?<![\wÀ-ỹ])(?:nhé|nha|ơi|làm\s+giúp|viết\s+giúp|cái\s+(?:công\s+văn|thông\s+báo|này|kia|vụ)|mấy\s+(?:cái|năm\s+tới|báo|chỗ)|xem\s+(?:xong|rồi)|thế\s+nào\s+rồi|cứ\s+(?:đúng|thế|theo)|họ\s+còn|chỗ\s+này|dự\s+án\s+ở\s+đây|né\s+việc|soi\s+(?:gian|kỹ|hàng)|vá\s+(?:kẽ|lỗ|sơ)|gỡ\s+(?:khó|vướng)\s+(?:cho|về)|đùn\s+việc|lo\s+(?:nhân|tiền|chỗ)|xử\s+(?:nghiêm|người)|rà\s+(?:lại|việc|kết)|(?<!đôn )đốc\s+(?:các|thúc)|bớt\s+được|to\s+quá|luôn\s+cho)(?![\wÀ-ỹ])')
+def than(t):
+    m = NN.search(t); t = t[:m.start()] if m else t; i = t.find('Kính gửi'); j = t.find('\n\n', i) if i >= 0 else -1
+    if j < 0:
+        k = re.search(r'(?m)^(?:Ngày|Tại|Sáng|Chiều|Thực\s+hiện|Xét|Căn|Để|Theo|Trong|\d+[.)])\s', t); j = k.start() if k else min(260, len(t))
+    return t[j:]
+def soi(t, de=''):
+    b = than(t); D = [d for d in b.split('\n') if d.strip()]; bg = lambda d: re.sub(r'^\s*(?:[-–+•*]\s*|\d{1,2}[.)]\s*|[a-zđ][.)]\s*)*', '', d); chu_hoa = [d for d in D if not d.isupper()]; s = '\n'.join(chu_hoa)
+    s2 = re.sub(r'\d+[a-z]?(?:-\d{4})?/(?:\d{4}/)?[A-ZĐ][\w&Đ.-]*(?:\s?-\s?[A-ZĐ][\w&Đ.]*)*|\([^()\n]{1,12}\)|[A-Z]?\d\w*[A-Z]\w*', ' ', s)
+    tat = [m[0] for m in re.finditer(r'(?<![\wÀ-ỹ/&.-])[A-ZĐ]{2,7}(?:&[A-ZĐ]+)?(?![\wÀ-ỹ/&]|-[A-ZĐ])', s2) if m[0] not in TAT_THAT and not re.fullmatch('[IVXLC]+', m[0])]
+    tat += [m[0] for m in chu_tat.NGAN.finditer(s2) if not re.fullmatch(r'(?:km|m|tỷ|kg|ha|v)/\w+', m[0], re.I) and len(m[2]) + len(m[1]) > 1 and not re.match(r'(?:và|km|m\d|h|s)$', m[2])] + re.findall(r'(?<![\wÀ-ỹ/])[Kk]o(?![\wÀ-ỹ/])', s2) + re.findall(r'(?<![\wÀ-ỹ])T\d{1,2}(?:/20\d\d)?(?![\w/])|(?<![\w.])Q\.\s?I[IV]*(?![\w])', s2)
+    nhan = []
+    for d in chu_hoa:
+        x = bg(d); m = re.match(r'(\[[^\]\n]{2,30}\]|(?:KN|B|M)\s?\d{1,2}|[^:>\n;,.–]{2,30}?(?:,\s+(?:việc|ý|kiến\s+nghị)\s+\w+)?)\s*(?::|>|\s[–-]|,(?=\s))\s*(?=\S)', x)
+        if not m or not de: continue
+        n = m[1].strip(' [],'); dau = m[0].strip()[-1:]
+        if (dau in ':>–-' or re.match(r'(?:KN|B|M)\s?\d|Kiến nghị \d|\[', m[0])) and re.search(r'(?m)(?:^|[.;]\s|\n)\s*(?:[-–+•*]\s*|\d{1,2}[.)]\s*)?\[?' + re.escape(n) + r'\]?\s*(?:[:>–-]|,)', de) and not re.match(r'(?:Bộ|Sở|Ủy ban|Các|UBND|Chủ tịch|Văn phòng|Về|Đối với|Căn cứ|Trong đó|Cụ thể|Điều|Họ|Mục|\[?HỌ|\[?SỐ|Ông|Bà|Kính)(?![\wÀ-ỹ])', n): nhan.append(m[0].strip())
+    # nhãn nằm giữa đoạn ("… Khen: 10 tháng …")
+    if de: nhan += [m[1] for m in re.finditer(r'(?<=[.;] )([A-ZĐÀ-Ỹ][^:.;,\n]{2,24}?):\s', s) if re.search(r'(?m)(?:^|[.;]\s)\s*(?:[-–+•*]\s*)?' + re.escape(m[1]) + r'\s*:', de) and not re.match(r'(?:Bộ|Sở|Ủy|Các|Chủ|Văn)', m[1])]
+    C = re.split(r'(?<=[^\d.\s][^\d.\s]\.)\s+(?=[A-ZĐÀ-Ỹ])|\n', b); dan = [c.strip()[:160] for c in C if loi_dan.la_dan(bg(c)) and not re.search(r'thông\s+báo\s+để|xin\s+thông\s+báo|^\s*(?:Căn\s+cứ|Theo\s+đề\s+nghị|Xét\s)|QUYẾT ĐỊNH|^\s*(?:KT|TM|TL|TUQ)\.', c)]
+    return {'dan': dan, 'tat': sorted(set(tat)), 'nhan': nhan, 'noi': [m[0] for m in NOI.finditer(s)]}
+
+
+_NHAN_MA = re.compile(r'(?m)^(\s*(?:(?:\d{1,2}[.)]|[a-zđ][.)]|[-–+•*])\s*)?)(?:(?:KN|B|M)\s?\d{1,2}|\[(?!Họ|HỌ|SỐ|ĐỊA|NGÀY|SĐT|BIỂN|NGƯỜI)[^\]\n]{2,30}\])\s*[,:>–-]?\s*([a-zà-ỹđA-ZĐÀ-Ỹ])')
+def don(t, y, nen=''):
+    """Dọn phần còn sót trong bài: câu là lời dặn thì bỏ; nhãn đánh mã của người giao ("KN1,", "[Vì sao]") thì bỏ nhãn; chữ viết tắt chép từ yêu cầu thì viết đủ. → (bài, [ghi chú cho người soạn])"""
+    ghi = []; nn = NN.search(t); t, bo = loi_dan.trong_bai(t, nn); ghi += ['Bỏ câu là lời dặn người soạn: “' + x[:160] + '”' for x in bo]
+    nn = NN.search(t); i = nn.start() if nn else len(t); b, d = t[:i], t[i:]; b, n = _NHAN_MA.subn(lambda m: m[1] + m[2].upper(), b)
+    if n: ghi.append(f'Bỏ {n} nhãn của người giao việc đầu dòng')
+    k = b.find('Kính gửi'); k = k if k >= 0 else min(200, len(b)); con = [w for w in dict.fromkeys(soi(b)['tat']) if re.search(r'(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])', y)]
+    if con:
+        s, da, _ = chu_tat.mo(b[k:], nen, ep=True); b = b[:k] + s; ghi += [f'Viết đủ chữ tắt: {a} → {c}' for a, c in da]
+    return b + d, ghi

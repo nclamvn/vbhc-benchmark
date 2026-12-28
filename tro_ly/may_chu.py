@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, luat_cung as L, phan_ket, su_viec, viet_lai, tu_van, vu_viec
+import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, giong, loi_dan, luat_cung as L, phan_ket, su_viec, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -93,11 +93,20 @@ class MaySoan(loi.May):
         return than
     def hau_xu_ly(self, tho, cb):
         kq = self._hau_xu_ly(tho, cb)
+        if (cb.get('y_chi_dao') or '').strip():                                       # QĐ-89: thước giọng ghi chú, dọn phần còn sót
+            yg = getattr(self, 'y_goc', '') or cb['y_chi_dao']; moi_, gh = giong.don(kq['ban_nhap'], yg, cb['truong'][4])
+            if gh: kq['ban_nhap'] = moi_; kq['theo_de'] = list(kq.get('theo_de') or []) + gh
         y = (cb.get('y_chi_dao') or '').strip(); yc_y = (getattr(self, 'yc', None) or {}).get('y') or y; T5 = cb['truong']; pl = su_viec.phu_luc(kq['ban_nhap'], yc_y, T5[0], T5[2], T5[3], T5[1]) if y else ''
         kq['chua_dua_vao'] = do_phu.thieu(yc_y, (kq['ban_nhap'].replace('Nơi nhận:', pl + '\nNơi nhận:', 1) if pl else kq['ban_nhap'])) if y else []; kq['co'] = [c for c in kq['co'] if c['nhom'] != 'bo_sot']   # danh sách từng ý thay cho cờ đếm cũ
         yc = getattr(self, 'yc', None) or {}; kq['theo_dan'] = list(kq.get('theo_de') or [])
         kq['tu_them'] = su_viec.cau_tu_them(kq['ban_nhap'], ' '.join([cb['truong'][1], cb['truong'][4], y, chuan_yeu_cau.mo_viet_tat(yc.get('dan') or '')])) if y else []      # đề chỉ có trích yếu thì cả thân bài là máy viết, đã báo riêng
         da_cho = (yc.get('dan') or '') + ' ' + (yc.get('y') or '') + ' ' + ' '.join(yc.get('noi_nhan') or []); kq['co'] = [c for c in kq['co'] if not (c['ma'] in ('ten_nguoi_tu_them', 'don_vi_tu_them') and c['doi_tuong'] and all(x.strip() in da_cho or (b_ := re.match(r'Bộ (?:' + chuan_yeu_cau._TB + r')', x.strip())) and b_[0] in da_cho for x in re.split(r',\s+|\s+và\s+(?=Bộ|Ủy|Văn|Ngân)', c['doi_tuong'].strip())) or c['ma'] == 'khong_co_trong_dau_vao' and (n_ := re.match(r'[Nn]gày\s+0?(\d+)\s+tháng\s+0?(\d+)\s+năm\s+(\d{4})$', (c['doi_tuong'] or '').strip())) and re.search(rf'(?<!\d)0?{n_[1]}/0?{n_[2]}/{n_[3]}(?!\d)', da_cho))]      # tên ở câu dặn cũng là đề cho
+        gg = giong.soi(kq['ban_nhap'], (getattr(self, 'y_goc', '') or '') + '\n' + yc_y) if y else {}
+        for x in (gg.get('nhan') or [])[:8]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'con_nhan', 'doi_tuong': x[:60], 'giai_thich': f'“{x[:60]}” là nhãn của người giao việc còn nằm trong bài; viết lại thành câu'})
+        for x in (gg.get('tat') or [])[:8]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'con_chu_tat', 'doi_tuong': x, 'giai_thich': f'chữ viết tắt “{x}” còn trong thân bài'})
+        for x in (gg.get('noi') or [])[:6]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'con_loi_noi', 'doi_tuong': x, 'giai_thich': f'“{x}” là lời nói thường, sửa thành văn hành chính'})
+        hl_ = getattr(self, 'hieu_la', None) or []
+        if hl_: kq['co'].append({'nhom': 'chua_xong', 'ma': 'hieu_chu_tat', 'doi_tuong': '', 'giai_thich': 'chữ viết tắt trong yêu cầu máy hiểu là: ' + '; '.join(f'{a_} là {b_}' for a_, b_ in hl_[:10]) + '. Sai thì sửa'})
         for x in yc.get('kiem_lai') or []: kq['co'].append({'nhom': 'chua_xong', 'ma': 'ban_dan_kiem_lai', 'doi_tuong': '', 'giai_thich': 'bạn tự nhắc trong yêu cầu, máy không đưa vào bài: ' + x})
         kq['da_de_trong'] = list(kq.get('da_de_trong') or []) + [{'loai': 'ngay', 'da_bo': x} for x in getattr(self, 'bo_thang', [])]
         for a_, b_ in (do_phu.so_lech(y, kq['ban_nhap']) if y else [])[:6]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'so_lieu_doi_nghia', 'doi_tuong': b_[:120], 'giai_thich': f'con số đúng nhưng đi với việc khác: đề ghi “{a_[:120]}”, bài ghi “{b_[:120]}”'})
@@ -147,15 +156,18 @@ class MaySoan(loi.May):
         a = super().hau_xu_ly(tho, cb); a.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep); moi, bo, hong = de_trong.goi(a['ban_nhap'], cb['loi_yeu_cau'] + ('\n' + dan if dan else ''), cb['truong'][3])      # tên người trong câu dặn cũng là thông tin đã cho
         if hong: a['co'].append({'nhom': 'de_trong', 'ma': 'khong_chay', 'doi_tuong': '', 'giai_thich': 'phần tự để trống chỗ máy đoán không chạy được ở bài này; soát kỹ tên cơ quan, số hiệu, ngày'}); a['da_de_trong'] = []; return a
         if y: moi, sn2 = su_viec.dien_so_theo_ngay(moi, y); moi, sn3 = su_viec.dien_van_ban_theo_ngay(moi, y); moi, sn4 = su_viec.dien_so_theo_cau_de(moi, y); sn2 += sn3 + sn4; moi, tt_ = su_viec.trich_yeu_that(moi, self.I, KT.chuan); sv += ['Căn cứ: ghi đúng trích yếu của ' + x for x in tt_]; moi, bl = su_viec.nn_cac_bo(moi, lo, y, vao + ' ' + '; '.join(yc.get('noi_nhan') or [])); sv += ['Nơi nhận: bỏ bộ đề không nhắc (' + ', '.join(bl) + ')'] if bl else []; moi, qh = su_viec.bo_quan_he_ma(moi); qh = qh0 + qh; moi, nt2 = su_viec.bo_cau_noi_them(moi, y, ty); sv += ['Bỏ câu máy tự thêm, đề không có: “' + x[:200] + '”' for x in nt2]; moi, lt, self.can_cu_ngoai = su_viec.bo_luat_ngoai_de(moi, y, cb['truong'][1]); moi = su_viec.ten_pttg(moi, vao); sv += ['Bỏ văn bản không số máy tự dẫn: ' + x for x in qh + lt]; moi, td = su_viec.bo_thua_dat(moi, vao); han += sn2; bo = list(bo) + [{'loai': 'so_lieu', 'da_bo': x} for x in td]
+        if y and han:
+            moi, han, tl = su_viec.soat_dien(moi, y, han); sv += ['Trả lại chỗ trống, số không hợp với câu: ' + x + ' (“' + c + '”)' for x, c in tl]
         moi, vb = su_viec.bo_van_ban_tu_dan(moi, y) if y else (moi, []); sv += ['Bỏ văn bản không số máy tự dẫn: ' + x[:150] for x in vb]      # QĐ-86: sau khi số máy tự đoán đã thành chỗ trống
         b = super().hau_xu_ly(moi, cb) if moi != a['ban_nhap'] else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def soan_nhap(self, *a, **k):
-        goc_y = k.get('y_chi_dao') or ''; self.yc = chuan_yeu_cau.chuan(goc_y, a[0] if a else k.get('loai', '')) if goc_y.strip() else None
+        goc_y = self.y_goc = k.get('y_chi_dao') or ''; self.yc = chuan_yeu_cau.chuan(goc_y, a[0] if a else k.get('loai', '')) if goc_y.strip() else None
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y
-        self.viet, self.can_cu_ngoai = [], []
+        self.viet, self.can_cu_ngoai, self.hieu_la = [], [], []
         if self.yc and self.yc['y'] and self.viet_lai_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False):
-            try: k['y_chi_dao'], self.viet = viet_lai.viet_lai(self._sinh_goc, self.yc['y'], a[0] if a else k.get('loai', ''))
+            try: k['y_chi_dao'], self.viet = viet_lai.viet_lai(self._sinh_goc, self.yc['y'], a[0] if a else k.get('loai', ''), nen=(self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ve=str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ngo=self.yc.get('ngo'))
             except Exception as e: self.viet = [{'goc': '', 'moi': '', 'giu': 'không viết lại được: ' + str(e)[:80]}]; k['y_chi_dao'] = self.yc['y']
+            k['y_chi_dao'], self.hieu_la, _ = chu_tat.mo(k['y_chi_dao'], (self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), loai_tru=list(chuan_yeu_cau.HAI_NGHIA), ep=True)      # chữ viết tắt còn sót: viết đủ theo nghĩa hợp nhất, có báo
         elif self.yc and getattr(self, 'viet_san', None): k['y_chi_dao'], self.viet = viet_lai.ap(self.yc['y'], self.viet_san), self.viet_san      # tính lại từ nhật ký, không cần mô hình
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')

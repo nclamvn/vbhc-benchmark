@@ -10,7 +10,7 @@ def chay(sinh, de, ra):
     for n, v in enumerate(V, 1):
         if v['id'] in xong: continue
         t0 = time.time(); yc = chuan_yeu_cau.chuan(v['y_chi_dao'], v['loai'])
-        try: moi, nk = viet_lai.viet_lai(sinh, yc['y'], v['loai'])
+        try: moi, nk = viet_lai.viet_lai(sinh, yc['y'], v['loai'], nen=(yc.get('dan') or '') + ' ' + v['trich_yeu'], ve=v['trich_yeu'], ngo=yc.get('ngo'))
         except Exception as e: moi, nk = yc['y'], [{'goc': '', 'moi': '', 'giu': 'lỗi: ' + str(e)[:120]}]
         r = {'id': v['id'], 'loai': v['loai'], 'y': yc['y'], 'dan': yc.get('dan'), 'y_moi': moi, 'viet_lai': nk, 'giay': round(time.time() - t0, 1)}
         with open(ra, 'a', encoding='utf-8') as f: f.write(json.dumps(r, ensure_ascii=False) + '\n')
