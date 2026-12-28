@@ -134,7 +134,8 @@ class MaySoan(loi.May):
             tho = su_viec.noi_dong_do(tho); tho, nt = su_viec.bo_cau_noi_them(tho, y); sv += ['Bỏ câu máy tự thêm, đề không có: “' + x[:200] + '”' for x in nt]; tho, hl2 = su_viec.them_hieu_luc(tho, lo, y); sv += ['Thêm câu hiệu lực từ ngày ký theo yêu cầu'] if hl2 else []
             tho, _k = su_viec.kinh_gui_deu(tho); vao0 = ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan; tho, bc = su_viec.nn_bo_cu(tho, cb['truong'][3], vao0); sv += ['Nơi nhận: bỏ bộ đã sáp nhập (' + x + ')' for x in bc]; tho, la = su_viec.cau_ket_co_quan(tho, vao0); sv += ['Câu kết: bỏ cơ quan đề không nhắc (' + ', '.join(la)[:120] + ')'] if la else []
             tho, ml = su_viec.bo_muc_lap(tho); sv += ['Bỏ mục nhắc lại việc đã nêu: “' + x[:120] + '”' for x in ml]; tho, vp2 = su_viec.van_phong(tho); tho, ds = su_viec.danh_so_muc(tho, y); sv += [f'Đánh số lại các mục ({ds} mục quên số)'] if ds else []
-            tho, kt = su_viec.kem_theo(tho, y); sv += kt; tho, tt = su_viec.ten_truong(tho, ty); sv += ['Ghi đủ tên: ' + tt] if tt else []
+            tho, kt = su_viec.kem_theo(tho, y); sv += kt; tho, ck = su_viec.them_cau_ket(tho, lo, cb['truong'][1], ty); sv += ['Thêm câu kết: ' + ck] if ck else []; tho, tn = su_viec.ten_van_ban_nay(tho, ty); sv += ['Ghi đủ tên: ' + tn] if tn else []
+            tho, tt = su_viec.ten_truong(tho, ty); sv += ['Ghi đủ tên: ' + tt] if tt else []
         tho, chep = su_viec.bo_cau_chep(tho)
         tho, _ = su_viec.bo_chu_ky_tren(tho)
         i = phan_ket.NOI_NHAN.search(tho); i = i.start() if i else len(tho); tho = re.sub(r'\.[ \t]+\.(?=\s)', '.', chuan_yeu_cau.TU_NHAC.sub('', tho[:i])) + tho[i:]      # lời tự nhắc mô hình chép vào thân bài
