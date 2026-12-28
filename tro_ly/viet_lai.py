@@ -83,6 +83,9 @@ def dat(goc, moi, nen=''):
     if lech: return 'khác con số: ' + ', '.join(sorted(lech))[:60]
     la = [x for x in re.findall(r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*', moi) if re.sub(r'\s', '', x) not in re.sub(r'\s', '', goc0 + ' ' + nen)]
     if la: return 'số hiệu lạ: ' + ', '.join(la)[:60]
+    dem = lambda t: {m[1].lower() for m in re.finditer(r'(?<![\wÀ-ỹ])(hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?=(?:vụ|người|cơ sở|doanh nghiệp|địa phương|bộ|tỉnh|xã|dự án|công trình|trường hợp|gia đình|nạn nhân|đơn vị|cơ quan)(?![\wÀ-ỹ]))', t, re.I)}; vs = {v: k for k, v in _CHU_SO.items()}
+    sd = [x for x in dem(moi) if not re.search(r'(?<![\wÀ-ỹ])' + x + r'(?![\wÀ-ỹ])', goc, re.I) and vs[x] not in _so(goc)]
+    if sd: return 'thêm con số: ' + ', '.join(sd)
     G, M = goc.lower(), moi.lower(); goc_t = re.sub(r'^(?:Phó\s+)?Thủ\s+tướng(?:\s+Chính\s+phủ)?(?=\s+(?:nói|dặn|nêu|yêu\s+cầu|nhấn|cho\s+rằng|nhắc))', ' ', goc); mat = [x for x in _rieng(goc_t) if x.lower() not in M and not chu_tat.da_mo(x, moi)]
     if mat: return 'mất tên: ' + ', '.join(mat)[:60]
     nen = nen.lower(); m2 = _CHUNG.sub(lambda m: ' ' if m[0].lower() in nen else m[0], moi)      # "Hội đồng", "Dự án" mà cả bản giao việc đang nói tới thì không phải thêm tên
