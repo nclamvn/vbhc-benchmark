@@ -512,6 +512,8 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
     if loai == 'Công văn' and not re.search(_CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*\s+[' + HOA + r'][a-zà-ỹđ]+\s+[' + HOA + r']', F.get('YKIEN') or ''):      # "công văn truyền đạt ý kiến PTTg Trịnh Đình Dũng", mà chỗ khác chỉ ghi "Ý PTTg:"
         g = re.search(r'(?:truyền\s+đạt|chuyển|nêu|thông\s+báo|báo|theo|triển\s+khai)\s+(?:lại\s+)?ý(?:\s+kiến)?(?:\s+chỉ\s+đạo)?(?:\s+của)?\s+(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){2,4})', y)
         if g: F['YKIEN'] = _gon(g[1])
+        elif not F.get('YKIEN') and (g := re.search(r'(?:truyền\s+đạt|chuyển|nêu|thông\s+báo|báo|theo|triển\s+khai)\s+(?:lại\s+)?(?:ý(?:\s+kiến)?(?:\s+chỉ\s+đạo)?|chỉ\s+đạo|yêu\s+cầu)(?:\s+của)?\s+(' + _CD + r')(?:\s+(?:CP|Chính\s+phủ))?(?![\wÀ-ỹ])', y)):      # "báo ý kiến TTg về …": tên ghi ở chỗ khác, hay không ghi
+            pho = bool(re.match(r'P|Phó', g[1])); h = next((m for m in re.finditer(r'(?<![\wÀ-ỹ])(' + _CD + r')((?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){2,4})', y) if bool(re.match(r'P|Phó', m[1])) == pho), None); F['YKIEN'] = _gon(h[0]) if h else g[1]
     for k, t in enumerate(T):
         if N[k] in 'DGH' or not t: continue
         g = re.match(r'(' + _CD + r'[^,.;:]{0,40}?)\s+(?:(?:đã\s+)?(?:xem|đọc|nghe)(?:\s+(?:xong|rồi|hết|kỹ))?\s*,?\s+(?:và\s+)?)?(?:(?:có|cho|nêu)\s+ý\s+kiến|nói|nhấn\s+mạnh|lưu\s+ý|dặn)(?:\s+(?:trước\s+hết|trước\s+tiên|thêm|luôn))?\s+(?:là|rằng)\s+(?=\S.{15})', t)
@@ -531,7 +533,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         t = re.sub(r'^Hạn\s+((?:gửi|trình|báo\s+cáo|nộp|hoàn\s+thành|xong)(?:\s+[^:]{2,40})?)\s*:\s*(?=(?:trước|trong|chậm|muộn|đến)\s)', lambda m: _hoa(m[1]) + ' ', t); t = re.sub(r'^(?:Có\s+)?[Kk]èm\s+(?:theo\s+)?bản\s+(?:chụp|sao)\W*$', 'Bản chụp gửi kèm theo.', t)
         g = re.match(r'((?:Bộ|UBND|Ủy|Sở|B[A-ZĐ])[^,:.;]{1,50}?),\s*(việc\s+(?!\d|thứ)[^:,;.]{3,50}?)\s*:\s*(\S)', t) if N[k] in 'BV' else None
         if g: t = f'Đối với {g[2]}, {g[1]} {g[3].lower()}' + t[g.end():]              # "Bộ Y tế, việc thi công: dồn lực làm nốt …"
-        g = re.match(r'\((?:i{1,3}|iv|v|vi{1,3})\)\s*(?=\S)', t)
+        g = re.match(r'\((?:i{1,3}|iv|v|vi{1,3})\)\s*(?=\S)', t) or (re.match(r'\(\d{1,2}\)\s*(?=\S)', t) if not P[k].get('lk') and sum(bool(re.match(r'\W*\(\d{1,2}\)\s', q.get('goc') or q['t'])) for q in P) >= 2 else None)
         if g:
             t = _hoa(t[g.end():])
             if N[k] in 'BV': P[k]['i_'] = True
@@ -578,6 +580,9 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
                 T[k] = T[k].rstrip() + ' ' + '; '.join(f'({i}) ' + T[q].strip(' .;') for i, q in enumerate(L, 1)) + '.'; N[k] = 'V' if N[k] == 'M' else N[k]; P[k]['lk'] = None
                 for q in reversed(L): del P[q], N[q], T[q]
         k += 1
+    for k in range(1, len(P) - 1):                                                   # "(1) Tỉnh tiếp thu …" / "Mục tiêu: khớp chỉ tiêu …" / "(2) …": mục tiêu là vế của ý (1)
+        g = re.match(r'Mục\s+(?:tiêu|đích)\s*:\s*(\S.+)$', _gon(P[k].get('goc') or P[k]['t']).lstrip('-–+•* ')) if N[k] in 'BV' and P[k - 1].get('i_') and P[k + 1].get('i_') else None
+        if g: T[k - 1] = T[k - 1].rstrip(' .;') + '; mục tiêu là ' + g[1][:1].lower() + g[1][1:]; T[k] = ''; P[k + 1]['sau_i'] = True
     for k in range(1, len(P)):                                                       # "(i) …", "(ii) …" ở các dòng ngay dưới câu "… các nội dung sau:"
         if P[k].get('i_') and (P[k - 1].get('i_') and P[k - 1].get('con_') or T[k - 1].rstrip().endswith(':')): P[k] = {**P[k], 'cap': (P[k - 1]['cap'] if P[k - 1].get('con_') else P[k - 1]['cap'] + 1), 'con_': True, 'lk': 1}
         elif P[k - 1].get('con_') and N[k] in 'BVM': P[k]['het'] = True
@@ -652,6 +657,7 @@ def ten_hai_bo(t):
     """"hai bộ là Kế hoạch và Đầu tư với Công Thương" → "Bộ Kế hoạch và Đầu tư, Bộ Công Thương"."""
     import chuan_yeu_cau as CY
     b = r'(?:B?(?:' + CY._B + r')|' + CY._TB + r')(?![\wÀ-ỹ&])'; g = re.search(r'(?:hai|ba|bốn|năm|2|3|4|5)\s+[Bb]ộ\s+(?:là|gồm)\s+(' + b + r'(?:\s*(?:,|với|và|cùng)\s+' + b + r')+)', t)
+    g = g or re.search(r'(?:hai|ba|bốn|năm|2|3|4|5)\s+[Bb]ộ:?\s+(' + b + r'(?:\s*(?:,|với|và)\s+' + b + r')+)', t)      # "hai Bộ TN&MT, NN&PTNT"
     if not g: return t
     L = [CY.BO.get(re.sub(r'^B(?=[A-ZĐ])', '', x)) or CY.BO.get(x) or x for x in re.findall(b, g[1])]; return t[:g.start()] + ', '.join('Bộ ' + x for x in L) + t[g.end():]
 
@@ -668,6 +674,11 @@ def bo_nhan_dau(t):
 _DAU_CQ = re.compile(r'(?:Hai\s+[Bb]ộ|Bộ\s+(?!trưởng|cũng|thì|phải|sớm|vẫn|tự)[' + HOA + r']|B[A-ZĐ]{2,7}\s|UBND|Ủy\s+ban|Tổng\s+(?:[Ll]iên|[Cc]ông|[Cc]ục)|Ngân\s+hàng|Thanh\s+tra|Tập\s+đoàn|Báo\s+chí|Các\s+(?:bộ|địa|tỉnh|cơ|thành\s+viên)|Chủ\s+tịch|VPCP|Sở\s)')
 _CAU_DAN_Y = re.compile(r'^(?:(?:Còn|Có|Sau\s+đây\s+là|Dưới\s+đây\s+là|Giờ\s+đến|Đến)\s+(?:mấy|vài|một\s+số|các|\d+)\s+(?:kiến\s+nghị|việc|ý|nội\s+dung|điểm|nhiệm\s+vụ)(?:\s+(?:cụ\s+thể|sau|khác|nữa|này|phải\s+làm|cần\s+làm))*|(?:(?:Trước|Đầu)\s+tiên|Trước\s+hết)?,?\s*(?:nên|cần|phải|xin)?\s*nhắc\s+lại\s+(?:gốc|đầu\s+đuôi|nguồn\s+gốc|bối\s+cảnh)[^.;:]{0,40})\W*$', re.I)
 _DU_RO = re.compile(r'^\W*(?:(?:tham\s+)?dự(?:\s+(?:họp|có|gồm|(?:ở|tại)\s+[^:;,]{2,20}?(?=\s*:)))*|cùng\s+(?:đi|dự)|thành\s+phần(?:\s+dự(?:\s+họp)?)?|có\s+mặt)\s*:\s*(?=\S)', re.I)
+
+
+def _xet(t):
+    """"Văn bản đến: Công văn 7339/…, xin …" → "Xét Công văn 7339/…, xin …"."""
+    g = re.match(r'\W*(?:Văn\s+bản|VB|CV|Công\s+văn)\s+đến\s*:\s*(?=(?:Công\s+văn|CV|Báo\s+cáo|BC|Tờ\s+trình|TTr|[Vv]ăn\s+bản|VB)\s+(?:số\s+)?\d)', t, re.I); return 'Xét ' + t[g.end():] if g else bo_nhan_dau(t)
 
 
 def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
@@ -766,7 +777,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         g = next((g for p, n in zip(P0, N0) if (g := re.search(r'(?:ghi|nêu|viết)\s+(?:(?:thêm|cả|đủ|rõ|kèm)\s+){0,3}(?:cả\s+)?chức\s+(?:danh\s+|vụ\s+)?(?:là\s+)?((?:Chủ\s+tịch|Trưởng|Phó|Bí\s+thư|Tổ\s+trưởng|Ủy\s+viên)[^.;\n]{5,140})', p.get('goc') or p['t']))), None)
         if g and _chu(g[1]) not in _chu(F['YKIEN']): F['YKIEN'] = F['YKIEN'].rstrip(' ,.') + ', ' + g[1].strip(' ,.') + ','
         for k, t in enumerate(T):
-            if N[k] == 'B' and re.fullmatch(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?(?:cho|có)\s+ý\s+kiến(?:\s*:\s*giao\s+[^.;:,]{2,30})?\W*', t.split(', nhớ')[0]) and any(n == 'V' for n in N[k + 1:]): T[k] = ''      # câu này đã có ở "… có ý kiến như sau:"
+            if N[k] in 'BVM' and re.fullmatch(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?(?:cho|có)\s+ý\s+kiến(?:\s*:\s*giao\s+[^.;:,]{2,30}|(?:\s+(?:về|gồm|như\s+sau|ở))?\s*:?\s*(?:\d|hai|ba|bốn|năm)\s+(?:điểm|việc|ý|nội\s+dung|vấn\s+đề))?\W*', t.split(', nhớ')[0]) and any(n == 'V' for n in N[k + 1:]): T[k] = ''      # câu này đã có ở "… có ý kiến như sau:"
     if loai == 'Công điện':                                                          # "Mở đầu có lời thăm hỏi, chia buồn với gia đình nạn nhân": người giao dặn, nhưng công điện phải có câu ấy
         for k, p in enumerate(P):
             g = re.fullmatch(r'\W*(?:(?:(?:Công\s+điện|CĐ|Văn\s+bản|Bài|Phần|Đoạn)(?:\s+này)?\s+)?(?:nhớ\s+)?(?:mở\s+đầu|đầu\s+(?:công\s+điện|bài|văn\s+bản))\s*(?:phải\s+)?(?:có|bằng|là|thêm|ghi|:|,)?\s*(?:câu\s+|lời\s+)?|(?:nhớ\s+)?(?:có|thêm|gửi|ghi)\s+(?:câu\s+|lời\s+))((?:thăm\s+hỏi|chia\s+buồn)(?!\s*:)[^.;:]{0,90})\W*', _gon(p.get('goc') or p['t']), re.I) if N[k] in 'DGBVH' else None
@@ -813,12 +824,12 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     if loai != 'Thông báo':                                                          # "Trong hồ sơ đang có:" + các dòng văn bản: một câu bối cảnh
         k2 = []
         for x in khoi:
-            if x['n'] == 'B' and (g := re.fullmatch(r'\W*([^:\d]{3,60}?)\s*:\s*(?:(?:CV|TTr|BC|VB)\s+(?:số\s+)?|(?:công\s+văn|văn\s+bản|tờ\s+trình|báo\s+cáo)\s+(?:số\s+)?)?(\d{1,5}/[A-ZĐ][\w&Đ-]*)\s*[,;(]?\s*(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4})\)?((?:\s*\([^()]{5,60}\))?)\W*', x['t'], re.I)) and (h := re.fullmatch(r'((?:Bộ|B[A-ZĐ]{2,}|UBND|Ủy|Sở|Tập|Tổng|Ngân|NHNN|VPCP|Thanh)[^,;]{0,50}?)\s+(?:đã\s+)?(?:(có|cho|góp|tham\s+gia)\s+ý(?:\s+kiến)?|(?:trình|gửi|có)|(xin|đề\s+nghị|kiến\s+nghị|đề\s+xuất))', g[1], re.I)): x['t'] = ('ý kiến' if h[2] else 'đề nghị') + f" của {du_tinh_mot(h[1], y + ' ' + (trich_yeu or '') + ' ' + ', '.join(F.get('GUI') or []))} tại {'Tờ trình' if '/ttr' in g[2].lower() else 'Báo cáo' if re.search(r'/BC(?![A-ZĐ])', g[2]) else 'Công văn'} số {g[2]} ngày {g[3]}{g[4]}"; x['xet'] = True      # "UBND tỉnh xin: TTr 174/TTr-UBND, 20/10/2020", "Bộ A đã có ý kiến: CV …"
+            if x['n'] == 'B' and (g := re.fullmatch(r'\W*([^:\d]{3,60}?)\s*:\s*(?:(?:CV|TTr|BC|VB)\s+(?:số\s+)?|(?:công\s+văn|văn\s+bản|tờ\s+trình|báo\s+cáo)\s+(?:số\s+)?)?(\d{1,5}/[A-ZĐ][\w&Đ-]*)\s*[,;(]?\s*(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4})\)?((?:\s*\([^()]{5,60}\))?)\W*', x['t'], re.I)) and (h := re.fullmatch(r'((?:Bộ|B[A-ZĐ]{2,}|UBND|Ủy|Sở|Tập|Tổng|Ngân|NHNN|VPCP|Thanh)[^,;]{0,50}?)\s+(?:đã\s+)?(?:(có|cho|góp|tham\s+gia)\s+ý(?:\s+kiến)?|(?:trình|gửi|có)|(xin|đề\s+nghị|kiến\s+nghị|đề\s+xuất))', re.sub(r'^Ý\s+kiến\s+(?:góp\s+ý\s+)?(?:của\s+)?((?:Bộ|B[A-ZĐ]|UBND|Ủy|Sở|Tập|Tổng|Ngân|NHNN|Thanh)[^,;]{1,50})$', r'\1 có ý kiến', g[1], flags=re.I), re.I)): x['t'] = ('ý kiến' if h[2] else 'đề nghị') + f" của {du_tinh_mot(h[1], y + ' ' + (trich_yeu or '') + ' ' + ', '.join(F.get('GUI') or []))} tại {'Tờ trình' if '/ttr' in g[2].lower() else 'Báo cáo' if re.search(r'/BC(?![A-ZĐ])', g[2]) else 'Công văn'} số {g[2]} ngày {g[3]}{g[4]}"; x['xet'] = True      # "UBND tỉnh xin: TTr 174/TTr-UBND, 20/10/2020", "Bộ A đã có ý kiến: CV …"
             elif x['n'] == 'B' and g and (h := re.match(r'(?:Việc|Nội\s+dung|Chuyện|Vấn\s+đề)\s+này\s+(?:do\s+|được\s+)?(' + _CD + r'(?:\s+[^,;:]{2,30}?)?)\s+(?:đã\s+)?(giao|chỉ\s+đạo|yêu\s+cầu|cho\s+ý\s+kiến)(?:\s+(?:từ|hồi|năm|hôm)\s[^:]{2,25})?$', g[1])): x['t'] = f"{h[1]} đã {h[2]} việc này tại {'Tờ trình' if '/TTr' in g[2] else 'Thông báo' if '/TB' in g[2] else 'Công văn'} số {g[2]} ngày {g[3]}"
             elif x['n'] == 'B' and g and not re.match(r'(?:(?i:báo\s+cáo|công\s+văn|văn\s+bản|ý\s+kiến|góp\s+ý|tờ\s+trình)\s+(?:của\s+)?)?(?:Bộ|B[A-ZĐ]{1,}|UBND|Ủy|HĐND|Sở|Tập|Tổng|Ngân|NHNN|VPCP|Văn|Thanh|TTCP|Kiểm|KTNN|Tỉnh|tỉnh|Thành|TP|Cục|Ban|Viện|Hiệp|Công\s+ty)', g[1]): pass
             elif x['n'] == 'B' and g: x['t'] = ('Tờ trình' if '/TTr' in g[2] else 'Báo cáo' if re.search(r'/BC(?![A-ZĐ])', g[2]) else 'Công văn') + f' số {g[2]} ngày {g[3]} của ' + du_tinh_mot(re.sub(r'^(?:báo\s+cáo|công\s+văn|văn\s+bản|ý\s+kiến|góp\s+ý|tờ\s+trình)\s+(?:của\s+)?', '', g[1], flags=re.I), y + ' ' + (trich_yeu or '') + ' ' + ', '.join(F.get('GUI') or [])); x['so'] = True      # "Bộ TC: 682/BTC-TCDN, 19/01/2022"
             if x.get('xet'):
-                if k2 and k2[-1]['n'] == 'B' and k2[-1].get('xet'): k2[-1]['t'] = k2[-1]['t'].rstrip(' .;,') + '; ' + x['t']; continue
+                if k2 and k2[-1]['n'] == 'B' and (k2[-1].get('xet') or re.match(r'Xét\s', _xet(k2[-1]['t'])) and x['t'].startswith('ý kiến')): k2[-1]['t'] = (k2[-1]['t'] if k2[-1].get('xet') else _xet(k2[-1]['t'])).rstrip(' .;,') + '; ' + x['t']; k2[-1]['xet'] = True; continue
                 x['t'] = 'Xét ' + x['t']; k2.append(x); continue
             if x.get('so') and k2 and k2[-1]['n'] == 'B' and re.fullmatch(r'[^\d:]{0,60}(?:hồ\s+sơ|văn\s+bản|căn\s+cứ|ý\s+kiến|góp\s+ý|đã\s+có)[^\d:]{0,40}:', k2[-1]['t'], re.I): k2[-1]['t'] = 'Xét ' + x['t'].rstrip(' .;,'); k2[-1]['noi'] = True; continue
             if x['n'] == 'B' and k2 and k2[-1]['n'] == 'B' and (k2[-1]['t'].endswith(':') or k2[-1].get('noi')) and (x['cap'] >= k2[-1]['cap']) and len(x['t']) < 160 and x['kieu'] in '-+*•1a' and x['kieu']: k2[-1]['t'] = k2[-1]['t'] + ('' if k2[-1]['t'].endswith(':') else ';') + ' ' + x['t'].rstrip(' .;,'); k2[-1]['noi'] = True; continue

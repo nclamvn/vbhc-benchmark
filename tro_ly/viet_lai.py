@@ -294,9 +294,9 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     D = y.split('\n'); dm = False
     for i, d in enumerate(D):                                                        # "Bộ Tài chính hướng dẫn hai nội dung:" rồi "+ quy định của nghị định mà …": danh mục là danh từ, viết lại thành câu thì đổi nghĩa
         g = _GACH.sub('', d).strip()
-        if g.endswith(':'): dm = bool(re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|các|mấy)\s+(?:việc|nội\s+dung|điểm|vấn\s+đề|quy\s+định)(?:\s+(?:sau|này))?\s*:$', g)); continue
+        if g.endswith(':'): dm = bool(re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|các|mấy)\s+(?:việc|nội\s+dung|điểm|vấn\s+đề|quy\s+định|nghị\s+định|quyết\s+định|thông\s+tư|văn\s+bản|hồ\s+sơ|dự\s+án|đề\s+án)(?:\s+(?:sau|này))?\s*:$', g)); continue
         if not re.match(r'\s+[-+•*]', d): dm = False
-        if dm and re.match(r'(?:Quy\s+định|Khoản|Điều|Điểm|Mục|Nguồn|Mức|Thời\s+điểm|Phạm\s+vi|Cơ\s+chế|Trường\s+hợp)\s', g): D[i] = d[:len(d) - len(d.lstrip())] + '⁣' + d.lstrip()
+        if dm and re.match(r'(?:Quy\s+định|Khoản|Điều|Điểm|Mục|Nguồn|Mức|Thời\s+điểm|Phạm\s+vi|Cơ\s+chế|Trường\s+hợp|Nghị\s+định|Quyết\s+định|Thông\s+tư|Hồ\s+sơ|Dự\s+án|Đề\s+án)\s', g): D[i] = d[:len(d) - len(d.lstrip())] + '⁣' + d.lstrip()
     chon = [i for i, d in enumerate(D) if '⁣' not in d and can_viet(d)]; D = [cau_tho(d.replace('⁣', '')) if '⁣' in d else d for d in D]; y = '\n'.join(D)
     if not chon: return y, []
     goc = [_GACH.sub('', D[i]).strip() for i in chon]; muc = {}; hien = ''                                       # đề mục đang đứng trên ("Bộ Xây dựng:"): cho mô hình biết việc của ai
