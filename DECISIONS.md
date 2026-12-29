@@ -2200,13 +2200,13 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Điều phải làm ngay** (đã ghi ở QĐ-97): người soạn phải xem và sửa "cách hiểu" trước khi máy soạn. Khi đó lỗi đọc thành chỗ người dùng nhìn thấy và sửa, không thành lỗi trong văn bản.
 - **QĐ-95 (lần đo xác nhận) chưa chạy.** Đo cả bài trên đề ghi lạ lúc này chỉ đo lại lỗi đọc đề. Phải tách: đo phần soạn bằng bản ghi đã được xem lại, giống nhau cho cả hai mô hình.
 
-## QĐ-98 (30/12/2026, 06:20): người soạn xem và sửa phiếu trước khi máy soạn
+## QĐ-98 (30/12/2026, 05:25): người soạn xem và sửa phiếu trước khi máy soạn
 - **Đã làm:** gửi yêu cầu xong, máy đọc đề rồi **dừng**, hiện phiếu gồm nơi gửi (hoặc cuộc họp), bối cảnh, người cho ý kiến, từng việc giao, người ký, nơi nhận, lời dặn riêng. Đề gốc nằm ngay bên trái để đối chiếu. Sửa được chữ, đổi được loại từng dòng, thêm, bỏ dòng; bấm "Soạn văn bản" máy mới soạn, lấy đúng chữ trên phiếu, không đọc lại đề. Soạn xong vẫn mở lại phiếu để sửa và soạn lại được (`tro_ly/phieu.py`, `may_chu.py`, `trang.html`).
 - **Máy chỉ chỗ nên xem kỹ:** câu giống lời dặn riêng mà đang nằm trong nội dung (47/54 lỗi nặng của cách đọc đang dùng là loại này); câu của đề không thấy ở ô nào; đề không nói gửi ai, ai ký; ngày còn trống. Lời dặn lẫn trong câu có nội dung thì chỉ báo, không cho chuyển cả câu, để không mất nội dung.
 - Khứ hồi: 71 đề thật, bản ghi → phiếu → bản ghi trùng từng dòng. Không có yêu cầu thêm thì máy soạn luôn như cũ.
 - Đây là cách làm cho lỗi đọc thành chỗ nhìn thấy được. **Nó không làm máy đọc giỏi hơn**, và người soạn bỏ qua phiếu thì lỗi vẫn vào bài.
 
-## QĐ-99 (30/12/2026, 06:20, viết TRƯỚC khi đo): đo riêng phần soạn, 14B so với bản 8B đang dùng, trên cùng một phiếu
+## QĐ-99 (30/12/2026, 05:25, viết TRƯỚC khi đo): đo riêng phần soạn, 14B so với bản 8B đang dùng, trên cùng một phiếu
 Thay cho cách đo của QĐ-95. Bộ đề giữ nguyên: 30 đề QĐ-95, SHA-256 `67dae22f3c0b17ed9ca9717a768c3d34e2005076762b8b766aa59fcf4203167a`, tới lúc này chưa ai trong khâu sửa phần mềm đọc.
 - **Trình tự:**
   1. Gốc 14B đọc 30 đề theo QĐ-94, ra 30 phiếu, đúng như trong ứng dụng.
@@ -2215,5 +2215,5 @@ Thay cho cách đo của QĐ-95. Bộ đề giữ nguyên: 30 đề QĐ-95, SHA-
   4. Hai AI đọc mù độc lập, tên và thứ tự đảo riêng cho từng người, theo `ket_qua/qd90/doc_mu/huong_dan.md`. Chuẩn để chấm là phiếu đã xem lại cùng với đề: lỗi do phiếu sai không tính cho bài nào.
 - **Sáu cổng: giữ nguyên chữ và ngưỡng của QĐ-95.** Kết luận theo cổng cũng giữ nguyên: đạt cả sáu thì X thay bản đang dùng, chờ anh Lâm nghiệm thu; đạt 1 đến 5, hỏng 6 thì X vào ứng dụng thử; hỏng bất kỳ cổng nào từ 1 đến 5 thì giữ bản đang dùng.
 - **Đo kèm cho QĐ-98:** một AI khác đọc 30 phiếu trước và sau khi xem lại, đếm phiếu còn lỗi nặng theo `ket_qua/qd96/huong_dan_doc.md`. **Mốc: sau khi xem lại không quá 2/30 phiếu có lỗi nặng.** Quá mốc thì phiếu chưa đủ dễ dùng, phải sửa phiếu. Kết quả này là của người soạn mô phỏng; người thật bận việc có thể bỏ sót nhiều hơn.
-- **Chạy thử trước** trên 12 đề G đã dùng, chỉ để bắt lỗi phần mềm. B9 đã học văn bản nguồn của G nên bộ này không dùng để so hai mô hình. Sửa xong thì đóng băng rồi mới đụng tới 30 đề.
+- **Chạy thử trước** trên 12 đề G đã dùng, chỉ để bắt lỗi phần mềm. B9 đã học văn bản nguồn của G nên bộ này không dùng để so hai mô hình. Sửa xong thì đóng băng khâu soạn rồi mới cho soạn 30 đề. Bổ sung lúc 05:30, trước khi chạy: khâu **đọc đề** (`doc_de.py`) không sửa nữa từ QĐ-97 nên cho máy đọc 30 đề trước, chạy song song với phần chạy thử. Người sửa phần mềm chưa mở đề, chưa mở phiếu.
 - Chạy bằng vòng chờ đang mở sẵn trên máy anh Lâm (chỉ đọc đề và soạn, không huấn luyện, không gửi gì ra ngoài). Bộ đề nằm ở `~/Documents/vbhc-ketqua/qd95/`, không lên kho trước khi đo; `thay_de.json` chỉ ghi đường dẫn và mã khóa.
