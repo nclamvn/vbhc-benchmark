@@ -145,7 +145,9 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         t = re.sub(r'(?:(?<=^)|(?<=[.;]\s))Tỉnh(?=\s+(?:là|miền|thuộc|nằm|giáp|còn|có\s+(?:vị|biên|địa|đường|chiều)|biên\s+giới|làm\s+tốt|đã\s|ở\s|vùng))', f'Tỉnh {r[1]}', t) if r[0] == 'tỉnh' else t      # "Tỉnh miền núi, biên giới": nói về địa phương, không phải về cơ quan
         t = re.sub(r'(?:(?<=^)|(?<=[.;]\s))(?:Ủy ban nhân dân tỉnh|Tỉnh)(?=\s+[a-zà-ỹđ])(?!\s+[' + HOA + '])', f'Ủy ban nhân dân {r[0]} {r[1]}', t) if r[0] == 'tỉnh' else re.sub(r'(?:(?<=^)|(?<=[.;]\s))Thành phố(?=\s+[a-zà-ỹđ])', f'Ủy ban nhân dân {r[0]} {r[1]}', t)
         return re.sub(r'(?<=: )giao tỉnh\.\s+(?=Ủy ban)', '', t)
-    for n in N: n['t'] = ten(n['t']); n['con'] = [ten(c) for c in n['con']]
+    for n in N:
+        n['t'] = ten(n['t']); n['con'] = [ten(c) for c in n['con']]
+        if r and r[0] == 'tỉnh' and re.match(r'(?:Ủy ban nhân dân t|T)ỉnh ' + re.escape(r[1]) + r'\s*:', n['t']): n['con'] = [_hoa(re.sub(r'^(?:Ủy ban nhân dân t|T)ỉnh ' + re.escape(r[1]) + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c)) for c in n['con']]
     def doan(n, so=0):
         t, con = n['t'], n['con']; p = f'{so}. ' if so else ''
         if not con: return p + _cau(t)

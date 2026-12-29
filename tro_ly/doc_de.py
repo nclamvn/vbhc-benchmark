@@ -525,6 +525,17 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
     for k in range(len(P) - 1):                                                      # "chủ trì, phối hợp với X và cơ quan liên quan" đứng riêng một dòng, chưa nói làm gì: nối với việc ngay sau
         g = N[k] == 'V' and N[k + 1] == 'V' and P[k].get('cap') == P[k + 1].get('cap') and P[k].get('kieu') and P[k].get('kieu') == P[k + 1].get('kieu') and re.fullmatch(r'(Chủ\s+trì,?\s+(?:phối\s+hợp\s+với|cùng)\s+[^;:.]{5,160}?)\W*', re.sub(r'^(Chủ\s+trì),?\s+có\s+(.{5,160}?)\s+(?:cùng\s+)?phối\s+hợp(?=\W*$)', r'\1, phối hợp với \2', T[k]))
         if g and not re.search(r'(?<![\wÀ-ỹ])(?:rà|kiểm\s+tra|xử|tổ\s+chức|xây\s+dựng|huy\s+động|hướng\s+dẫn|báo\s+cáo|trình|làm|lập|đánh\s+giá|giám\s+sát|thực\s+hiện|triển\s+khai|giải\s+quyết|theo\s+dõi|đôn\s+đốc|để|soạn|sửa|lo|tìm|khắc\s+phục|nghiên\s+cứu|bố\s+trí|thống\s+nhất|cho)(?![\wÀ-ỹ])', g[1]): T[k + 1] = g[1] + ' ' + T[k + 1][:1].lower() + T[k + 1][1:]; T[k] = ''
+    _dt = re.compile(r'\W*(?:rà|kiểm|xử|tổ\s+chức|xây|huy|hướng|báo|trình|làm|lập|đánh|giám|thực\s+hiện|triển|giải|theo\s+dõi|đôn|soạn|sửa|lo|tìm|khắc|nghiên|bố\s+trí|thống|cho|chủ\s+trì|phối|cùng|có|không|phải|xong|hoàn|đẩy|tăng|giữ|gỡ|tháo|siết|chuẩn|mở|ra|cấp|đưa|thu|chỉ|yêu|đề\s+nghị|giao|gửi|ban|quy\s+định|khoản|nguồn|sớm|tiếp|bảo|đảm|chú|tập|nâng|phân|kiện|mời)(?![\wÀ-ỹ])', re.I)
+    k = 0
+    while k < len(P):                                                                # "đồng ý cho làm 02 hồ sơ: (1) Nghệ thuật Chèo; (2) Võ cổ truyền Bình Định.": kể tên, không phải các việc, giữ liền một câu
+        if N[k] in 'BVM' and T[k].rstrip().endswith(':') and P[k].get('lk') == 0:
+            j = k + 1
+            while j < len(P) and P[j].get('lk') and P[j]['dong'] == P[k]['dong'] and N[j] in 'BVM': j += 1
+            L = list(range(k + 1, j))
+            if len(L) >= 2 and all(T[q] and len(T[q].split()) <= 12 and not _dt.match(T[q]) and not _CO_VIEC.search(T[q]) and not T[q].rstrip().endswith(':') for q in L):
+                T[k] = T[k].rstrip() + ' ' + '; '.join(f'({i}) ' + T[q].strip(' .;') for i, q in enumerate(L, 1)) + '.'; N[k] = 'V' if N[k] == 'M' else N[k]; P[k]['lk'] = None
+                for q in reversed(L): del P[q], N[q], T[q]
+        k += 1
     P3, N3, T3 = [], [], []
     for k, (p, n, t) in enumerate(zip(P, N, T)):                                     # "NHNN: hoàn thiện …; siết …; cùng BCA …; cùng KHĐT …": mỗi vế một việc, thành các điểm a, b, c
         g = re.match(r'((?:(?:Các\s+)?[Bb]ộ|B[A-ZĐ&]{2,7}|UBND|CT\s|Chủ\s+tịch|Ủy|Ngân\s+hàng|NHNN|Văn\s+phòng|VPCP|Tổng|Tập|Thanh|TTCP|Các\s|Tỉnh|Thành\s+phố|Sở|Đài|Hiệp|' + CY_B + r')[^:;.]{0,90}?)\s*(?::|\s–)\s+(.{120,})$', t, re.S) if n == 'V' and p.get('lk') is None and not re.search(r'\(\d\)|\([a-c]\)', t) else None
@@ -618,6 +629,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     dau += '.' + (f' Trình {chuc}{" " + ten if ten else ""} ký.' if chuc else ''); ra.append(dau)
     if not chuc and ten: ra.append('- Người ký: ' + ten)
     F['NHAN'] = [x for x in F.get('NHAN') or [] if not re.fullmatch(r'(?:PCN|BTCN|Phó\s+Chủ\s+nhiệm|Bộ\s+trưởng,\s+Chủ\s+nhiệm|VPCP|Vụ\s.{2,30})', _gon(x)) or re.fullmatch(r'Vụ\s+[A-ZĐ]{2,6}', _gon(x)) and re.search(r'(?:nhận|gửi|thêm)[^\n]{0,200}?' + re.escape(_gon(x)) + r'(?![\wÀ-ỹ])', _gon(y))]      # "nơi nhận nhớ có … Vụ TH, Vụ TKBT" thì giữ
+    F['GUI'] = [z for x in F.get('GUI') or [] for z in [re.sub(r',?\s+(?:để\s+)?(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|theo|về\s+việc|v/v)\s+(?:lại\s+)?(?:ý\s+kiến|chỉ\s+đạo|kết\s+luận|ý)(?![\wÀ-ỹ]).*$', '', _gon(x))] if z and not re.match(r'(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|theo)\s+(?:lại\s+)?(?:ý|chỉ\s+đạo|kết\s+luận)', z)]      # "gửi Bộ VHTTDL, báo ý kiến PTTg X"
     F['GUI'], F['NHAN'] = (du_dia_danh(F.get(q) or [], y + '\n' + (trich_yeu or '')) for q in ('GUI', 'NHAN'))
     vu = [c for p, n in zip(P, N) if n in 'GDH' and re.search(r'nhận|thêm|đồng\s+gửi', p['t'], re.I) for m in re.finditer(r'(?<![\wÀ-ỹ])(?:[Cc]ác\s+)?Vụ\s*:?\s*(' + _VU + r'(?:\s*(?:,|và|với)\s*(?:Vụ\s+)?' + _VU + r')*)(?!\s+(?:soạn|thảo|làm|dự|ơi|lo|viết))', p['t']) for c in re.findall(_VU, m[1])]
     if vu: F['NHAN'] = [x for x in F['NHAN'] if not re.match(r'(?:[Cc]ác\s+)?Vụ[\s:]', _gon(x)) and _gon(x) not in vu] + ['các Vụ ' + ', '.join(dict.fromkeys(vu))]      # mã vụ chép thẳng từ đề, không theo tên mô hình tự diễn giải
