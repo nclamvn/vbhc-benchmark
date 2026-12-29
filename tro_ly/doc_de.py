@@ -706,7 +706,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
 
 
 _NHAN_DAU = re.compile(r'^(?:Mở(?:\s+đầu)?|(?:Phần|Đoạn)\s+đầu|Lý\s+do|Nền|Bối\s+cảnh|Sự\s+việc|Tình\s+hình|Đơn\s+đến|Chỉ\s+đạo|(?:Trả|Báo)\s+kết\s+quả|Câu\s+chốt|Chốt(?:\s+lại)?|Nội\s+dung(?:\s+giao)?|Việc\s+(?:giao|mới)|Xuất\s+phát(?:\s+(?:từ|điểm))?|Chung|Đánh\s+giá|Nhận\s+xét|Nhìn\s+nhận(?:\s+chung)?|Gốc\s+việc|Nguồn\s+gốc|Xuất\s+xứ|Được|(?:Thực|Hiện)\s+trạng|Vướng(?:\s+mắc)?|Khó\s+khăn)(?:\s+(?:nêu\s+gọn|ngắn\s+(?:thôi|gọn)|viết\s+ngắn))?\s*[:–]\s*')
-_VU = r'(?:TH|KTTH|KGVX|NC|CN|NN|PL|QHĐP|QHQT|ĐMDN|TKBT|TCCB|KSTT|TCCV|PTDN|KTN|KTTV|HC|KHTC|V\.?I)(?![\wÀ-ỹ])'
+_VU = r'(?:TH|KTTH|KGVX|NC|CN|NN|PL|QHĐP|QHQT|ĐMDN|TKBT|TCCB|KSTT|TCCV|PTDN|KTN|KTTV|HC|KHTC|V\.?I{1,3}|V\.\d)(?![\wÀ-ỹ])'
 def du_tinh_mot(x, y):
     """"UBND tỉnh" đứng một mình mà cả đề chỉ nói một tỉnh → "UBND tỉnh Bạc Liêu"."""
     x0 = x
@@ -779,6 +779,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         if any(not la_ld(x) and not vu_(x) for x in F['GUI']): F['NHAN'] = list(F.get('NHAN') or []) + [x for x in F['GUI'] if la_ld(x) or vu_(x)]; F['GUI'] = [x for x in F['GUI'] if not la_ld(x) and not vu_(x)]
     F['GUI'], F['NHAN'] = (du_dia_danh(F.get(q) or [], y + '\n' + (trich_yeu or '')) for q in ('GUI', 'NHAN'))
     vu = [c for p, n in zip(P, N) if n in 'GDH' and re.search(r'nhận|thêm|đồng\s+gửi', p['t'], re.I) for m in re.finditer(r'(?<![\wÀ-ỹ])(?:[Cc]ác\s+)?Vụ\s*:?\s*(' + _VU + r'(?:\s*(?:,|và|với)\s*(?:Vụ\s+)?' + _VU + r')*)(?!\s+(?:soạn|thảo|làm|dự|ơi|lo|viết))', p['t']) for c in re.findall(_VU, m[1])]
+    if vu: vu += [c for x in F['NHAN'] if (g := re.fullmatch(r'[Cc]ác\s+Vụ\s+((?:[A-ZĐ][A-ZĐ.\d]{0,6})(?:\s*,\s*[A-ZĐ][A-ZĐ.\d]{0,6})*)', _gon(x))) for c in re.split(r'\s*,\s*', g[1]) if c not in vu]
     if vu: F['NHAN'] = [x for x in F['NHAN'] if not re.match(r'(?:[Cc]ác\s+)?Vụ[\s:]', _gon(x)) and _gon(x) not in vu] + ['các Vụ ' + ', '.join(dict.fromkeys(vu))]      # mã vụ chép thẳng từ đề, không theo tên mô hình tự diễn giải
     F['NHAN'] = [(max((_gon(m[0]) for m in re.finditer(r'(?:Công\s+ty|Cty|Tập\s+đoàn|Tổng\s+công\s+ty)\s[^.,;:()\n]{2,80}?(?<![\wÀ-ỹ])' + re.escape(_gon(x)) + r'(?![\wÀ-ỹ])', y)), key=len, default=x) if re.fullmatch(r'[A-ZĐ]{2,8}', _gon(x)) and _gon(x) not in ('TTg', 'EVN', 'PVN', 'VNPT', 'VTV', 'VOV') else x) for x in F['NHAN']]      # "đồng gửi TMT": tên đủ như ở câu nói văn bản đến
     ct_ = [k for k, x in enumerate(F['GUI']) if re.match(r'Công\s+ty\s', _gon(x))]
