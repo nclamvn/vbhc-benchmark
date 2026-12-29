@@ -810,6 +810,9 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     if loai == 'Công điện' and 'Thủ tướng' not in cq and not re.search(_CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*\s+[' + HOA + r']', F.get('YKIEN') or ''):      # "công điện của VPCP truyền đạt yêu cầu của TTg X"
         g = re.search(r'(?:truyền\s+đạt|chuyển|nêu|thông\s+báo|báo|theo|triển\s+khai)\s+(?:lại\s+)?(?:ý(?:\s+kiến)?(?:\s+chỉ\s+đạo)?|yêu\s+cầu|chỉ\s+đạo|lệnh)(?:\s+của)?\s+(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){0,4})', y) or re.search(r'(?:^|[.\n])\W*Người\s+(?:chỉ\s+đạo|cho\s+ý\s+kiến|giao\s+việc)\s*[:>–]\s*(' + _CD + r'[^.;,\n]{0,60})', y)
         if g: F['YKIEN'] = _gon(g[1])
+    if loai == 'Công văn' and not F.get('YKIEN') and 'Văn phòng Chính phủ' in cq:      # "TTg Nguyễn Văn A giao 2 Bộ: Công Thương, NN&PTNT": người giao là người cho ý kiến
+        g = {_gon(m[1]) for m in re.finditer(r'(?<![\wÀ-ỹ])(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){2,4})\s+(?:đã\s+)?(?:giao|yêu\s+cầu|chỉ\s+đạo|đồng\s+ý)\s+(?:cho\s+)?(?:\d+\s+|hai\s+|ba\s+|các\s+)?(?:[Bb]ộ|UBND|tỉnh|B[A-ZĐ])', y)}
+        if len(g) == 1: F['YKIEN'] = g.pop()
     P, N, T = nhan_dong(P, N, T, F, loai, y, trich_yeu)
     if loai == 'Công văn' and F.get('YKIEN'):                                        # "PTTg X đồng ý hết kiến nghị của Bộ A ở VB 139/…": là ý kiến, không phải bối cảnh
         for k in range(len(P)):

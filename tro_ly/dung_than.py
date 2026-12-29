@@ -92,7 +92,7 @@ def _khoi_gui(dau, y, cq, loai=''):
     return dau[:m.start()] + (f'{nhan} {G[0]}.' if len(G) == 1 and m[1] and loai != 'Công điện' else nhan + '\n' + ';\n'.join('- ' + g for g in G) + '.') + dau[m.end():]
 def ten_goc(dan):
     g = AI.search(dan or ''); return _gon(g[0]) if g else ''
-def dung(bai, loai, cq, trich_yeu, y, dan=''):
+def dung(bai, loai, cq, trich_yeu, y, dan='', nhan=None):
     v = list(NN.finditer(bai)); v = v[-1] if v else None
     if not v or loai not in ('Công văn', 'Thông báo', 'Công điện'): return ''
     dau = bai[:v.start()] if loai == 'Thông báo' else _khoi_gui(bai[:v.start()], y, cq, loai); m = re.search(r'\s+'.join(re.escape(w) for w in _gon(trich_yeu).split()[-4:]), dau); kg = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi[^\n]*|[^\n]{0,60}\sđiện\s*:[^\n]*)(?:\n[ \t]*[-+•][^\n]*)*', dau)
@@ -133,6 +133,23 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         g = re.match(r'([^;]*?(?<![\wÀ-ỹ])đã\s[^;]*);\s+((?:Bộ\s+trưởng\s+|Chủ\s+tịch\s+)?(?:Bộ|Sở|Ủy\s+ban\s+nhân\s+dân)\s+(?!đã\s|có\s)[^;,]{3,60}?\s(?:tiếp\s+thu|hoàn\s+thiện|rà\s+soát|khẩn\s+trương|nghiên\s+cứu)\s[^;]+)$', n['t']) if not n['con'] and loai == 'Công văn' else None
         N2 += [dict(n, t=_cau(g[1])), dict(n, t=_cau(g[2]), con=[])] if g else [n]
     N = N2
+    import chuan_yeu_cau as CY
+    chu_ = lambda s: {x for x in do_phu._tieng(CY.mo_viet_tat(s)) if not x.isdigit()}; MAU = [(a_, chu_(b_)) for a_, b_ in nhan or [] if a_ in 'BVM']
+    def nh(n):
+        """Nhãn mà bước đọc đề đã gắn cho ý này (B bối cảnh, V việc giao); không dò ra thì ''."""
+        w = chu_(n['t']); d = max(((len(w & a_) / max(1, min(len(w), len(a_))), len(a_), b_) for b_, a_ in MAU if len(a_) >= 3), default=(0, 0, '')) if len(w) >= 3 else (0, 0, '')
+        return d[2] if d[0] >= .6 else ''
+    DANH_GIA = re.compile(r'(?:Ghi\s+nhận|Biểu\s+dương|Hoan\s+nghênh|Đánh\s+giá|Kết\s+quả|Cơ\s+bản|Nhìn\s+chung|Thời\s+gian\s+qua|Trong\s+thời\s+gian|Mục\s+tiêu|Hiện|Số\s+liệu|Dự\s+báo|Tình\s+hình|Tính\s+đến|Đến\s+nay|Tuy\s+nhiên|(?:Phó\s+)?Thủ\s+tướng[^.;:]{0,60}\s(?:ghi\s+nhận|biểu\s+dương|đánh\s+giá|hoan\s+nghênh))(?![\wÀ-ỹ])')
+    def giao(n):
+        """Ý này là việc giao? Theo nhãn đọc đề trước, theo mẫu câu sau."""
+        a_, b_ = la_viec(n['t']), nh(n)
+        if b_ == 'B' and loai != 'Thông báo': return False
+        if b_ == 'B' and re.match(_CQ + r'[^,;:.]{0,50}\s(?:đề\s+nghị|đề\s+xuất|kiến\s+nghị|xin|muốn|báo\s+cáo\s+(?:về|tình|tiến|kết))\s', n['t']): return False
+        if b_ == 'V' and not a_:
+            s = ' '.join(n['t'].split()[:18]); dt = r'(?:phối\s+hợp|chủ\s+trì|rà|xây\s+dựng|làm|lập|tổ\s+chức|ưu\s+tiên|sớm|tiếp\s+tục|triển\s+khai|hoàn|đẩy|tăng\s+cường|bảo\s+đảm|đảm\s+bảo|khảo\s+sát|nghiên\s+cứu|báo\s+cáo|trình|xử\s+lý|có\s+kịch\s+bản|thực\s+hiện|chú\s+trọng|tập\s+trung|không\s+để|giữ|siết|gỡ|tháo|mở|chọn|cấp|bố\s+trí|hỗ\s+trợ|kiểm|tuyên|công\s+khai|chuẩn\s+bị|quản|phát\s+triển|thu\s+hút)(?![\wÀ-ỹ])'
+            if DANH_GIA.match(n['t']) or re.search(r'(?<![\wÀ-ỹ])(?:đã|vừa|đang|chưa|còn|đạt|là)(?![\wÀ-ỹ])', ' '.join(n['t'].split()[:14])): return False
+            return bool(re.match(dt, s, re.I) or re.search(r':\s*(?:(?:các\s+)?(?:Bộ|Ủy\s+ban|Sở|bộ|tỉnh|cơ\s+quan|địa\s+phương)(?![\wÀ-ỹ])|' + dt + ')', s, re.I) or re.search(r'(?<![\wÀ-ỹ])(?:phải|cần)(?![\wÀ-ỹ])', s))
+        return a_
     viec_ = [n for n in N if la_viec(n['t']) and not re.match(r'Hạn\s', n['t'])]
     for n in [n for n in N if not n['con']]:                                          # "Hạn việc thứ hai là trình Chính phủ ngay trong ngày …": gắn vào đúng việc thứ hai
         g = re.match(r'Hạn(?:\s+chót|\s+cuối)?\s+(?:của\s+|thực\s+hiện\s+|cho\s+)?việc\s+thứ\s+(nhất|hai|ba|tư|\d)\s*(?:là|:|,)?\s+(.{8,})$', n['t']); k = {'nhất': 1, 'hai': 2, 'ba': 3, 'tư': 4}.get(g[1]) or int(g[1]) if g else 0
@@ -187,11 +204,11 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
                 else: N3.append(n)
             if truoc_hop and N3: N = N3; P += [_cau(x) for x in truoc_hop]
         P.append(f'{kl[1]} kết luận như sau:' if kl else f'{cq} thông báo {t[:1].lower() + t[1:]} như sau:'); 
-        g = next((k for k, n in enumerate(N) if n['con'] or la_viec(n['t']) or re.match(r'Thống\s+nhất\s', n['t']) or re.search(r'(?<![\wÀ-ỹ])(?:giao|yêu\s+cầu|cần|phải)(?![\wÀ-ỹ])', n['t'], re.I) and not re.search(r'(?<![\wÀ-ỹ])(?:đã|không)\s+(?:giao|phải)', n['t'])), len(N))
+        g = next((k for k, n in enumerate(N) if n['con'] or giao(n) or re.match(r'Thống\s+nhất\s', n['t']) or re.search(r'(?<![\wÀ-ỹ])(?:giao|yêu\s+cầu|cần|phải)(?![\wÀ-ỹ])', n['t'], re.I) and not re.search(r'(?<![\wÀ-ỹ])(?:đã|không)\s+(?:giao|phải)', n['t'])), len(N))
         if 2 <= g < len(N) and sum(len(n['t']) for n in N[:g]) < 1500: N = [{'t': ' '.join(_cau(n['t']) for n in N[:g]), 'con': [], 'mo': False, 'cap': 0}] + N[g:]
         P += [doan(n, k) for k, n in enumerate(N, 1)]
     else:
-        i = dan_ai if dan_ai is not None and loai == 'Công văn' else next((k for k, n in enumerate(N) if la_viec(n['t']) or n['con'] and la_viec(n['con'][0])), len(N))
+        i = dan_ai if dan_ai is not None and loai == 'Công văn' else next((k for k, n in enumerate(N) if giao(n) or n['con'] and (la_viec(n['con'][0]) or nh(n) == 'M')), len(N))
         if i >= len(N): i = next((k for k, n in enumerate(N) if re.search(r'(?<![\wÀ-ỹ])(?:phải|cần|yêu\s+cầu|giao|chủ\s+trì)(?![\wÀ-ỹ])', n['t']) and not (k == 0 and re.search(r'số\s\d+', n['t']))), len(N))      # không câu nào mở đầu bằng cơ quan hay động từ giao việc
         q = next((k for k, n in enumerate(N) if re.search(r'ý\s+kiến\s+(?:chỉ\s+đạo\s+)?như\s+sau\s*:$', n['t']) and AI.search(n['t']) or n['t'] == 'Thủ tướng Chính phủ yêu cầu:'), None); san = ''
         if q is not None:                                                            # câu dẫn đã có sẵn trong yêu cầu
@@ -203,7 +220,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
             san = re.sub(r'(chỉ\s+đạo|yêu\s+cầu)[^:;]{0,50}:$', 'yêu cầu:', N[i]['t']); N = N[:i] + [{'t': c, 'con': [], 'mo': False, 'cap': 1} for c in N[i]['con']] + N[i + 1:]
         if not san and loai == 'Công điện' and i < len(N) and not re.match(_CQ, N[i]['t']) and not N[i]['con'] and len(N[i]['t'].split()) <= 14:      # câu chung ngắn rồi lại kể việc đã làm: cả đoạn là bối cảnh
             j = i + 1
-            while j < len(N) and not N[j]['con'] and not la_viec(N[j]['t']) and re.search(r'(?<![\wÀ-ỹ])(?:đã|ra|ban\s+hành|xảy\s+ra)(?![\wÀ-ỹ])', N[j]['t']): j += 1
+            while j < len(N) and not N[j]['con'] and not giao(N[j]) and re.search(r'(?<![\wÀ-ỹ])(?:đã|ra|ban\s+hành|xảy\s+ra)(?![\wÀ-ỹ])', N[j]['t']): j += 1
             if i + 1 < j < len(N): i = j
         nen, viec = N[:i], N[i:]
         if len(nen) > 1 and not nen[0]['con'] and re.match(r'Nguồn\s+tin\s+(?:bao\s+gồm|gồm|là|từ|lấy\s+từ)\s+\S', nen[0]['t']):      # "Nguồn tin gồm một số báo. Sự việc là nhiều doanh nghiệp …" → "Theo thông tin từ một số báo, nhiều doanh nghiệp …"

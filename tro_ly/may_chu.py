@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, su_viec, viet_lai, tu_van, vu_viec
+import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, soat_cuoi, su_viec, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -149,6 +149,10 @@ class MaySoan(loi.May):
         kq['da_viet_lai'] = [[x['goc'], x['moi']] for x in getattr(self, 'viet', []) if x['goc'] and not x['giu'] and x['goc'] != x['moi']]
         cbao = phan_ket.tu_quyet_ket_qua(cb['truong'][0], cb['truong'][4], cb.get('y_chi_dao'))
         if cbao: kq['co'].insert(0, {'nhom': 'chua_xong', 'ma': 'ket_qua_may_tu_viet', 'doi_tuong': '', 'giai_thich': cbao})
+        if getattr(self, 'doc', None) and self.doc.get('hieu'):                        # QĐ-94: so từng ý của lời giao việc với bài đã dựng xong
+            try: sc = soat_cuoi.soat(self.doc['hieu'], getattr(self, 'y_goc', '') or y, kq['ban_nhap'], cb['truong'][0], cb['truong'][1])
+            except Exception: sc = []
+            for a_, b_ in sc[:8]: kq['co'].append({'nhom': 'chua_xong', 'ma': 'soat_' + a_, 'doi_tuong': '', 'giai_thich': 'đọc lại chỗ này: ' + b_})
         return kq
     def _mo_than(self, t):
         "Chữ viết tắt kiểu bút phê (BYT, PTTg) còn sót trong thân bài thì viết đủ; phần Nơi nhận được phép viết tắt."
@@ -158,7 +162,7 @@ class MaySoan(loi.May):
         goc = tho; tho, ct = chinh_ta.sua(su_viec.sua_chu_cuc(tho.replace('\x0c', '')), ' '.join(map(str, cb['truong'])) + ' ' + (cb.get('y_chi_dao') or '')); y = (cb.get('y_chi_dao') or '').strip(); tho = self._mo_than(tho) if y else tho; tho, han = do_phu.dien_han(y, tho) if y else (tho, [])
         self.bo_thang = []; yc, sv = getattr(self, 'yc', None) or {}, []; self.da_dung = False; lo, ty, dan = cb['truong'][0], cb['truong'][4], chuan_yeu_cau.mo_viet_tat(yc.get('dan') or '')
         if y and self.dung_than_bat:                                                # QĐ-90: thân bài lấy thẳng từ câu đã viết lại và đã soát; mô hình chỉ góp khung
-            d_ = dung_quyet_dinh.dung(su_viec.lenh_quyet_dinh(tho, lo)[0], cb['truong'][1], ty, y, dan, bool(su_viec.phu_luc(re.sub(r'(?m)^[ \t]*PHỤ\s+LỤC', 'Phụ lục', tho) + '\nPhụ lục', yc.get('y') or y, lo, cb['truong'][2], cb['truong'][3], cb['truong'][1]))) if lo.startswith('Quyết định') else dung_than.dung(tho, lo, cb['truong'][1], ty, y, dan)
+            d_ = dung_quyet_dinh.dung(su_viec.lenh_quyet_dinh(tho, lo)[0], cb['truong'][1], ty, y, dan, bool(su_viec.phu_luc(re.sub(r'(?m)^[ \t]*PHỤ\s+LỤC', 'Phụ lục', tho) + '\nPhụ lục', yc.get('y') or y, lo, cb['truong'][2], cb['truong'][3], cb['truong'][1]))) if lo.startswith('Quyết định') else dung_than.dung(tho, lo, cb['truong'][1], ty, y, dan, (getattr(self, 'doc', None) or {}).get('hieu'))
             if d_: tho, self.da_dung = d_, True; sv.append('Thân bài dựng thẳng từ yêu cầu của bạn đã viết thành câu, máy không tự thêm việc')
         if y:                                                                       # QĐ-84: phần kể sự việc lấy từ đề
             tho, kn = su_viec.khai_niem(tho, y + ' ' + ty); tho, sd = su_viec.dien_so_theo_dieu(tho, y); han = han + sd; tho, bv = su_viec.bo_ve_them(tho, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan)
