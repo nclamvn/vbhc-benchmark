@@ -397,7 +397,8 @@ def tach_noi_nhan(t):
             if re.match(r'(?:(?:đồng\s+)?gửi\s+)?(?:thêm\s+)?một số', c.strip(), re.I) or not c.strip(): continue
             nn += [x for x in _tach_mot(c) if x not in nn]
     ld = [x for x in nn if x.endswith('(để b/c)')]
-    if len(ld) > 1: nn = [', '.join(dict.fromkeys(y.strip() for x in ld for y in x[:-9].split(', '))) + ' (để b/c)'] + [x for x in nn if x not in ld]
+    if len(ld) > 1:
+        T_ = list(dict.fromkeys(y.strip() for x in ld for y in x[:-9].split(', '))); T_ = [y for j, y in enumerate(T_) if not (y in ('Thủ tướng', 'Thủ tướng Chính phủ') and any(z in ('Thủ tướng', 'Thủ tướng Chính phủ') for z in T_[:j]))]; nn = [', '.join(T_) + ' (để b/c)'] + [x for x in nn if x not in ld]
     return '\n'.join(con), nn
 
 

@@ -780,7 +780,26 @@ def qd96b_():
 
 
 
+def qd96c_():
+    """Đề có hình thức lạ: tin nhắn, bảng có cột dặn, danh mục tự kiểm, lời đọc không dấu chấm (chữ trong ví dụ là tự đặt)."""
+    import sap_de as S
+    a, b, d = S.chuan_de('[07:01] Sếp: Công điện vụ sạt đê gấp nhé\n[07:02] Em: Dạ, gửi ai ạ\n[07:02] Sếp: Bộ trưởng QP, Chủ tịch tỉnh X\n[07:05] Em: Có hạn không anh\n[07:05] Sếp: Không\n[07:06] Sếp: Tỉnh X sơ tán dân ngay')
+    k('tin nhắn: bỏ giờ, bỏ câu người soạn hỏi, câu "không" thành lời dặn', 'Sếp' not in b and '07' not in b and 'gửi ai' not in b and 'Tỉnh X sơ tán dân ngay' in b and d == ['Có hạn không anh? Không'], (b, d))
+    a, b, d = S.chuan_de('Ai | Làm gì | Dặn\nSở A | Rà kho giống | Một câu thôi\nSở B | Cấp vốn | Chưa có hạn'); k('bảng có cột "Dặn": cột ấy không lẫn vào việc giao', d == ['Một câu thôi', 'Chưa có hạn'] and 'Sở A | Rà kho giống\n' in b and 'Dặn riêng người soạn: Một câu thôi. Chưa có hạn.' in a, (a, d))
+    a, b, d = S.chuan_de('[ ] Khoản 1: đã giao Sở A rà kho giống chưa?\n[ ] Có ghi hạn 15/9 không?\n[ ] Kính gửi đủ hai Sở A, B chưa?'); k('danh mục tự kiểm thành câu khẳng định', 'Khoản 1: Giao Sở A rà kho giống.' in b and '?' not in b, b)
+    y = 'một là sở a rà kho giống ' + 'và báo cáo kết quả lên tỉnh ' * 8; dung = lambda m, n: 'Một là: Sở A rà kho giống ' + 'và báo cáo kết quả lên tỉnh ' * 8 + '.'; sai = lambda m, n: 'Một là: Sở B rà kho giống ' + 'và báo cáo kết quả lên tỉnh ' * 8
+    k('chấm câu hộ: đúng từng chữ thì nhận, lệch một chữ thì giữ đề cũ', S.cham_cau(dung, y).startswith('Một là: Sở A') and S.cham_cau(sai, y) == y and S.cham_cau(sai, 'Sở A rà kho giống, báo cáo trước 15/9.') == 'Sở A rà kho giống, báo cáo trước 15/9.')
+    K = S.doc_sap('[GỬI] Sở A\n[VIỆC GIAO]\n(i) Sở A:\n- rà kho giống;\n- báo cáo tỉnh.\n(ii) Sở B:\n- cấp vốn.'); k('(i), (ii) làm số mục', [c for c, _ in K['V']] == [0, 1, 1, 0, 1], K['V'])
+    K = S.doc_sap('[GỬI] không\n[VIỆC GIAO]\n1. Các bộ, cơ quan liên quan:\na) Nối dữ liệu:\n- nối với dân cư;\n- nối với thuế.\nb) Chặn gian lận.'); k('đề mục là nơi làm việc thì không bỏ', K['V'][0] == (0, 'Các bộ, cơ quan liên quan – nối dữ liệu:') and K['V'][-1] == (0, 'Các bộ, cơ quan liên quan: chặn gian lận.'), K['V'])
+    O = lambda **z: {**{'GUI': [], 'NHAN': [], 'KY': '', 'YKIEN': '', 'HOP': {}, 'B': [], 'X': [], 'V': [], 'D': []}, **z}
+    K = O(V=[(0, 'Đồng ý cho lập kho.')]); S.can_cu_duoi(K, 'CHƯA CÓ\n- Số, ngày tờ trình của tỉnh X (đuôi TTr-UBND).', 'Công văn'); k('văn bản đến mới biết đuôi ký hiệu vẫn là căn cứ', K['B'] == ['Xét tờ trình của tỉnh X (đuôi TTr-UBND).'], K['B'])
+    K = O(V=[(0, 'Sở A:'), (1, 'Rà kho giống.')]); S.don(K, 'Sở A rà kho giống. Hạn: trình tỉnh trước ngày …/…/… (chưa điền được).', 'Công văn', ''); k('hạn còn để trống vẫn là việc', K['V'][-1][1] == 'Trình tỉnh trước ngày … (chưa có ngày).', K['V'])
+    K = O(V=[(0, 'Sở A:'), (1, 'Rà kho giống lúa.'), (1, 'Dựng chuồng trại mới.'), (0, 'Sở B:'), (1, 'Cấp vốn mua máy bơm.'), (1, 'Sửa đường vào kho.')]); y = 'Xếp lại đúng số mục trong ngoặc.\nSở A\n[1] Rà kho giống lúa.\n[4] Dựng chuồng trại mới.\nSở B\n[2] Cấp vốn mua máy bơm. Hạn: trong tháng 8/2025.\n[3] Sửa đường vào kho.'
+    k('xếp theo số trong ngoặc, gắn nơi làm, giữ hạn', S.theo_so_ngoac(K, y) and [x for _, x in K['V']] == ['Sở A: rà kho giống lúa.', 'Sở B: cấp vốn mua máy bơm. Hạn: trong tháng 8/2025.', 'Sở B: sửa đường vào kho.', 'Sở A: dựng chuồng trại mới.'], K['V'])
+    K = O(B=['Có mưa to.']); S.khong_mat(K, 'Có mưa to. Đường tỉnh lộ bị sạt ba điểm lớn.', ''); k('câu không xếp được thì để ở lời dặn, không mất lặng lẽ', K['D'] == ['Đường tỉnh lộ bị sạt ba điểm lớn.'], K['D'])
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)
