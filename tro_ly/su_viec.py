@@ -1311,7 +1311,7 @@ def nn_la(bai, vao, nn=()):
         k_ = m and re.match(r'((?:Các\s+)?Bộ\s*:\s*)([A-ZĐÀ-Ỹ&, ]+)$', s)
         if k_:                                                                       # "TN&TG" không phải bộ nào
             BO_ = {x.replace('&', '') for x in CY.BO} | {'DTTG', 'KTNN'}; X = [x.strip() for x in k_[2].split(',') if x.strip()]; giu = [x for x in X if x.replace('&', '') in BO_]
-            K_ = lambda x: next((CY.BO[y] for y in CY.BO if y.replace('&', '') == x.replace('&', '')), ''); de_ = {CY.BO[y] for y in CY.BO if re.search(r'(?<![\wÀ-ỹ/-])B?' + re.escape(y) + r'(?![\wÀ-ỹ&])', vao) or co_bo(CY.BO[y])}
+            K_ = lambda x: next((CY.BO[y] for y in CY.BO if y.replace('&', '') == x.replace('&', '')), ''); de_ = {CY.BO[y] for y in CY.BO if (re.search(r'(?<![\wÀ-ỹ/-])B?' + re.escape(y) + r'(?![\wÀ-ỹ&])', vao) if y not in ('TP', 'CT') else re.search(r'(?<![\wÀ-ỹ/-])B' + y + r'(?![\wÀ-ỹ&])|[Bb]ộ\s+(?:trưởng\s+)?(?:[A-ZĐ&]{2,7}\s*[,+]\s*)*' + y + r'(?![\wÀ-ỹ&])(?!\s+(?:UBND|HĐND|Ủy|[' + 'A-ZĐ' + r'][a-zà-ỹ]))', vao)) or co_bo(CY.BO[y])}      # "các tỉnh, TP", "CT UBND" không phải Bộ Tư pháp, Bộ Công Thương
             for x in X:                                                              # "THÔTTT": gõ hỏng một bộ có trong yêu cầu thì sửa, không có thì bỏ
                 if x in giu: continue
                 import difflib; u_ = [y for y in de_ if y not in {K_(z) for z in giu} and difflib.SequenceMatcher(None, x, next(z for z in CY.BO if CY.BO[z] == y)).ratio() >= .6]
@@ -1334,6 +1334,10 @@ def nn_la(bai, vao, nn=()):
                 if len(giu) < len(T): ra += [f'- {m2[1]} {"các tỉnh: " if len(giu) > 1 else "tỉnh "}{", ".join(giu)};'] if giu else []; continue
         if re.fullmatch(r'(?:UBND|Ủy ban nhân dân)\s+(?:các\s+)?tỉnh,\s*(?:thành phố|TP\.?)(?:\s+trực thuộc\s+(?:[Tt]rung ương|TW))?', s) and not re.search(r'các tỉnh|tỉnh, (?:thành phố|tp)|địa phương|cấp tỉnh|\d\s+tỉnh|(?:hai|ba|bốn|năm) tỉnh|các ủy ban nhân dân', g): bo.append(s); continue      # đề chỉ nói một tỉnh
         if re.fullmatch(r'Ngân hàng (?:Nhà nước(?: Việt Nam)?|NN(?:\s?VN)?)', s) and not re.search(r'ngân hàng nhà nước|nhnn', g): bo.append(s); continue
+        if re.match(r'(?:Ủy ban|Ban|Hội|Hiệp hội|Liên đoàn|Tổng|Tập đoàn|Viện|Trường|Đài|Báo|Cục|Trung tâm|Công ty|Tòa|Kiểm toán)\s', s) and not re.match(r'Ủy ban nhân dân|Ban (?:Bí thư|Chỉ đạo)', s) and s not in nn:      # "Ủy ban An toàn giao thông Quốc gia" trong khung, yêu cầu không nhắc
+            w_ = re.sub(r'(?i)(?<![\wÀ-ỹ])(?:trung ương|tw|quốc gia|việt nam|nhà nước|của chính phủ)(?![\wÀ-ỹ])', ' ', re.sub(r'^(?:Ủy ban|Ban|Hiệp hội|Hội đồng|Hội|Liên đoàn|Tổng (?:cục|công ty|liên đoàn)|Tập đoàn|Viện|Trường|Đài|Báo|Cục|Trung tâm|Công ty|Tòa án|Kiểm toán)\s+', '', s)).lower().split(); dai_ = max((e - q for q in range(len(w_)) for e in range(q + 1, len(w_) + 1) if ' '.join(w_[q:e]) in g), default=0)
+            if w_ and dai_ < 0.6 * len(w_) and not re.search(r'(?<![\wÀ-ỹ])' + ''.join(x[0] for x in s.split() if x[0].isalpha()).lower() + r'(?![\wÀ-ỹ])', g): bo.append(s); continue
+        if re.match(r'Ban Tuyên giáo (?:Trung ương|TW)', s) and 'Tuyên giáo và Dân vận' in bai[:i]: bo.append(s); continue
         q_ = next((q for q in _CQ_LA if re.match(q[0], s)), None)
         if q_ and not re.search(q_[1], g): bo.append(s); continue
         ra.append(d)

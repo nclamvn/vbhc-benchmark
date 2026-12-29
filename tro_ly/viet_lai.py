@@ -114,6 +114,21 @@ def ve_mat(goc, moi):
     return ''
 
 
+_DEM_DAU = re.compile(r'(?:đặc\s+biệt\s+(?:là|tại|ở)|nhất\s+là|lồng\s+ghép|đảm\s+bảo|bảo\s+đảm|nhằm|góp\s+phần|từ\s+đó|qua\s+đó|dễ\s+xảy|hướng\s+tới|tạo\s+điều\s+kiện|phù\s+hợp|đáp\s+ứng)(?![\wÀ-ỹ])', re.I)
+_DEM_CHUNG = set('các những của cho và với để theo việc công tác thực hiện quy định pháp luật có liên quan nhà nước đơn vị cơ quan bảo đảm nhằm trong tại là được'.split())
+def bo_dem(goc, moi):
+    """Bỏ vế mô hình tự thêm ở cuối câu ("…, lồng ghép vào các hoạt động ngoại khóa, sinh hoạt tập thể"): mở đầu bằng chữ nối và không có tiếng nào của ý gốc."""
+    tu = lambda s: {w for w in re.findall(r'[\wÀ-ỹ]+', s.lower()) if w not in _DEM_CHUNG and len(w) > 1}; V, d, sau = [], 0, 0
+    for i, c in enumerate(moi):
+        if c in '([“': sau += 1
+        elif c in ')]”': sau -= 1
+        elif c in ',;' and sau <= 0 and moi[i + 1:i + 2] == ' ': V.append(moi[d:i]); d = i
+    V.append(moi[d:]); G = tu(goc); ra, bo = V[:1], False
+    for v in V[1:]:
+        x = v.strip(' ,;.'); w = tu(x)
+        if w and not w & G and (len(w) >= 2 and _DEM_DAU.match(x) and not (re.match(r'(?:đảm\s+bảo|bảo\s+đảm)', x, re.I) and re.search(r'(?<![\wÀ-ỹ])(?:bảo\s+đảm|đảm\s+bảo|giữ|sớm|đủ|chắc)(?![\wÀ-ỹ])', goc, re.I)) or bo and v[0] == ',' and not re.search(r'\d', x)): bo = True; continue
+        bo = False; ra.append(v)
+    s = ''.join(ra); return s if s == moi else s.rstrip(' .;,') + ('.' if moi.rstrip().endswith('.') else '')
 _LUAT_DUOI = (('Luật Căn cước', 'công dân'), ('Luật Đầu tư', 'công'), ('Luật Đầu tư', 'theo phương thức đối tác công tư'), ('Luật Thi hành án', 'dân sự'), ('Luật Thi hành án', 'hình sự'), ('Bộ luật Tố tụng', 'dân sự'), ('Bộ luật Tố tụng', 'hình sự'), ('Luật Kiểm toán', 'nhà nước'), ('Luật Kiểm toán', 'độc lập'), ('Luật Bảo vệ', 'môi trường'), ('Luật Ngân sách', 'nhà nước'))
 def sua_luat(goc, moi):
     """Tên luật chép đúng như đề: "Luật Căn cước" (2023) và "Luật Căn cước công dân" (2014) là hai luật khác nhau, mô hình hay viết thêm hoặc bớt đuôi."""
@@ -319,7 +334,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         if re.search(r'huy\s+động\s+người(?!\s+dân)', g, re.I): c = re.sub(r'(?<=uy động )người\s+dân(?=\s)', 'nhân lực', c)      # "huy động người sửa nhà cho dân": không phải huy động người dân
         if re.search(r'rõ\s+chính\s+kiến', g, re.I) and 'chính kiến' not in c: c = re.sub(r'rõ\s+ràng(?:,\s+chính\s+xác)?', 'rõ chính kiến', c, count=1)
         c = re.sub(r'(?:như\s+)?kiểu\s+(?:này|ấy|đó)(?=\s*[.;,]|$)', 'tương tự', c)
-        c = re.sub(r'(?<![\wÀ-ỹ])([a-zà-ỹđ]+\s+[a-zà-ỹđ]+),\s+\1(?=\s)', r'\1', c) if not re.search(r'(?<![\wÀ-ỹ])([a-zà-ỹđ]+\s+[a-zà-ỹđ]+),\s+\1(?=\s)', g) else c      # "các phát sinh, phát sinh mới"
+        c = re.sub(r'(?<![\wÀ-ỹ])([a-zà-ỹđ]+\s+[a-zà-ỹđ]+),\s+\1(?=\s+(?:mới|khác))', r'\1', c)      # "các phát sinh, phát sinh mới"
         c = re.sub(r'^Nối\s+(?=(?:dữ\s+liệu|hệ\s+thống|cơ\s+sở\s+dữ))', 'Kết nối ', c)
         c = re.sub(r'^Thông\s+thoáng\s+(?=(?:các\s+)?(?:tuyến\s+)?đường)', 'Khơi thông ', c)
         if re.search(r'(?<![\wÀ-ỹ])muốn(?![\wÀ-ỹ])', g) and not re.search(r'yêu\s+cầu', g, re.I): c = re.sub(r'(?<![\wÀ-ỹ])yêu\s+cầu(?=\s+(?:người|các|nhân|mọi|dân))', 'mong muốn', c, count=1)      # "CP muốn dân đón Tết vui"
@@ -346,9 +361,9 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         m_ = '(?:' + '|'.join(map(re.escape, [m] + [w for w, d in CY.DN.items() if d == m])) + ')'; m_ = m_.replace(',\\ ', r'(?:,|\s+và|,\s+và)\s+'); c2 = re.sub('^' + m_ + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c, flags=re.I); c2 = c2 if re.search(r'chủ\s+trì|cùng|phối\s+hợp', goc[k - 1], re.I) else re.sub(r'^chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', '', c2, flags=re.I); c2 = re.sub(r'^thực\s+hiện\s+việc\s+(?=[a-zà-ỹđ])', '', c2, flags=re.I) if not re.search(r'thực\s+hiện\s+việc', goc[k - 1], re.I) else c2
         if (x := re.match(r'(Bộ\s+(?:' + CY._TB + r')|Ngân\s+hàng\s+Nhà\s+nước(?:\s+Việt\s+Nam)?|Thanh\s+tra\s+Chính\s+phủ|Văn\s+phòng\s+Chính\s+phủ)\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', c2)) and x[1].lower() not in m.lower() and not re.match(r'(?:Các\s+)?(?:' + re.escape(x[1]) + r'|Bộ|Ngân|Thanh|Văn|VPCP|NHNN|TTCP|B[A-ZĐ])(?![a-zà-ỹđ])', goc[k - 1]): c2 = c2[x.end():]      # đề mục "Ngân hàng Nhà nước:", ý "cùng KHĐT, TP, CA, TTTT thanh tra …" mà viết thành "Bộ TTTT phối hợp với …": sai người làm
         return c2[:1].upper() + c2[1:]
-    doc = lambda ra: {k: sua_luat(goc[k - 1], bo_chu(k, bot(goc[k - 1], c))) for k, c in doc0(ra).items() if 0 < k <= len(goc)}
+    doc = lambda ra: {k: bo_dem(goc[k - 1], sua_luat(goc[k - 1], bo_chu(k, bot(goc[k - 1], c)))) for k, c in doc0(ra).items() if 0 < k <= len(goc)}
     doc1 = doc0; doc0 = lambda ra, K=None: can_hang({k: goc[k - 1] for k in (K or range(1, len(goc) + 1))}, {k: c for k, c in doc1(ra).items() if 0 < k <= len(goc)})
-    doc = lambda ra, K=None: {k: sua_luat(goc[k - 1], bo_chu(k, bot(goc[k - 1], c))) for k, c in doc0(ra, K).items() if 0 < k <= len(goc)}
+    doc = lambda ra, K=None: {k: bo_dem(goc[k - 1], sua_luat(goc[k - 1], bo_chu(k, bot(goc[k - 1], c)))) for k, c in doc0(ra, K).items() if 0 < k <= len(goc)}
     L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), nen_, muc.get(chon[k - 1], '')) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k] or con_noi(L.get(k, ''))]
     if hong:                                                                             # câu bị giữ gốc: nhờ viết lại riêng những câu ấy một lần nữa, nói rõ sai gì
         de2 = ghep(hong); ly = '; '.join(f'ý {k} lần trước ' + (LY[k] or 'còn lời nói thường “' + con_noi(L[k]) + '”') for k in hong)
