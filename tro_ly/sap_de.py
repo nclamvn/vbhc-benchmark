@@ -730,6 +730,7 @@ def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
     if not F['NHAN']:                                                                # đề có câu "gửi cả …", "nơi nhận …" mà bản sắp để trống: hỏi riêng bằng câu hỏi của QĐ-94
         L = [_gon(p['t']) for p in D.cat(y) if re.search(r'(?<![\wÀ-ỹ])(?:gửi\s+(?:cả|thêm|đủ|kèm\s+cho)|nơi\s+nhận|đồng\s+gửi|sao\s+gửi)(?![\wÀ-ỹ])', p['t'], re.I)]
         if L: o = D.doc_o(sinh(D.hoi_gui(L, loai, trich_yeu), 300), '\n'.join(L), loai); F['NHAN'] = [x for x in (o.get('NHAN') or []) + (o.get('GUI') or []) if D._mo(x) not in {D._mo(z) for z in F['GUI']}]
+    if len(F['GUI']) >= 2: F['NHAN'] = [x for x in F['NHAN'] if not re.fullmatch(r'(?:cả\s+)?(?:hai|ba|bốn|năm|sáu|\d+)\s+(?:trường|thành\s+phố|tỉnh|bộ|huyện|đơn\s+vị|cơ\s+quan)(?:\s+(?:trên|này|nói\s+trên))?', _gon(x), re.I)]      # "cả hai trường, hai thành phố": phần gửi đã ghi từng tên
     F['NHAN'] = [x for x in F['NHAN'] if not ('Văn phòng Chính phủ' in cq and re.fullmatch(r'(?:VPCP|Văn\s+phòng\s+Chính\s+phủ)', _gon(x)))]
     if loai != 'Thông báo': F['GUI'] = D.ro_noi(sinh, D._bo_noi_bo(F['GUI'], cq), y, F['NHAN'])
     s, tt = D.lap(P, N, F, y, loai, cq, danh_ba, trich_yeu); tt['sap'] = so_
@@ -737,7 +738,7 @@ def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
         ten = re.search(r'((?:[' + HOA + r'][a-zà-ỹđ]+\s+){1,3}[' + HOA + r'][a-zà-ỹđ]+)\s*$', K['YKIEN'] or ''); ten = re.sub(r'^(?:Phó\s+)?(?:Thủ\s+tướng|Thường\s+[Tt]rực|Chính\s+[Pp]hủ)\s+', '', _gon(ten[1])) if ten else ''; them_ = []
         if len(ten.split()) >= 2 and ten in y and ten not in trich_yeu and re.search(r'chủ\s+trì|(?:TTg|Thủ\s+tướng|KL|kết\s+luận)[^.;\n]{0,40}' + re.escape(ten), y, re.I): them_.append(_mo(K['YKIEN']) + ' chủ trì')
         tb = re.search(re.escape(ten) + r'\s*(?:,|\(|là)?\s*((?:Phó\s+)?(?:Trưởng\s+(?:[Bb]an(?:\s+[Cc]hỉ\s+đạo)?|BCĐ)|Chủ\s+tịch\s+(?:Ủy\s+ban|UB|Hội\s+đồng))(?![a-zà-ỹ])[^,.;()\n]{0,60}?)(?=\)|,|;|\.|\s+(?:chủ\s+trì|họp|làm\s+việc|đi)|$)', y, re.M) if len(ten.split()) >= 2 else None; di = len(ten.split()) >= 2 and re.search(r'(?:sau\s+khi|trước\s+khi\s+họp)\s+(?:đã\s+)?(?:đi\s+)?(kiểm\s+tra|khảo\s+sát)|(?:họp|chủ\s+trì)\s+và\s+(?:đi\s+)?(kiểm\s+tra|khảo\s+sát)|đi\s+(kiểm\s+tra|khảo\s+sát)\s+(?:và|rồi)\s+họp', y, re.I)
-        if (tb and kd(_mo(tb[1])) not in kd(trich_yeu)) or (di and not re.search(r'kiểm\s+tra|khảo\s+sát', trich_yeu, re.I)): them_ = [_mo(K['YKIEN']) + (', ' + _mo(tb[1]) + ',' if tb else '') + ' chủ trì' + (' sau khi đi ' + _gon(di[1] or di[2] or di[3]) if di else '')]
+        if (tb and kd(_mo(tb[1])) not in kd(trich_yeu)) or (di and not re.search(r'kiểm\s+tra|khảo\s+sát', trich_yeu, re.I)): them_ = [_mo(K['YKIEN']) + (', ' + _mo(tb[1]) + ',' if tb else '') + ' chủ trì' + ('' if not di else ' sau khi đi ' + _gon(di[1]) if di[1] else ' và đi ' + _gon(di[2] or di[3]))]
         if (g := re.search(r'chủ\s+đề\s*:?\s*(["“][^"”\n]{3,120}["”])', y, re.I)) and _gon(g[1]).strip('"“”') not in s: them_.append('chủ đề ' + _gon(g[1]))
         if them_: s = re.sub(r'(?m)^(- Họp [^\n;]*?)\.?(?=;|$)', lambda m: m[1] + '; ' + '; '.join(them_) + ('' if s[m.end():m.end() + 1] == ';' else '.'), s, count=1) if re.search(r'(?m)^- Họp ', s) else s
     return s, tt
