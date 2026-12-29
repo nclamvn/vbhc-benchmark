@@ -509,7 +509,8 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         du, le = hop_thieu(P, N, {**F, 'DU': cu}, trich_yeu); du = [x for x in du if not re.search(r'(?<![\wÀ-ỹ])chủ\s+trì(?![\wÀ-ỹ])', x)]; F['DU'] = '; '.join(x for x in re.split(r'\s*;\s*', F.get('DU') or '') if x and not re.search(r'\schủ\s+trì$', x)); du = [x for x in [re.sub(r'\s*;\s*', '; ', _DU.sub('', F.get('DU') or '')).strip(' .;')] + du if x]
         if du: ra.append('- Dự: ' + '; '.join(du) + '.')
         ra += ['- ' + x.rstrip(' ;,.') + '.' for x in le]
-    P0, N0 = P, list(N); P, N, T = nhan_ngoac(P, list(N), [du_ten(bo_mui_ten(_gon(p['t'])), y + '\n' + (trich_yeu or '')) for p in P], F)
+    _co_viec = lambda t: re.sub(r'^(.{3,60}?)\s+có\s+(?:\d+|mấy|hai|ba|bốn|năm|sáu|các)\s+(?:việc|nhiệm\s+vụ|ý|đầu\s+việc)(?:\s+(?:sau|này|phải\s+làm))?\s*:?$', r'\1:', t)      # "Bộ Y tế có 5 việc" là đề mục "Bộ Y tế:"
+    P0, N0 = P, list(N); P, N, T = nhan_ngoac(P, list(N), [_co_viec(du_ten(bo_mui_ten(_gon(p['t'])), y + '\n' + (trich_yeu or ''))) for p in P], F)
     if loai == 'Công văn' and F.get('YKIEN'):                                        # "PTTg X đồng ý hết kiến nghị của Bộ A ở VB 139/…": là ý kiến, không phải bối cảnh
         for k in range(len(P)):
             g = N[k] in 'BV' and re.match(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?((?:đồng\s+ý|nhất\s+trí|chấp\s+thuận)\s+\S.*)$', T[k], re.S)
@@ -527,6 +528,8 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             if nd and all(n == 'B' for n in nd[:2]): N[k] = 'B'
             elif 'V' in nd[:2]:
                 for j in nhom: N[j] = 'V' if N[j] == 'B' else N[j]
+        for k in range(1, len(P)):                                                   # "Đây là thứ đụng thẳng tới sức khỏe dân" ngay sau câu kể sự việc: vẫn là bối cảnh
+            if N[k] == 'V' and all(n in 'BDGH' for n in N[:k]) and 'B' in N[:k] and re.match(r'(?:Đây|Điều\s+này|Việc\s+này|Vụ\s+này)\s+(?:là|gây|làm|ảnh\s+hưởng|đe\s+dọa|đụng)', T[k]) and not _CO_VIEC.search(T[k]): N[k] = 'B'
         dau_v = next((k for k, n in enumerate(N) if n in 'VM'), len(N))
         for k in range(dau_v + 1, len(P)):                                           # bối cảnh nằm sau việc giao: giữ đúng chỗ, trừ câu nói có văn bản gửi đến
             if N[k] == 'B' and not (_co_ma(T[k]) and re.search(r'(?<![\wÀ-ỹ])(?:có|gửi|trình)\s+(?:\S+\s+){0,3}?(?:VB|CV|TTr|BC|công\s+văn|văn\s+bản|tờ\s+trình|báo\s+cáo|đơn)(?![\wÀ-ỹ])', T[k], re.I) and not re.search(r'chủ\s+trì|phối\s+hợp|yêu\s+cầu', T[k])): N[k] = 'V'

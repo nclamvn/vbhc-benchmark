@@ -144,6 +144,8 @@ def dat(goc, moi, nen='', muc=''):
     if any(re.search(x, goc) and not re.search(z, moi) for x, z in do_phu._KQ): return 'mất kết luận'
     mat_y = [a for a, b in ((r'khó(?!\s+(?:lường|đoán|dự\s+báo))', 'khó|thách thức|trở ngại'), ('chậm', 'chậm|trễ|trì trệ|kéo dài'), ('yếu', 'yếu|hạn chế|kém'), ('kém', 'kém|yếu|hạn chế'), ('thiếu', 'thiếu|không đủ|chưa đủ'), ('giảm', 'giảm|hạ|cắt|bớt'), ('tăng', 'tăng|nâng'), ('vượt', 'vượt|quá')) if re.search(r'(?<![\wÀ-ỹ])' + a + r'(?![\wÀ-ỹ])', G) and not re.search(r'(?<![\wÀ-ỹ])(?:' + b + r')(?![\wÀ-ỹ])', M)]
     if mat_y: return 'mất ý: ' + ', '.join(re.sub(r'\(.*', '', x) for x in mat_y)      # "tăng trưởng 2 con số khó" không được thành "đặt mục tiêu 2 con số"
+    g_ = re.match(r'(?:[Cc]ùng|[Pp]hối\s+hợp\s+với|[Vv]ới)\s+(?:Bộ\s+|Sở\s+|Ủy ban nhân dân\s+)?([' + HOA + r'][\wÀ-ỹ]*(?:\s+[' + HOA + r'][\wÀ-ỹ]*)*)', goc)
+    if g_ and re.match(r'(?:Bộ\s+|Sở\s+|Ủy ban nhân dân\s+(?:tỉnh\s+|thành phố\s+)?)?' + re.escape(g_[1]) + r'(?![\wÀ-ỹ])', moi): return 'đổi người làm: ' + g_[1] + ' chỉ phối hợp'      # "cùng Công Thương chặn hàng giả" dưới đề mục Bộ Y tế không phải việc của Bộ Công Thương
     w = {x for x in do_phu._tieng(goc) if not x.isdigit()}
     if w and len(w & do_phu._tieng(moi)) < 0.55 * len(w): return 'đổi chữ nhiều quá'
     for c in re.split(r'(?<=[^\d.][^\d.])\.\s+|;\s+', goc):                              # từng vế: bỏ rơi hẳn một vế ("Thuế tỉnh: tính, thu tiền …") cũng là bỏ việc
