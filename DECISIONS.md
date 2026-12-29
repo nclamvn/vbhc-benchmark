@@ -2143,3 +2143,4 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
   - số, ngày lạ còn lại sau đối chiếu: 0 ở mọi bộ.
   Đạt cả ba thì thay QĐ-94 trên gốc 14B. Không đạt thì giữ QĐ-94, và nói rõ là hệ thống chưa đọc được các kiểu ghi lạ.
 - **Với QĐ-95:** nếu QĐ-96 được nhận trước khi đóng băng, X ở QĐ-95 đọc đề theo QĐ-96. Sáu cổng giữ nguyên.
+- **Bộ đề mới cho QĐ-96** (22:55, trước khi đo): 24 đề G, một AI khác viết từ 24 văn bản kho học m16 chưa dùng lần nào, không mở kho này, không biết phần mềm. Người sửa phần mềm không đọc, chỉ kiểm máy. Chia hai nửa theo thứ tự đã xáo sẵn: G-01 đến G-12 là bộ quyết định (SHA-256 `7cc5f1a359c4da67204256e5bf9ff706b78b14902e138e0e173346f6193d8207`), G-13 đến G-24 để dành (SHA-256 `9a1dd281f14986e3e265c2c811e1f5d2a28988a470a86726f59951670ed16dc1`). Hầu hết nguồn bị che số, ngày, nên đề có dặn để trống. B9 đã học các văn bản nguồn, nên bộ này chỉ đo khâu đọc đề của mô hình gốc và tìm lỗi phần mềm, không dùng để so mô hình.
