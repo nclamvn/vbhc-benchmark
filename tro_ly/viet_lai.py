@@ -121,6 +121,9 @@ def dat(goc, moi, nen='', muc=''):
     m1 = re.sub(r'(?i)covid[\s-]*19', 'covid', m1); moi = re.sub(r'(?i)covid[\s-]*19', 'Covid', moi) if re.search(r'covid(?![\s-]*19)', goc, re.I) else moi
     lech = {x for x in _so(goc) - _so(moi) if not (x in _CHU_SO and re.search(r'(?<![\wÀ-ỹ])' + _CHU_SO[x] + r'(?![\wÀ-ỹ])', moi, re.I))} | (_so(m1) - _so(goc0 + ' ' + muc) - _so_ten(moi, goc, nen))
     if lech: return 'khác con số: ' + ', '.join(sorted(lech))[:60]
+    cap = lambda t: {(re.sub(r'\s', '', m[1]), tuple(int(x) for x in re.split(r'/', m[2]))) for m in re.finditer(r'(?<![\w/])(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)\s*[,(]?\s*(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4})', t)}
+    sai = [a for a, b in cap(moi) - cap(goc0) - cap(nen) if any(a == a2 for a2, _ in cap(goc0) | cap(nen))]
+    if sai: return 'ghép sai số và ngày: ' + ', '.join(sai)[:60]      # đề: "công điện ngày 09/9/2024, Công điện 96/CĐ-TTg ngày 16/9/2024"; máy gắn số 96 cho cả hai
     la = [x for x in re.findall(r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*', moi) if re.sub(r'\s', '', x) not in re.sub(r'\s', '', goc0 + ' ' + nen)]
     if la: return 'số hiệu lạ: ' + ', '.join(la)[:60]
     dem = lambda t: {m[1].lower() for m in re.finditer(r'(?<![\wÀ-ỹ])(hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?=(?:vụ|người|cơ sở|doanh nghiệp|địa phương|bộ|tỉnh|xã|dự án|công trình|trường hợp|gia đình|nạn nhân|đơn vị|cơ quan)(?![\wÀ-ỹ]))', t, re.I)}; vs = {v: k for k, v in _CHU_SO.items()}
@@ -242,7 +245,8 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         if not re.search(r'(?<![\wÀ-ỹ])(?:thuộc|của)(?![\wÀ-ỹ])', g): c = re.sub(r'((?:cơ\s+quan|đơn\s+vị|phòng)\s+chuyên\s+môn)\s+thuộc\s+(?:Sở|Bộ|Ủy\s+ban\s+nhân\s+dân\s+tỉnh)(?=\s*(?:[,;.]|và\s|$))', r'\1', c)      # "thủ trưởng cơ quan chuyên môn": đề không nói thuộc đâu
         if not re.search(r'trình\s+bày|xem\s+xét', g, re.I): c = re.sub(r'(?<=đề nghị)\s+(?:xem\s+xét\s*,?\s*)?(?:và\s+)?trình\s+bày\s+(?:theo|tại|trong)\s+(?=(?:[Tt]ờ\s+trình|[Cc]ông\s+văn|[Vv]ăn\s+bản|[Bb]áo\s+cáo)\s+số)', ' tại ', c)      # "BNV đề nghị ở Tờ trình …"
         c = re.sub(r'(?<![\wÀ-ỹ])([Bb])áo\s+cáo\s+(?:(?:cho|tới|đến)\s+)?(?=(?:các\s+)?(?:người\s+(?:dân|có\s+đơn|gửi\s+đơn|khiếu\s+nại|tố\s+cáo)|công\s+dân|nhân\s+dân|dân|doanh\s+nghiệp|tổ\s+chức,\s+hiệp\s+hội|hiệp\s+hội)(?:\s+(?:biết|để|được|rõ|và)|[,.;:]|$))', lambda m: 'T' * (m[1] == 'B') + 't' * (m[1] == 'b') + 'hông báo cho ', c)      # "báo cho người có đơn biết" không phải báo cáo
-        c = bo_nguoi_la(g, c)
+        c = bo_nguoi_la(g, c); la_ = lambda m, tat, cum: tat if ''.join(x[0] for x in cum.split()) == tat and cum.isascii() and cum not in g else m[0]
+        c = re.sub(r'((?:[A-Z][a-z]+\s+){1,5}[A-Z][a-z]+)\s+\(([A-Z]{2,6})\)', lambda m: la_(m, m[2], m[1]), c); c = re.sub(r'([A-Z]{2,6})\s+\(((?:[A-Z][a-z]+\s+){1,5}[A-Z][a-z]+)\)', lambda m: la_(m, m[1], m[2]), c)      # "PCR" không cần viết thành tên tiếng Anh
         if not re.search(r'gửi', g): c = re.sub(r'(?<=báo cáo )(?:được\s+)?gửi\s+(?=(?:Bộ|Sở|Ủy ban|Cục)\s)', 'của ', c)      # "nhất trí báo cáo Bộ Tư pháp": báo cáo của Bộ, không phải gửi Bộ
         if g.rstrip().endswith(':') and not c.rstrip().endswith(':'): c = c.rstrip(' .;,') + ':'
         if re.search(r'chủ\s+trì|đứng\s+ra|đứng\s+đầu|đầu\s+mối|thường\s+trực|(?<![\wÀ-ỹ])lo(?![\wÀ-ỹ])[^.;]*phối\s+hợp', g, re.I): return c

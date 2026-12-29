@@ -585,6 +585,8 @@ def qd94_():
     k('"PTTg Hà" ghi đủ họ tên theo đề; tên không rõ thì để nguyên', D.du_ten('trình PTTg Hà trong tháng 2/2023', 'Cùng đi: PTTg Trần Hồng Hà') == 'trình PTTg Trần Hồng Hà trong tháng 2/2023' and D.du_ten('trình PTTg Hà', 'PTTg Trần Hồng Hà, PTTg Lê Thu Hà') == 'trình PTTg Hà')
     n_ = SV.nn_la('X.\n\nNơi nhận:\n- Như trên;\n- TTgCP, PTTg [Họ và tên];\n- Lưu: VT.', 'Thủ tướng giao các bộ')[0]; k('Nơi nhận: đề không nói phó thủ tướng nào thì ghi các PTTg, không để ô trống', '- TTgCP, các PTTg;' in n_, n_)
     k('Nơi nhận: mã vụ gõ hỏng, lặp thì bỏ', SV.nn_rac('- VPCP: BTCN, các PCN, các Vụ: TH, KTTH, TKBTj TH, KTTH;') == '- VPCP: BTCN, các PCN, các Vụ: TH, KTTH;')
+    k('viết lại: không gắn số hiệu của văn bản này cho ngày của văn bản kia', W.dat('Thủ tướng đã chỉ đạo tại công điện ngày 09/9/2024, Công điện số 96/CĐ-TTg ngày 16/9/2024.', 'Thủ tướng đã chỉ đạo tại Công điện số 96/CĐ-TTg ngày 16/9/2024, Công điện số 96/CĐ-TTg ngày 09/9/2024.').startswith('ghép sai') and W.dat('Bộ A gửi 139/BC-BTNMT, 25/12/2020 nêu khó khăn.', 'Bộ A có Báo cáo số 139/BC-BTNMT ngày 25/12/2020 nêu khó khăn.') == '')
+    k('viết lại: chữ PCR không thành tên tiếng Anh; người ký chỉ có tên đệm và tên thì để trống', '(PCR)' not in W.viet_lai(lambda a, b: '1. Xét nghiệm Polymerase Chain Reaction (PCR) phải có kết quả trong 12 giờ.', '- PCR có kết quả trong 12 giờ, không để chậm.', 'Thông báo')[0] and D.ten_ky('a Sỹ Hiệp ký', '', 'Văn phòng Chính phủ', 'Công văn')[1] == '' and D.ten_ky('anh Cao Huy', '', 'Văn phòng Chính phủ', 'Công văn')[1] == 'Cao Huy')
 
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])

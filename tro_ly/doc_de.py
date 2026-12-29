@@ -316,6 +316,7 @@ _THU_TU = re.compile(r'^(?:À\s*,?\s+)?(?:(?:(?:Yêu\s+cầu|Việc|Ý|Nội\s+d
 _hoa = lambda s: s[:1].upper() + s[1:]
 
 
+_HO = set('Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Cao Mai Đinh Trịnh Đào Hà Tô Lương Tạ Phùng Lâm Đoàn Kiều Thái Châu Chu Quách Vương Giàng Trương Triệu Tống Từ La Lại Lưu Mạc Nghiêm Ninh Ông Quang Tăng Thạch Tôn Trang Viên Văn Vi Đậu Đàm Điêu Đồng Khuất Khổng Doãn Diệp Cù Bạch Bế Âu An Hứa Khúc Kim Lò Lù Lường Ma Mã Nông Hầu Sùng Thào Tẩn Vàng Vừ Hầu Y Rơ Siu Ksor'.split())
 def ten_ky(ky, y, cq, loai, danh_ba=None):
     """"Đ/c Nguyễn Sỹ Hiệp ký", "a Sỹ Hiệp", "anh Lục" → (chức, họ tên, ghi chú). Chỉ có tên gọi thì tìm họ tên đủ trong chính bản ghi, rồi trong danh bạ; tìm bằng danh bạ thì phải báo."""
     ky = re.sub(r'[\s,;(]+(?:ký\s+)?thay\s+(?:mặt\s+)?(?:Bộ\s+trưởng|BT|Chủ\s+nhiệm|CN|Chủ\s+tịch|Giám\s+đốc|Thủ\s+tướng).*$', '', _gon(ky))
@@ -330,7 +331,7 @@ def ten_ky(ky, y, cq, loai, danh_ba=None):
         else:
             K = [x for x in (danh_ba or {}).get(cq, []) if x.endswith(' ' + ten)]
             if len(K) == 1: ghi = f'yêu cầu chỉ ghi “{ten}”, máy điền {K[0]} theo danh bạ, kiểm lại'; ten = K[0]
-            elif len(ten.split()) < 2: ghi = f'yêu cầu chỉ ghi “{ten}”, điền họ tên đủ'; ten = ''
+            elif len(ten.split()) < 2 or len(ten.split()) == 2 and ten.split()[0] not in _HO: ghi = f'yêu cầu chỉ ghi “{ten}”, điền họ tên đủ'; ten = ''
     if not chuc and re.search(r'Văn\s+phòng\s+Chính\s+phủ', cq): chuc = 'PCN'
     if chuc in ('BT', 'Bộ trưởng', 'Chủ nhiệm') and re.search(r'Văn\s+phòng\s+Chính\s+phủ', cq): chuc = 'BTCN'
     return chuc, ten, ghi
@@ -566,6 +567,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             t = t.rstrip(' .:') + ': ' + '; '.join(f"({i}) " + q['t'].rstrip(' .;,')[:1].lower() + q['t'].rstrip(' .;,')[1:] for i, q in enumerate(L, 1)); sau = None
         if not con and sau and sau['n'] == 'V' and (sau['cap'] > x['cap'] or sau['kieu'] != x['kieu'] or sau['lk']) and (t.endswith(':') or re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|mấy|các)\s+(?:việc|ý|điểm|nội\s+dung|nhiệm\s+vụ|yêu\s+cầu|chuyện)(?:\s+(?:sau|này))?\s*[.]?$', t)): ra.append('- ' + t.rstrip(' .:') + ':'); muc = x; continue      # "… xin chủ trương 4 việc." rồi a, b, c, d
         t = re.sub(r'\?\s*/\s*', '? ', t); t = re.sub(r'^(?:Phần|Ý|Mục)\s+(?:đầu(?:\s+tiên)?|một|hai|ba|bốn|cuối|sau|tiếp(?:\s+theo)?|thứ\s+\w+)\s+(?:là|thì|nói)\s+[^.;:]{0,60}[.:]\s+(?=\S.{20})', '', t); t = _hoa(t); ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
+    F['NHAN'] = [z for x in F.get('NHAN') or [] for z in (re.split(r'\s*,\s*', x) if re.search(r'(?:dự\s+họp|nói\s+trên|ở\s+trên)\s*,', x) else [x])]
     F['NHAN'] = [z for x in F.get('NHAN') or [] for z in bo_noi_tren(x, ' '.join(x['t'] for x in B), F.get('GUI') or [])]
     if F.get('DU') and any(re.search(r'dự\s+họp$', x, re.I) for x in F.get('NHAN') or []):      # "gửi 5 bộ dự họp": lấy đúng tên trong thành phần dự
         X = [re.sub(r'^(?:lãnh\s+đạo|đại\s+diện|Bộ\s+trưởng|LĐ)\s+(?:các\s+(?:[Bb]ộ:?\s+)?)?', '', z).strip(' .:') for z in re.split(r'\s*[;,]\s*', re.sub(r'\([^)]*\)', '', F['DU']))]; X = [z for z in X if 1 < len(z) < 60 and not re.search(r'VPCP|Văn phòng Chính phủ|chuyên gia|\d', z)]; F['NHAN'] = [w for x in F['NHAN'] for w in (X if X and re.search(r'dự\s+họp$', x, re.I) else [x])]
