@@ -35,7 +35,7 @@ def _ngay_hop0(y, dan):
 
 
 def _noi_hop(y):
-    m = re.search(r'(?:^|\n)\s*[-–+•*]\s*Họp[^\n]*?((?:tại\s+)?trụ\s+sở\s+[^;,.\n(]+)', y, re.I) or re.search(r'(?:tại|ở)\s+(trụ\s+sở\s+[^;,.\n(]+)', '\n'.join(dong_hop(y)), re.I); return re.sub(r'^tại\s+', '', _gon(m[1]), flags=re.I) if m else ''
+    m = re.search(r'(?:^|\n)\s*[-–+•*]\s*Họp[^\n]*?((?:tại\s+)?trụ\s+sở\s+[^;,.\n(]+)', y, re.I) or re.search(r'(?:tại|ở)\s+(trụ\s+sở\s+[^;,.\n(]+)', '\n'.join(dong_hop(y)), re.I) or re.search(r'(?m)^\s*-\s*Họp\s[^\n]{0,40}?\d{1,2}/\d{4},\s+tại\s+([^;.\n(]+?)\.?$', y); return re.sub(r'^tại\s+', '', _gon(m[1]), flags=re.I) if m else ''
 
 
 def _du_hop(y):
