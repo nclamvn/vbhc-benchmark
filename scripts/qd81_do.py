@@ -5,7 +5,7 @@
 Phần "ket" lấy lại bản thô đã đo (ket_qua/qd62/p20_<tên>_*.jsonl) và cắt đúng chỗ ứng dụng cắt (đối chiếu 26/26 bài thật ở QĐ-80 trùng từng chữ), nên chỉ phải sinh phần viết tiếp."""
 import argparse, glob, json, os, re, statistics, sys, time
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC); sys.path[:0] = [os.path.join(GOC, x) for x in ('tro_ly', 'ban_soan_thao')]; sys.path.append(os.path.join(GOC, 'scripts'))
-import chong_lap, phan_ket as PK
+import chong_lap, doc_de, phan_ket as PK
 _o = lambda ten, s: (re.search(r'^- ' + ten + r': (.*)$', s, re.M) or ['', ''])[1].strip()
 
 
@@ -77,7 +77,7 @@ def viec_y(bo=''):
 
 
 def chay_y(m, ra, TuChoi, bo=''):
-    xong = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); V = viec_y(bo); goc = m._sinh
+    xong = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); V = viec_y(bo); goc = m._sinh; goc2 = getattr(m, '_sinh_goc', None)
     for n, v in enumerate(V, 1):
         if v['id'] in xong: continue
         g = {}; t0 = time.time()
@@ -85,11 +85,15 @@ def chay_y(m, ra, TuChoi, bo=''):
             x = goc(u, k, *a, tien_to=tien_to, **kk)
             if not tien_to: g.setdefault('tho', x)
             return x
-        m._sinh = sinh
-        try: r = {'id': v['id'], 'cach': 'y', 'loai': v['loai'], 'y': v['y_chi_dao'], 'nua': 'y', **_kq(m.soan_nhap(v['loai'], v['co_quan'], v['so_ky_hieu'], v['ngay'], v['trich_yeu'], ngoai_pham_vi=True, y_chi_dao=v['y_chi_dao']), m, t0), 'tho': g['tho']}
+        m._sinh = sinh; H = []
+        if goc2:                                                                     # ghi câu trả lời của mô hình gốc (đọc đề, viết lại) để tính lại bằng mã khác mà không cần chạy máy
+            def sg(tin, k): x = goc2(tin, k); H.append({'loi': doc_de.ma_loi(tin), 'ra': x}); return x
+            m._sinh_goc = sg
+        try: r = {'id': v['id'], 'cach': 'y', 'loai': v['loai'], 'y': v['y_chi_dao'], 'nua': 'y', **_kq(m.soan_nhap(v['loai'], v['co_quan'], v['so_ky_hieu'], v['ngay'], v['trich_yeu'], ngoai_pham_vi=True, y_chi_dao=v['y_chi_dao']), m, t0), 'tho': g['tho'], 'hoi': H}
         except TuChoi as e: r = {'id': v['id'], 'cach': 'y', 'loai': v['loai'], 'nua': 'y', 'tu_choi': str(e)}
         _ghi(ra, r); print(f'{n}/{len(V)} ý {v["id"]} {r.get("giay", "từ chối")} giây' + ('' if r.get('tu_choi') or PK.NOI_NHAN.search(r['tho']) else ' · bị cắt, đã viết tiếp'), flush=True)
     m._sinh = goc
+    if goc2: m._sinh_goc = goc2
 
 
 than_ = lambda t: t[t.find('\n\n'):(PK.NOI_NHAN.search(t).start() if PK.NOI_NHAN.search(t) else len(t))]
