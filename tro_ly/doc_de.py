@@ -557,7 +557,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
                 else: break
             t = t.rstrip(' .:') + ': ' + '; '.join(f"({i}) " + q['t'].rstrip(' .;,')[:1].lower() + q['t'].rstrip(' .;,')[1:] for i, q in enumerate(L, 1)); sau = None
         if not con and sau and sau['n'] == 'V' and (sau['cap'] > x['cap'] or sau['kieu'] != x['kieu'] or sau['lk']) and (t.endswith(':') or re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|mấy|các)\s+(?:việc|ý|điểm|nội\s+dung|nhiệm\s+vụ|yêu\s+cầu|chuyện)(?:\s+(?:sau|này))?\s*[.]?$', t)): ra.append('- ' + t.rstrip(' .:') + ':'); muc = x; continue      # "… xin chủ trương 4 việc." rồi a, b, c, d
-        ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
+        t = re.sub(r'\?\s*/\s*', '? ', t); ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
     F['NHAN'] = [z for x in F.get('NHAN') or [] for z in bo_noi_tren(x, ' '.join(x['t'] for x in B), F.get('GUI') or [])]
     if F.get('DU') and any(re.search(r'dự\s+họp$', x, re.I) for x in F.get('NHAN') or []):      # "gửi 5 bộ dự họp": lấy đúng tên trong thành phần dự
         X = [re.sub(r'^(?:lãnh\s+đạo|đại\s+diện|Bộ\s+trưởng|LĐ)\s+(?:các\s+(?:[Bb]ộ:?\s+)?)?', '', z).strip(' .:') for z in re.split(r'\s*[;,]\s*', re.sub(r'\([^)]*\)', '', F['DU']))]; X = [z for z in X if 1 < len(z) < 60 and not re.search(r'VPCP|Văn phòng Chính phủ|chuyên gia|\d', z)]; F['NHAN'] = [w for x in F['NHAN'] for w in (X if X and re.search(r'dự\s+họp$', x, re.I) else [x])]

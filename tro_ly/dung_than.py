@@ -219,4 +219,5 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
     P = [re.sub(r'(Các Bộ: )([^.;:\n]+)', lambda g: g[1] + re.sub(r'(?<=, )Bộ\s+(?=[' + HOA + r'])', '', g[2]), p) for p in P]
     if loai != 'Công văn': dau = re.sub(r'(?m)^([ \t]*)V/v\s+(?=\S)', r'\1Về việc ', dau[:a]) + dau[a:]; a += len(dau) - n0
     dau_ = re.sub(r'(?m)(^[ \t]*CÔNG ĐIỆN[ \t]*$[\s\S]{0,600}?)^[ \t]*CÔNG ĐIỆN[ \t]*\n+', r'\1', dau[:a]) if loai == 'Công điện' else dau[:a]
+    P = [re.sub(r'\?\.(?=\s|$)', '?', p) for p in P]
     return dau_.rstrip() + '\n\n' + '\n\n'.join(P) + '\n\n' + bai[v.start():]
