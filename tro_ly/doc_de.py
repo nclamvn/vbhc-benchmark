@@ -90,6 +90,7 @@ M = chỉ là tiêu đề của nhóm các câu đứng ngay sau, bản thân ch
 
 Ví dụ:
 "Em soạn hộ chị cái công văn nhé" = D
+"Đề nghị Phòng Tổng hợp dự thảo công văn gửi Sở Y tế về việc mua thuốc, Phó Giám đốc ký thay" = D
 "Chuyển Phòng Tổng hợp." = D
 "Đ/c An ký" = D
 "Không cần kể dài" = D
@@ -141,7 +142,7 @@ def _noi(v):
     """"Vụ CN: làm CV gửi Bộ KHĐT và UBND TP HN v/v gỡ vướng" → ["Bộ KHĐT", "UBND TP HN"]"""
     ra = []
     for z in re.split(r'\s*;\s*|\s*(?:[Đđ]ồng\s+)?[Kk]ính\s+gửi:?\s+', v):
-        z = _gon(z).strip(' .,;"/'); m = [x for x in re.finditer(r'(?<![\wÀ-ỹ])(?:gửi|tới|nơi\s+nhận)(?:\s+(?:thêm|cho|tới|đến|cả|thẳng|riêng|kèm|đích\s+danh|có|nhớ|là))*:?\s+(?=\S)', z, re.I)]
+        z = re.sub(r'\s*\((?:ghi|kèm|nhớ|để)[^)]*\)?', '', _gon(z)).strip(' .,;"/'); m = [x for x in re.finditer(r'(?<![\wÀ-ỹ])(?:gửi|tới|nơi\s+nhận)(?:\s+(?:thêm|cho|tới|đến|cả|thẳng|riêng|kèm|đích\s+danh|có|nhớ|là))*:?\s+(?=\S)', z, re.I)]
         if m: z = z[m[-1].end():]
         z = re.sub(r'\s*(?:,\s*)?(?:(?<![\wÀ-ỹ])v/v\s|(?<![\wÀ-ỹ])về\s+(?:việc|vụ|chuyện)\s|\(?(?<![\wÀ-ỹ])để\s+(?:báo|b/c|biết|theo|phối|thực)|(?<![\wÀ-ỹ])(?:đ/c|đồng chí|anh|chị)\s+[^,;]{2,30}\s+ký|(?<![\wÀ-ỹ])trình\s).*$', '', z, flags=re.I).strip(' .,;')
         if len(z) > 1 and not re.match(r'(?:không|kèm|như\s+trên|các\s+nơi)\b', z, re.I): ra += [x.strip(' .,;') for x in re.split(r'\s+và\s+(?=(?:[BSC]ộ\s|UBND|Ủy\s+ban|Sở\s|B[A-ZĐ]{1,8}\b|PTTg|TTg|TP|tỉnh\s|các\s))', z) if x.strip(' .,;')]
@@ -161,15 +162,21 @@ def doc_o(ra, y, loai):
     return F
 
 
-_CAU_DAN = re.compile(r'(?:(?<![\wÀ-ỹ])(?:em|anh|chị|nhé|giúp|nhờ|hộ|mình)(?![\wÀ-ỹ])|(?:soạn|làm|viết|thảo|lập|dự\s+thảo|ra)\s+(?:\S+\s+){0,3}?(?:công\s+văn|CV|thông\s+báo|TB|công\s+điện|CĐ|văn\s+bản|VB)|(?<![\wÀ-ỹ])ký\b|đừng|không\s+(?:cần|phải|đặt|ấn\s+định|nêu|kèm|có\s+hạn)|viết\s+(?:gọn|ngắn|đủ|rõ)|ghi\s+(?:đủ|rõ|thêm|nhé)|ngắn\s+thôi|[Cc]hào|[Cc]ảm\s+ơn|[Tt]rân\s+trọng|[Nn]hớ\s|PHIẾU|[Nn]gười\s+soạn|\bko\s+(?:kể|ghi|cần)|(?<![\wÀ-ỹ])(?:để|lưu)\s+ý(?![\wÀ-ỹ])|dự\s+thảo\s+(?:cũng|không|này)|(?:thông\s+báo|công\s+văn|công\s+điện|văn\s+bản)\s+không\s+ghi|phần\s+(?:mở\s+đầu|kết)|trong\s+(?:công\s+văn|thông\s+báo|bài)|[Cc]huyển\s+(?:Vụ|Phòng|Cục|Ban)\s|[Ll]oại\s+(?:VB|văn\s+bản)\s*:)', re.I)
-_GIAO_SOAN = re.compile(r'(?<![\wÀ-ỹ])(?:soạn|làm|viết|thảo|lập|dự\s+thảo|ra|ghi|lên|chuẩn\s+bị)\s+(?:\S+\s+){0,4}?(?:công\s+văn|CV|thông\s+báo|TB|công\s+điện|CĐ)(?![\wÀ-ỹ])|^\s*(?:CV|TB|CĐ|Công\s+văn|Công\s+điện)\s+(?:gửi|của|đôn|trả|triển|VPCP)', re.I)
-_CO_VIEC = re.compile(r'(?:chủ\s+trì|phối\s+hợp|báo\s+cáo|rà\s+soát|trình\s+(?:TTg|Thủ\s+tướng|CP|cấp)|trước\s+(?:ngày\s+)?\d|đồng\s+ý|giao\s|yêu\s+cầu|chịu\s+trách\s+nhiệm)', re.I)
+_TV = r'(?:công\s+văn|CV|thông\s+báo|TB|công\s+điện|CĐ|văn\s+bản|VB)(?![\wÀ-ỹ])(?!\s+(?:số\s+)?\d)'      # chính bản đang soạn, không phải văn bản có số
+_CAU_DAN = re.compile(r'(?:(?<![\wÀ-ỹ])(?:nhé|nha|em\s+ơi|(?:các\s+)?em\s+(?:soạn|làm|viết|ghi|nhớ|xem|lo|thảo)|(?:giúp|hộ)\s+(?:anh|chị|em|mình|tôi|cái|với)|nhờ\s+(?:em|anh|chị|đồng\s+chí|đ/c|các\s+(?:em|đồng\s+chí))|cho\s+(?:anh|chị|mình)\s)(?![\wÀ-ỹ])'
+    r'|(?<![\wÀ-ỹ])(?:soạn|làm|viết|thảo|lập|dự\s+thảo|ra)\s+(?:\S+\s+){0,3}?' + _TV +
+    r'|(?<!đăng\s)(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])(?!\s+(?:kết|duyệt|ban|hợp|văn|biên|hiệp|cam|thỏa|thoả|năm|quyết|nghị|số))|(?<![\wÀ-ỹ])đừng(?![\wÀ-ỹ])|không\s+(?:cần\s+(?:kể|nêu|ghi|viết|dài|diễn)|phải\s+(?:kể|diễn|nêu)|đặt\s+hạn|ấn\s+định|nêu\s+(?:số|tên|hạn|lại)|kèm\s+hạn|có\s+hạn|kể)|viết\s+(?:gọn|ngắn|đủ|rõ|cho)|ghi\s+(?:đủ|rõ\s+chức|thêm|nhé|gọn)|ngắn\s+(?:thôi|gọn\s+thôi)'
+    r'|^\W*(?:kính\s+)?chào\s|^\W*(?:xin\s+)?cảm\s+ơn|^\W*trân\s+trọng|(?<![\wÀ-ỹ])nhớ\s|^\W*PHIẾU|người\s+soạn|(?<![\wÀ-ỹ])ko\s+(?:kể|ghi|cần|nêu)|(?<![\wÀ-ỹ])(?:để|lưu)\s+ý(?![\wÀ-ỹ])|(?:bản\s+)?dự\s+thảo\s+(?:cũng|không|này)|(?:thông\s+báo|công\s+văn|công\s+điện|văn\s+bản)\s+(?:cũng\s+)?không\s+ghi|phần\s+(?:mở\s+đầu|kết)(?![\wÀ-ỹ])|^\W*mở\s+đầu(?:\s+ngắn)?|trong\s+' + _TV + r'|^\W*chuyển\s+(?:Vụ|Phòng|Cục|Ban)\s|loại\s+(?:VB|văn\s+bản)\s*:|(?:lập|thành)\s+bảng\s+kèm)', re.I)
+_GIAO_SOAN = re.compile(r'(?<![\wÀ-ỹ])(?:soạn|làm|viết|thảo|lập|dự\s+thảo|ra|ghi|lên|chuẩn\s+bị)\s+(?:\S+\s+){0,4}?' + _TV + r'|^\W*(?:CV|TB|CĐ|Công\s+văn|Công\s+điện)\s+(?:gửi|của|đôn|trả|triển|VPCP)|(?<![\wÀ-ỹ])ký\s+thay\s', re.I)
+_CO_VIEC = re.compile(r'(?:chủ\s+trì|phối\s+hợp|báo\s+cáo|rà\s+soát|trình\s+(?:TTg|Thủ\s+tướng|CP|Chính\s+phủ|cấp)|trước\s+(?:ngày\s+)?\d|đồng\s+ý|(?<![\wÀ-ỹ])giao(?!\s+(?:thông|dịch|tiếp|lưu|ban|soạn|nhận))\s|yêu\s+cầu|chịu\s+trách\s+nhiệm)', re.I)
+
+
 def hoi_can(P, loai, trich_yeu):
     """Hỏi lại theo cách khác: người nhận văn bản có cần đọc câu này không. Hai câu hỏi cùng ý mà trả lời khác nhau thì là chỗ không chắc."""
     return [{'role': 'system', 'content': HE}, {'role': 'user', 'content': f'''Người giao việc nói với người soạn các câu dưới đây để soạn một {loai.lower()} ({_gon(trich_yeu)}). Có câu nói nội dung phải đưa vào văn bản, có câu chỉ để người soạn biết cách làm.
 Với từng câu, hỏi: người nhận văn bản có cần đọc được ý của câu này trong văn bản không?
 CÓ: sự việc, căn cứ, ý kiến của lãnh đạo, việc giao cho cơ quan, thời hạn của việc.
-KHÔNG: nhờ soạn, dặn viết ngắn hay dài, dặn đừng ghi điều gì, dặn dùng chữ nào, nhắc rằng không có hạn, ai ký, gửi ai.
+KHÔNG: câu giao soạn văn bản (ai soạn, soạn gì, gửi ai, ai ký), dặn viết ngắn hay dài, dặn đừng ghi điều gì, dặn dùng chữ nào, nhắc rằng không có hạn, ai ký, gửi ai.
 LẪN: một câu có cả hai phần.
 
 ''' + '\n'.join(f"{k}. {p['t']}" for k, p in enumerate(P, 1)) + f'\n\nTrả lời đúng {len(P)} dòng, mỗi dòng dạng "số=CÓ", "số=KHÔNG" hoặc "số=LẪN".'}]
@@ -237,6 +244,7 @@ def soat(P, N, C=None, F_=None, loai=''):
         if N[k] == 'G':
             if k in F_ and F_[k] and C[k] == 'C' and not dan: N[k] = 'V'
             continue
+        if N[k] == 'D' and t.rstrip().endswith(':') and _tieu_de(P, k) and not dan: N[k] = 'M'; continue
         if N[k] == 'D' and C[k] == 'K': continue
         if k in F_:
             e = F_[k]; ca = len(e) > 0.9 * len(t); ma = bool(_co_ma(e) or re.search(r'\d{1,2}/\d{1,2}', e))
@@ -260,6 +268,7 @@ _hoa = lambda s: s[:1].upper() + s[1:]
 
 def ten_ky(ky, y, cq, loai, danh_ba=None):
     """"Đ/c Nguyễn Sỹ Hiệp ký", "a Sỹ Hiệp", "anh Lục" → (chức, họ tên, ghi chú). Chỉ có tên gọi thì tìm họ tên đủ trong chính bản ghi, rồi trong danh bạ; tìm bằng danh bạ thì phải báo."""
+    m = re.match(r'(.{3,}?)[\s,;(]+(?:sẽ\s+|để\s+)?ký(?![\wÀ-ỹ])', _gon(ky), re.I); ky = m[1] if m else ky
     ky = _gon(re.sub(r'\b(?:ký(?:\s+thay)?(?:\s+\S+)?|trình|để|xong|gửi|nhé|em)\b', ' ', ky, flags=re.I)).strip(' .,;:()')
     if not ky: return '', '', ''
     c = re.search(r'(?:Phó\s+(?:Thủ\s+tướng(?:\s+Thường\s+trực)?|Chủ\s+nhiệm|Chủ\s+tịch(?:\s+Thường\s+trực)?|Giám\s+đốc|Cục\s+trưởng|Chánh\s+Văn\s+phòng)|Bộ\s+trưởng(?:,\s*Chủ\s+nhiệm)?|Chủ\s+nhiệm|Chủ\s+tịch|Giám\s+đốc|Cục\s+trưởng|Chánh\s+Văn\s+phòng|Thủ\s+tướng|PTTg(?:\s+(?:TT|Thường\s+trực))?|TTg|PCN|BTCN|BT|PCT|CT|PGĐ|GĐ|PCVP|CVP|Lãnh\s+đạo\s+Chính\s+phủ|LĐCP)', ky); chuc = c[0] if c else ''

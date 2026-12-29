@@ -6,7 +6,7 @@ GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC)
 import doc_de as D
 chu = lambda s: re.sub(r'\W+', ' ', (s or '').lower()).strip()
 def ten(s): return chu(D.ten_ky(s or '', '', '', '')[1] or re.sub(r'(?i)\b(?:đ/c|đồng chí|anh|chị|a|c|ông|bà|ký|trình|pcn|btcn|pttg|ttg|phó chủ nhiệm|bộ trưởng)\b', ' ', s or ''))
-def noi(L): return {z for z in (re.sub(r'^\d+ bộ |^bộ (?!trưởng)|^(?:các|đc|đ c|đồng chí) |\b(?:đc|đ c|đồng chí)\b', '', chu(x)).strip() for y in L for x in re.split(r'[;,:]|\s+và\s+|\s*\+\s*', y) if chu(x)) if z and not re.fullmatch(r'(?:\d+ |các |hai )?bộ', z)}
+def noi(L): return {z for z in (re.sub(r'^(?:(?:\d+|các|đc|đ c|đồng chí|bộ(?! trưởng)) )+|\b(?:đc|đ c|đồng chí)\b', '', chu(x)).strip() for y in L for x in re.split(r'[;,:]|\s+và\s+|\s*\+\s*', y) if chu(x)) if z and not re.fullmatch(r'(?:\d+ |các |hai )?bộ', z)}
 
 
 CHU_HOA = re.compile(r'(?<![\wÀ-ỹ])(?:\d[\d/.,]*\d|\d|[' + D.HOA + r'][\wÀ-ỹ&]*)')
