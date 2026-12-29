@@ -305,6 +305,13 @@ def soat(P, N, C=None, F_=None, loai='', cq=''):
                 m = re.match(r'\W*(?:(?:[Ll]àm|[Ss]oạn|[Vv]iết|[Tt]hảo|[Dd]ự\s+thảo)\s+)?' + _TV + r'\s+(?:gửi\s+[^,;.]+[,;]\s*)?', t)
                 if m and len(t) - m.end() > 20: p['goc'] = t; p['t'] = _hoa(t[m.end():])
         elif N[k] == 'D' and not dan and (viec or _so(t) or len(t.split()) > 14): N[k] = nd(t)
+    if loai == 'Công văn':                                                           # "Văn bản đến: Công ty A, văn bản số 14/A" rồi "A đề xuất …": điều người gửi xin là bối cảnh, không phải việc giao
+        for k in range(1, len(N)):
+            g = re.match(r'\W*([^,:;]{2,60}?)\s+(?:đề\s+xuất|đề\s+nghị|kiến\s+nghị|xin|muốn|phản\s+ánh|cho\s+biết|nêu|trình\s+bày)\s', P[k]['t']) if N[k] == 'V' and N[k - 1] == 'B' and any(n == 'V' for n in N[k + 1:]) else None
+            if g and not re.match(r'\W*' + _CD, g[1]) and re.search(r'(?<![\wÀ-ỹ])(?:văn\s+bản|VB|công\s+văn|CV|đơn|tờ\s+trình|TTr|báo\s+cáo|BC)(?![\wÀ-ỹ])', P[k - 1]['t'], re.I) and ' ' + _mo(g[1]).split(' ', 1)[-1] + ' ' in ' ' + _mo(P[k - 1]['t']) + ' ': N[k] = 'B'
+    if loai == 'Thông báo':                                                          # "TTg gặp IAEA tại Davos." ở cuối đề không phải thông tin về cuộc họp
+        for k in range(1, len(N)):
+            if N[k] == 'H' and 'V' in N[:k] and not re.search(r'(?<![\wÀ-ỹ])(?:họp|dự|đi\s+cùng|cùng\s+đi|báo\s+cáo|chủ\s+trì|địa\s+điểm|thời\s+gian|thành\s+phần|đại\s+biểu)(?![\wÀ-ỹ])', P[k]['t'], re.I) and not (_GIAO_SOAN.search(P[k]['t']) or _CAU_DAN.search(P[k]['t'])): N[k] = 'V'
     if loai in ('Công điện', 'Công văn'):                                             # "UBND Phú Thọ, Đắk Lắk: dốc sức tìm …" đứng ngay trên "UBND các tỉnh: …", "Bộ GD&ĐT: …": cùng một dãy giao việc
         co_quan_ = r'\W*(?:(?:CT|Chủ\s+tịch|BT|Bộ\s+trưởng)\s+)?(?:UBND|Ủy\s+ban|Bộ\s+[' + HOA + r']|B[A-ZĐ&]{2,8}(?![\wÀ-ỹ])|Sở\s+[' + HOA + r']|Công\s+an\s|Các\s+(?:bộ|tỉnh|địa\s+phương))[^:;.\d]{0,70}:\s+(?=[a-zà-ỹđ])'
         for k in range(len(N) - 2, -1, -1):
@@ -699,6 +706,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     F['GUI'], F['NHAN'] = (du_dia_danh(F.get(q) or [], y + '\n' + (trich_yeu or '')) for q in ('GUI', 'NHAN'))
     vu = [c for p, n in zip(P, N) if n in 'GDH' and re.search(r'nhận|thêm|đồng\s+gửi', p['t'], re.I) for m in re.finditer(r'(?<![\wÀ-ỹ])(?:[Cc]ác\s+)?Vụ\s*:?\s*(' + _VU + r'(?:\s*(?:,|và|với)\s*(?:Vụ\s+)?' + _VU + r')*)(?!\s+(?:soạn|thảo|làm|dự|ơi|lo|viết))', p['t']) for c in re.findall(_VU, m[1])]
     if vu: F['NHAN'] = [x for x in F['NHAN'] if not re.match(r'(?:[Cc]ác\s+)?Vụ[\s:]', _gon(x)) and _gon(x) not in vu] + ['các Vụ ' + ', '.join(dict.fromkeys(vu))]      # mã vụ chép thẳng từ đề, không theo tên mô hình tự diễn giải
+    F['NHAN'] = [(max((_gon(m[0]) for m in re.finditer(r'(?:Công\s+ty|Cty|Tập\s+đoàn|Tổng\s+công\s+ty)\s[^.,;:()\n]{2,80}?(?<![\wÀ-ỹ])' + re.escape(_gon(x)) + r'(?![\wÀ-ỹ])', y)), key=len, default=x) if re.fullmatch(r'[A-ZĐ]{2,8}', _gon(x)) and _gon(x) not in ('TTg', 'EVN', 'PVN', 'VNPT', 'VTV', 'VOV') else x) for x in F['NHAN']]      # "đồng gửi TMT": tên đủ như ở câu nói văn bản đến
     ct_ = [k for k, x in enumerate(F['GUI']) if re.match(r'Công\s+ty\s', _gon(x))]
     for k in ct_:                                                                    # "Công ty Hoàng Gia Phú (ghi kèm địa chỉ công ty: …)": tên đủ như trong đơn, có địa chỉ
         x = _gon(re.sub(r'\([^)]*\)?', '', F['GUI'][k])); du_ = max(re.findall(r'Công\s+ty\s(?:[^.,;:()\n]{0,90}\s)?' + re.escape(re.sub(r'^Công\s+ty\s+', '', x)) + r'(?![\wÀ-ỹ])', y), key=len, default=x); dc = re.search(r'\([^():]{0,30}địa\s+chỉ[^():]{0,20}:\s*([^()]{6,200})\)', y, re.I) if len(ct_) == 1 else None
@@ -784,6 +792,14 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             if not g: continue
             h = re.search(r'(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){2,4})\s*[(,]?\s*thay\s+mặt\s+([^).;:]{5,60}?)\s*(?:\)|[.;:,]?\s*(?:gửi|giao|chỉ|yêu|\n|$))', y)
             N[k] = 'B'; T[k] = (f'{h[1]} thay mặt {_gon(h[2]).strip(" ,")} ' if h else 'Thủ tướng Chính phủ ' if 'Thủ tướng' in cq else (F['YKIEN'] + ' ' if F.get('YKIEN') else 'Lãnh đạo Chính phủ ')) + 'gửi lời ' + g[1].strip(' ,'); P[k] = {**p, 'goc': None}
+    for k in range(1, len(P)):                                                       # "Văn bản đến: Công ty CP ô tô TMT, văn bản số 14/TMT ngày 11/01." rồi "TMT đề xuất …": một câu
+        g = re.match(r'\W*(?:(?:Văn\s+bản|VB|Đơn|Công\s+văn)\s+đến\s*:\s*)?((?:Công\s+ty|Cty|Tập\s+đoàn|Tổng|Hiệp\s+hội|Bộ|B[A-ZĐ]|UBND|Ủy|Sở)[^,:;]{1,90}),\s*((?:văn\s+bản|VB|công\s+văn|CV|tờ\s+trình|TTr|đơn|báo\s+cáo|BC)\s+(?:số\s+)?\d\S*(?:\s*,?\s*ngày\s+[\d/]+)?)\W*$', T[k - 1]) if N[k] == 'B' == N[k - 1] else None
+        h = re.match(r'\W*([^,:;]{2,60}?)\s+((?:đề\s+xuất|đề\s+nghị|kiến\s+nghị|xin|muốn|phản\s+ánh|cho\s+biết|nêu|trình\s+bày|báo\s+cáo)\s.+)$', T[k], re.S) if g else None
+        if h and ' ' + _mo(h[1]).split(' ', 1)[-1] + ' ' in ' ' + _mo(g[1]) + ' ': T[k - 1] = f'{g[1]} có {g[2]} {h[2]}'; T[k] = ''
+    for k in range(1, len(P)):                                                       # "Gửi kèm bản chụp văn bản của TMT", "Gửi kèm bản chụp bài báo"
+        if loai == 'Thông báo' or N[k] not in 'DGHB' or not re.fullmatch(r'\W*(?:(?:gửi|đính|có)?\s*kèm\s+(?:theo\s+)?(?:cả\s+)?bản\s+(?:chụp|sao)|bản\s+(?:chụp|sao)\s+(?:gửi\s+)?kèm)\s+(?:văn\s+bản|công\s+văn|đơn|bài\s+báo|bài\s+viết|bài)(?:\s+(?:của\s+[^.;:]{2,40}|này|trên|đó))?\W*', T[k], re.I): continue
+        j = next((j for j in range(k - 1, -1, -1) if N[j] == 'B' and T[j] and (_co_ma(T[j]) or re.search(r'(?<![\wÀ-ỹ])(?:bài|báo|đơn)(?![\wÀ-ỹ])', T[j], re.I) and re.search(r'\d{1,2}/\d{1,2}', T[j]))), None)
+        if j is not None and 'gửi kèm' not in T[j]: T[j] = T[j].rstrip(' .;,') + ' (bản chụp gửi kèm)'; T[k] = ''; N[k] = 'D'
     for k in range(1, len(P)):                                                       # "Cty A có 2 VB: số 45/CV-HB …" rồi "Nội dung: báo cáo giải pháp …": một câu
         g = re.match(r'\W*(?:Nội\s+dung(?:\s+(?:đơn|văn\s+bản|VB|báo\s+cáo|kiến\s+nghị))?|(?:Đơn|VB|Văn\s+bản)\s+(?:nói\s+gì|nói|nêu))\s*:\s*(\S[^:]{8,})$', T[k]) if loai != 'Thông báo' and N[k] in 'BV' and N[k - 1] == 'B' and _co_ma(T[k - 1]) else None
         if g and not re.search(r'\s(?:về|đề\s+nghị|kiến\s+nghị|xin)\s', T[k - 1]) and not _co_ma(g[1]) and len(g[1]) < 200: T[k - 1] = T[k - 1].rstrip(' .;,') + ' về việc ' + (g[1] if re.match(r'[' + HOA + r']\S*\s+[' + HOA + r']|[' + HOA + r']{2}', g[1]) else g[1][:1].lower() + g[1][1:]).rstrip(' .;,'); T[k] = ''
