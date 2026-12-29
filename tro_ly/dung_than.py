@@ -62,6 +62,8 @@ def _du_tinh(x, y):
     a, b = any(not tp(t) for t in T), any(tp(t) for t in T); return f"{g[1]} các {'tỉnh, thành phố' if a and b else 'tỉnh' if a else 'thành phố'}: " + ', '.join(T)
 
 
+def _ten_bo():
+    import chuan_yeu_cau as CY; return set(CY.BO.values())
 def noi_gui(y):
     """Dòng "Kính gửi: …" trong yêu cầu → từng nơi gửi một dòng. Nơi gửi là việc của người giao, không để mô hình tự chọn."""
     m = re.search(r'(?m)^\s*-?\s*Kính gửi:\s*(.+?)\.?\s*$', y)
@@ -76,6 +78,7 @@ def noi_gui(y):
     don = [x for x in ra if re.fullmatch(r'Bộ\s+(?!trưởng).+', x)]
     if len(don) >= 3: k = ra.index(don[0]); ra = [x for x in ra if x not in don]; ra.insert(k, 'Các Bộ: ' + ', '.join(x[3:].strip() for x in don))
     ra = [_du_tinh(x, y) for x in ra]
+    ra = [re.sub(r'^((?:Bộ trưởng )?[Cc]ác) bộ(?=:?\s+[' + HOA + r'])', r'\1 Bộ', x) for x in ra]; ra = [re.sub(r'^Bộ trưởng các Bộ:?\s+([' + HOA + r'][^,;]*?)$', lambda m: 'Bộ trưởng Bộ ' + m[1] if ' và ' not in m[1] or m[1] in _ten_bo() else m[0], x) for x in ra]
     return [_hoa(re.sub(r'^((?:Bộ trưởng )?[Cc]ác Bộ):?\s+(?=[' + HOA + r'])', r'\1: ', x)) for x in ra]
 def _khoi_gui(dau, y, cq, loai=''):
     G = noi_gui(y); m = re.search(r'(?m)^[ \t]*(Kính\s+gửi\s*:?)[^\n]*(?:\n[ \t]*[-+•][^\n]*)*|^[ \t]*([^\n]{0,60}\sđiện\s*:)[^\n]*(?:\n[ \t]*[-+•][^\n]*)*', dau)
@@ -108,7 +111,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
     for n in N: n['t'] = gach(_bo_nhan(n['t'])); n['con'] = [gach(c) for c in n['con']]
     for n in N:                                                                      # đề mục "Giao Bộ A:" thì từng việc không nhắc lại "Bộ A"
         g = re.search(_CQ + r'\s[^,(:]{2,60}', n['t']) if n['con'] else None
-        if g: n['con'] = [_hoa(re.sub('^' + re.escape(g[0].strip()) + r'\s+(?=[a-zà-ỹđ])', '', c)) for c in n['con']]
+        if g: tr_ = re.sub(r'^(?:Bộ\s+trưởng|Chủ\s+tịch|Tổng\s+Giám\s+đốc|Giám\s+đốc|Thống\s+đốc)\s+(?=[' + HOA + r'])', '', g[0].strip()); n['con'] = [_hoa(re.sub('^(?:' + re.escape(g[0].strip()) + '|' + re.escape(tr_) + r')\s+(?=[a-zà-ỹđ])', '', c)) for c in n['con']]
     M = []
     for n in N:                                                                      # "Hai là …" sau câu có "một là", "thứ nhất": nối vào câu ấy
         g = re.match(r'(Hai|Ba|Bốn)\s+là\s*,?\s+(.+)$|Thứ\s+(hai|ba|tư)\s*,\s+(.+)$', n['t'])

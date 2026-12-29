@@ -432,6 +432,19 @@ def noi_nhan_du(L):
     return ra
 
 
+def du_bo_gui(G, dan):
+    """"gửi BT các bộ CA, XD, TC, TP và CT UBND …": mô hình chép thiếu một bộ trong dãy (hay nhầm TP là thành phố) thì thêm vào. dan: các câu nói việc soạn, gửi."""
+    ten = lambda z: CY_.BO.get(re.sub(r'^B(?=[A-ZĐ])', '', z)) or CY_.BO.get(z) or z
+    import chuan_yeu_cau as CY_
+    co = lambda b: any(re.search(r'(?<![\wÀ-ỹ])' + re.escape(b.lower()) + r'(?![\wÀ-ỹ])', _mo(q)) or b in {ten(z.strip()) for z in re.split(r'\s*[,:]\s*|\s+và\s+|(?:Bộ\s+trưởng|BT)\s+|(?:[Cc]ác\s+)?[Bb]ộ\s+', q)} for q in G); G = list(G)
+    for m in re.finditer(r'(?<![\wÀ-ỹ])(?:gửi|điện|tới|cho)\s+(?:cho\s+|tới\s+)?((?:BT|Bộ\s+trưởng|[Cc]ác|[Bb]ộ|\s)*)((?:(?:' + CY_._B + r')\s*(?:,|\s+và|\s+với)\s*){2,}(?:' + CY_._B + r'))(?!\s+(?:[' + HOA + r'][a-zà-ỹđ]|UBND|HĐND)|[\wÀ-ỹ&])', dan):
+        X = [ten(z) for z in re.split(r'\s*,\s*|\s+(?:và|với)\s+', m[2])]; thieu = [b for b in X if not co(b)]
+        if thieu and len(thieu) * 2 < len(X):
+            G = [q for q in G if not ('Tư pháp' in thieu and re.fullmatch(r'(?:TP|Thành\s+phố)(?:\s+[' + HOA + r'][a-zà-ỹđ]+)*', _gon(q)) and _gon(q) not in dan)]
+            k = max((i for i, q in enumerate(G) if any(re.search(r'(?<![\wÀ-ỹ])' + re.escape(b.lower()) + r'(?![\wÀ-ỹ])', _mo(q)) for b in X if b not in thieu)), default=len(G) - 1); nhom = bool(G) and re.match(r'(?:(?:BT|Bộ\s+trưởng)\s+)?[Cc]ác\s+[Bb]ộ[\s:]', _gon(G[k])); G[k:k + 1] = [_gon(G[k]) + ', ' + ', '.join(thieu)] if nhom else G[k:k + 1] + ['Bộ ' + b for b in thieu]
+    return G
+
+
 def bo_noi_tren(x, t, gui=()):
     """“5 Bộ nói trên”: đúng 5 bộ có tên trong phần bối cảnh thì ghi tên, không đủ thì để nguyên."""
     import chuan_yeu_cau as CY
@@ -512,6 +525,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
             if N[k] in 'BV': P[k]['i_'] = True
         t = re.sub(r'(?:(?<=^)|(?<=[.]\s))(?:Mấy|Các|Những|Có\s+mấy)\s+(?:điểm|ý|nội\s+dung|chỗ)\s+(?:phải|cần)\s+(?:viết|làm|nêu|nói)\s+rõ(?:\s+(?:hơn|thêm))?\s*:$', 'Trong đó, làm rõ hơn các nội dung sau:', t)
         t = re.sub(r'^Phần\s+([^,.;:]{3,40}?)\s+thì\s+', lambda m: _hoa(m[1]) + ': ', t, flags=re.I); t = re.sub(r'^Chung\s+cho\s+(?:cả\s+)?((?:bộ|tỉnh|các)[^,.;:]{0,40}?)\s+(?:là|thì)\s+', lambda m: ('Các ' if not m[1].startswith('các') else 'C') + (m[1] if not m[1].startswith('các') else m[1][1:]) + ': ', t, flags=re.I)
+        t = re.sub(r'\s*[,;]\s*(?:thời\s+)?hạn\s+((?:báo\s+cáo|trình|gửi|nộp|hoàn\s+thành)(?:\s+[^.;,:]{1,40}?)?)\s+là\s+(?=(?:trong|trước|chậm|muộn|đến|quý|tháng|ngày)\s)', r', \1 ', t)      # "…, hạn báo cáo Chính phủ là trong tháng 6/2023"
         t = re.sub(r'^Vượt\s+(?:quá\s+)?(?:thẩm\s+quyền|TQ)\s*:\s*(?=\S)', 'Trường hợp vượt thẩm quyền, ', t); t = re.sub(r'^Làm\s+(?:trước|sau|tiếp)\s*:\s*(?=\S)', '', t); t = re.sub(r'^Dặn(?:\s+(?:thêm|dò))?\s*:\s*(?=\S)', '', t); T[k] = _hoa(t)
         g = N[k] == 'B' and re.match(r'Đã\s+có\s*:\s*(?=(?:Nghị|NQ|Chỉ|CT|Công|CĐ|CV|Thông|TB|Quyết|QĐ|Kết|KL|[Vv]ăn|VB)[^:]*\d)', t)
         if g: T[k] = 'Căn cứ ' + t[g.end():]
@@ -558,7 +572,8 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
     for k, t in enumerate(T):                                                        # "Quy chế làm việc của CP: kèm NĐ 39/2022/NĐ-CP ngày …": đặt vào chỗ nhắc tới quy chế
         g = re.match(r'((?:Quy\s+chế|Quy\s+định|Kế\s+hoạch|Đề\s+án|Chương\s+trình|Chiến\s+lược|Điều\s+lệ)[^:]{0,60}?)\s*:\s*(?:ban\s+hành\s+)?kèm\s+(?:theo\s+)?((?:NĐ|Nghị\s+định|QĐ|Quyết\s+định|NQ|Nghị\s+quyết|TT|Thông\s+tư)\s+(?:số\s+)?\d\S*(?:\s+ngày\s+[\d/]+)?)', t)
         j = next((j for j in range(len(P)) if g and j != k and N[j] in 'BV' and g[1] in T[j] and g[2].split()[-1] not in T[j]), None)
-        if j is not None: T[j] = T[j].replace(g[1], f'{g[1]} (ban hành kèm theo {g[2].rstrip(" .;,")})', 1); T[k] = ''
+        dk_ = re.search(r'((?:(?:khoản|điểm)\s+[\da-zđ]+(?:\s*,\s*[\da-zđ]+)*\s+)?Điều\s+\d+(?:(?:\s*,\s*|\s+và\s+)(?:(?:khoản|điểm)\s+[\da-zđ]+(?:\s*,\s*[\da-zđ]+)*\s+)?Điều\s+\d+)*)\W*$', t[g.end():], re.I) if g else None      # "chú thích cuối trang khoản 1, 2 Điều 13": văn bản dựng ra không có chú thích cuối trang, ghi trong ngoặc
+        if j is not None: T[j] = T[j].replace(g[1], f'{g[1]} (' + (dk_[1] + '; ' if dk_ else '') + f'ban hành kèm theo {g[2].rstrip(" .;,")})', 1); T[k] = ''
     P3, N3, T3 = [], [], []
     for k, (p, n, t) in enumerate(zip(P, N, T)):                                     # "NHNN: hoàn thiện …; siết …; cùng BCA …; cùng KHĐT …": mỗi vế một việc, thành các điểm a, b, c
         g = re.match(r'((?:(?:Các\s+)?[Bb]ộ|B[A-ZĐ&]{2,7}|UBND|CT\s|Chủ\s+tịch|Ủy|Ngân\s+hàng|NHNN|Văn\s+phòng|VPCP|Tổng|Tập|Thanh|TTCP|Các\s|Tỉnh|Thành\s+phố|Sở|Đài|Hiệp|' + CY_B + r')[^:;.]{0,90}?)\s*(?::|\s–)\s+(.{120,})$', t, re.S) if n == 'V' and p.get('lk') is None and not re.search(r'\(\d\)|\([a-c]\)', t) else None
@@ -655,6 +670,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     if not chuc and ten: ra.append('- Người ký: ' + ten)
     F['NHAN'] = [x for x in F.get('NHAN') or [] if not re.fullmatch(r'(?:PCN|BTCN|Phó\s+Chủ\s+nhiệm|Bộ\s+trưởng,\s+Chủ\s+nhiệm|VPCP|Vụ\s.{2,30})', _gon(x)) or re.fullmatch(r'Vụ\s+[A-ZĐ]{2,6}', _gon(x)) and re.search(r'(?:nhận|gửi|thêm)[^\n]{0,200}?' + re.escape(_gon(x)) + r'(?![\wÀ-ỹ])', _gon(y))]      # "nơi nhận nhớ có … Vụ TH, Vụ TKBT" thì giữ
     F['GUI'] = [z for x in F.get('GUI') or [] for z in [re.sub(r',?\s+(?:để\s+)?(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|theo|về\s+việc|v/v)\s+(?:lại\s+)?(?:ý\s+kiến|chỉ\s+đạo|kết\s+luận|ý)(?![\wÀ-ỹ]).*$', '', _gon(x))] if z and not re.match(r'(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|theo)\s+(?:lại\s+)?(?:ý|chỉ\s+đạo|kết\s+luận)', z)]      # "gửi Bộ VHTTDL, báo ý kiến PTTg X"
+    F['GUI'] = du_bo_gui(F['GUI'], ' '.join(_gon(p.get('goc') or p['t']) for p, n in zip(P, N) if n in 'DG' or _GIAO_SOAN.search(p.get('goc') or p['t'])))
     F['GUI'], F['NHAN'] = (du_dia_danh(F.get(q) or [], y + '\n' + (trich_yeu or '')) for q in ('GUI', 'NHAN'))
     vu = [c for p, n in zip(P, N) if n in 'GDH' and re.search(r'nhận|thêm|đồng\s+gửi', p['t'], re.I) for m in re.finditer(r'(?<![\wÀ-ỹ])(?:[Cc]ác\s+)?Vụ\s*:?\s*(' + _VU + r'(?:\s*(?:,|và|với)\s*(?:Vụ\s+)?' + _VU + r')*)(?!\s+(?:soạn|thảo|làm|dự|ơi|lo|viết))', p['t']) for c in re.findall(_VU, m[1])]
     if vu: F['NHAN'] = [x for x in F['NHAN'] if not re.match(r'(?:[Cc]ác\s+)?Vụ[\s:]', _gon(x)) and _gon(x) not in vu] + ['các Vụ ' + ', '.join(dict.fromkeys(vu))]      # mã vụ chép thẳng từ đề, không theo tên mô hình tự diễn giải
@@ -735,7 +751,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         for k, t in enumerate(T):
             if N[k] == 'B' and re.fullmatch(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?(?:cho|có)\s+ý\s+kiến(?:\s*:\s*giao\s+[^.;:,]{2,30})?\W*', t.split(', nhớ')[0]) and any(n == 'V' for n in N[k + 1:]): T[k] = ''      # câu này đã có ở "… có ý kiến như sau:"
     for k, p in enumerate(P):                                                        # "Gửi kèm bản chụp." sau dòng nêu văn bản đến
-        if loai != 'Thông báo' and N[k] in 'DGH' and k and N[k - 1] == 'B' and _co_ma(T[k - 1]) and re.fullmatch(r'\W*(?:gửi|đính|có|kèm)?\s*kèm\s+(?:theo\s+)?(?:cả\s+)?(?:bản\s+(?:chụp|sao|photo|phô\s*tô)|CV|công\s+văn)(?:\s+(?:theo|CV|công\s+văn|văn\s+bản))?(?:\s+(?:này|đó|ấy))?\W*', T[k], re.I): T[k - 1] = T[k - 1].rstrip(' .;,') + ' (bản chụp gửi kèm)'
+        if loai != 'Thông báo' and N[k] in 'DGH' and k and N[k - 1] == 'B' and _co_ma(T[k - 1]) and re.fullmatch(r'\W*(?:(?:gửi|đính|có|kèm)?\s*kèm\s+(?:theo\s+)?(?:cả\s+)?(?:bản\s+(?:chụp|sao|photo|phô\s*tô)|CV|công\s+văn)(?:\s+(?:theo|CV|công\s+văn|văn\s+bản))?(?:\s+(?:này|đó|ấy))?|(?:bản\s+)?(?:sao|chụp)\s+(?:gửi\s+)?kèm(?:\s+theo)?(?:\s+(?:công\s+văn|CV)(?:\s+này)?)?)\W*', T[k], re.I): T[k - 1] = T[k - 1].rstrip(' .;,') + ' (bản chụp gửi kèm)'
     for k, t in enumerate(T):                                                        # "Thủ tướng xem tin rồi, giao hai bộ là X với Y cùng nghiên cứu": chỉ giữ phần giao việc
         if N[k] != 'V' or loai == 'Thông báo': continue
         g = re.match(r'(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){0,4})\s+(?:đã\s+)?(?:xem|đọc|nắm|nghe|biết)(?:\s[^,.;:]{0,30}?)?\s*,\s*(?:và\s+)?(?=giao\s)', t)
