@@ -114,6 +114,14 @@ def ve_mat(goc, moi):
     return ''
 
 
+_LUAT_DUOI = (('Luật Căn cước', 'công dân'), ('Luật Đầu tư', 'công'), ('Luật Đầu tư', 'theo phương thức đối tác công tư'), ('Luật Thi hành án', 'dân sự'), ('Luật Thi hành án', 'hình sự'), ('Bộ luật Tố tụng', 'dân sự'), ('Bộ luật Tố tụng', 'hình sự'), ('Luật Kiểm toán', 'nhà nước'), ('Luật Kiểm toán', 'độc lập'), ('Luật Bảo vệ', 'môi trường'), ('Luật Ngân sách', 'nhà nước'))
+def sua_luat(goc, moi):
+    """Tên luật chép đúng như đề: "Luật Căn cước" (2023) và "Luật Căn cước công dân" (2014) là hai luật khác nhau, mô hình hay viết thêm hoặc bớt đuôi."""
+    for a, e in _LUAT_DUOI:
+        du, tran = re.search(re.escape(a) + r'\s+' + e + r'(?![\wÀ-ỹ])', goc), re.search(re.escape(a) + r'(?!\s+' + e + r'(?![\wÀ-ỹ]))(?![\wÀ-ỹ])', goc)
+        if tran and not du and a in ('Luật Căn cước', 'Luật Đầu tư'): moi = re.sub(re.escape(a) + r'\s+' + e + r'(?![\wÀ-ỹ])(?!\s+(?:khai|bằng|bố|tác|trình))', a, moi)
+        elif du and not tran and not re.search(re.escape(a) + r'\s+' + e, moi): moi = re.sub(re.escape(a) + r'(?![\wÀ-ỹ])', a + ' ' + e, moi)
+    return moi
 def dat(goc, moi, nen='', muc=''):
     """→ '' nếu câu viết lại dùng được, ngược lại là lý do giữ câu gốc."""
     if not moi: return 'thiếu dòng'
@@ -326,9 +334,9 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         if not m or not _CO_QUAN.match(m) or m.lower() in goc[k - 1].lower(): return c
         import chuan_yeu_cau as CY
         m_ = '(?:' + '|'.join(map(re.escape, [m] + [w for w, d in CY.DN.items() if d == m])) + ')'; m_ = m_.replace(',\\ ', r'(?:,|\s+và|,\s+và)\s+'); c2 = re.sub('^' + m_ + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c, flags=re.I); c2 = c2 if re.search(r'chủ\s+trì|cùng|phối\s+hợp', goc[k - 1], re.I) else re.sub(r'^chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', '', c2, flags=re.I); c2 = re.sub(r'^thực\s+hiện\s+việc\s+(?=[a-zà-ỹđ])', '', c2, flags=re.I) if not re.search(r'thực\s+hiện\s+việc', goc[k - 1], re.I) else c2; return c2[:1].upper() + c2[1:]
-    doc = lambda ra: {k: bo_chu(k, bot(goc[k - 1], c)) for k, c in doc0(ra).items() if 0 < k <= len(goc)}
+    doc = lambda ra: {k: sua_luat(goc[k - 1], bo_chu(k, bot(goc[k - 1], c))) for k, c in doc0(ra).items() if 0 < k <= len(goc)}
     doc1 = doc0; doc0 = lambda ra, K=None: can_hang({k: goc[k - 1] for k in (K or range(1, len(goc) + 1))}, {k: c for k, c in doc1(ra).items() if 0 < k <= len(goc)})
-    doc = lambda ra, K=None: {k: bo_chu(k, bot(goc[k - 1], c)) for k, c in doc0(ra, K).items() if 0 < k <= len(goc)}
+    doc = lambda ra, K=None: {k: sua_luat(goc[k - 1], bo_chu(k, bot(goc[k - 1], c))) for k, c in doc0(ra, K).items() if 0 < k <= len(goc)}
     L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), nen_, muc.get(chon[k - 1], '')) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k] or con_noi(L.get(k, ''))]
     if hong:                                                                             # câu bị giữ gốc: nhờ viết lại riêng những câu ấy một lần nữa, nói rõ sai gì
         de2 = ghep(hong); ly = '; '.join(f'ý {k} lần trước ' + (LY[k] or 'còn lời nói thường “' + con_noi(L[k]) + '”') for k in hong)
