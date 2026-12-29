@@ -21,6 +21,7 @@ def chay(sinh, de, ra):
 def chay_sap(sinh, de, ra):
     """QĐ-96: mô hình sắp cả lời giao việc thành bản ghi có mục; ghi nguyên câu trả lời để tính lại được."""
     xong = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); V = [v for v in map(json.loads, open(de, encoding='utf-8')) if v['loai'] in ('Công văn', 'Thông báo', 'Công điện')]
+    ca_hai = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(de)), 'ca_hai_cach'))      # QĐ-97: đọc cùng đề bằng cả cách QĐ-94 để so
     for n, v in enumerate(V, 1):
         if v['id'] in xong: continue
         t0 = time.time(); GHI = []; loi = ''; k = None
@@ -28,6 +29,11 @@ def chay_sap(sinh, de, ra):
         try: k = sap_de.doc(ghi, v['y_chi_dao'], v['loai'], v['trich_yeu'], v['co_quan'])      # cả các câu hỏi thêm về nơi gửi, như trong sản phẩm
         except Exception as e: loi = repr(e)[:200]
         r = {'id': v['id'], 'loai': v['loai'], 'hoi': GHI, 'ban_ghi': k[0] if k else None, 'so': k[1]['sap'] if k else None, 'loi': loi, 'giay': round(time.time() - t0, 1)}
+        if ca_hai:
+            G96, GHI = GHI, []; r['hoi'] = G96
+            try: k2 = doc_de.doc(ghi, v['y_chi_dao'], v['loai'], v['trich_yeu'], v['co_quan']); r['ban_ghi_94'] = k2[0] if k2 else None
+            except Exception as e: r['ban_ghi_94'] = None; r['loi_94'] = repr(e)[:200]
+            r['hoi_94'] = GHI
         with open(ra, 'a', encoding='utf-8') as f: f.write(json.dumps(r, ensure_ascii=False) + '\n')
         print(f'{n}/{len(V)} {v["id"]} {"sắp được" if k else "KHÔNG SẮP ĐƯỢC " + loi} {r["giay"]:.0f} giây', flush=True)
 
