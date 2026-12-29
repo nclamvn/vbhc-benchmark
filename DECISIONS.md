@@ -2072,3 +2072,17 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Thước máy lại báo sạch sai:** máy đếm 1 bài lọt câu dặn, người đọc đếm 25. Đúng lỗi đã ghi ở QĐ-88: thước dùng chung bảng mẫu với phần mềm nên mù ở cùng chỗ. Từ nay cổng 5 chỉ tính theo người đọc.
 - **Đánh giá của tôi ở QĐ-93 ("không còn lỗi nặng do phần mềm") chỉ đúng cho hai bộ đề đã dùng để sửa.** Đây là lần thứ ba (QĐ-86, 88, 92) một kiểu ghi mới làm phần đọc đề bằng mẫu câu hỏng. Bài học QĐ-88 đã viết ra mà tôi vẫn làm tiếp theo hướng thêm mẫu. Dừng hướng đó.
 - Bộ `k3mp_d` từ đây là đề để sửa lỗi. Còn 33 văn bản m12 chưa dùng cho lượt xác nhận sau.
+
+## QĐ-94 (29/12/2026, 13:40, viết TRƯỚC khi đo): đọc lời giao việc bằng mô hình, không bằng mẫu câu
+- **Vì sao:** QĐ-86, 88, 92 hỏng cùng một chỗ. Mẫu câu viết theo bộ đề trước thì bộ sau có kiểu ghi khác là hỏng. Hiểu một câu là lời dặn hay là việc giao cần đọc nghĩa, việc mô hình làm được, còn mẫu câu thì không.
+- **Cách làm** (`tro_ly/doc_de.py`): phần mềm cắt đề thành mẩu đánh số (dòng, câu, khoản "(1) (2)", hàng của bảng ghép với tên cột). Mô hình gốc trên máy, tắt phần huấn luyện, làm hai việc nhỏ: xếp mỗi mẩu vào một trong sáu loại (lời dặn, nơi gửi, thông tin họp, bối cảnh, việc giao, tiêu đề) và chép đúng chữ vài thông tin (gửi ai, ai ký, ai cho ý kiến, họp ngày nào, ai dự). Phần mềm soát: thông tin chép ra phải có thật trong đề; mẩu không chắc thì giữ làm nội dung; số hiệu văn bản không được rơi; phần việc giao không được rỗng. Rồi lắp thành bản ghi theo khuôn quen thuộc cho các bước sau. Mô hình không viết chữ nào vào bản ghi. Hỏng ở đâu thì quay về cách đọc cũ và báo.
+- **Phạm vi:** công văn, thông báo, công điện. Quyết định vẫn đọc cách cũ.
+- **Đo trên** `k3mp_d` (30 đề, bộ vừa làm hỏng cách cũ) và `k3mp_c` (29 đề không phải quyết định). Nhãn chuẩn do một AI khác gán, không biết mô hình trả lời gì; ghi rõ là AI. Cả hai bộ đã được người sửa đọc nên đây là phép thử để nhận cách làm, **không phải lượt xác nhận**.
+- **Tiêu chuẩn nhận (tính trên từng bộ, sau bước soát của phần mềm):**
+  1. mẩu có nội dung (B, V, H) bị coi là lời dặn hoặc nơi gửi: không quá 1%;
+  2. mẩu lời dặn (D) lọt vào nội dung: không quá 5% số mẩu D, và không quá 3 đề mỗi bộ;
+  3. đề không còn việc giao nào: 0;
+  4. số hiệu văn bản có trong mẩu nội dung mà bản ghi không còn: 0;
+  5. người ký: đúng tên ở ít nhất 95% số đề có ghi tên; nơi gửi (công văn, công điện): đủ và không thừa ở ít nhất 90% số đề.
+  Đạt cả năm ở cả hai bộ thì dùng thay cách cũ. Hỏng 5 thôi thì vẫn dùng nhưng để trống chỗ không chắc.
+- Lượt xác nhận sau (33 văn bản m12 còn lại) phải do một người viết khác với hai bộ trước, và cổng "lọt câu dặn" chỉ tính theo người đọc.
