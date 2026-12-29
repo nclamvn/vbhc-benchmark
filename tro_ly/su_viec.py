@@ -798,7 +798,9 @@ def nn_rac(nn):
         if g:
             import chuan_yeu_cau as CY
             X = [x for x in re.split(r'\s*,\s*', g[2]) if x and not re.match(r'(?:TP\.?|Tp\.?|Thành\s+phố|[Tt]ỉnh|UBND)\s+\S', x)]; d = '- Bộ ' + CY.BO.get(X[0], X[0]) + g[3] if len(X) == 1 else g[1] + ', '.join(X) + g[3]      # "Các Bộ: TC, CT, TP Hồ Chí Minh"
-        d2 = re.sub(r'(?<=;)[ \t]*[a-zđ][ \t]*;', '', d)
+        d2 = re.sub(r'(?<=;)[ \t]*[a-zđ][ \t]*;', '', d); g = re.match(r'([ \t]*-[ \t]*VPCP:.*?các\s+Vụ\s*:\s*)([^\n]*?)([;.]?[ \t]*)$', d2)
+        if g:                                                                        # "các Vụ: TH, TKBTj TH": chỉ giữ mã viết đúng dạng, mỗi mã một lần
+            X = list(dict.fromkeys(x for x in re.split(r'\s*[,;]\s*', g[2]) if re.fullmatch(r'[A-ZĐ][A-ZĐ&.]{0,6}(?:\s*\(\d+\))?', x))); d2 = g[1] + ', '.join(X) + g[3] if X else re.sub(r',?\s*các\s+Vụ\s*:\s*$', '', g[1]) + g[3]
         if d.strip() and not d2.strip(' -;'): continue
         ra.append(d2)
     return '\n'.join(ra)
@@ -1274,6 +1276,8 @@ def nn_la(bai, vao):
             def ten_(x):
                 if x[2].lower() in g: return x[0]
                 bo.append(x[0]); return x[1] + ' ' + n0 if n0 else 'các PTTg'
+            L0 = {_gon(x[1]) for x in re.finditer(r'(?:PTTg|Phó Thủ tướng)(?:\s+(?:TT|Thường trực))?(?:\s+(?:CP|Chính phủ))?\s+((?:[A-ZĐÀ-Ỹ][a-zà-ỹđ]+\s+){1,3}[A-ZĐÀ-Ỹ][a-zà-ỹđ]+)', _gon(vao))}
+            d = re.sub(r'((?:PTTg|Phó Thủ tướng)(?:\s?TT|\s+Thường trực)?(?:\s+(?:CP|Chính phủ))?)\s+\[Họ và tên\]', lambda x: x[1] + ' ' + next(iter(L0)) if len(L0) == 1 else 'các PTTg' if x[1].startswith('PTTg') else 'các Phó Thủ tướng Chính phủ', d)      # đề không nói phó thủ tướng nào: gửi các PTTg, không để ô trống
             d = re.sub(HO, ten_, d); ra.append(d); continue
         k_ = m and re.match(r'(Các\s+Bộ\s*:\s*)([A-ZĐ&, ]+)$', s)
         if k_:                                                                       # "TN&TG" không phải bộ nào

@@ -396,6 +396,14 @@ def du_dia_danh(L, y):
     return ra
 
 
+def du_ten(t, y):
+    """“trình PTTg Hà” mà cả đề chỉ có một PTTg tên Hà: ghi đủ họ tên."""
+    def f(m):
+        D = {_gon(k) for k in re.findall(r'(?:PTTg|Phó\s+TTg|Phó\s+Thủ\s+tướng)(?:\s+(?:TT|Thường\s+trực))?(?:\s+(?:CP|Chính\s+phủ))?\s+((?:[' + HOA + r'][a-zà-ỹđ]+\s+){1,3}' + re.escape(m[2]) + r')(?![\wÀ-ỹ])', y)}
+        return m[1] + ' ' + (D.pop() if len(D) == 1 else m[2])
+    return re.sub(r'((?:PTTg|Phó\s+TTg|Phó\s+Thủ\s+tướng)(?:\s+(?:CP|Chính\s+phủ))?)\s+(?!Chính|Thường|Trực)([' + HOA + r'][a-zà-ỹđ]+)(?!\s+[' + HOA + r'])(?![\wÀ-ỹ])', f, t)
+
+
 def bo_noi_tren(x, t, gui=()):
     """“5 Bộ nói trên”: đúng 5 bộ có tên trong phần bối cảnh thì ghi tên, không đủ thì để nguyên."""
     import chuan_yeu_cau as CY
@@ -474,7 +482,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         du, le = hop_thieu(P, N, {**F, 'DU': cu}, trich_yeu); du = [x for x in du if not re.search(r'(?<![\wÀ-ỹ])chủ\s+trì(?![\wÀ-ỹ])', x)]; F['DU'] = '; '.join(x for x in re.split(r'\s*;\s*', F.get('DU') or '') if x and not re.search(r'\schủ\s+trì$', x)); du = [x for x in [re.sub(r'\s*;\s*', '; ', _DU.sub('', F.get('DU') or '')).strip(' .;')] + du if x]
         if du: ra.append('- Dự: ' + '; '.join(du) + '.')
         ra += ['- ' + x.rstrip(' ;,.') + '.' for x in le]
-    P0, N0 = P, list(N); P, N, T = nhan_ngoac(P, list(N), [bo_mui_ten(_gon(p['t'])) for p in P], F)
+    P0, N0 = P, list(N); P, N, T = nhan_ngoac(P, list(N), [du_ten(bo_mui_ten(_gon(p['t'])), y + '\n' + (trich_yeu or '')) for p in P], F)
     if loai == 'Công văn' and F.get('YKIEN'):                                        # "PTTg X đồng ý hết kiến nghị của Bộ A ở VB 139/…": là ý kiến, không phải bối cảnh
         for k in range(len(P)):
             g = N[k] in 'BV' and re.match(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?((?:đồng\s+ý|nhất\s+trí|chấp\s+thuận)\s+\S.*)$', T[k], re.S)
@@ -557,7 +565,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
                 else: break
             t = t.rstrip(' .:') + ': ' + '; '.join(f"({i}) " + q['t'].rstrip(' .;,')[:1].lower() + q['t'].rstrip(' .;,')[1:] for i, q in enumerate(L, 1)); sau = None
         if not con and sau and sau['n'] == 'V' and (sau['cap'] > x['cap'] or sau['kieu'] != x['kieu'] or sau['lk']) and (t.endswith(':') or re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|mấy|các)\s+(?:việc|ý|điểm|nội\s+dung|nhiệm\s+vụ|yêu\s+cầu|chuyện)(?:\s+(?:sau|này))?\s*[.]?$', t)): ra.append('- ' + t.rstrip(' .:') + ':'); muc = x; continue      # "… xin chủ trương 4 việc." rồi a, b, c, d
-        t = re.sub(r'\?\s*/\s*', '? ', t); ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
+        t = re.sub(r'\?\s*/\s*', '? ', t); t = re.sub(r'^(?:Phần|Ý|Mục)\s+(?:đầu(?:\s+tiên)?|một|hai|ba|bốn|cuối|sau|tiếp(?:\s+theo)?|thứ\s+\w+)\s+(?:là|thì|nói)\s+[^.;:]{0,60}[.:]\s+(?=\S.{20})', '', t); t = _hoa(t); ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
     F['NHAN'] = [z for x in F.get('NHAN') or [] for z in bo_noi_tren(x, ' '.join(x['t'] for x in B), F.get('GUI') or [])]
     if F.get('DU') and any(re.search(r'dự\s+họp$', x, re.I) for x in F.get('NHAN') or []):      # "gửi 5 bộ dự họp": lấy đúng tên trong thành phần dự
         X = [re.sub(r'^(?:lãnh\s+đạo|đại\s+diện|Bộ\s+trưởng|LĐ)\s+(?:các\s+(?:[Bb]ộ:?\s+)?)?', '', z).strip(' .:') for z in re.split(r'\s*[;,]\s*', re.sub(r'\([^)]*\)', '', F['DU']))]; X = [z for z in X if 1 < len(z) < 60 and not re.search(r'VPCP|Văn phòng Chính phủ|chuyên gia|\d', z)]; F['NHAN'] = [w for x in F['NHAN'] for w in (X if X and re.search(r'dự\s+họp$', x, re.I) else [x])]
