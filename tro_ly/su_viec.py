@@ -711,6 +711,8 @@ def nn_bo_trung(bai):
     tap = lambda x: {CY.BO.get(k.strip(), re.sub(r'^Bộ\s+', '', k.strip())) for k in re.split(r'[,;]\s*(?!Thể thao)|\s+và\s+(?=Bộ)', x) if k.strip()}
     bo = [m for m in L if any(o is not m and (tap(m[1]) < tap(o[1]) or tap(m[1]) == tap(o[1]) and o.start() < m.start()) for o in L)]; duoi = bai[i:]
     for m in reversed(bo): duoi = duoi[:m.start()] + duoi[m.end():]
+    ty = re.compile(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?tỉnh,\s*(?:thành\s+phố|TP\.?)(?:\s+trực\s+thuộc\s+(?:Trung\s+ương|trung\s+ương|TW))?[ \t]*[;.,]?[ \t]*\n'); U = list(ty.finditer(duoi))      # hai dòng cùng là UBND các tỉnh, thành phố
+    for m in reversed(U[1:]): duoi = duoi[:m.start()] + duoi[m.end():]
     return bai[:i] + duoi
 
 
