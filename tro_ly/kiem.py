@@ -631,6 +631,10 @@ def qd94b_():
     k('"Mức khẩn > khẩn trương" vào câu giao việc; "các Bộ: A, B" không lặp chữ Bộ', 'Bộ trưởng các Bộ: Công an, Y tế, theo chức năng, nhiệm vụ được giao, khẩn trương phối hợp với Hiệp hội Điều Việt Nam:' in s, s)
     s = kh('VPCP soạn công văn gửi Bộ trưởng BNV.\n- BNV đề nghị ở Tờ trình 171/TTr-BNV ngày 08/4/2025.\n- Đối tượng: người có công.\n- Đồng ý theo Tờ trình.', 'Công văn', {'YKIEN': 'PTTg Trần Văn An'})
     k('đề nghị không nói nội dung thì lấy ở trích yếu, không để mô hình tự điền', 'Bộ Nội vụ có Tờ trình số 171/TTr-BNV ngày 08/4/2025 về việc thử việc này' in s, s)
+    s = kh('Vụ A soạn công điện của TTg; gửi BT Y tế, BT GD&ĐT, CT UBND các tỉnh.\n- Có 04 học sinh chết đuối.\n- UBND tỉnh A: dốc sức tìm các em.\n- UBND các tỉnh, TP: nhắc các trường.\n- Bộ GD&ĐT: đẩy phong trào dạy bơi.', 'Công điện', {'GUI': D.noi_nhan_du(['BT Y tế, BT GD&ĐT, CT UBND các tỉnh'])})
+    P_ = D.cat('- Có 04 học sinh chết đuối.\n- UBND tỉnh A: dốc sức tìm các em.\n- UBND các tỉnh, TP: nhắc các trường.\n- Bộ GD&ĐT: đẩy phong trào dạy bơi.')
+    k('"CT UBND" đứng sau tên bộ là Chủ tịch, không phải Công Thương', 'Công Thương' not in s and 'Bộ trưởng Bộ Giáo dục và Đào tạo, Chủ tịch Ủy ban nhân dân các tỉnh' in s and 'Công Thương' not in C.chuan('- Kính gửi: các Bộ YT, GD&ĐT, CT UBND các tỉnh.', 'Công điện')['y'], s)
+    k('việc giao đứng đầu dãy "UBND …: …" mà bị coi là bối cảnh thì trả về việc giao', D.soat(P_, list('BBVV'), list('CCCC'), None, 'Công điện', 'Thủ tướng Chính phủ')[1] == list('BVVV'))
     k('"gửi QH trước …" là Quốc hội', 'Gửi Quốc hội trước 01/10/2023' in C.chuan('- Gửi QH trước 01/10/2023, phục vụ Kỳ họp thứ 6.', 'Công văn')['y'])
 
 

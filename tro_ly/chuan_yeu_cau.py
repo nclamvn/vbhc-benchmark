@@ -86,7 +86,7 @@ def _dkkd(t, m):
 
 def mo_viet_tat(t, bao=None, than_bai=False):
     if not than_bai: t = re.sub(_t + '(' + '|'.join(sorted(LOAI_VB, key=len, reverse=True)) + r')\s+(?:số\s+)?(?=\d+[a-z]?\s*(?:/|-[A-ZĐ]+/))', lambda m: LOAI_VB[m[1]] + ' số ', t); t = re.sub(r'\b(văn bản|công văn|tờ trình|quyết định|nghị quyết|kế hoạch|báo cáo)\s+(?=\d+[a-z]?/(?:\d{4}/)?[A-ZĐ])', r'\1 số ', t, flags=re.I)
-    t = _bo(t, bao)
+    t = _bo(re.sub(_t + r'CT(?=\s+(?:UBND|HĐND|Ủy\s|HĐQT|HĐTV|Hội\s|nước(?![\wÀ-ỹ])))', 'Chủ tịch', t), bao)      # "các Bộ YT, GD&ĐT, CT UBND các tỉnh": không phải Công Thương
     if not than_bai: t = re.sub(r'(?<![\wÀ-ỹ])Đ\.\s?(?=\d)', 'Điều ', t); t = re.sub(r'(?<![\wÀ-ỹ])QL\.?\s?(?=\d+[A-Z]?(?!\w))', 'quốc lộ ', t); t = re.sub(r'(?<![\wÀ-ỹ])TW(?=\d+\s+khóa)', 'Trung ương ', t)
     if not than_bai:                                                               # đã giải nghĩa trong ngoặc "trợ giúp pháp lý (TGPL)" thì để nguyên cách gọi của người giao
         co = set(re.findall(r'[a-zà-ỹ]\s\(([A-ZĐƠ]{2,8})\)', t)) | set(re.findall(r'[a-zà-ỹ]\s\((?:sau đây\s+)?(?:viết tắt|gọi tắt)\s+là\s+([A-ZĐƠ]{2,8})\)', t))

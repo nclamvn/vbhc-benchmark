@@ -305,6 +305,10 @@ def soat(P, N, C=None, F_=None, loai='', cq=''):
                 m = re.match(r'\W*(?:(?:[Ll]àm|[Ss]oạn|[Vv]iết|[Tt]hảo|[Dd]ự\s+thảo)\s+)?' + _TV + r'\s+(?:gửi\s+[^,;.]+[,;]\s*)?', t)
                 if m and len(t) - m.end() > 20: p['goc'] = t; p['t'] = _hoa(t[m.end():])
         elif N[k] == 'D' and not dan and (viec or _so(t) or len(t.split()) > 14): N[k] = nd(t)
+    if loai in ('Công điện', 'Công văn'):                                             # "UBND Phú Thọ, Đắk Lắk: dốc sức tìm …" đứng ngay trên "UBND các tỉnh: …", "Bộ GD&ĐT: …": cùng một dãy giao việc
+        co_quan_ = r'\W*(?:(?:CT|Chủ\s+tịch|BT|Bộ\s+trưởng)\s+)?(?:UBND|Ủy\s+ban|Bộ\s+[' + HOA + r']|B[A-ZĐ&]{2,8}(?![\wÀ-ỹ])|Sở\s+[' + HOA + r']|Công\s+an\s|Các\s+(?:bộ|tỉnh|địa\s+phương))[^:;.\d]{0,70}:\s+(?=[a-zà-ỹđ])'
+        for k in range(len(N) - 2, -1, -1):
+            if N[k] == 'B' and N[k + 1] == 'V' and P[k].get('kieu') == P[k + 1].get('kieu') and P[k].get('cap') == P[k + 1].get('cap') and re.match(co_quan_, P[k + 1]['t']) and (g := re.match(co_quan_, P[k]['t'])) and not re.match(r'(?:đã|đang|vừa|có|đề\s+nghị|đề\s+xuất|kiến\s+nghị|xin|báo\s+cáo\s+(?:số|ngày|là|rằng)|góp|cho\s+(?:biết|rằng|ý)|chưa|không\s+có|văn\s+bản|công\s+văn|tờ\s+trình|thống\s+nhất|ủng\s+hộ|tán|nói|bảo|trả\s+lời)(?![\wÀ-ỹ])', P[k]['t'][g.end():], re.I) and not _co_ma(P[k]['t']): N[k] = 'V'
     if not any(n == 'V' for n in N): N = [n if n in 'GH' or (n == 'D' and (C[k] == 'K' or _CAU_DAN.search(P[k]['t']) or _GIAO_SOAN.search(P[k]['t']))) else 'V' for k, n in enumerate(N)]
     giu = _co_ma(' '.join(P[k]['t'] for k in range(len(P)) if N[k] in 'BVH')); _ngay = lambda t: set(re.findall(r'(?<![\d/])\d{1,2}/\d{1,2}/\d{4}', t)); co_ngay = _ngay(' '.join(P[k]['t'] for k in range(len(P)) if N[k] in 'BVH'))
     for k, p in enumerate(P):                                                        # số hiệu chỉ có trong câu bị coi là lời dặn: câu ấy là bối cảnh
@@ -385,7 +389,7 @@ def du_dia_danh(L, y):
         if G and re.match(r'(?:Bộ\s+trưởng|BT)\s', G[-1]) and len(x.split()) <= 6 and (G[-1] + ', ' + x).lower() in _gon(y).lower(): G[-1] += ', ' + x
         else: G.append(x)
     L = G
-    L = [re.sub(r'^(?:Bộ\s+trưởng|BT)\s*:?\s+(?=(?!Bộ|các)[^;]*?,)(?=[A-ZĐ&]{2,8}\s*,|[^,;]{3,40},\s*(?:[A-ZĐ&]{2,8}(?![\wÀ-ỹ])|[' + HOA + r'][a-zà-ỹđ]+\s))', 'Bộ trưởng các Bộ ', _gon(x)) if x else x for x in L]      # "Bộ trưởng TC, CT, KHCN"
+    L = [re.sub(r'^(?:Bộ\s+trưởng|BT)\s*:?\s+(?=(?!Bộ|các)[^;]*?,)(?=[A-ZĐ&]{2,8}\s*,|[^,;]{3,40},\s*(?!(?:BT|CT|UBND|HĐND|VPCP|TTg|PTTg|NHNN|TTCP|Bộ|Chủ|Ủy)\s)(?:[A-ZĐ&]{2,8}(?![\wÀ-ỹ])|[' + HOA + r'][a-zà-ỹđ]+\s))', 'Bộ trưởng các Bộ ', _gon(x)) if x else x for x in L]      # "Bộ trưởng TC, CT, KHCN"
     ra = [z for x in L for z in (re.split(r'\s*,\s*|\s+và\s+', x) if re.match(r'(?:Thành\s+ủy|Tỉnh\s+ủy|HĐND|UBND)\s*(?:,|và\s)', _gon(x)) else [x])]; cap = {'tp': r'(?:TP|Tp|tp|[Tt]hành\s+phố)', 'tinh': r'(?:[Tt]ỉnh|T\.)'}
     for k, x in enumerate(ra):
         m = re.fullmatch(r'((?:Chủ\s+tịch\s+|CT\s+)?(?:UBND|Ủy\s+ban\s+nhân\s+dân|HĐND|Hội\s+đồng\s+nhân\s+dân)\s+)(TP|Tp|tp|[Tt]hành\s+phố|[Tt]ỉnh)\.?', _gon(x))
