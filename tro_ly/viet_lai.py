@@ -118,6 +118,7 @@ _DEM_DAU = re.compile(r'(?:đặc\s+biệt\s+(?:là|tại|ở)|nhất\s+là|lồ
 _DEM_CHUNG = set('các những của cho và với để theo việc công tác thực hiện quy định pháp luật có liên quan nhà nước đơn vị cơ quan bảo đảm nhằm trong tại là được'.split())
 def bo_dem(goc, moi):
     """Bỏ vế mô hình tự thêm ở cuối câu ("…, lồng ghép vào các hoạt động ngoại khóa, sinh hoạt tập thể"): mở đầu bằng chữ nối và không có tiếng nào của ý gốc."""
+    if re.match(r'\W*(?:Yêu\s+cầu\s+)?(?:là\s+)?vừa\s', goc, re.I): moi = re.sub(r'^(?:(?:Phó\s+)?Thủ\s+tướng\s+Chính\s+phủ\s+)?(?:yêu\s+cầu\s+)?(?:(?:việc|các\s+cơ\s+quan)\s+)?(?:thực\s+hiện\s+|triển\s+khai\s+)?(?:phải\s+)?(?:bảo\s+đảm\s+)?vừa\s', 'Bảo đảm vừa ', moi, flags=re.I)      # "vừa tuân thủ …, vừa không cản trở …"
     tu = lambda s: {w for w in re.findall(r'[\wÀ-ỹ]+', s.lower()) if w not in _DEM_CHUNG and len(w) > 1}; V, d, sau = [], 0, 0
     for i, c in enumerate(moi):
         if c in '([“': sau += 1

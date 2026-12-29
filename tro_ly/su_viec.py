@@ -836,6 +836,8 @@ def nn_gon(bai, ngay=''):
         V = [x.strip() for x in vu[1].split(',') if not re.match(r'\s*Cổng', x)]; cu = re.search(r',\s*các\s+Vụ:\s*([^;\n]*)', vp[0]); moi = re.sub(r',\s*các\s+Vụ:\s*[^;\n]*', '', vp[0]).rstrip(' ;.') + ', các Vụ: ' + ', '.join(V) + ';'
         nn = nn.replace(vp[0], moi).replace(vu[0], '')
     ky = re.search(r'PHÓ\s+CHỦ\s+NHIỆM\s+([A-ZĐÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZĐÀ-Ỹ][a-zà-ỹ]+){1,4})\s*$', nn.rstrip())
+    nn = re.sub(r'(?m)^([ \t]*-[ \t]*)((?:UB\s?QLV|TCT\s|UBDT(?![\wÀ-ỹ])|TCTy?\s)[^\n;]*)', lambda m: m[1] + CY.mo_viet_tat(m[2]), nn)      # "UBQLV nhà nước tại doanh nghiệp", "TCT Đường sắt VN"
+    if re.search(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:tỉnh|thành\s+phố)[^\n;]*:\s*[' + 'A-ZĐÀ-Ỹ' + r'][^\n;]*(?:,|\svà\s)', nn): nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:\d{1,2}|hai|ba|bốn|năm)\s+(?:tỉnh|thành\s+phố|địa\s+phương)(?:\s+(?:trên|này|nói\s+trên))?[ \t]*[;.]?[ \t]*\n', '', nn)      # "UBND 3 tỉnh" bên cạnh dòng kể đủ tên ba tỉnh
     nn = re.sub(r'UBQLVNN\s+tại\s+các\s+tỉnh', 'UBND các tỉnh', nn); nn = re.sub(r'(?m)^[ \t]*-[ \t]*Các\s+Phó\s+Thủ\s+TTg(?:CP)?[^\n]*\n', '' if re.search(r'Phó\s+Thủ\s+tướng|PTTg', nn) else '- Các Phó Thủ tướng Chính phủ;\n', nn)
     if ky: nn = nn.replace('PCN [Họ và tên]', 'PCN ' + _gon(ky[1]))
     if kg and re.search(r'(?m)^[ \t]*-[ \t]*Như\s+trên', nn):
@@ -844,6 +846,7 @@ def nn_gon(bai, ngay=''):
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:Các\s+)?Bộ:\s+([^\n;]+);?[ \t]*\n', trong_kg, nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*Bộ[ \t]+(' + CY._TB + r')[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<![\wÀ-ỹ])' + re.escape(m[1]) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)[ \t]+((?:tỉnh|thành\s+phố|TP\.?)[ \t]+[^\n;:(),]+?)[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<!Chủ tịch )Ủy ban nhân dân\s+' + re.escape(re.sub(r'^TP\.?', 'thành phố', m[1])) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
+        nn = re.sub(r'(?m)^[ \t]*-[ \t]*(Ủy\s+ban\s+(?!nhân\s+dân)[^\n;:(),]+?)[ \t]*[;.]?[ \t]*\n', lambda m: '' if _gon(m[1]).lower() in kg.lower() else m[0], nn)
         if 'Ngân hàng Nhà nước' in kg: nn = re.sub(r'(?m)^[ \t]*-[ \t]*Ngân\s+hàng\s+Nhà\s+nước(?:\s+Việt\s+Nam)?[ \t]*[;.]?[ \t]*\n', '', nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*((?:Công\s+ty|Tổng\s+công\s+ty|Tập\s+đoàn)\s[^\n;:()]+?);?[ \t]*\n', lambda m: '' if _gon(re.sub(r'^(?:Tổng\s+công\s+ty|Công\s+ty|Tập\s+đoàn)\s+', '', m[1])).lower() in kg.lower() else m[0], nn)
     D_ = nn.split('\n'); don = [k for k, d in enumerate(D_) if re.fullmatch(r'[ \t]*-[ \t]*Bộ[ \t]+(?:' + CY._TB + r')[ \t]*[;.]?[ \t]*', d)]; nhom = [k for k, d in enumerate(D_) if re.match(r'[ \t]*-[ \t]*Các\s+Bộ:\s+\S', d)]
