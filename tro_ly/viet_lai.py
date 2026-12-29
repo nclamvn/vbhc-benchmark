@@ -102,6 +102,18 @@ def con_noi(moi):
     """Câu viết lại dùng được nhưng còn lời nói thường: nhờ viết lại lần nữa, vẫn vậy thì chấp nhận."""
     import giong
     return ', '.join(dict.fromkeys(m[0] for m in giong.NOI.finditer(moi)))[:60]
+_CHU_NOI = set('các và của cho với để là thì mà ở tại về trong theo được bị phải cần một những này đó ấy bộ ủy ban nhân dân tỉnh thành phố thủ tướng chính phủ'.split())
+def ve_mat(goc, moi):
+    """Vế của ý gốc (cách nhau bằng dấu chấm phẩy, dấu chấm) hầu như không còn chữ nào trong câu viết lại → vế ấy."""
+    tu = lambda s: re.findall(r'[a-zà-ỹđ0-9]+', s.lower()); M = tu(moi); S = set(M); B = set(zip(M, M[1:]))
+    for c in re.split(r';\s*|(?<=[\wÀ-ỹ)”"%])\.\s+', goc):
+        T = tu(c); C = [t for t in T if t not in _CHU_NOI]
+        if len(C) < 6: continue
+        BB = [(a, b) for a, b in zip(T, T[1:]) if a not in _CHU_NOI or b not in _CHU_NOI]
+        if sum(t in S for t in C) < .62 * len(C) and sum(x in B for x in BB) < .2 * len(BB): return c
+    return ''
+
+
 def dat(goc, moi, nen='', muc=''):
     """→ '' nếu câu viết lại dùng được, ngược lại là lý do giữ câu gốc."""
     if not moi: return 'thiếu dòng'
@@ -124,6 +136,11 @@ def dat(goc, moi, nen='', muc=''):
     cap = lambda t: {(re.sub(r'\s', '', m[1]), tuple(int(x) for x in re.split(r'/', m[2]))) for m in re.finditer(r'(?<![\w/])(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)\s*[,(]?\s*(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4})', t)}
     sai = [a for a, b in cap(moi) - cap(goc0) - cap(nen) if any(a == a2 for a2, _ in cap(goc0) | cap(nen))]
     if sai: return 'ghép sai số và ngày: ' + ', '.join(sai)[:60]      # đề: "công điện ngày 09/9/2024, Công điện 96/CĐ-TTg ngày 16/9/2024"; máy gắn số 96 cho cả hai
+    if goc.count(';') >= 2:
+        v_ = ve_mat(goc, moi)
+        if v_: return 'mất vế: ' + v_[:60]
+    d_g, d_m = (re.split(r';\s|(?<=[\wÀ-ỹ)”"%])\.\s+', x)[0] for x in (goc, moi)); ph_ = r'(?<![\wÀ-ỹ])(?:cùng|phối\s+hợp|với|kết\s+hợp|chung)(?![\wÀ-ỹ])'
+    if ';' in goc and re.search(r'phối\s+hợp\s+với', d_m, re.I) and not re.search(ph_, d_g, re.I) and re.search(ph_, goc[len(d_g):], re.I): return 'đưa việc phối hợp lên trước, ý gốc nói ở vế sau'
     so_ = lambda s: re.findall(r'(?<![\w/])\d{1,5}(?:/\d{4})?[/-][A-ZĐ][\w&Đ-]*', s); cau_ = re.split(r'(?<=[\wÀ-ỹ)”"%])\.\s+', goc); o_ = {}
     for i_, c_ in enumerate(cau_):
         for x_ in so_(c_): o_.setdefault(x_, set()).add(i_)
