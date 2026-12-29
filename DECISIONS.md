@@ -2037,3 +2037,15 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 ### QĐ-93 · Đọc lượt chạy thật `k3mp_c` lần 3 (phần mềm `78c3cb0`, xong 05:31, trước khi có QĐ-93)
 - 30 đề: rơi 1/145; ý vắng 29/471; 94 giây mỗi bài. So từng câu viết lại với lượt trước: 22 câu khác, đọc cả 22. Hai câu sai nghĩa mà phần soát để lọt: "Làm sau > xử lý trong thẩm quyền" thành "các việc **vượt** thẩm quyền"; "thiếu thì báo Bộ Tài chính" (thiếu xe) thành "thiếu **kinh phí**". Đã thêm vào phần soát; trên toàn bộ câu viết lại đã ghi được chỉ báo đúng hai câu này.
 - Sửa chỗ còn giọng ghi chú ở dòng giữ nguyên gốc: "Chung – khen …", "Khen: …", "bớt được", "Nguồn tin …. Sự việc là …", việc trước cuộc họp nằm nhầm trong phần kết luận (nay vào phần mở đầu), mũi tên. 314 phép kiểm đạt.
+
+### QĐ-93 · Hai lượt chạy thật với phần mềm mới (29/12/2026, xong 07:00): đủ điều kiện chạy QĐ-92
+| Bộ đề đã dùng | Phần mềm | Rơi hạn, số liệu | Ý vắng | Giây mỗi bài |
+|---|---|---|---|---|
+| `k3mp_b` | `01f5d87` | 4/154 | 19/444 | 85 |
+| `k3mp_c` | `c15447d` | 0/145 | 28/471 | 87 |
+
+- Ở `k3mp_b`, 15 ý vắng và phần lớn chỗ rơi là các mục phụ lục của M12-0107: phụ lục có đủ, nhưng thước chỉ đọc trước "Nơi nhận". Không sửa thước.
+- Đọc từng câu viết lại khác lượt trước (27 câu), đọc cả 7 quyết định, các bài có cờ và các bài nhiều chữ viết tắt. M12-0126 (bài khó nhất, gần như toàn chữ tắt) từ chỗ 6 dòng bị trả về nay không còn dòng nào.
+- Lỗi do phần mềm hoặc mô hình tìm thấy và đã sửa sau hai lượt này (mã sau `c15447d`, đã thử lại trên bản ghi, **chưa** chạy lại với mô hình): lời tả một căn cứ trái với đề (M12-0099), "chủ trì" thêm giữa câu (M12-0126), nhãn "KN2,", "Làm sau >", tên người ký lấy từ dòng phụ trách.
+- Lỗi còn lại, không sửa bằng luật được: mô hình hiểu sai dòng ghi chú quá cụt ("Công của bộ, ngành …, dân ủng hộ" thành "công tác … đã có sự ủng hộ"); mất chữ "liên tiếp" ở M12-0075.
+- **Kết luận:** không còn lỗi nặng do phần mềm trên hai bộ đề đã dùng. Từ đây đóng băng phần mềm cho QĐ-92; sáu cổng giữ nguyên. 317 phép kiểm đạt.
