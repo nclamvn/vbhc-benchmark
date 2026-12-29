@@ -22,9 +22,11 @@ def doan(w, tr, sa, nen):
     cum, I, _ = _D(); L = [(g, _diem(g, cum[g], tr, sa, nen)) for g in I.get(w, []) if tr != g.split()[0]]
     if not L: return []
     m = max(x for _, x in L); Z = sum(math.exp(x - m) for _, x in L); return sorted(((g, math.exp(x - m) / Z) for g, x in L), key=lambda x: -x[1])
+_TEN_VIET = {'VAT': r'(?:thuế\s+)?giá\s+trị\s+gia\s+tăng', 'AI': r'trí\s+tuệ\s+nhân\s+tạo', 'PPP': r'đối\s+tác\s+công\s*(?:-|–)?\s*tư', 'FDI': r'đầu\s+tư\s+trực\s+tiếp\s+nước\s+ngoài', 'ODA': r'hỗ\s+trợ\s+phát\s+triển\s+chính\s+thức', 'GDP': r'tổng\s+sản\s+phẩm\s+(?:quốc\s+nội|trong\s+nước)', 'CPI': r'chỉ\s+số\s+giá\s+tiêu\s+dùng', 'WHO': r'Tổ\s+chức\s+Y\s+tế\s+[Tt]hế\s+giới', 'WTO': r'Tổ\s+chức\s+Thương\s+mại\s+[Tt]hế\s+giới', 'IT': r'công\s+nghệ\s+thông\s+tin', 'LNG': r'khí\s+(?:tự\s+nhiên\s+)?hóa\s+lỏng'}
 def da_mo(w, cau):
     """Chữ viết tắt w đã được viết đủ trong câu: có một cụm tiếng liền nhau mà chữ cái đầu ghép lại đúng là w."""
     w = w.replace('-', '')
+    if w in _TEN_VIET and re.search(_TEN_VIET[w], cau, re.I): return True            # chữ tắt tiếng Anh viết bằng tiếng Việt
     if not re.fullmatch('[A-ZĐ]{2,7}', w): return False
     d = ''.join(_dau(x.lower()) if x[0].isalpha() else '' if x in '-–' else ' ' for x in re.findall(r'[^\W_]+|[^\w\s]', cau)); return w in d
 def _ngan(m, t):

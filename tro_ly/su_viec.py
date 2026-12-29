@@ -61,9 +61,16 @@ def _du_hop0(y):
 def _cau_du(du):
     if du.startswith('Trung ương có'): return 'Dự họp tại Trung ương có' + re.sub(r';\s*địa\s+phương\s+có', '; tại địa phương có', du[13:])
     du = re.sub(r'\s*\(báo cáo\)', '', du)
+    if ';' in du and ',' not in du and ':' not in du: du = re.sub(r'\s*;\s*', ', ', du)      # "Bộ Công an; Bộ Tư pháp"
     du = re.sub(r'^(Cùng\s+đi\s+)?(?:(?:Đi\s+cùng|Cùng\s+đi)(?:\s+có)?\s*:?|có\s*:)\s*(?=\S)', lambda m: 'Cùng đi ', du, flags=re.I)      # "Dự: Đi cùng: Bộ trưởng …"
     if du.startswith('Cùng đi '): return 'Cùng đi có: ' + du[8:]
     return 'Dự họp có: ' + du
+
+
+def ngay_hop_du_nam(vao, ngay):
+    """"họp sáng 05/12" không ghi năm → "05/12/2021" theo ngày của chính văn bản (yyyy-mm-dd), để phần soát ngày không coi là ngày máy đoán."""
+    m, n = re.search(r'\bhọp\s+(?:sáng\s+|chiều\s+|tối\s+)?(?:ngày\s+)?(\d{1,2})/(\d{1,2})(?![\d/])', vao, re.I), re.match(r'(\d{4})-(\d{1,2})', str(ngay or ''))
+    return f'{int(m[1]):02d}/{int(m[2]):02d}/{int(n[1]) - (int(m[2]) > int(n[2]))}' if m and n else ''
 
 
 def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
@@ -79,6 +86,10 @@ def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
     b = re.search(r'(?:báo\s+cáo|văn\s+bản|tờ\s+trình)\s+(?:của\s+)?((?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Sở)\s[^\d(),.;\n]{2,60}?)\s*(?:\(?\s*(?:tại\s+)?(?:văn\s+bản|báo\s+cáo)?\s*(?:số\s+)?)(\d+/[A-ZĐ][\w&Đ-]*)(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}))?', y, re.I)   # "Căn cứ báo cáo BGTVT 10277/BC-BGTVT ngày …"
     bc = f"{_gon(b[1])} báo cáo (văn bản số {b[2]}{' ngày ' + b[3] if b[3] else ''}) và " if b else 'báo cáo và '
     bh = re.search(r'(?m)^\s*-\s*Họp\s[^\n]*?;\s+([^;\n]{2,60}?)\s+báo\s+cáo(?:\s[^;\n]{0,12})?\.?$', y); bc = f'{_gon(bh[1])} báo cáo và ' if bh and not b else bc      # QĐ-94
+    bh = None if bh or b else re.search(r'(?m)^\s*-\s*Họp\s[^\n]*?;\s+((?:Bộ|Ủy|Tập|Tổng|Ngân|Văn|Ban|Sở)\s[^;\n]{2,60}?)\s+báo\s+cáo\s+([^;\n]{13,400}?)(?:;\s+(?:có\s+)?ý\s+kiến\s+(?:của\s+)?([^;\n]{4,240}?))?\.?$', y)
+    if bh: bc = f'{_gon(bh[1])} báo cáo {_gon(bh[2])}' + (f'; ý kiến của {_gon(bh[3])}' if bh[3] else '') + ' và '
+    g_ = re.search(r'[Nn]gày\s+(\d{1,2})/(\d{1,2})$', ngay or ''); h_ = re.search(r'ngày\s+(?:\d{1,2}|…)\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', bai[:t0.start()]) if g_ else None      # "họp sáng 05/12" không ghi năm: năm của chính văn bản này
+    if h_: ngay = ngay[:g_.start()] + g_[0][0] + f'gày {int(g_[1]):02d} tháng {int(g_[2]):02d} năm '.replace(f'tháng {int(g_[2]):02d}', f'tháng {int(g_[2]):02d}' if int(g_[2]) < 3 else f'tháng {int(g_[2])}') + str(int(h_[2]) - (int(g_[2]) > int(h_[1])))
     dn_ = re.search(r'(?m)^\s*-\s*(?:Họp|Cuộc\s+họp|Phiên\s+họp|Hội\s+nghị)\s[^\n]*?(?<![\wÀ-ỹ])(theo\s+(?:đề\s+nghị|đề\s+xuất|kiến\s+nghị|yêu\s+cầu)\s+của\s+[^\n(;.]{3,80}?(?:\s*\([^()\n]{4,120}\)|(?=\s*[;,.\n])))', y)      # "Họp …, theo đề nghị của Bộ Công Thương (văn bản số …)"
     if dn_ and not b: viec += ', ' + _gon(dn_[1])
     mo = f"{ngay or 'Ngày … tháng … năm …'}{', tại ' + noi if noi else ''}, {ai} đã {'thực hiện' if viec.startswith('chuyến') else 'chủ trì'} {viec}." + (f' {_cau_du(du) if not viec.startswith("chuyến") else _cau_du(du).replace("Dự họp có", "Cùng đi có", 1)}.' if du else '') + f'\n\nSau khi nghe {bc}ý kiến phát biểu của các đại biểu {'cùng đi' if viec.startswith('chuyến') else 'dự họp'}, {ngan} kết luận như sau:'
@@ -780,7 +791,7 @@ def theo_dan_quyet_dinh(bai, loai, dan):
     if l and l[1] not in bai: bai, n = re.subn(r'(?m)^([ \t]*Điều\s+1\.\s+(?:Chấp\s+thuận\s+|Phê\s+duyệt\s+)?[Đđ]iều\s+chỉnh)\s', lambda m: f'{m[1]} ({l[1]}) ', bai, count=1); ra += ['Điều 1: ' + l[1]] if n else []
     v = NOI_NHAN.search(bai)
     if not v: return bai, ra
-    p = re.match(r'\s*Phòng\s+([A-ZĐ][A-ZĐ&]{1,7})\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết|tham\s+mưu)', dan); m = re.search(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)\b[^\n]*$', bai[v.start():])
+    p = re.match(r'\s*(?:Phòng|Cục|Vụ)\s+([A-ZĐ][A-ZĐ&]{1,7})\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết|tham\s+mưu)', dan); m = re.search(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)\b[^\n]*$', bai[v.start():])
     if p and m and p[1] not in m[0]: i = v.start(); bai = bai[:i + m.start()] + f'{m[1]}, {p[1]}.' + bai[i + m.end():]; ra.append('Nơi nhận: lưu ' + p[1])
     pc = re.match(r'\s*Chi\s+cục\s+([A-ZĐ][^,.;\n]{3,40}?)\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết|tham\s+mưu)', dan); m = re.search(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)\b[^\n]*$', bai[v.start():])
     if pc and m: tat = ''.join(w[0].upper() for w in re.findall(r'[^\W\d_]+', pc[1])); i = v.start(); bai = bai if tat in m[0] else bai[:i + m.start()] + f'{m[1]}, CC{tat}.' + bai[i + m.end():]
@@ -819,6 +830,13 @@ def nn_rac(nn):
     return '\n'.join(ra)
 
 
+def luu_theo_noi_soan(bai, y_goc):
+    """"Cục KSTT dự thảo thông báo": dòng Lưu ghi mã của nơi soạn, không ghi mã vụ mà khung tự nhớ."""
+    g = re.match(r'\W*(?:Cục|Vụ|Phòng)\s+([A-ZĐ][A-ZĐ&]{0,7})\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết)\s', _gon(y_goc or '')); v = list(NOI_NHAN.finditer(bai))
+    if not g or not v: return bai
+    i = v[-1].start(); return bai[:i] + re.sub(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)[ \t]*[,;][ \t]*([A-ZĐ][A-ZĐ&]{1,7})(?=[ \t]*(?:\(|[.;]|$))', lambda m: m[0] if m[2] == g[1] else f'{m[1]}, {g[1]}', bai[i:], count=1)
+
+
 def nn_gon(bai, ngay=''):
     """Nơi nhận: "Các Bộ X, Bộ Y, UBND tỉnh Z" viết đúng kiểu liệt kê; hai chỗ ghi các Vụ gộp vào dòng VPCP; tên người ký điền vào "PCN [Họ và tên]"; bộ đã ở Kính gửi thì "Như trên" là đủ."""
     import chuan_yeu_cau as CY
@@ -842,6 +860,9 @@ def nn_gon(bai, ngay=''):
     if re.search(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:tỉnh|thành\s+phố)[^\n;]*:\s*[' + 'A-ZĐÀ-Ỹ' + r'][^\n;]*(?:,|\svà\s)', nn): nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:\d{1,2}|hai|ba|bốn|năm)\s+(?:tỉnh|thành\s+phố|địa\s+phương)(?:\s+(?:trên|này|nói\s+trên))?[ \t]*[;.]?[ \t]*\n', '', nn)      # "UBND 3 tỉnh" bên cạnh dòng kể đủ tên ba tỉnh
     nn = re.sub(r'UBQLVNN\s+tại\s+các\s+tỉnh', 'UBND các tỉnh', nn); nn = re.sub(r'(?m)^[ \t]*-[ \t]*Các\s+Phó\s+Thủ\s+TTg(?:CP)?[^\n]*\n', '' if re.search(r'Phó\s+Thủ\s+tướng|PTTg', nn) else '- Các Phó Thủ tướng Chính phủ;\n', nn)
     if ky: nn = nn.replace('PCN [Họ và tên]', 'PCN ' + _gon(ky[1]))
+    v1_, vp = re.search(r'(?m)^[ \t]*-[ \t]*Vụ[ \t]+([A-ZĐ]{2,6})[ \t]*[;.]?[ \t]*\n', nn), re.search(r'(?m)^[ \t]*-[ \t]*VPCP:[^\n]*?(các\s+Vụ:\s*)([^;\n]*)', nn)
+    if v1_ and vp: nn = nn.replace(vp[0], vp[0] if re.search(r'(?<![\wÀ-ỹ])' + v1_[1] + r'(?![\wÀ-ỹ])', vp[2]) else vp[0].rstrip(' .,') + ', ' + v1_[1]).replace(v1_[0], '', 1)      # "đồng gửi Vụ TCCV": vụ của Văn phòng Chính phủ
+    if re.search(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?tỉnh,\s+(?:thành\s+phố|TP)(?:\s+trực\s+thuộc\s+(?:TW|[Tt]rung\s+ương))?[ \t]*[;.]?[ \t]*$', nn): nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:tỉnh|[Tt]hành\s+phố|TP\.?)\s*[A-ZĐÀ-Ỹ][^\n;,:()]*[;.]?[ \t]*\n', '', nn)      # đã gửi mọi tỉnh, thành phố thì không kể riêng một nơi
     if kg and re.search(r'(?m)^[ \t]*-[ \t]*Như\s+trên', nn):
         def trong_kg(m):
             B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; con_ = [x for x in B if not re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg)]; X_ = [x.strip() for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and not con_ else m[0] if len(con_) == len(B) else '- ' + ('Các Bộ: ' if len(con_) > 1 else 'Bộ ') + ', '.join(x if len(con_) > 1 else CY.BO.get(x, x) for x in X_ if CY.BO.get(x, x) in con_) + ';\n'      # bộ đã ở phần gửi thì "Như trên" là đủ
