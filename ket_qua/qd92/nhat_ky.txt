@@ -1,0 +1,135 @@
+=== QĐ-92 bắt đầu 2026-12-29 10:54:40
+phần mềm đóng băng: 3605e4a
+--- B9_y 10:54:42
+1/30 ý M12-0028 169.5 giây
+2/30 ý M12-0068 173.5 giây
+3/30 ý M12-0001 135.5 giây
+4/30 ý M12-0044 40.7 giây
+5/30 ý M12-0027 61.4 giây
+6/30 ý M12-0004 73.6 giây
+7/30 ý M12-0031 113.0 giây
+8/30 ý M12-0020 85.8 giây
+9/30 ý M12-0009 134.3 giây
+10/30 ý M12-0056 319.7 giây
+11/30 ý M12-0065 106.4 giây
+12/30 ý M12-0053 34.4 giây
+13/30 ý M12-0019 140.9 giây
+14/30 ý M12-0057 53.4 giây
+15/30 ý M12-0042 222.1 giây
+16/30 ý M12-0151 221.4 giây
+17/30 ý M12-0129 136.2 giây
+18/30 ý M12-0133 221.9 giây
+19/30 ý M12-0145 223.7 giây
+20/30 ý M12-0117 361.8 giây · bị cắt, đã viết tiếp
+21/30 ý M12-0130 234.6 giây
+22/30 ý M12-0114 165.4 giây
+23/30 ý M12-0139 103.5 giây
+24/30 ý M12-0108 140.5 giây
+25/30 ý M12-0153 108.1 giây
+26/30 ý M12-0140 202.6 giây
+27/30 ý M12-0132 130.7 giây
+28/30 ý M12-0084 95.9 giây
+29/30 ý M12-0069 147.5 giây
+30/30 ý M12-0070 164.7 giây
+{
+ "y_y": {
+  "bai": 30,
+  "dung_ca_nam": 30,
+  "mot_noi_nhan": 30,
+  "ket_dung": 30,
+  "khong_tieu_de_tro": 30,
+  "co_cau_ket": 30,
+  "khong_chep_dong": 30,
+  "ty_le_muc_gan_trung": 0.0,
+  "bai_phai_de_trong": 0,
+  "cho_de_trong": 0,
+  "bai_con_co_ngoai_de": 2,
+  "so_tu_giua": 533.5,
+  "viet_tiep_than": 1,
+  "chua_co_noi_dung": 0,
+  "giay_tb": 150.8,
+  "hong": [],
+  "bi_cat": [
+   "M12-0117"
+  ],
+  "y_tong": 484,
+  "y_vang": 18,
+  "y_vang_thuoc_moi": 25,
+  "du_kien_tong": 98,
+  "du_kien_roi": 11,
+  "lot_cau_dan": [
+   "M12-0004"
+  ],
+  "viet_tat_trong_than": [],
+  "han_da_dien": 0,
+  "bai_con_thieu": 13
+ },
+ "tu_choi": []
+}
+--- v1.1_y 12:10:12
+1/30 ý M12-0028 129.7 giây
+2/30 ý M12-0068 152.4 giây
+3/30 ý M12-0001 83.8 giây
+4/30 ý M12-0044 28.6 giây
+5/30 ý M12-0027 96.1 giây
+6/30 ý M12-0004 44.6 giây
+7/30 ý M12-0031 46.9 giây
+8/30 ý M12-0020 62.9 giây
+9/30 ý M12-0009 63.4 giây
+10/30 ý M12-0056 183.1 giây
+11/30 ý M12-0065 112.9 giây · bị cắt, đã viết tiếp
+12/30 ý M12-0053 17.8 giây
+13/30 ý M12-0019 104.4 giây
+14/30 ý M12-0057 51.2 giây
+15/30 ý M12-0042 199.3 giây
+16/30 ý M12-0151 146.0 giây
+17/30 ý M12-0129 159.7 giây · bị cắt, đã viết tiếp
+18/30 ý M12-0133 108.4 giây
+19/30 ý M12-0145 114.1 giây
+20/30 ý M12-0117 156.4 giây
+21/30 ý M12-0130 180.6 giây
+22/30 ý M12-0114 176.1 giây
+23/30 ý M12-0139 70.9 giây
+24/30 ý M12-0108 144.9 giây
+25/30 ý M12-0153 70.1 giây
+26/30 ý M12-0140 126.3 giây
+27/30 ý M12-0132 72.5 giây
+28/30 ý M12-0084 78.0 giây · bị cắt, đã viết tiếp
+29/30 ý M12-0069 81.8 giây
+30/30 ý M12-0070 83.7 giây
+{
+ "y_y": {
+  "bai": 30,
+  "dung_ca_nam": 30,
+  "mot_noi_nhan": 30,
+  "ket_dung": 30,
+  "khong_tieu_de_tro": 30,
+  "co_cau_ket": 30,
+  "khong_chep_dong": 30,
+  "ty_le_muc_gan_trung": 0.0,
+  "bai_phai_de_trong": 16,
+  "cho_de_trong": 16,
+  "bai_con_co_ngoai_de": 3,
+  "so_tu_giua": 463.5,
+  "viet_tiep_than": 2,
+  "chua_co_noi_dung": 0,
+  "giay_tb": 104.9,
+  "hong": [],
+  "bi_cat": [
+   "M12-0065",
+   "M12-0129",
+   "M12-0084"
+  ],
+  "y_tong": 484,
+  "y_vang": 25,
+  "y_vang_thuoc_moi": 32,
+  "du_kien_tong": 98,
+  "du_kien_roi": 15,
+  "lot_cau_dan": [],
+  "viet_tat_trong_than": [],
+  "han_da_dien": 19,
+  "bai_con_thieu": 17
+ },
+ "tu_choi": []
+}
+=== QĐ-92 XONG 2026-12-29 13:02:44. Báo Claude: "QĐ-92 xong".

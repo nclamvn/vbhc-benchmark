@@ -2049,3 +2049,26 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - Lỗi do phần mềm hoặc mô hình tìm thấy và đã sửa sau hai lượt này (mã sau `c15447d`, đã thử lại trên bản ghi, **chưa** chạy lại với mô hình): lời tả một căn cứ trái với đề (M12-0099), "chủ trì" thêm giữa câu (M12-0126), nhãn "KN2,", "Làm sau >", tên người ký lấy từ dòng phụ trách.
 - Lỗi còn lại, không sửa bằng luật được: mô hình hiểu sai dòng ghi chú quá cụt ("Công của bộ, ngành …, dân ủng hộ" thành "công tác … đã có sự ủng hộ"); mất chữ "liên tiếp" ở M12-0075.
 - **Kết luận:** không còn lỗi nặng do phần mềm trên hai bộ đề đã dùng. Từ đây đóng băng phần mềm cho QĐ-92; sáu cổng giữ nguyên. 317 phép kiểm đạt.
+
+### QĐ-92 · Kết quả lượt xác nhận (29/12/2026, 13:45): B9 KHÔNG đạt, giữ v1.1
+- Chạy 10:54 đến 13:02 trên phần mềm đóng băng `3605e4a`, đủ 30 + 30 bài, SHA bộ đề khớp. Tệp: `ket_qua/qd92/`, đề: `k3mp_d/de.jsonl`. Hai người đọc là AI (mô phỏng, không phải người), độc lập, trùng nhau 29/30 cặp.
+
+| Cổng | v1.1 | B9 | |
+|---|---|---|---|
+| 1. Hạn, số liệu rơi, B9 không quá nửa v1.1 | 15/98 | 11/98 | **không đạt** |
+| 2. Ý vắng, B9 không hơn v1.1 | 25/484 | 18/484 | đạt |
+| 3. Bài phải để trống hoặc còn cờ ngoài đề, B9 không hơn v1.1 quá 3 | 16 đến 19 | 2 | đạt |
+| 4a. Đọc mù, B9 thắng từ 60% ở cả hai người | | 20/30 và 21/30 | đạt |
+| 4b. Không ngày, hạn, số hiệu nào đặt sai chỗ, cả hai bản | **3 bài** | **3 bài** | **không đạt** |
+| 5. Lọt câu dặn; còn chữ viết tắt (mỗi loại không quá 1/30 của B9) | 24; 9 | **25; 11** | **không đạt** |
+| 6. Bài có lỗi nặng của B9 không quá 10/30 ở mỗi người đọc | 22; 21 | **20; 18** | **không đạt** |
+
+- **Nguyên nhân chính là phần mềm đọc đề, không phải mô hình soạn.** Hai mô hình lọt câu dặn ở gần như cùng những bài (24 bài chung). Các kiểu hỏng:
+  - *Nuốt nội dung:* đề viết liền một đoạn, câu đầu là lời dặn, thì cả đoạn bị coi là lời dặn. M12-0044, 0053, 0057: phần giao việc biến mất, mô hình bịa nội dung thay vào. Đây là lỗi nặng nhất.
+  - *Chép lời dặn vào bài:* "Em ghi giúp anh…", "Chào em", "PHIẾU GIAO VIỆC", "Thông báo KL họp … Dự: …" thành mục 1; "Trình Bộ trưởng … ký em nhé" thành mục 5.
+  - *Không đọc được bảng* "Chủ trì | Cùng làm | Việc" (M12-0028, 0056, 0145) và các dấu "1/", "++", ">>", "-->".
+  - *Không nhận người ký ở cả 30 đề* ("Đ/c Hiệp ký", "a Sỹ Hiệp ký"): khối ký để trống tên dù đề có.
+  - *Mở sai chữ viết tắt:* BCT (Bộ Chính trị) thành Bộ Công Thương, TTCP (Thanh tra Chính phủ) thành "thủ tướng chính phủ", TANDTC thành "Tòa Án Nhân Dân Toàn Cầu", BTL Cảnh vệ thành "Bộ Tổng Tham mưu Cảnh vệ".
+- **Thước máy lại báo sạch sai:** máy đếm 1 bài lọt câu dặn, người đọc đếm 25. Đúng lỗi đã ghi ở QĐ-88: thước dùng chung bảng mẫu với phần mềm nên mù ở cùng chỗ. Từ nay cổng 5 chỉ tính theo người đọc.
+- **Đánh giá của tôi ở QĐ-93 ("không còn lỗi nặng do phần mềm") chỉ đúng cho hai bộ đề đã dùng để sửa.** Đây là lần thứ ba (QĐ-86, 88, 92) một kiểu ghi mới làm phần đọc đề bằng mẫu câu hỏng. Bài học QĐ-88 đã viết ra mà tôi vẫn làm tiếp theo hướng thêm mẫu. Dừng hướng đó.
+- Bộ `k3mp_d` từ đây là đề để sửa lỗi. Còn 33 văn bản m12 chưa dùng cho lượt xác nhận sau.
