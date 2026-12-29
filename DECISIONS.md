@@ -2184,3 +2184,18 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Cách đo.** Cùng 12 đề G, cùng mô hình gốc 14B, chạy cả hai cách (`k3mp_e/ca_hai_cach`). Một AI đọc độc lập chấm hai bản ghi P/Q đã xáo, theo `ket_qua/qd96/huong_dan_doc.md`.
 - **Chọn.** QĐ-96 vào sản phẩm thử nếu số đề có lỗi nặng **ít hơn QĐ-94 ít nhất 3 đề**, và không có số, ngày, số hiệu lạ nào. Không thì giữ QĐ-94.
 - **Dù chọn cách nào**, khi một trong hai điều sau xảy ra thì ứng dụng phải cho người soạn xem và sửa "cách hiểu" trước khi soạn: (a) mốc tuyệt đối của QĐ-96 không đạt; (b) đề thuộc kiểu ghi lạ. Người dùng không được nhận bản soạn từ một cách hiểu chưa ai xem.
+
+### Kết quả lượt 38: 12 đề G (đọc mù bởi hai AI độc lập, 05:09 ngày 30/12/2026)
+| | QĐ-96 (cách mới) | QĐ-94 (cách cũ) |
+|---|---|---|
+| Đề có ít nhất một lỗi nặng, người đọc 1 | **11/12** | 12/12 |
+| Đề có ít nhất một lỗi nặng, người đọc 2 | **11/12** | 12/12 |
+| Số lỗi nặng, người đọc 1 / 2 | 26 / 27 | 54 / 54 |
+| Số, ngày, số hiệu lạ | 0 | 0 |
+
+- **QĐ-96: KHÔNG ĐẠT** (mốc: không quá 1/12). Không nói hệ thống đọc được đề ghi lạ. Các con số 0/30, 1/29 trên bộ d, c là sau khi đã chỉnh trên chính các bộ đó, không dùng để chứng minh.
+- **QĐ-97: giữ QĐ-94** trong sản phẩm. Cách mới ít lỗi nặng hơn một nửa, nhưng số đề có lỗi nặng chỉ ít hơn 1, chưa đủ 3 như đã ghi trước. Không đổi quy tắc sau khi đo. `sap_de_bat` vẫn tắt.
+- Lỗi nặng của cách cũ gần như toàn là lời dặn riêng lọt vào nội dung (47/54). Lỗi của cách mới rải đều: mất ý hoặc đẩy ý sang lời dặn 10, lời dặn lọt vào nội dung 8, nơi gửi 4, việc thêm vào 1, đổi nghĩa 1, sai người làm 1, thứ tự 1.
+- **Bài học.** Vá phần mềm theo từng kiểu ghi thì kiểu ghi mới vẫn hỏng: F 5/24 (sau bốn lần tự đọc), H 23/24, G 11/12. Dừng hướng này. 12 đề G-13…24 vẫn chưa ai đọc, để dành.
+- **Điều phải làm ngay** (đã ghi ở QĐ-97): người soạn phải xem và sửa "cách hiểu" trước khi máy soạn. Khi đó lỗi đọc thành chỗ người dùng nhìn thấy và sửa, không thành lỗi trong văn bản.
+- **QĐ-95 (lần đo xác nhận) chưa chạy.** Đo cả bài trên đề ghi lạ lúc này chỉ đo lại lỗi đọc đề. Phải tách: đo phần soạn bằng bản ghi đã được xem lại, giống nhau cho cả hai mô hình.
