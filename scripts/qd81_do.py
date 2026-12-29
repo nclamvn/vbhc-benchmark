@@ -133,8 +133,8 @@ def cham(tep, ra=None):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'cham': cham(*sys.argv[2:4]); sys.exit()
-    p = argparse.ArgumentParser(); p.add_argument('viec', choices=('ket', 'y')); p.add_argument('--ten'); p.add_argument('--model'); p.add_argument('--adapter'); p.add_argument('--ra'); p.add_argument('--cach', default='AB'); p.add_argument('--de', default=''); p.add_argument('--doc', default='', choices=('', '0', '1')); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('viec', choices=('ket', 'y')); p.add_argument('--ten'); p.add_argument('--model'); p.add_argument('--adapter'); p.add_argument('--ra'); p.add_argument('--cach', default='AB'); p.add_argument('--de', default=''); p.add_argument('--doc', default='', choices=('', '0', '1', '2')); a = p.parse_args()      # --doc 0: mẫu câu; 1: QĐ-94 xếp loại từng mẩu; 2: QĐ-96 sắp cả đề
     a.ra = os.path.abspath(os.path.expanduser(a.ra)); import may_chu as S, mo_hinh
     m = S.MaySoan(mo_hinh.MoHinh(os.path.expanduser(a.model), os.path.expanduser(a.adapter)))
-    m.doc_de_bat = m.doc_de_bat if a.doc == '' else a.doc == '1'
+    m.doc_de_bat = m.doc_de_bat if a.doc == '' else a.doc in '12'; m.sap_de_bat = m.doc_de_bat and a.doc in ('', '2')
     chay_ket(m, a.ten, a.ra, S.loi.TuChoi, a.cach) if a.viec == 'ket' else chay_y(m, a.ra, S.loi.TuChoi, a.de); cham(a.ra)
