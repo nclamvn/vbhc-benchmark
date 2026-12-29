@@ -616,7 +616,25 @@ def smol(m, a):
     print('  sinh thử:', repr(h.sinh([{'role': 'user', 'content': 'Xin chào'}], False, toi_da=12))[:80])
 
 
+def qd94b_():
+    """đề viết theo kiểu ghi chú có nhãn đầu dòng (đề tự đặt, nhãn đoán bằng luật, không cần mô hình)"""
+    print('QĐ-94, ghi chú có nhãn đầu dòng'); import re, doc_de as D, chuan_yeu_cau as C
+    def kh(y, loai, F=None):
+        P = D.cat(y); N = [('D' if D._GIAO_SOAN.search(p['t']) and k < 2 or re.match(r'\W*Trình\s.*ký', p['t']) else 'G' if re.match(r'\W*(?:Gửi|Kính\s+gửi)', p['t']) else 'H' if loai == 'Thông báo' and re.match(r'\W*(?:Họp|Dự)', p['t']) else None) for k, p in enumerate(P)]
+        P, N = D.soat(P, N, None, None, loai, 'Văn phòng Chính phủ'); return C.chuan(D.lap(P, N, {'GUI': [], 'NHAN': [], 'KY': '', 'YKIEN': '', 'NGAY': '05/3/2026' if loai == 'Thông báo' else '', 'NOI': '', 'DU': '', **(F or {})}, y, loai, 'Văn phòng Chính phủ', None, 'V/v thử việc này')[0], loai)['y']
+    s = kh('VPCP làm công văn gửi BCA, BTC.\n- BCA xin sửa dự án ở CV 12/BCA-H01 ngày 05/3/2026.\n- PTTg Trần Văn An có ý kiến:\n- BTC góp ý về nguồn vốn. Gửi BCA trước 15/3/2026.\n- Tiền: BTC cân đối.', 'Công văn')
+    k('"Gửi BCA trước 15/3/2026" là việc có hạn, không phải nơi nhận', re.search(r'Gửi Bộ Công an trước (?:ngày )?15/3/2026', s) and 'Về kinh phí: Bộ Tài chính cân đối' in s, s)
+    s = kh('Soạn thông báo kết luận họp.\n- Họp chiều 05/3/2026. Dự: lãnh đạo BCA (báo cáo), BTC, VPCP.\n- BYT tiếp thu góp ý, sửa dự thảo. Mấy điểm phải viết rõ hơn:\n(i) chủ động từ tỉnh tới xã;\n(ii) bám chương trình phục hồi.\n- BYT, việc thi công: dồn lực làm nốt phần còn lại.\n- Chưa được: hồ sơ còn chậm.', 'Thông báo')
+    k('người báo cáo ghi trong ngoặc ở dòng Dự', 'Bộ Công an báo cáo' in s and '(báo cáo)' not in s and 'Bộ Tài chính' in s, s); k('ý (i), (ii) thành ý con', '  + Chủ động từ tỉnh tới xã' in s and '  + Bám chương trình' in s and 'làm rõ hơn các nội dung sau:' in s, s)
+    k('"Bộ X, việc n: …" và "Chưa được: …"', 'Đối với việc thi công, Bộ Y tế dồn lực' in s and 'Tuy nhiên, hồ sơ còn chậm' in s, s)
+    s = kh('VPCP thảo công điện gửi Bộ trưởng các Bộ Công an, Y tế.\nAi làm > các Bộ trưởng nêu ở phần gửi, mỗi nơi theo chức năng của mình.\nLàm cùng > Hiệp hội Điều Việt Nam.\nLàm trước > tìm rõ nguyên nhân.\nLàm sau > hỗ trợ trong thẩm quyền.\nMức khẩn > khẩn trương, không ghi ngày hạn.', 'Công điện', {'GUI': ['Bộ trưởng các Bộ Công an', 'Bộ Y tế']})
+    k('"Mức khẩn > khẩn trương" vào câu giao việc; "các Bộ: A, B" không lặp chữ Bộ', 'Bộ trưởng các Bộ: Công an, Y tế, theo chức năng, nhiệm vụ được giao, khẩn trương phối hợp với Hiệp hội Điều Việt Nam:' in s, s)
+    s = kh('VPCP soạn công văn gửi Bộ trưởng BNV.\n- BNV đề nghị ở Tờ trình 171/TTr-BNV ngày 08/4/2025.\n- Đối tượng: người có công.\n- Đồng ý theo Tờ trình.', 'Công văn', {'YKIEN': 'PTTg Trần Văn An'})
+    k('đề nghị không nói nội dung thì lấy ở trích yếu, không để mô hình tự điền', 'Bộ Nội vụ có Tờ trình số 171/TTr-BNV ngày 08/4/2025 về việc thử việc này' in s, s)
+    k('"gửi QH trước …" là Quốc hội', 'Gửi Quốc hội trước 01/10/2023' in C.chuan('- Gửi QH trước 01/10/2023, phục vụ Kỳ họp thứ 6.', 'Công văn')['y'])
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)
