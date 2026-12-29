@@ -307,8 +307,9 @@ def got(sinh, K, them=()):
     DONG = [(k, j, cau(DUOI(NGOAC(_NGHE.sub('', _DAN_Y.sub('', x)))))) for k, L in (('B', K['B']), ('X', K['X']), ('V', [x for _, x in K['V']])) for j, x in enumerate(L)]
     for z in DONG:                                                                   # "Dự thảo công văn gửi tất cả các Bộ, kèm bản 5394": lời giao soạn, không phải việc giao
         for b, c in enumerate(z[2]):
+            z[2][b] = c = re.sub(r'^(\W*Mỗi\s+(?:dòng|hàng))\s+(?:ghi|nêu)\s', r'\1 gồm ', c)      # chú giải các cột của danh sách
             if _GIAO_VB.match(c): K['D'].append(c); z[2][b] = ''
-    HOI = [(a, b) for a, (k, j, C) in enumerate(DONG) for b, c in enumerate(C) if c.strip() and not _VB_KHAC.match(c) and (_NGHI.search(_KHONG_DAN.sub(' ', re.sub(r'"[^"]*"|“[^”]*”', ' ', c))) or la_dan(c) or any(_gon(c)[:30] in t for t in them))][:20]; doi = []
+    HOI = [(a, b) for a, (k, j, C) in enumerate(DONG) for b, c in enumerate(C) if c.strip() and not re.match(r'\W*Mỗi\s+(?:dòng|hàng)\s+gồm\s', c) and not _VB_KHAC.match(c) and (_NGHI.search(_KHONG_DAN.sub(' ', re.sub(r'"[^"]*"|“[^”]*”', ' ', c))) or la_dan(c) or any(_gon(c)[:30] in t for t in them))][:20]; doi = []
     if HOI:
         L = [_gon(DONG[a][2][b]) for a, b in HOI]; tr = sinh(hoi_got(L), 40 + int(2.4 * sum(len(x.split()) for x in L))); M = {}
         for a, b in re.findall(r'(?m)^\W*(\d{1,2})[.)]\s+(.+)$', tr): M.setdefault(int(a), _gon(b))      # trả lời lặp thì lấy lần đầu
@@ -811,6 +812,7 @@ def sap(sinh, y, loai, trich_yeu, cq=''):
             c, x = K['V'][j]
             if c == 0 and not x.endswith(':') and not re.match(r'(?:Bộ|B[A-ZĐ]{2,}|UBND|Ủy|Các|Tỉnh|Sở|Chủ\s+tịch)(?![a-zà-ỹ])', x) and _phu(tieng(x), [tieng(g[1])]) >= .8 and K['V'][j - 1][0] == 1: K['V'][j] = (1, x); break
     if _khong_dau(y): K['B'] = [re.sub(r'(?<![\wÀ-ỹ])trong(?=,\s+(?:phát\s+triển|chăm\s+sóc|bảo\s+vệ)\s+rừng)', 'trồng', x) for x in K['B']]
+    if not K['KY']: K['D'] += [p.strip() for p in P if re.search(r'(?<![\wÀ-ỹ])(?:trình|để|do)\s+[^.;\n]{2,60}\s+ký(?![\wÀ-ỹ])', p) and len(p.split()) <= 40 and not any(re.search(r'(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])', x) for x in K['D'])][:1]      # "trình Lãnh đạo Chính phủ ký": chưa rõ ai thì vẫn nhắc người soạn
     K['D'] = list(dict.fromkeys((gan(x, True) or x) if x not in goc else x for x in K['D']))      # lời dặn hiện cho người soạn đúng chữ của người giao, không theo cách mô hình kể lại
     d['thay'] = bo; return K, d
 
