@@ -2152,3 +2152,8 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
   - Đã thử và bỏ: cho mô hình viết lại cả danh sách mục (lặp và mất việc); cho mô hình trả lời hoán vị (sai); hỏi mọi lời dặn xem có nội dung không (lọt nhiều hơn vớt).
   - Khoảng 40 giây một đề, tương đương cách cũ.
 - **Chốt câu hỏi lúc 00:45.** Từ đây câu hỏi cho mô hình không đổi. Chạy `k3mp_d`, `k3mp_c`; lỗi phần mềm tìm thấy thì sửa phần mềm; rồi mới chạy 12 đề G.
+- **Lượt 27 (bộ d, 30 đề, phần mềm `7cb3406`) và lượt 28 (bộ c, 29 đề, phần mềm `313113f`), 00:35 đến 01:17 ngày 30/12.** Người sửa tự đọc hết 59 bản ghi. Khung đúng ở mọi đề. Lỗi tìm thấy đều sửa bằng phần mềm, câu hỏi không đổi:
+  - Mất nội dung: hạn ghi riêng ("Hạn việc thứ hai: … 11/3/2023"), cột "Cùng làm" trong bảng, vế "Làm cùng: …", "Nhờ Hiệp hội … tuyên truyền", "quán triệt tới từng đơn vị" (chữ rời trùng nhiều nơi nên phép đối chiếu cũ không thấy, nay so thêm cặp chữ liền nhau); hai việc bị phần mềm cắt nhầm dù mô hình đã giữ nguyên câu.
+  - Sai nghĩa: "TQ" thành "thời gian quy định", "VP" thành "việc làm", "QH SDĐ" thành "Quốc hội"; "các Bộ TNMT, TP" thành "Thành phố"; "BT, Thủ trưởng cơ quan ngang bộ" thành "Bộ Tài chính"; mất chức danh người nhận; đổi người thay mặt gửi lời chia buồn.
+  - Bố cục: danh sách ba cấp bị làm phẳng; hạn chốt tại họp đứng thành một dòng cụt.
+  - Hai bộ này nay cũng là bộ đã dùng để sửa. Số quyết định vẫn là 12 đề G.

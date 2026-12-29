@@ -743,7 +743,27 @@ def qd96_():
     k('lời nói với người soạn nhận ra được; "anh em công nhân", "trẻ em" không phải lời dặn', S.la_dan('Chỗ này em cẩn thận kẻo viết thành phê duyệt') and S.la_dan('Cả bản chừng một trang') and not S.la_dan('Động cơ gặp sự cố, trúng anh em công nhân đang bảo dưỡng, sửa máy nghiền đá') and not S.la_dan('Bộ Y tế: tiêm vắc xin cho trẻ em từ 5 đến dưới 12 tuổi, báo cáo Thủ tướng'))
 
 
+def qd96b_():
+    import sap_de as S
+    f = lambda ra, d, l='Công văn', t='V/v chống hạn', h='1=D': S.sap(lambda tin, n: ra if n > 300 else h, d, l, t, 'Văn phòng Chính phủ')[0]
+    K = f('[GỬI] Bộ A\n[VIỆC GIAO]\n1. Bộ GTVT soạn nghị định sửa đổi về kiểm định.\n2. Bộ GTVT soạn dự thảo nghị quyết về đăng kiểm.\n[LỜI DẶN NGƯỜI SOẠN]\n- Hạn việc thứ nhất: không ấn định.\n- Hạn việc thứ hai: trình Chính phủ ngay trong ngày 11/3/2023.', 'Gửi Bộ GTVT.\nViệc thứ nhất: Bộ GTVT soạn nghị định sửa đổi về kiểm định.\nHạn việc thứ nhất: không ấn định.\nViệc thứ hai: Bộ GTVT soạn dự thảo nghị quyết về đăng kiểm.\nHạn việc thứ hai: trình Chính phủ ngay trong ngày 11/3/2023.')
+    k('"Hạn việc thứ hai: …" vào đúng việc thứ hai, không vào việc thứ nhất', '11/3/2023' in K['V'][1][1] and '11/3' not in K['V'][0][1], K['V'])
+    K = f('[GỬI] Bộ TC\n[VIỆC GIAO]\n1. Làm trong thời gian quy định của Bộ, đúng pháp luật.\n2. Bộ Tài chính xem kiến nghị của Ngân hàng, trả lời.', 'Gửi Bộ TC.\n- Làm trong TQ của Bộ, đúng PL.\n- Bộ TC xem kiến nghị của Ngân hàng, trả lời.')
+    k('"TQ" bị mở thành "thời gian quy định" thì lấy lại câu gốc', any('TQ' in x or 'thẩm quyền' in x for _, x in K['V']) and not any('thời gian' in x for _, x in K['V']), K['V'])
+    k('ba cấp "1. / a) 01 giải nhất: / - tên" về hai cấp, không làm phẳng', S._ba_cap([(0, 'Các giải thưởng:'), (1, '01 giải nhất:'), (3, 'A'), (1, '03 giải nhì:'), (3, 'B'), (0, 'Trao trong 30 ngày.')]) == [(0, '01 giải nhất:'), (1, 'A'), (0, '03 giải nhì:'), (1, 'B'), (0, 'Trao trong 30 ngày.')] and S._ba_cap([(0, 'Bộ Y tế:'), (1, 'Về thuốc:'), (3, 'mua đủ')]) == [(0, 'Bộ Y tế – về thuốc:'), (1, 'mua đủ')])
+    K = {'B': [], 'X': [], 'V': [(0, 'Các bộ, cơ quan:'), (1, 'nối dữ liệu của mình với CSDL quốc gia, đừng chậm;')], 'D': []}
+    S.got(lambda tin, n: '1. Nối dữ liệu của mình với CSDL quốc gia, đừng chậm.', K); k('gọt: mô hình chép lại nguyên câu nghĩa là giữ', len(K['V']) == 2, K)
+    K = f('[GỬI] Bộ TNMT; Thành phố; Tài chính\n[VIỆC GIAO]\n1. Bộ TNMT xong hồ sơ, báo cáo trước 26/7/2023.', 'Gửi các Bộ TNMT, TP, TC.\nBộ TNMT xong hồ sơ, báo cáo trước 26/7/2023.')
+    k('"các Bộ TNMT, TP, TC": TP là Bộ Tư pháp', 'Bộ Tư pháp' in K['GUI'] and 'Thành phố' not in K['GUI'], K['GUI'])
+    K = f('[GỬI] Bộ Công an; UBND thành phố Hà Nội\n[VIỆC GIAO]\n1. UBND thành phố Hà Nội thăm hỏi gia đình nạn nhân.\n2. Phối hợp chặt với Bộ Công an điều tra nguyên nhân.', 'CĐ của TTg về vụ cháy → BT Bộ CA, CT UBND TP Hà Nội.\n- PTTg Trần Văn Bình thay mặt CP, TTg chia buồn với thân nhân, gia đình người bị nạn; chỉ đạo:\n+ UBND TP Hà Nội thăm hỏi gia đình nạn nhân.\n+ TP phối hợp chặt với Bộ CA điều tra nguyên nhân.', 'Công điện', 'V/v vụ cháy')
+    k('người nhận giữ đủ chức danh; lời chia buồn giữ đúng người thay mặt', K['GUI'] == ['Bộ trưởng Bộ Công an', 'Chủ tịch UBND thành phố Hà Nội'] and any('Trần Văn Bình' in x and 'chia buồn' in x and not x.endswith('chỉ đạo') for x in K['B']), (K['GUI'], K['B']))
+    d = S.doi_chieu(S.doc_sap('[VIỆC GIAO]\n1. Bộ Nội vụ rà quy định để cán bộ, công chức yên tâm, từng cơ quan, đơn vị rõ việc.\n2. Tỉnh rà việc chậm, báo tới từng vị trí.'), 'Bộ Nội vụ rà quy định để cán bộ, công chức yên tâm, từng cơ quan, đơn vị rõ việc. Tỉnh rà việc chậm, báo tới từng vị trí. Cuối cùng là quán triệt tới từng đơn vị, từng cán bộ, công chức.')
+    k('ý bị bỏ mà chữ rời đều trùng với dòng khác vẫn phát hiện được', any('quán triệt' in x for x in d['thieu']), d)
+    k('"1,67 triệu tỷ đ" là đồng', 'triệu tỷ đồng' in __import__('chuan_yeu_cau').mo_viet_tat('khơi thông 1,67 triệu tỷ đ.'))
+
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

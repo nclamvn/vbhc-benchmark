@@ -93,6 +93,7 @@ def mo_viet_tat(t, bao=None, than_bai=False):
         co = set(re.findall(r'[a-zà-ỹ]\s\(([A-ZĐƠ]{2,8})\)', t)) | set(re.findall(r'[a-zà-ỹ]\s\((?:sau đây\s+)?(?:viết tắt|gọi tắt)\s+là\s+([A-ZĐƠ]{2,8})\)', t))
         for rx, moi in THEM: t = rx.sub(lambda m: m[0] if m[0] in co else moi[0].upper() + moi[1:] if re.search(r'[^\d.][.!]\s+$', t[:m.start()]) else moi, t)
     for rx, moi in NANG + ([] if than_bai else NHE): t = rx.sub(moi, t)
+    if not than_bai: t = re.sub(r'(?<=\d)\s?tr\s?đ(?![\wÀ-ỹ/])', ' triệu đồng', t); t = re.sub(r'((?:tỷ|triệu|nghìn)\s+)đ(?![\wÀ-ỹ/])', r'\1đồng', t)
     t = re.sub(r'(Thủ tướng Chính phủ)\s+Chính phủ', r'\1', t)
     t = re.sub(_t + 'ĐKKD' + _s, lambda m: _dkkd(t, m), t)
     if than_bai: return t
