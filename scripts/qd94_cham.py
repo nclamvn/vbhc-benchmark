@@ -9,7 +9,7 @@ def ten(s): return chu(D.ten_ky(s or '', '', '', '')[1] or re.sub(r'(?i)\b(?:đ/
 def noi(L):
     """Tập tên cơ quan nhận, đã mở chữ tắt, bỏ chữ "Bộ", "các", "2 Bộ:", chức danh đứng đầu tính riêng."""
     ra = set()
-    for y in [re.sub(r'\s*\([^)]*\)', '', ', '.join(L))] if L else []:
+    for y in [re.sub(r'\s+để\s+báo\s+cáo(?=,|$)|\s*\([^)]*\)', '', ', '.join(L))] if L else []:
         import chuan_yeu_cau as C
         for x in re.split(r'[;,:]|\s+và\s+(?=(?:Bộ|UBND|Ủy|Chủ|các|cơ|thành|tỉnh|Thành|Sở))|\s*\+\s*', C.mo_viet_tat('Gửi ' + re.sub(r'(?<![\wÀ-ỹ])BT(?=\s+(?:Bộ|B[A-ZĐ])|,|$)', 'Bộ trưởng', re.sub(r'(?<![\wÀ-ỹ])CT(?=\s+UBND)', 'Chủ tịch', y)))[4:]):
             z = re.sub(r'^(?:(?:gửi|\d+|năm|các|đc|đ c|đồng chí|bộ trưởng|bộ|chủ tịch) )+', '', chu(x)).strip()
@@ -53,7 +53,7 @@ def cham(de, chuan, may, ke=False):
             c['ky'] += 1
             if ten(F.get('KY')) != ten(G[i]['KY']): c['ky_sai'].append((i, G[i]['KY'], F.get('KY')))
         if v['loai'] != 'Thông báo' and G[i].get('GUI'):
-            c['gui'] += 1; a, b = noi(G[i]['GUI']), noi(F.get('GUI') or [])
+            c['gui'] += 1; a, b = noi(D.du_dia_danh([z for x in G[i]['GUI'] for z in re.split(r'\s+và\s+(?=UBND|Ủy)', x)], v['y_chi_dao'] + '\n' + v['trich_yeu'])), noi(F.get('GUI') or [])
             if a != b: c['gui_sai'].append((i, 'thiếu ' + '; '.join(sorted(a - b)), 'thừa ' + '; '.join(sorted(b - a))))
     ph = lambda a, b: f'{a}/{b} = {100 * a / b:.1f}%' if b else '0/0'
     D1 = c['mat'] <= 0.01 * c['nd']; D2 = c['lot'] <= 0.05 * c['dan'] and len(c['de_lot']) <= 3; D3 = not c['rong']; D4 = not c['roi']; D5 = c['ky'] - len(c['ky_sai']) >= 0.95 * c['ky'] and c['gui'] - len(c['gui_sai']) >= 0.9 * c['gui']
