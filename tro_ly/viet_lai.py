@@ -194,7 +194,7 @@ def _so_lieu(d):
     w = d.split(); return sum(bool(re.search(r'\d', x)) for x in w) >= 0.3 * len(w) or bool(re.search(r':\s*(?:[\w/.-]*\d[\w/.-]*(?:,\s*|\.?\s*$)){2,}$', d))
 def can_viet(d):
     "Dòng cần viết lại: có nội dung, không phải đề mục (kết thúc bằng dấu hai chấm), không phải dòng phần mềm đã đặt đúng chỗ hay danh mục số liệu."
-    g = _GACH.sub('', d).strip(); return bool(g) and not (g.endswith(':') and len(g.split()) <= 30 and not (len(g.split()) >= 6 and re.search(r'(?<![\wÀ-ỹ])(?:phải|cần|nhớ|lo|ràng|làm\s+(?:cho|sao)|tiếp\s+thu)(?![\wÀ-ỹ])', g))) and not re.match(r'[^:(]{4,60}\(\d{1,2}\)\s*:', g) and len(g.split()) >= 4 and not _BO_QUA.match(_NHAN.sub('', g) if g[:1] == '[' else g) and not _so_lieu(d) and not re.match(r'(?:Ông|Bà|Đồng chí|Đại diện)\s+(?:\[|[' + HOA + r'])[^:]{2,120}:\s', g)
+    g = _GACH.sub('', d).strip(); return bool(g) and not (g.endswith(':') and len(g.split()) <= (30 if re.match(r'(?:Đề\s+nghị|Yêu\s+cầu|Giao)\s', g) else 16) and not (len(g.split()) >= 6 and re.search(r'(?<![\wÀ-ỹ])(?:phải|cần|nhớ|lo|ràng|làm\s+(?:cho|sao)|tiếp\s+thu)(?![\wÀ-ỹ])', g))) and not re.match(r'[^:(]{4,60}\(\d{1,2}\)\s*:', g) and len(g.split()) >= 4 and not _BO_QUA.match(_NHAN.sub('', g) if g[:1] == '[' else g) and not _so_lieu(d) and not re.match(r'(?:Ông|Bà|Đồng chí|Đại diện)\s+(?:\[|[' + HOA + r'])[^:]{2,120}:\s', g)
 def giai_tat(sinh, y, tat, nen='', ve=''):
     """Hỏi mô hình gốc MỘT lần cho cả yêu cầu: mỗi chữ viết tắt chưa chắc là gì. Chỉ nhận khi chữ cái đầu ghép lại đúng. tat: {chữ tắt: [nghĩa có thể]} → (yêu cầu đã viết đủ, [(chữ tắt, hiểu là)])"""
     if not tat: return y, []
