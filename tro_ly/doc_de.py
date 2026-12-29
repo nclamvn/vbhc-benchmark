@@ -426,6 +426,13 @@ def noi_nhan_du(L):
         elif x == 'tỉnh': x = 'UBND các tỉnh, thành phố'
         elif x == 'địa phương': x = 'các địa phương'
         ra.append(x)
+    import dung_than as DT; r2 = []                                                  # "UBND Cần Thơ, An Giang, Hậu Giang": mọi tên đều là UBND
+    for x in ra:
+        g = re.fullmatch(r'((?:Chủ\s+tịch\s+|CT\s+)?)(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:(?:tỉnh|thành\s+phố|TP\.?)(?:,\s*(?:thành\s+phố|TP))?\s*:?\s+)?(\S.*)', _gon(x)); T = [z.strip() for z in re.split(r',|\s+và\s+', g[2])] if g else []; T = [re.sub(r'^(?:tỉnh|thành\s+phố|TP\.?)\s+', '', z) for z in T]
+        if g and T and all(z in _tinh_that() for z in T): r2.append([g[1], T, x]); continue
+        if r2 and isinstance(r2[-1], list) and _gon(x) in _tinh_that(): r2[-1][1].append(_gon(x)); continue
+        r2.append(x)
+    ra = [x if isinstance(x, str) else x[2] if len(x[1]) == 1 else x[0] + 'UBND các ' + ('tỉnh, thành phố' if any(z in DT._TPTW for z in x[1]) and any(z not in DT._TPTW for z in x[1]) else 'thành phố' if x[1][0] in DT._TPTW else 'tỉnh') + ': ' + ', '.join(dict.fromkeys(x[1])) for x in r2]
     for i in range(len(ra) - 2, -1, -1):                                             # "Thành ủy, HĐND, UBND TP Cần Thơ": cả ba của Cần Thơ
         q = re.fullmatch(r'(Thành\s+ủy|Tỉnh\s+ủy|HĐND|Hội\s+đồng\s+nhân\s+dân)', _gon(ra[i])); d = re.fullmatch(r'(?:UBND|HĐND|Ủy\s+ban\s+nhân\s+dân|Hội\s+đồng\s+nhân\s+dân)\s+((?:tỉnh|thành\s+phố|TP\.?)\s+)(\S.*)', _gon(ra[i + 1])) or re.fullmatch(r'()(?:Thành\s+ủy|Tỉnh\s+ủy)\s+(\S.*)', _gon(ra[i + 1]))
         if q and d and (d[1] or 'ủy' in q[1]): ra[i] += ' ' + (d[2] if 'ủy' in q[1] else d[1] + d[2])
@@ -494,6 +501,10 @@ import chuan_yeu_cau as _CY; CY_B = r'(?:' + _CY._B + r')(?=[\s,:–])'
 def nhan_dong(P, N, T, F, loai, y, trich_yeu):
     """Đề ghi mỗi dòng một nhãn ("Ai làm: … / Làm cùng: … / Làm trước: …", "Tỉnh, việc 1: …", "Kiến nghị 2, kho tang vật: …", "Hạn việc thứ hai: …"): nhãn là cách ghi của người soạn, đưa thông tin về đúng câu rồi bỏ nhãn."""
     P, N, T = [dict(p) for p in P], list(N), [_chu_hoa(t) if n == 'M' else t for n, t in zip(N, T)]
+    if loai == 'Công văn':                                                           # "Thành viên CP đã cho ý kiến, …; BT GTVT tiếp thu, hoàn thiện Báo cáo": vế sau là việc giao
+        for k in range(len(P) - 1, -1, -1):
+            g = re.match(r'([^;]{10,}?(?<![\wÀ-ỹ])đã\s[^;]*);\s+((?:(?:BT|Bộ\s+trưởng|CT|Chủ\s+tịch)\s+)?(?:Bộ\s|B[A-ZĐ&]{2,}\s|[A-ZĐ&]{3,}\s|Sở\s|UBND\s|Ủy\s)[^;,]{0,60}?(?:tiếp\s+thu|hoàn\s+thiện|rà\s+soát|khẩn\s+trương|nghiên\s+cứu)(?![\wÀ-ỹ])[^;]*)$', T[k]) if N[k] == 'B' and any(n == 'V' for n in N[k + 1:]) and not any(n == 'B' for n in N[k + 1:]) else None
+            if g: P[k:k + 1] = [{**P[k], 't': g[1]}, {**P[k], 't': g[2], 'goc': None}]; N[k:k + 1] = ['B', 'V']; T[k:k + 1] = [g[1].rstrip(' .;') + '.', _hoa(g[2])]
     if loai == 'Công văn' and not F.get('YKIEN'):
         g = re.search(r'(?:^|[.\n])\W*Người\s+(?:chỉ\s+đạo|cho\s+ý\s+kiến|giao\s+việc)\s*[:>–]\s*(' + _CD + r'[^.;,\n]{0,60})', y)
         if g: F['YKIEN'] = _gon(g[1])
@@ -670,6 +681,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     if not chuc and ten: ra.append('- Người ký: ' + ten)
     F['NHAN'] = [x for x in F.get('NHAN') or [] if not re.fullmatch(r'(?:PCN|BTCN|Phó\s+Chủ\s+nhiệm|Bộ\s+trưởng,\s+Chủ\s+nhiệm|VPCP|Vụ\s.{2,30})', _gon(x)) or re.fullmatch(r'Vụ\s+[A-ZĐ]{2,6}', _gon(x)) and re.search(r'(?:nhận|gửi|thêm)[^\n]{0,200}?' + re.escape(_gon(x)) + r'(?![\wÀ-ỹ])', _gon(y))]      # "nơi nhận nhớ có … Vụ TH, Vụ TKBT" thì giữ
     F['GUI'] = [z for x in F.get('GUI') or [] for z in [re.sub(r',?\s+(?:để\s+)?(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|theo|về\s+việc|v/v)\s+(?:lại\s+)?(?:ý\s+kiến|chỉ\s+đạo|kết\s+luận|ý)(?![\wÀ-ỹ]).*$', '', _gon(x))] if z and not re.match(r'(?:báo|nêu|truyền\s+đạt|thông\s+báo|chuyển|theo)\s+(?:lại\s+)?(?:ý|chỉ\s+đạo|kết\s+luận)', z)]      # "gửi Bộ VHTTDL, báo ý kiến PTTg X"
+    if loai != 'Thông báo' and any(n in 'DG' and re.match(r'\W*(?:Báo\s+cáo|Nơi\s+nhận|(?:Đồng|Sao)\s+gửi)', p['t']) and re.search(r'(?<![\wÀ-ỹ])TTg(?:CP)?\s*(?:,|và)\s*các\s+(?:PTTg|Phó\s+(?:TTg|Thủ\s+tướng))', p['t']) for p, n in zip(P, N)) and not any(re.search(r'các\s+(?:PTTg|Phó)', _gon(x)) for x in F['NHAN']): F['NHAN'] = ['TTg', 'các PTTg'] + [x for x in F['NHAN'] if _gon(x) not in ('TTg', 'Thủ tướng')]      # "Báo cáo TTg, các PTTg": mô hình không chép
     F['GUI'] = du_bo_gui(F['GUI'], ' '.join(_gon(p.get('goc') or p['t']) for p, n in zip(P, N) if n in 'DG' or _GIAO_SOAN.search(p.get('goc') or p['t'])))
     F['GUI'], F['NHAN'] = (du_dia_danh(F.get(q) or [], y + '\n' + (trich_yeu or '')) for q in ('GUI', 'NHAN'))
     vu = [c for p, n in zip(P, N) if n in 'GDH' and re.search(r'nhận|thêm|đồng\s+gửi', p['t'], re.I) for m in re.finditer(r'(?<![\wÀ-ỹ])(?:[Cc]ác\s+)?Vụ\s*:?\s*(' + _VU + r'(?:\s*(?:,|và|với)\s*(?:Vụ\s+)?' + _VU + r')*)(?!\s+(?:soạn|thảo|làm|dự|ơi|lo|viết))', p['t']) for c in re.findall(_VU, m[1])]
@@ -826,6 +838,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             t = re.sub(r'\s*:$', '', re.sub(r'\s*\((?:không|ko)\s+(?:nêu|ghi|kể)[^)]*\)', '', t)); t = re.sub(r',?\s*(?:không|ko)\s+(?:ghi\s+ngày|có\s+hạn|ghi\s+hạn|đặt\s+hạn)$', '', t); muc = None
             if re.search(r'[' + HOA + r']{3,}\s+[' + HOA + r']{2,}', t): t = re.sub('|'.join(sorted((re.escape(x.upper()) for x in _tinh_that()), key=len, reverse=True)), lambda m: next(x for x in _tinh_that() if x.upper() == m[0]), t)
             if _MUC_BO.match(t) or (j + 1 < len(C) and C[j + 1]['n'] == 'M'): continue
+            t = re.sub(r'(?<![\wÀ-ỹ])(\d{1,2}|hai|ba|bốn|năm|sáu)\s+việc$', lambda m: {'2': 'hai', '3': 'ba', '4': 'bốn', '5': 'năm', '6': 'sáu'}.get(m[1], m[1]) + ' nội dung', t)
             ra.append('- ' + t + ':'); muc = x; continue
         t = re.sub(r'\s*\((?:không|ko|đừng)\s+(?:nêu|ghi|kể|cần)[^)]*\)', '', t); t = _hoa(bo_nhan_dau(t))
         if x.get('gop'): continue

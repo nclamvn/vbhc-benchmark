@@ -261,6 +261,7 @@ _THO = [(re.compile(a), b) for a, b in (
     (r'(?<![\wÀ-ỹ])làm\s+tiếp(?=\s)', 'tiếp tục thực hiện'), (r'(?<![\wÀ-ỹ])cứ\s+(?=(?:theo|đúng)\s)', 'thực hiện '), (r'\s+mà\s+làm(?:\s+tiếp)?(?=\s*[.;,]|$)', ''), (r'(?<![\wÀ-ỹ])([Gg])om(?=\s)', lambda m: 'Tổng hợp' if m[1] == 'G' else 'tổng hợp'),
     (r'(?<![\wÀ-ỹ])([Ss])iết(?!\s+chặt)(?=\s)', r'\1iết chặt'), (r'(?<![\wÀ-ỹ])mấy(?=\s+(?:ngành|bộ|tỉnh|việc|nơi|chỗ|địa))', 'các'), (r'(?<![\wÀ-ỹ])chuyện(?=\s)', 'việc'), (r',?\s+rồi\s+(?=(?:trình|báo\s+cáo|gửi|đôn\s+đốc|chuyển|tổng\s+hợp)\s)', ', sau đó '), (r'(?<![\wÀ-ỹ])kẻo(?=\s)', 'để tránh'),
     (r'(?<![\wÀ-ỹ])([Ll])úc(?=\s+(?:triển|thực|vừa|cần|làm|xây))', lambda m: 'Khi' if m[1] == 'L' else 'khi'), (r'(?<![\wÀ-ỹ])lo\s+(?=đủ\s)', 'bảo đảm '), (r'(?<![\wÀ-ỹ])(?<!hợp )([Cc])ùng\s+(?=(?:Bộ|Ủy|Văn|Ngân|các\s+(?:bộ|cơ))\s)', lambda m: 'Phối hợp với ' if m[1] == 'C' else 'phối hợp với '), (r'(?<![\wÀ-ỹ])với\s+lại(?=\s)', 'đồng thời'), (r'(?<![\wÀ-ỹ])kêu\s+(?=(?:khó|vướng))', 'phản ánh '),
+    (r'(?:(?<=^)|(?<=[.;:] )|(?<=- ))Chạy\s+(?:được\s+)?((?:gần|hơn)\s+)?((?:một|hai|ba|nửa|\d+)\s+(?:năm|tháng))(?=\s*,)', lambda m: 'Sau ' + (m[1] or '') + m[2] + ' thực hiện'), (r'(?<![\wÀ-ỹ])có\s+chỗ\s+(?=(?:phải|cần|chưa|còn)\s)', 'có nội dung '), (r'để\s+(?:các\s+)?(?:nơi|địa\s+phương|bộ)\s+hiểu\s+(?:giống\s+nhau|cho\s+giống|như\s+nhau)', 'để các cơ quan, địa phương hiểu và thực hiện thống nhất'),
     (r'([Đđ])ồng\s+ý\s+hết(?:\s+(?:các|với))?(?=\s+(?:kiến|đề|nội|ý))', r'\1ồng ý với toàn bộ'), (r'(?<=\s)ở\s+(?=(?:[Vv]ăn\s+bản|[Cc]ông\s+văn|[Tt]ờ\s+trình|[Bb]áo\s+cáo|[Tt]hông\s+báo|[Cc]ông\s+điện)\s+số\s)', 'tại '), (r'(số\s+\d[\d/]*[A-ZĐ][\w&Đ.-]*)\s*,\s+(?=\d{1,2}/\d{1,2}/\d{4}(?!\d))', r'\1 ngày '),
     (r'(?<![\wÀ-ỹ])(?<!xây )(?<!Xây )([Dd])ựng(?=\s+(?:[Kk]ế\s+hoạch|[Dd]ự\s+thảo|[Đđ]ề\s+án|phương\s+án|bộ\s+tiêu\s+chí))', lambda m: 'Xây dựng' if m[1] == 'D' else 'xây dựng'), (r'(?<![\wÀ-ỹ])([Ll])àm\s+nốt(?=\s)', lambda m: 'Hoàn thành' if m[1] == 'L' else 'hoàn thành'),
     (r'(?<![\wÀ-ỹ])(?<!đôn )(?<!Đôn )(?<!giám )(?<!Giám )(?<!thống )(?<!Thống )(?<!đô )([Đđ])ốc(?=\s+(?:nhà|các|tỉnh|bộ|địa|đơn|tiến|cơ|việc|hơn))', lambda m: 'Đôn đốc' if m[1] == 'Đ' else 'đôn đốc'), (r'(?<![\wÀ-ỹ])([Đđ])ẩy(?=\s+(?:mua|tiến\s+độ|giải|nghiệm|đấu|thi\s+công|xây))', r'\1ẩy nhanh'), (r'(?<![\wÀ-ỹ])([Tt])húc(?=\s+(?:thủ\s+tục|tiến\s+độ|thi\s+công))', lambda m: 'Đẩy nhanh' if m[1] == 'T' else 'đẩy nhanh'),
@@ -275,7 +276,13 @@ def cau_tho(g):
 
 def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     """sinh(tin nhắn, số mã tối đa) → chữ. nen: trích yếu, câu dặn (tên có ở đó thì câu viết lại được dùng). ngo: chữ viết tắt chưa chắc và các nghĩa có thể. Trả (yêu cầu đã viết lại, [{'goc','moi','giu'}])."""
-    D = y.split('\n'); chon = [i for i, d in enumerate(D) if can_viet(d)]
+    D = y.split('\n'); dm = False
+    for i, d in enumerate(D):                                                        # "Bộ Tài chính hướng dẫn hai nội dung:" rồi "+ quy định của nghị định mà …": danh mục là danh từ, viết lại thành câu thì đổi nghĩa
+        g = _GACH.sub('', d).strip()
+        if g.endswith(':'): dm = bool(re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|các|mấy)\s+(?:việc|nội\s+dung|điểm|vấn\s+đề|quy\s+định)(?:\s+(?:sau|này))?\s*:$', g)); continue
+        if not re.match(r'\s+[-+•*]', d): dm = False
+        if dm and re.match(r'(?:Quy\s+định|Khoản|Điều|Điểm|Mục|Nguồn|Mức|Thời\s+điểm|Phạm\s+vi|Cơ\s+chế|Trường\s+hợp)\s', g): D[i] = d[:len(d) - len(d.lstrip())] + '⁣' + d.lstrip()
+    chon = [i for i, d in enumerate(D) if '⁣' not in d and can_viet(d)]; D = [cau_tho(d.replace('⁣', '')) if '⁣' in d else d for d in D]; y = '\n'.join(D)
     if not chon: return y, []
     goc = [_GACH.sub('', D[i]).strip() for i in chon]; muc = {}; hien = ''                                       # đề mục đang đứng trên ("Bộ Xây dựng:"): cho mô hình biết việc của ai
     for i, d in enumerate(D):
