@@ -25,9 +25,9 @@ def chay_sap(sinh, de, ra):
         if v['id'] in xong: continue
         t0 = time.time(); GHI = []; loi = ''; k = None
         def ghi(tin, m): t = time.time(); x = sinh(tin, m); GHI.append({'loi': doc_de.ma_loi(tin), 'ra': x, 'giay': round(time.time() - t, 1)}); return x
-        try: k = sap_de.sap(ghi, v['y_chi_dao'], v['loai'], v['trich_yeu'], v['co_quan'])
+        try: k = sap_de.doc(ghi, v['y_chi_dao'], v['loai'], v['trich_yeu'], v['co_quan'])      # cả các câu hỏi thêm về nơi gửi, như trong sản phẩm
         except Exception as e: loi = repr(e)[:200]
-        r = {'id': v['id'], 'loai': v['loai'], 'hoi': GHI, 'k': k[0] if k else None, 'so': k[1] if k else None, 'loi': loi, 'giay': round(time.time() - t0, 1)}
+        r = {'id': v['id'], 'loai': v['loai'], 'hoi': GHI, 'ban_ghi': k[0] if k else None, 'so': k[1]['sap'] if k else None, 'loi': loi, 'giay': round(time.time() - t0, 1)}
         with open(ra, 'a', encoding='utf-8') as f: f.write(json.dumps(r, ensure_ascii=False) + '\n')
         print(f'{n}/{len(V)} {v["id"]} {"sắp được" if k else "KHÔNG SẮP ĐƯỢC " + loi} {r["giay"]:.0f} giây', flush=True)
 

@@ -2157,3 +2157,8 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
   - Sai nghĩa: "TQ" thành "thời gian quy định", "VP" thành "việc làm", "QH SDĐ" thành "Quốc hội"; "các Bộ TNMT, TP" thành "Thành phố"; "BT, Thủ trưởng cơ quan ngang bộ" thành "Bộ Tài chính"; mất chức danh người nhận; đổi người thay mặt gửi lời chia buồn.
   - Bố cục: danh sách ba cấp bị làm phẳng; hạn chốt tại họp đứng thành một dòng cụt.
   - Hai bộ này nay cũng là bộ đã dùng để sửa. Số quyết định vẫn là 12 đề G.
+- **Lượt 29 (bộ d, phần mềm `3e88ea4`), đọc mù lần đầu, 01:50 ngày 30/12.** Một AI đọc độc lập (mô phỏng, không phải người), không biết P, Q là cách nào. Đề có lỗi nặng: **QĐ-96 13/30, QĐ-94 6/30**. Chưa đạt điều kiện "không nhiều hơn QĐ-94". Soi từng lỗi:
+  - 5 đề (0009, 0019, 0020, 0044, 0114) chỉ vì gói đọc không in ghi chú 'yêu cầu chỉ ghi "Lục", điền họ tên đủ' mà phần mềm vẫn báo cho người soạn. Lần sau in ghi chú ấy ở cả P và Q.
+  - 3 đề (0009, 0117, 0132) thiếu nơi nhận vì chương trình đo `qd94_doc.py` chỉ chạy bước sắp, không chạy câu hỏi thêm về nơi gửi mà sản phẩm có hỏi. Đã sửa chương trình đo.
+  - Lỗi thật của QĐ-96: 0053 mất "dựa vào kết quả ấy" và "hình thức PPP"; 0069 mất ngày của "sáng nay, hôm nay"; 0132, 0140 lọt lời dặn; 0133, 0145, 0153 (cả hai cách đều sai) mất người chủ trì, chủ đề hội nghị, hiểu nhầm VEC. Đều đã sửa bằng phần mềm; câu hỏi cho mô hình vẫn không đổi.
+  - Kết quả đọc để nguyên tại `ket_qua/qd96/doc_mu/`. Phải chạy và đọc lại cả hai bộ bằng phần mềm mới; không lấy lần này trừ đi các lỗi do gói đọc.

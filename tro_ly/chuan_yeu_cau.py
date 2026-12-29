@@ -275,10 +275,11 @@ def loai_cua_so(t):
 DN = {'ACV': 'Tổng công ty Cảng hàng không Việt Nam', 'VNA': 'Tổng công ty Hàng không Việt Nam', 'VEC': 'Tổng công ty Đầu tư phát triển đường cao tốc Việt Nam', 'VNR': 'Tổng công ty Đường sắt Việt Nam', 'EVN': 'Tập đoàn Điện lực Việt Nam', 'TKV': 'Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam', 'VNPT': 'Tập đoàn Bưu chính Viễn thông Việt Nam'}
 def mo_doanh_nghiep(t, nn=()):
     """Tên tắt doanh nghiệp nhà nước: ở Kính gửi, Nơi nhận và tiêu đề nhóm thì viết đủ; trong câu thì lần đầu viết "Tên đủ (ACV)", các lần sau giữ tên tắt."""
-    nn = [DN.get(x.strip(), x) for x in nn or []]; ra, da = [], {w for w, d in DN.items() if d in t}
+    DN_ = {w: d for w, d in DN.items() if not (w == 'VEC' and re.search(r'[Hh]ội\s+chợ|[Tt]riển\s+lãm', t) and 'cao tốc' not in t)}      # ở hội chợ, VEC là trung tâm triển lãm, không phải công ty đường cao tốc: để nguyên chữ tắt
+    nn = [DN_.get(x.strip(), x) for x in nn or []]; ra, da = [], {w for w, d in DN_.items() if d in t}
     for d in t.split('\n'):
         kg = bool(re.match(r'\s*-\s*Kính gửi', d)) or bool(re.match(r'\s*[-+]\s+[^:]{2,80}:\s*$', d))
-        for w, du in DN.items():
+        for w, du in DN_.items():
             x = re.compile(r'(?<![\wÀ-ỹ/&(-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])')
             if not x.search(d): continue
             if kg: d = x.sub(du, d)
