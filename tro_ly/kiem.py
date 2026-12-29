@@ -800,7 +800,49 @@ def qd96c_():
     K = O(B=['Có mưa to.']); S.khong_mat(K, 'Có mưa to. Đường tỉnh lộ bị sạt ba điểm lớn.', ''); k('câu không xếp được thì để ở lời dặn, không mất lặng lẽ', K['D'] == ['Đường tỉnh lộ bị sạt ba điểm lớn.'], K['D'])
 
 
+def qd98_():
+    """Phiếu xem trước: đọc đề xong thì dừng, người soạn sửa rồi mới soạn (chữ trong ví dụ là tự đặt)."""
+    import phieu as F, chuan_yeu_cau as Y
+    y = 'Trình PCT Lê Văn Bình ký.\n- Kính gửi: Sở A, Sở B.\n- Căn cứ Công văn số 12/SA-VP ngày 05/3/2026 của Sở A.\n- Chủ tịch tỉnh Nguyễn Văn Cường có ý kiến như sau:\n- Sở A:\n  + Rà soát kho giống trước ngày 15/4/2026.\n  + Báo cáo kết quả.\n- Sở B cấp vốn.\n- Nơi nhận thêm: Chủ tịch tỉnh (để b/c); Sở C.'
+    yc = Y.chuan(y, 'Công văn'); p = F.tu(yc, 'Công văn', [('D', 'Viết gọn thôi nhé.')])
+    k('phiếu: đủ ô', p['gui'].startswith('Sở A') and len(p['boi_canh']) == 1 and 'Nguyễn Văn Cường' in p['cau_dan'] and [d['c'] for d in p['viec']] == [0, 1, 1, 0] and p['ky_ten'] == 'Lê Văn Bình' and p['dan'] == ['Viết gọn thôi nhé.'], p)
+    q = F.ap(yc, json.loads(json.dumps(p)), 'Công văn'); goc = lambda t: [x.strip().rstrip(' .:;') for x in t.split('\n') if x.strip()]
+    k('phiếu không sửa gì thì ra đúng bản ghi cũ', goc(q['y']) == goc(yc['y']) and all(q[x] == yc[x] for x in ('ky', 'noi_nhan', 'dan')), (q['y'], yc['y']))
+    s = json.loads(json.dumps(p)); s['gui'] = 'Sở B'; s['viec'][1]['t'] = 'Rà soát kho giống trước ngày 20/4/2026'; s['viec'].pop(); s.update(ky_chuc='Chủ tịch', ky_ten='Nguyễn Văn Cường', nhan=['Sở D']); q = F.ap(yc, s, 'Công văn')
+    k('sửa ô nào đúng ô ấy: nơi gửi, hạn, bỏ việc, người ký, nơi nhận', 'Kính gửi: Sở B.' in q['y'] and '20/4/2026' in q['y'] and '15/4/2026' not in q['y'] and 'cấp vốn' not in q['y'] and q['ky'] == {'chuc': 'CT', 'ten': 'Nguyễn Văn Cường'} and q['noi_nhan'] == ['Sở D'] and 'Lê Văn Bình' not in q['dan'], q)
+    lich = F.tu(Y.chuan('Lịch tuần\n- Thứ hai: họp giao ban.\n- Dự: Đại hội Hội Nông dân; khai mạc kỳ họp.', 'Thông báo'), 'Thông báo'); k('"Dự:" trong lịch công tác vẫn là nội dung', not lich['du'] and any('Đại hội' in d['t'] for d in lich['viec']), lich)
+    k('câu chuyện trò thì báo, câu giao việc thì không', F.kieu_nghi('Khoan, ý này dài, em ngắt vế ra.') == 'dan' and F.kieu_nghi('Ai đi báo cho mọi người biết ạ?') == 'dan' and not F.kieu_nghi('Sở A rà soát kho giống, báo cáo trước ngày 15/4/2026.') and not F.kieu_nghi('Chăm lo trẻ em, người già ở các xã.'))
+    k('lời dặn lẫn trong câu có nội dung: chỉ báo, không cho chuyển cả câu', F.kieu_nghi('Bộ Tài chính cấp 200 tỷ đồng cho Bộ Y tế mua thuốc, số văn bản chừa nốt cho chị điền sau khi có công văn.') == 'lan')
+    k('câu của đề không có trên phiếu thì chỉ ra', F.chua_thay(y + '\n- Đường tỉnh lộ bị sạt ba điểm lớn, xe không qua được.', F.sach(p)) == ['Đường tỉnh lộ bị sạt ba điểm lớn, xe không qua được'] or any('sạt ba điểm' in x for x in F.chua_thay(y + '\n- Đường tỉnh lộ bị sạt ba điểm lớn, xe không qua được.', F.sach(p))))
+    k('phiếu lạ kiểu thì từ chối, chữ thừa bị cắt', len(F.sach({'gui': 'x' * 9000, 'la': 1, 'viec': [{'t': 'a', 'c': 9}, 'b']})['gui']) == 6000 and F.sach({'viec': [{'t': 'a', 'c': 9}, 'b']})['viec'] == [{'c': 1, 't': 'a'}])
+    # đường soạn: có phiếu thì không hỏi lại mô hình đọc đề
+    import may_chu as MC
+    class M(MC.MaySoan):
+        def __init__(self): MC.loi.Loi.__init__(self); self.mh = type('H', (), {'gia': True})(); self.u = ''
+        def _doc_de(self, *a, **z): raise AssertionError('đọc lại đề')
+        def _sinh(self, u, n, *a, **z): self.u = self.u or u; return 'Kính gửi: Sở B.\n\nSở A rà soát kho giống trước ngày 20/4/2026, báo cáo kết quả.\n\nNơi nhận:\n- Như trên;\n- Lưu: VT.\n\nKT. CHỦ TỊCH\n\n[Họ và tên]'
+    m = M(); r = m.soan_nhap('Công văn', 'Ủy ban nhân dân tỉnh X', '12/UBND-NN', '2026-03-20', 'rà soát kho giống', y_chi_dao=y, phieu=s, yc=yc); k('soạn theo phiếu: không đọc lại đề, mô hình nhận bản đã sửa', '20/4/2026' in m.u and '15/4/2026' not in m.u and 'Nguyễn Văn Cường' in r['ban_nhap'] and m.doc['hieu'][0][0] == 'B', (m.u[-600:], r['ban_nhap']))
+    # đường mạng, chế độ thử
+    H = {}
+    def chay(): H['b'] = MC.Ban(__import__('gia').MoHinhGia(), __import__('may_chu_soan_gia').MayGia(), None, 'thu'); H['b'].vong()      # tạo và chạy cùng một luồng, như máy chủ thật
+    threading.Thread(target=chay, daemon=True).start()
+    while 'b' not in H: time.sleep(0.05)
+    b = H['b']
+    def cho(i, dung):
+        for _ in range(200):
+            if b.viec[i]['tt'] in dung: return b.xem(i)
+            time.sleep(0.05)
+        return b.xem(i)
+    d = {'che_do': 'van_ban', 'loai': 'Công văn', 'co_quan': 'Ủy ban nhân dân xã', 'so_ky_hieu': '12/UBND-VP', 'ngay': '2026-12-24', 'trich_yeu': 'tổng vệ sinh trước Tết', 'y_chi_dao': y}
+    i = b.them({**d, 'xem_truoc': '1'}); v = cho(i, ('xem_hieu', 'xong', 'loi')); k('có yêu cầu thêm: dừng ở phiếu, chưa soạn', v['tt'] == 'xem_hieu' and v['phieu']['gui'].startswith('Sở A') and 'kq' not in v and 'yc' not in v, v)
+    try: b.soan_theo(i, {}); k('phiếu rỗng thì từ chối', False)
+    except MC.loi.TuChoi: k('phiếu rỗng thì từ chối, việc vẫn chờ', b.viec[i]['tt'] == 'xem_hieu')
+    j = b.soan_theo(i, v['phieu']); v = cho(i, ('xong', 'loi')); k('bấm Soạn thì soạn tiếp đúng việc ấy', j == i and v['tt'] == 'xong' and v['kq']['ban_nhap'], v)
+    n = b.soan_theo(i, v['phieu']); v2 = cho(n, ('xong', 'loi')); k('sửa phiếu soạn lại: việc mới, việc cũ còn nguyên', n != i and v2['tt'] == 'xong' and b.viec[i]['tt'] == 'xong')
+    v = cho(b.them({**d, 'xem_truoc': '1', 'y_chi_dao': ''}), ('xem_hieu', 'xong', 'loi')); k('không có yêu cầu thêm thì soạn luôn', v['tt'] == 'xong'); v = cho(b.them(d), ('xem_hieu', 'xong', 'loi')); k('gọi kiểu cũ vẫn soạn luôn', v['tt'] == 'xong')
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

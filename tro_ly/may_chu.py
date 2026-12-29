@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, sap_de, soat_cuoi, su_viec, viet_lai, tu_van, vu_viec
+import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -201,8 +201,14 @@ class MaySoan(loi.May):
         cb = super().chuan_bi_soan(loai, co_quan, so_ky_hieu, ngay, trich_yeu, ngoai_pham_vi, ngan, vi_du)
         if ngan != du: cb['y_chi_dao'] = re.sub(r'\n{3,}', '\n\n', du)
         return cb
+    nhan_phieu = True
+    def doc_truoc(self, loai, co_quan, trich_yeu, y):
+        "QĐ-98: chỉ đọc đề, chưa soạn → (bản ghi, phiếu cho người soạn xem)."
+        yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}
+        return yc, phieu.tu(yc, loai, d.get('hieu') or [], d.get('ghi') or [])
     def soan_nhap(self, *a, **k):
-        goc_y = self.y_goc = k.get('y_chi_dao') or ''; lo_ = a[0] if a else k.get('loai', ''); y_doc = self._doc_de(goc_y, lo_, str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), str(a[1] if len(a) > 1 else k.get('co_quan', '')), k.pop('nhan_sua', '') or ''); self.yc = chuan_yeu_cau.chuan(y_doc, lo_) if goc_y.strip() else None
+        goc_y = self.y_goc = k.get('y_chi_dao') or ''; lo_ = a[0] if a else k.get('loai', ''); ph, yc_ = k.pop('phieu', None), k.pop('yc', None); y_doc = goc_y if ph else self._doc_de(goc_y, lo_, str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), str(a[1] if len(a) > 1 else k.get('co_quan', '')), k.get('nhan_sua', '') or ''); k.pop('nhan_sua', None); self.yc = phieu.ap(yc_, ph, lo_) if ph else chuan_yeu_cau.chuan(y_doc, lo_) if goc_y.strip() else None
+        if ph: self.doc = {'hieu': phieu.hieu(ph), 'ghi': []}      # người soạn đã xem phiếu: theo đúng phiếu, không đọc lại đề
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y
         self.viet, self.can_cu_ngoai, self.hieu_la = [], [], []
         if self.yc and self.yc['y'] and self.viet_lai_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False):
@@ -294,13 +300,31 @@ class Ban:
             if q: ng.append({'ten': (f'Điều {d}. ' if d and d[0].isdigit() else '') + q['ten_dieu'], 'vi_tri': 'Tóm tắt, không phải nguyên văn' if q.get('tom_tat') else '', 'so': self.kho_ds.ten(m), 'chu': q['noi_dung']})
         v['nguon'] = ng; self._xong(v, r['tra_loi'], nguon=ng, co_nguon=True, vu_viec=True, bo_sung=[], canh_bao=[{'loai': e['loai'], 'chu': e['vi_sao']} for e in r['loi_con_lai'] if e['nang'] == 'nặng'],
             su_kien=[f"{x['ten']}: {x['ket_luan']}" for x in r['van_de']], nguoi=[f"{d['ten']}" + (f", sinh {vu_viec.viet_ngay(d['sinh'])}" if d.get('sinh') else '') + (f", mất {vu_viec.viet_ngay(d['mat'])}" if d.get('mat') else '') for d in r['su_kien']['nguoi']])
+    def _doc_truoc(self, v):
+        """QĐ-98: đọc đề rồi dừng, chờ người soạn xem và sửa phiếu. Không đọc được thì soạn luôn như cũ."""
+        d = v['d']; y, lo, ty = d.get('y_chi_dao', ''), d.get('loai', ''), d.get('trich_yeu', ''); v['tam'] = 'Đang đọc đề…'
+        if hasattr(self.soan, 'doc_truoc'): yc, p = self.soan.doc_truoc(lo, d.get('co_quan', ''), ty, y)
+        else: yc = chuan_yeu_cau.chuan(y, lo); p = phieu.tu(yc, lo)
+        if v.get('huy'): raise InterruptedError
+        v.update(tt='xem_hieu', yc=yc, phieu=p, soat=phieu.soat(y, p, lo, ty), tam='')
+    def soan_theo(self, i, p):
+        """Người soạn bấm Soạn trên phiếu. Việc đang chờ thì làm tiếp; việc đã xong thì mở việc mới với cùng bản ghi."""
+        v = self.viec.get(i)
+        if not v or v['tt'] not in ('xem_hieu', 'xong') or 'yc' not in v: raise loi.TuChoi('Phiếu này không còn dùng được, gửi lại yêu cầu.')
+        try: p = phieu.sach(p)
+        except (ValueError, TypeError, AttributeError): raise loi.TuChoi('Phiếu không hợp lệ.')
+        if not (p['viec'] or p['boi_canh']): raise loi.TuChoi('Phiếu chưa có nội dung nào để soạn.')
+        if v['tt'] == 'xem_hieu': v.update(phieu_soan=p, tt='cho', t=time.time()); self.hang.put(i); return i
+        n = {'id': uuid.uuid4().hex[:12], 'd': v['d'], 'tt': 'cho', 't': time.time(), 'tam': '', 'buoc': [], 'yc': v['yc'], 'phieu': v['phieu'], 'phieu_soan': p}; self.viec[n['id']] = n; self.hang.put(n['id']); return n['id']
     def _van_ban(self, v):
         d = v['d']; self.mh.bat_bo_day(True)
-        kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''), **({'nhan_sua': d['nhan_sua']} if d.get('nhan_sua') else {}))
-        v.update(tt='xong', kq={'ban_nhap': kq['ban_nhap'], 'co': kq['co'], 'the_thuc': kq['the_thuc'], 'canh_bao': kq['canh_bao'], 'giay': kq['giay'], 'loai': d['loai'], 'da_de_trong': kq.get('da_de_trong', []), 'da_sua_chinh_ta': kq.get('da_sua_chinh_ta', []), 'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'tu_them': kq.get('tu_them', []), 'da_viet_lai': kq.get('da_viet_lai', []), 'doc': (getattr(self.soan, 'doc', None) or {}).get('hieu', []), 'doc_ghi': (getattr(self.soan, 'doc', None) or {}).get('ghi', [])})
+        if d.get('xem_truoc') and d.get('y_chi_dao', '').strip() and not d.get('nhan_sua') and 'phieu_soan' not in v: return self._doc_truoc(v)
+        them = {'phieu': v['phieu_soan'], 'yc': v['yc']} if 'phieu_soan' in v and getattr(self.soan, 'nhan_phieu', False) else {}
+        kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''), **({'nhan_sua': d['nhan_sua']} if d.get('nhan_sua') else {}), **them)
+        v.update(tt='xong', kq={'ban_nhap': kq['ban_nhap'], 'co': kq['co'], 'the_thuc': kq['the_thuc'], 'canh_bao': kq['canh_bao'], 'giay': kq['giay'], 'loai': d['loai'], 'da_de_trong': kq.get('da_de_trong', []), 'da_sua_chinh_ta': kq.get('da_sua_chinh_ta', []), 'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'tu_them': kq.get('tu_them', []), 'da_viet_lai': kq.get('da_viet_lai', []), 'doc': (getattr(self.soan, 'doc', None) or {}).get('hieu', []), 'doc_ghi': (getattr(self.soan, 'doc', None) or {}).get('ghi', []), 'phieu': v.get('phieu_soan')})
     def xem(self, i):
         v = self.viec.get(i)
-        return v and {k: v[k] for k in ('id', 'tt', 'tam', 'buoc', 'tu_khoa', 'nguon', 'kq', 'loi') if k in v} | {'truoc': sum(x['tt'] in ('cho', 'dang') and x['t'] < v['t'] for x in self.viec.values()), 'da_cho': round(time.time() - v['t'], 1)}
+        return v and {k: v[k] for k in ('id', 'tt', 'tam', 'buoc', 'tu_khoa', 'nguon', 'kq', 'loi', 'phieu', 'soat') if k in v} | {'truoc': sum(x['tt'] in ('cho', 'dang') and x['t'] < v['t'] for x in self.viec.values()), 'da_cho': round(time.time() - v['t'], 1)}
 
 
 def giay_css():
@@ -341,8 +365,9 @@ def xu_ly(ban, cong, may_khac):
                     if c == 'van_ban': loi.kiem_dau_vao(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''))
                     elif not str(d.get('chu') or '').strip(): raise loi.TuChoi('Chưa có câu hỏi.')
                     elif len(d['chu']) > 20000: raise loi.TuChoi('Dài quá 20.000 ký tự.')
-                    return self._g(200, {'id': ban.them({k: str(d[k]) for k in ('che_do', 'thoai', 'chu', 'loai', 'co_quan', 'so_ky_hieu', 'ngay', 'trich_yeu', 'y_chi_dao', 'nhan_sua') if d.get(k)})})
+                    return self._g(200, {'id': ban.them({k: str(d[k]) for k in ('che_do', 'thoai', 'chu', 'loai', 'co_quan', 'so_ky_hieu', 'ngay', 'trich_yeu', 'y_chi_dao', 'nhan_sua', 'xem_truoc') if d.get(k)})})
                 if self.path == '/api/phep': ban.phep(str(d.get('id', '')), d.get('dong_y') is True, str(d.get('tu_khoa', ''))); return self._g(200, {'ok': True})
+                if self.path == '/api/soan': return self._g(200, {'id': ban.soan_theo(str(d.get('id', '')), d.get('phieu'))})
                 if self.path == '/api/huy':
                     v = ban.viec.get(str(d.get('id', '')))
                     if v: v['huy'] = True

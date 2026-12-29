@@ -1,7 +1,7 @@
 """QĐ-94 · Cho mô hình gốc trên máy đọc và xếp loại lời giao việc. Chỉ ghi nhãn, không soạn văn bản, không huấn luyện, không gọi mạng.
   python3 scripts/qd94_doc.py --de k3mp_d/de.jsonl --model mlx-community/Qwen3-14B-4bit --ra <tệp.jsonl>"""
 import argparse, json, os, re, sys, time
-GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC); sys.path[:0] = [os.path.join(GOC, x) for x in ('tro_ly', 'ban_soan_thao')]
+GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC); sys.path[:0] = [os.path.join(GOC, x) for x in ('tro_ly', 'ban_soan_thao', 'scripts')]
 import doc_de, sap_de
 
 
@@ -40,6 +40,7 @@ def chay_sap(sinh, de, ra):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--de', required=True); p.add_argument('--model', required=True); p.add_argument('--ra', required=True); p.add_argument('--cach', default='sap', choices=('sap', 'nhan')); a = p.parse_args(); ra = os.path.abspath(os.path.expanduser(a.ra))
+    import qd99_bo; a.de, a.cach = qd99_bo.doc(a.de, a.cach)
     from mlx_lm import load, stream_generate
     import mo_hinh
     model, tok = load(os.path.expanduser(a.model)); import mlx.core as mx; chan, _ = mo_hinh.cam_chu_la(tok, model(mx.array([[0]])).shape[-1])
