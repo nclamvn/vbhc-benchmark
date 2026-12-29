@@ -658,7 +658,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         g = re.match(r'((?:(?:Các\s+)?[Bb]ộ|B[A-ZĐ&]{2,7}|UBND|CT\s|Chủ\s+tịch|Ủy|Ngân\s+hàng|NHNN|Văn\s+phòng|VPCP|Tổng|Tập|Thanh|TTCP|Các\s|Tỉnh|Thành\s+phố|Sở|Đài|Hiệp|' + CY_B + r')[^:;.]{0,90}?)\s*(?::|\s–)\s+(.{120,})$', t, re.S) if n == 'V' and p.get('lk') is None and not re.search(r'\(\d\)|\([a-c]\)', t) else None
         ve = [z.strip() for z in re.split(r';\s+(?![^()]*\))', g[2].rstrip(' .;'))] if g else []; gop = []
         for z in ve:
-            if gop and (len(z.split()) < 5 and len(gop[-1].split()) < 25 or re.match(r'(?:nhất\s+là|chú\s+ý|lưu\s+ý|trước\s+hết|không|đừng|để|kể\s+cả|trong\s+đó|kèm|cả|vướng|thiếu|vượt|quá|cần\s+thì|nếu|đồng\s+thời|nhưng|đặc\s+biệt)(?![\wÀ-ỹ])', z, re.I)): gop[-1] += '; ' + z
+            if gop and (len(z.split()) < 5 and len(gop[-1].split()) < 25 or re.match(r'(?:nhất\s+là|chú\s+ý|lưu\s+ý|trước\s+hết|không|đừng|để|kể\s+cả|trong\s+đó|kèm|cả|vướng|thiếu|vượt|quá|cần\s+thì|nếu|đồng\s+thời|nhưng|hoặc|hay|đặc\s+biệt)(?![\wÀ-ỹ])', z, re.I)): gop[-1] += '; ' + z
             else: gop.append(z)
         ke = P[k + 1] if k + 1 < len(P) else None
         if (len(gop) >= 4 or len(gop) == 3 and len(g[2]) >= 170) and not (ke and N[k + 1] == 'V' and ke.get('cap', 0) > p.get('cap', 0)):
