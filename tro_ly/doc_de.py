@@ -750,6 +750,12 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         if g and _chu(g[1]) not in _chu(F['YKIEN']): F['YKIEN'] = F['YKIEN'].rstrip(' ,.') + ', ' + g[1].strip(' ,.') + ','
         for k, t in enumerate(T):
             if N[k] == 'B' and re.fullmatch(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?(?:cho|có)\s+ý\s+kiến(?:\s*:\s*giao\s+[^.;:,]{2,30})?\W*', t.split(', nhớ')[0]) and any(n == 'V' for n in N[k + 1:]): T[k] = ''      # câu này đã có ở "… có ý kiến như sau:"
+    if loai == 'Công điện':                                                          # "Mở đầu có lời thăm hỏi, chia buồn với gia đình nạn nhân": người giao dặn, nhưng công điện phải có câu ấy
+        for k, p in enumerate(P):
+            g = re.fullmatch(r'\W*(?:(?:(?:Công\s+điện|CĐ|Văn\s+bản|Bài|Phần|Đoạn)(?:\s+này)?\s+)?(?:nhớ\s+)?(?:mở\s+đầu|đầu\s+(?:công\s+điện|bài|văn\s+bản))\s*(?:phải\s+)?(?:có|bằng|là|thêm|ghi|:|,)?\s*(?:câu\s+|lời\s+)?|(?:nhớ\s+)?(?:có|thêm|gửi|ghi)\s+(?:câu\s+|lời\s+))((?:thăm\s+hỏi|chia\s+buồn)(?!\s*:)[^.;:]{0,90})\W*', _gon(p.get('goc') or p['t']), re.I) if N[k] in 'DGBVH' else None
+            if not g: continue
+            h = re.search(r'(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){2,4})\s*[(,]?\s*thay\s+mặt\s+([^).;:]{5,60}?)\s*(?:\)|[.;:,]?\s*(?:gửi|giao|chỉ|yêu|\n|$))', y)
+            N[k] = 'B'; T[k] = (f'{h[1]} thay mặt {_gon(h[2]).strip(" ,")} ' if h else 'Thủ tướng Chính phủ ' if 'Thủ tướng' in cq else (F['YKIEN'] + ' ' if F.get('YKIEN') else 'Lãnh đạo Chính phủ ')) + 'gửi lời ' + g[1].strip(' ,'); P[k] = {**p, 'goc': None}
     for k, p in enumerate(P):                                                        # "Gửi kèm bản chụp." sau dòng nêu văn bản đến
         if loai != 'Thông báo' and N[k] in 'DGH' and k and N[k - 1] == 'B' and _co_ma(T[k - 1]) and re.fullmatch(r'\W*(?:(?:gửi|đính|có|kèm)?\s*kèm\s+(?:theo\s+)?(?:cả\s+)?(?:bản\s+(?:chụp|sao|photo|phô\s*tô)|CV|công\s+văn)(?:\s+(?:theo|CV|công\s+văn|văn\s+bản))?(?:\s+(?:này|đó|ấy))?|(?:bản\s+)?(?:sao|chụp)\s+(?:gửi\s+)?kèm(?:\s+theo)?(?:\s+(?:công\s+văn|CV)(?:\s+này)?)?)\W*', T[k], re.I): T[k - 1] = T[k - 1].rstrip(' .;,') + ' (bản chụp gửi kèm)'
     for k, t in enumerate(T):                                                        # "Thủ tướng xem tin rồi, giao hai bộ là X với Y cùng nghiên cứu": chỉ giữ phần giao việc

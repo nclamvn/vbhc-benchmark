@@ -22,7 +22,7 @@ def soi(t, de=''):
         n = m[1].strip(' [],'); dau = m[0].strip()[-1:]
         if (dau in ':>–-' or re.match(r'(?:KN|B|M)\s?\d|Kiến nghị \d|\[', m[0])) and re.search(r'(?m)(?:^|[.;]\s|\n)\s*(?:[-–+•*]\s*|\d{1,2}[.)]\s*)?\[?' + re.escape(n) + r'\]?\s*(?:[:>–-]|,)', de) and not re.match(r'(?:Bộ|Sở|Ủy ban|Các|UBND|Chủ tịch|Văn phòng|Về|Đối với|Căn cứ|Trong đó|Cụ thể|Điều|Họ|Mục|\[?HỌ|\[?SỐ|Ông|Bà|Kính)(?![\wÀ-ỹ])', n): nhan.append(m[0].strip())
     # nhãn nằm giữa đoạn ("… Khen: 10 tháng …")
-    if de: nhan += [m[1] for m in re.finditer(r'(?<=[.;] )([A-ZĐÀ-Ỹ][^:.;,\n]{2,24}?):\s', s) if re.search(r'(?m)(?:^|[.;]\s)\s*(?:[-–+•*]\s*)?' + re.escape(m[1]) + r'\s*:', de) and not re.match(r'(?:Bộ|Sở|Ủy|Các|Chủ|Văn)', m[1])]
+    if de: nhan += [m[1] for m in re.finditer(r'(?<=[.;] )([A-ZĐÀ-Ỹ][^:.;,\n]{2,24}?):\s', s) if re.search(r'(?m)(?:^|[.;]\s)\s*(?:[-–+•*]\s*)?' + re.escape(m[1]) + r'\s*:', de) and not re.match(r'(?:Bộ|Sở|Ủy|Các|Chủ|Văn|Về\s|Đối\s+với)', m[1]) and not re.search(r'(?:các\s+[Bb]ộ|có)$', m[1])]
     C = re.split(r'(?<=[^\d.\s][^\d.\s]\.)\s+(?=[A-ZĐÀ-Ỹ])|\n', b); dan = [c.strip()[:160] for c in C if loi_dan.la_dan(bg(c)) and not re.search(r'thông\s+báo\s+để|xin\s+thông\s+báo|^\s*(?:Căn\s+cứ|Theo\s+đề\s+nghị|Xét\s)|QUYẾT ĐỊNH|^\s*(?:KT|TM|TL|TUQ)\.', c)]
     return {'dan': dan, 'tat': sorted(set(tat)), 'nhan': nhan, 'noi': [m[0] for m in NOI.finditer(s)]}
 

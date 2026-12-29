@@ -61,6 +61,7 @@ def _du_hop0(y):
 def _cau_du(du):
     if du.startswith('Trung ương có'): return 'Dự họp tại Trung ương có' + re.sub(r';\s*địa\s+phương\s+có', '; tại địa phương có', du[13:])
     du = re.sub(r'\s*\(báo cáo\)', '', du)
+    du = re.sub(r'^(Cùng\s+đi\s+)?(?:(?:Đi\s+cùng|Cùng\s+đi)(?:\s+có)?\s*:?|có\s*:)\s*(?=\S)', lambda m: 'Cùng đi ', du, flags=re.I)      # "Dự: Đi cùng: Bộ trưởng …"
     if du.startswith('Cùng đi '): return 'Cùng đi có: ' + du[8:]
     return 'Dự họp có: ' + du
 
@@ -858,7 +859,7 @@ def nn_thu_tu(bai):
     m = re.compile(r'((?:[ \t]*-[^\n]*\n)+)').search(bai, v[-1].end())
     if not m or m.start() - v[-1].end() > 3: return bai
     L = m[1].splitlines(True); nhu = [x for x in L if re.match(r'\s*-\s*Như\b', x)]; bc = [x for x in L if '(để b/c)' in x and x not in nhu]
-    lq = [x for x in L if re.match(r'\s*-\s*Các\s+(?:cơ\s+quan|đơn\s+vị)(?:,\s*đơn\s+vị)?\s+liên\s+quan\s*[;.]?\s*$', x)]; con = [x for x in L if x not in nhu and x not in bc and x not in lq]; k_ = next((i for i, x in enumerate(con) if re.match(r'\s*-\s*(?:VPCP|VP\b|Văn\s+phòng|Lưu)', x)), len(con)); moi = nhu + bc + con[:k_] + lq + con[k_:]; return bai[:m.start()] + ''.join(moi) + bai[m.end():] if moi != L else bai
+    lq = [x for x in L if re.match(r'\s*-\s*(?:Các\s+)?(?:cơ\s+quan|đơn\s+vị)(?:,\s*(?:đơn\s+vị|tổ\s+chức|địa\s+phương))?\s+(?:có\s+)?liên\s+quan\s*[;.]?\s*$', x, re.I)]; con = [x for x in L if x not in nhu and x not in bc and x not in lq]; k_ = next((i for i, x in enumerate(con) if re.match(r'\s*-\s*(?:VPCP|VP\b|Văn\s+phòng|Lưu)', x)), len(con)); moi = nhu + bc + con[:k_] + [re.sub(r'^(\s*-\s*)(?=(?:cơ\s+quan|đơn\s+vị))(\S)', lambda q: q[1] + 'Các ' + q[2].lower(), x, flags=re.I) for x in lq] + con[k_:]; return bai[:m.start()] + ''.join(moi) + bai[m.end():] if moi != L else bai
 
 
 _KHONG_BU = re.compile(r'^(?:kính\s+gửi|căn\s+cứ|theo\s+đề\s+nghị|phụ\s+lục|mục\s+\d|hiệu\s+lực|thi\s+hành|họp\b|nơi\s+nhận|đồng\s+gửi|gửi\b|(?:quy\s+chế|quy\s+định|điều\s+lệ)[^:\n]{4,90}?:?\s*(?:ban\s+hành\s+)?kèm\s|[^\n]*(?:cùng\s+đi|đi\s+cùng|dự(?:\s+họp)?|tham\s+dự|thành\s+phần)\s*:|xét\s+đề\s+nghị\s)', re.I)
