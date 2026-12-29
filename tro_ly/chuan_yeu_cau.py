@@ -251,7 +251,7 @@ def chuan(y, loai=''):
             if len(X) >= 2: nn, du = [x[0].upper() + x[1:] for x in X], True
     ra, _da, ngo = chu_tat.mo(ra, ' '.join(dan) + ' ' + ' '.join(nn), loai_tru=list(bao) + list(HAI_NGHIA))      # QĐ-89: chữ viết tắt chưa có trong bảng: chắc thì viết đủ, chưa chắc thì đưa các nghĩa có thể cho bước viết lại chọn
     if re.search(_t + r'BCT\s+\d+/BCT-', ra): ra = re.sub(_t + r'BCT(?=\s+\d+/BCT-)', 'Bộ Công Thương', ra); bao = [x for x in bao if x != 'BCT' or re.search(_t + 'BCT' + _s, ra)]
-    ra = loai_cua_so(ra); ra, nn = mo_doanh_nghiep(ra, nn); ra = bo_dau_dong(ra, nn); ra = re.sub(r'(?<![\wÀ-ỹ])TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng)(?![\wÀ-ỹ]))', 'thành viên', ra); nn = [re.sub(r'^TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng|BCĐ))', 'Thành viên', x) for x in nn]
+    ra = re.sub(_t + r'KT(?=\s+(?:tuần\s+hoàn|xanh|số|chia\s+sẻ|biển|tư\s+nhân|nhà\s+nước|vĩ\s+mô|tập\s+thể|đêm))', 'kinh tế', ra); ra = loai_cua_so(ra); ra, nn = mo_doanh_nghiep(ra, nn); ra = bo_dau_dong(ra, nn); ra = re.sub(r'(?<![\wÀ-ỹ])TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng)(?![\wÀ-ỹ]))', 'thành viên', ra); nn = [re.sub(r'^TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng|BCĐ))', 'Thành viên', x) for x in nn]
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
         if w not in DUOC_GIU and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and not re.search(r'[A-ZĐ]{2,}\s+' + re.escape(w) + r'|' + re.escape(w) + r'\s+[A-ZĐ]{3,}', ra) and not re.search(r'(?:[Cc]ông\s+ty|[Tt]ập\s+đoàn|[Tt]ổng\s+công\s+ty|[Hh]ãng)\s[^,;.()\n]{0,70}?(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])|[a-zà-ỹ]\s\(' + re.escape(w) + r'\)', ra): bao.append(w)      # tên riêng của doanh nghiệp, chữ đã giải nghĩa trong ngoặc: không phải chữ chưa rõ
     return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': du, 'kiem_lai': kiem_lai, 'chua_ro': bao, 'ngo': {**ngo, **{w: [] for w in bao if w not in ngo and w not in HAI_NGHIA and re.search(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', ra) and not re.search(r'(?:là|nghĩa\s+là)\s[^;,)\n]{4,30}', ra[ra.find(w) + len(w):ra.find(w) + len(w) + 8])}}}
@@ -405,8 +405,14 @@ def them_noi_nhan(bai, nn, du=False):
             if I and re.sub(r'\W', '', dong[I[0]]).lower() == re.sub(r'\W', '', x).lower() and len(I) == 1: continue
             for k in reversed(I): dong.pop(k)
             moi.insert(0, x); them.append(x); continue
-        if w and any(len(w & chu(d)) >= 0.8 * len(w) for d in dong + ['- ' + z for z in moi]): continue
-        if w and kg and w <= chu(kg[1]) and re.match(r'\s*-\s*Như\s+trên', dong[0] if dong else ''): continue        # đã là nơi nhận chính: "Như trên" đủ rồi
+        loai_ = lambda z: next((k for k, p in enumerate((r'Thành\s+ủy|Tỉnh\s+ủy', r'HĐND|Hội\s+đồng\s+nhân\s+dân')) if re.search(p, z)), None)      # "Thành ủy Cần Thơ" không phải "UBND thành phố Cần Thơ"
+        bo_x = re.fullmatch(r'Bộ\s+(' + _TB + r')', x.strip())                          # "Bộ Tài chính" không phải "Bộ Tài nguyên và Môi trường": so đúng tên, không so chữ
+        if bo_x:
+            co_ = lambda d: bool(re.search(r'(?<![\wÀ-ỹ])' + re.escape(bo_x[1]) + r'(?![\wÀ-ỹ])', re.sub(_t + '(' + _B + ')' + _s, lambda m: BO[m[1]], d)))
+            if any(co_(d) for d in dong + ['- ' + z for z in moi if z.startswith(('Bộ', 'Các Bộ'))]) or kg and co_(kg[1]) and re.match(r'\s*-\s*Như\s+trên', dong[0] if dong else ''): continue
+            moi.append(x); them.append(x); continue
+        if w and any(len(w & chu(d)) >= 0.8 * len(w) and (loai_(x) is None or re.search((r'Thành\s+ủy|Tỉnh\s+ủy', r'HĐND|Hội\s+đồng\s+nhân\s+dân')[loai_(x)], d)) for d in dong + ['- ' + z for z in moi]): continue
+        if w and kg and w <= chu(kg[1]) and (loai_(x) is None or re.search((r'Thành\s+ủy|Tỉnh\s+ủy', r'HĐND|Hội\s+đồng\s+nhân\s+dân')[loai_(x)], kg[1])) and re.match(r'\s*-\s*Như\s+trên', dong[0] if dong else ''): continue        # đã là nơi nhận chính: "Như trên" đủ rồi
         moi.append(x); them.append(x)
     i = 1 if dong and re.match(r'\s*-\s*Như\b', dong[0]) else 0
     return bai[:a] + '\n'.join(dong[:i] + [f'- {x};' for x in moi] + dong[i:]) + '\n' + sau, them

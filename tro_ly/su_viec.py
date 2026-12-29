@@ -829,6 +829,7 @@ def nn_gon(bai, ngay=''):
         def trong_kg(m):
             B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and all(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg) for x in B) else m[0]
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:Các\s+)?Bộ:\s+([^\n;]+);?[ \t]*\n', trong_kg, nn)
+        nn = re.sub(r'(?m)^[ \t]*-[ \t]*((?:Công\s+ty|Tổng\s+công\s+ty|Tập\s+đoàn)\s[^\n;:()]+?);?[ \t]*\n', lambda m: '' if _gon(re.sub(r'^(?:Tổng\s+công\s+ty|Công\s+ty|Tập\s+đoàn)\s+', '', m[1])).lower() in kg.lower() else m[0], nn)
     if str(ngay) >= '2025-03-01': nn = re.sub(r'(?m)^([ \t]*-[ \t]*Các\s+Bộ:[^\n]*?),\s*(?:GT|GTVT|KH&ĐT|KHĐT|TN&MT|TNMT|NN&PTNT|TTTT|TT&TT|LĐTBXH)(?=[,;.\s])', r'\1', nn) if re.match(r'\d{4}-', str(ngay)) else nn
     return bai[:i] + nn
 
@@ -1263,6 +1264,10 @@ def can_cu_theo_de(bai, loai, y, co_quan=''):
     return bai[:m.start()].rstrip() + '\n\n' + '\n\n'.join(giu) + '\n\n' + bai[q.start():], [f'Căn cứ: đúng {len(ra)} văn bản bạn đã kê'] + ['Căn cứ: đã bỏ vì ngoài danh sách bạn giao: ' + x for x in bo_]
 
 
+# cơ quan mô hình hay tự thêm vào Nơi nhận → chữ phải có trong yêu cầu thì mới giữ
+_CQ_LA = [(r'Thanh\s+tra\s+Chính\s+phủ|TTCP$', r'thanh tra chính phủ|ttcp'), (r'Ban\s+Tuyên\s+giáo', r'tuyên giáo|btg'), (r'Văn\s+phòng\s+(?:Trung\s+ương|TW)|VPTW', r'văn phòng (?:trung ương|tw)|vptw'), (r'Văn\s+phòng\s+Quốc\s+hội|VPQH', r'quốc hội|vpqh'), (r'Văn\s+phòng\s+Chủ\s+tịch\s+nước|VPCTN', r'chủ tịch nước|vpctn'),
+          (r'(?:Ủy\s+ban|UB)\s*(?:Trung\s+ương|TW)\s+M|UBTW\s*MTTQ', r'mttq|mặt trận tổ quốc'), (r'Tòa\s+án\s+nhân\s+dân|TAND', r'tòa án|tand'), (r'Viện\s+[Kk]iểm\s+sát|VKSND', r'viện kiểm sát|vksnd'), (r'Kiểm\s+toán\s+[Nn]hà\s+nước|KTNN', r'kiểm toán|ktnn'),
+          (r'Đài\s+(?:Truyền\s+hình|THVN)', r'đài|thvn|vtv|báo chí'), (r'Đài\s+(?:Tiếng\s+nói|TNVN)', r'đài|tnvn|vov|báo chí'), (r'Thông\s+tấn\s+xã|TTXVN', r'thông tấn|ttxvn|báo chí'), (r'Báo\s+Nhân\s+[Dd]ân', r'báo nhân dân|báo chí')]
 def nn_la(bai, vao):
     """QĐ-90 · Nơi nhận: bỏ dòng còn chỗ trống ("UBND tỉnh …"), bộ, tỉnh, Ngân hàng Nhà nước mà yêu cầu không hề nhắc. → (bài, [đã bỏ])"""
     import chuan_yeu_cau as CY, dung_than as DT
@@ -1279,10 +1284,16 @@ def nn_la(bai, vao):
             L0 = {_gon(x[1]) for x in re.finditer(r'(?:PTTg|Phó Thủ tướng)(?:\s+(?:TT|Thường trực))?(?:\s+(?:CP|Chính phủ))?\s+((?:[A-ZĐÀ-Ỹ][a-zà-ỹđ]+\s+){1,3}[A-ZĐÀ-Ỹ][a-zà-ỹđ]+)', _gon(vao))}
             d = re.sub(r'((?:PTTg|Phó Thủ tướng)(?:\s?TT|\s+Thường trực)?(?:\s+(?:CP|Chính phủ))?)\s+\[Họ và tên\]', lambda x: x[1] + ' ' + next(iter(L0)) if len(L0) == 1 else 'các PTTg' if x[1].startswith('PTTg') else 'các Phó Thủ tướng Chính phủ', d)      # đề không nói phó thủ tướng nào: gửi các PTTg, không để ô trống
             d = re.sub(HO, ten_, d); ra.append(d); continue
-        k_ = m and re.match(r'(Các\s+Bộ\s*:\s*)([A-ZĐ&, ]+)$', s)
+        k_ = m and re.match(r'((?:Các\s+)?Bộ\s*:\s*)([A-ZĐÀ-Ỹ&, ]+)$', s)
         if k_:                                                                       # "TN&TG" không phải bộ nào
             BO_ = {x.replace('&', '') for x in CY.BO} | {'DTTG', 'KTNN'}; X = [x.strip() for x in k_[2].split(',') if x.strip()]; giu = [x for x in X if x.replace('&', '') in BO_]
-            if len(giu) < len(X): bo += [x for x in X if x not in giu]; s = k_[1] + ', '.join(giu); d = '- ' + s + ';' if giu else ''
+            K_ = lambda x: next((CY.BO[y] for y in CY.BO if y.replace('&', '') == x.replace('&', '')), ''); de_ = {CY.BO[y] for y in CY.BO if re.search(r'(?<![\wÀ-ỹ/-])B?' + re.escape(y) + r'(?![\wÀ-ỹ&])', vao) or co_bo(CY.BO[y])}
+            for x in X:                                                              # "THÔTTT": gõ hỏng một bộ có trong yêu cầu thì sửa, không có thì bỏ
+                if x in giu: continue
+                import difflib; u_ = [y for y in de_ if y not in {K_(z) for z in giu} and difflib.SequenceMatcher(None, x, next(z for z in CY.BO if CY.BO[z] == y)).ratio() >= .6]
+                if len(u_) == 1: giu.append(next(z for z in CY.BO if CY.BO[z] == u_[0]))
+            giu = [x for x in giu if not K_(x) or K_(x) in de_]                       # bộ mà yêu cầu không nhắc: máy tự thêm
+            if giu != X: bo += [x for x in X if x not in giu]; s = k_[1] + ', '.join(giu); d = ('- ' + s if len(giu) > 1 else '- Bộ ' + (K_(giu[0]) or giu[0])) + ';' if giu else ''
             if not giu: continue
         if not m or re.match(r'(?:Như|Lưu|VPCP|Văn phòng Chính phủ|Thủ tướng|TTg|PTTg)', s): ra.append(d); continue
         if '…' in s: bo.append(s); continue
@@ -1297,6 +1308,8 @@ def nn_la(bai, vao):
             if T and all(x in DT._TINH for x in T):
                 giu = [x for x in T if x.lower() in g]; bo += [f'{m2[1]} {x}' for x in T if x not in giu]
                 if len(giu) < len(T): ra += [f'- {m2[1]} {"các tỉnh: " if len(giu) > 1 else "tỉnh "}{", ".join(giu)};'] if giu else []; continue
-        if re.fullmatch(r'Ngân hàng Nhà nước(?: Việt Nam)?', s) and 'ngân hàng nhà nước' not in g: bo.append(s); continue
+        if re.fullmatch(r'Ngân hàng Nhà nước(?: Việt Nam)?', s) and not re.search(r'ngân hàng nhà nước|nhnn', g): bo.append(s); continue
+        q_ = next((q for q in _CQ_LA if re.match(q[0], s)), None)
+        if q_ and not re.search(q_[1], g): bo.append(s); continue
         ra.append(d)
     return bai[:i] + '\n'.join(ra), bo
