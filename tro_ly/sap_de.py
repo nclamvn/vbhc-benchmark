@@ -190,6 +190,7 @@ def doi_chieu(K, y, trich_yeu=''):
         w = tieng(v); rieng = {z for z in w if dem[z] == 1}; return len(w) >= 4 and (_phu(w, KW) < .55 or len(rieng) >= 3 and len(rieng - CA) >= .6 * len(rieng))
     doi_ = lambda s: (w := [z.lower() for z in re.findall(r'[\wÀ-ỹ]+', _mo(s))]) and list(zip(w, w[1:])); T2 = set(doi_(' | '.join([*khoi, trich_yeu]))); kd_ = _khong_dau(y)
     def sot2(v):                                                                     # chữ rời thì trùng nhiều nơi nhưng hầu như không cặp chữ liền nhau nào có trong bản sắp: "quán triệt tới từng đơn vị, từng cán bộ"
+        if re.match(r'\W*(?:Điều|Ý|Phần|Mục|Câu|Đoạn|Vế|Việc|Chỗ)\s+(?:sau|này|ấy|đó|dưới|trên|đầu|cuối|thứ\s+\S+|một|hai|ba|bốn|năm|\d+)(?![\wÀ-ỹ])[^:]{0,40}(?:là|:)', v, re.I): return False      # "Điều sau mới là giao việc: …": lời dẫn của người giao
         q = doi_(v) or []; return not kd_ and len(q) >= 6 and sum(z in T2 for z in q) <= .15 * len(q) and not la_dan(v) and not D._GIAO_SOAN.search(v)
     for p, vv in VE:
         L = [v for v in vv if sot(v) or sot2(v)]; gop = []
@@ -691,6 +692,7 @@ def sap(sinh, y, loai, trich_yeu, cq=''):
     K['KY'] = _nguoi_ky(K, y); K['YKIEN'] = K['YKIEN'] if _co_o_de(K['YKIEN'], goc) else ''
     if K['HOP'].get('BAO') and not _co_o_de(K['HOP']['BAO'], ' '.join(p for p in P if re.search(r'(?:báo\s+cáo|b/c)\s*:|(?<!nhất\strí\s)(?<!thống\snhất\s)(?:báo\s+cáo|b/c)(?!\s+(?:của|đã|này|số|\d|cho|lên|ngay|sớm|kết\s+quả|cấp|TTg|CP|Thủ\s+tướng|Chính\s+phủ|Đảng|Quốc\s+hội|lãnh\s+đạo|Bộ|PTTg))', p, re.I))): K['HOP'].pop('BAO')
     if K['HOP'].get('DU') and not re.search(r'(?<![\wÀ-ỹ])(?:[Dd]ự(?!\s+(?:phòng|địa|báo|án|thảo|trữ|toán|kiến|luật|nghị|đoán|tính))|[Tt]ham\s+dự|[Cc]ó\s+mặt|[Tt]hành\s+phần|[Cc]ùng\s+đi|[Đđ]ầu\s+cầu|[Hh]ọp\s+với|[Cc]ó\s+(?:các\s+)?(?:lãnh\s+đạo|LĐ|đại\s+diện|Bộ\s+trưởng|BT|Thứ\s+trưởng|PTTg))(?![\wÀ-ỹ])', y) and not any(z in y and z not in K['YKIEN'] and not re.search(re.escape(z) + r'[^.;\n]{0,40}(?:chủ\s+trì|ký)', y) for z in re.findall(r'(?:[' + HOA + r'][a-zà-ỹđ]+\s+){2,3}[' + HOA + r'][a-zà-ỹđ]+', K['HOP']['DU']) if not re.match(r'(?:Bộ|Thủ|Phó|Ủy|Chủ|Văn|Ban)\s', z)): K['HOP'].pop('DU')      # đề không nói ai dự
+    if K['HOP'].get('DU'): K['HOP']['DU'] = re.sub(r'\s*\(((?:B|V|U|N)[A-ZĐ&]{2,8})\)', lambda g: g[0] if '(' + g[1] in y or not re.search(r'(?<![\wÀ-ỹ])' + re.escape(g[1]) + r'(?![\wÀ-ỹ])', y) else ', ' + g[1], K['HOP']['DU'])      # "VHTTDL với VPCP mình" bị chép thành "VHTTDL (VPCP)": hai cơ quan
     if K['HOP'].get('DU'):                                                           # người chủ trì không ghi lại ở phần dự
         q = [z for z in re.split(r'\s*[,;]\s*(?=(?:Phó\s+Thủ|PTTg|TTg|Thủ\s+tướng))|(?<=\))\s*[,;]\s*', K['HOP']['DU']) if z]; ct = lambda z: (n := re.search(r'(?:PTTg|TTg|Thủ\s+tướng(?:\s+Chính\s+phủ|\s+CP)?)\s+((?:[' + HOA + r'][a-zà-ỹđ]*\s*){2,4})', z)) and re.search(re.escape(n[1].strip()) + r'[^.;\n]{0,60}chủ\s+trì|chủ\s+trì[^.;\n]{0,40}' + re.escape(n[1].strip()), y)
         if len(q) > 1 and any(ct(z) for z in q): K['HOP']['DU'] = ', '.join(z for z in q if not ct(z))
