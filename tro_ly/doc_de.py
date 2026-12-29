@@ -2,7 +2,7 @@
 Phần mềm cắt lời giao việc thành từng mẩu đánh số (tất định). Mô hình gốc trên máy chỉ làm hai việc nhỏ: xếp loại từng mẩu, và chép ra vài thông tin (gửi ai, ai ký, ai cho ý kiến, họp ngày nào). Phần mềm soát lại rồi lắp thành một bản ghi theo khuôn quen thuộc cho các bước sau (chuan_yeu_cau, viet_lai, dung_than).
 Nguyên tắc: không chữ nào do mô hình tự viết được vào bản ghi; mẩu nào không chắc thì coi là nội dung; số hiệu, ngày tháng không được rơi.
 Hỏng ở đâu thì trả None, nơi gọi dùng lại cách đọc cũ."""
-import re
+import hashlib, json, re
 HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
 _gon = lambda s: re.sub(r'\s+', ' ', s or '').strip()
 _DAU = re.compile(r'^(\s*)((?:-{1,2}>|→|>{1,2}|!!|[-–+•*▪●·]{1,3}|\.(?=\s)|\d{1,2}\s*[/.)](?!\d)|(?!v/v)\(?[a-zđ1-9][/)]|[A-HĐ][.)]|[IVX]{1,4}[.)])\s*)?')
@@ -18,7 +18,8 @@ def _cau(t):
         c = m[0]
         if c in '([': sau += 1
         elif c in ')]': sau = max(0, sau - 1)
-        elif sau == 0 and not re.search(r'(?:^|[\s(])(?:TP|Tp|TS|ThS|PGS|GS|St|v\.v|[A-ZĐ]|\d{1,2})$', t[dau:m.start()]): ra.append(t[dau:m.end()]); dau = m.end()
+        elif sau == 0 and re.search(r'(?:^|\s)(?:TP|Tp)$', t[dau:m.start()]) and re.match(r'\.\s+(?:HCM|HN|ĐN|(?:Hồ|Hà|Đà|Cần|Hải|Huế|Vinh|Thủ|Nha|Biên|Buôn|Đông|Quảng|Nam|Thanh|Thái|Việt|Vũng|Mỹ|Long|Tân|Quy|Pleiku|Phan|Hạ|Lạng|Lào|Bắc|Hòa|Hoà|Bạc|Bến|Cà|Cao|Châu|Dĩ|Điện|Đồng|Gia|Kon|Móng|Ninh|Phú|Phủ|Rạch|Sa|Sóc|Sơn|Tam|Tây|Thuận|Trà|Tuy|Tuyên|Uông|Vĩnh|Yên)(?![\wÀ-ỹ]))', t[m.start():]): continue
+        elif sau == 0 and not re.search(r'(?:^|[\s(])(?:TS|ThS|PGS|GS|St|v\.v|[A-ZĐ]|\d{1,2})$', t[dau:m.start()]): ra.append(t[dau:m.end()]); dau = m.end()
     ra.append(t[dau:]); return [x.strip() for x in ra if x.strip(' .')]
 
 
@@ -102,6 +103,7 @@ Các mẩu:
 ''' + '\n'.join(f"{k}. {p['t']}" for k, p in enumerate(P, 1)) + f'\n\nTrả lời đúng {len(P)} dòng, mỗi dòng dạng "số=loại", ví dụ "1=D".'}]
 
 
+ma_loi = lambda tin: hashlib.sha256(json.dumps(tin, ensure_ascii=False).encode('utf-8')).hexdigest()[:16]      # để tính lại từ nhật ký mà không cần mô hình
 def doc_nhan(ra, n):
     N = {int(a): b for a, b in re.findall(r'(?m)^\W*(\d{1,3})\s*[=:.)]\s*\W?([DGHBVM])\b', ra)}
     return [N.get(k) for k in range(1, n + 1)]
@@ -128,19 +130,74 @@ def doc_o(ra, y, loai):
 
 _CAU_DAN = re.compile(r'(?:(?<![\wÀ-ỹ])(?:em|anh|chị|nhé|giúp|nhờ|hộ|mình)(?![\wÀ-ỹ])|(?:soạn|làm|viết|thảo|lập|dự\s+thảo|ra)\s+(?:\S+\s+){0,3}?(?:công\s+văn|CV|thông\s+báo|TB|công\s+điện|CĐ|văn\s+bản|VB)|(?<![\wÀ-ỹ])ký\b|đừng|không\s+(?:cần|phải|đặt|ấn\s+định|nêu|kèm|có\s+hạn)|viết\s+(?:gọn|ngắn|đủ|rõ)|ghi\s+(?:đủ|rõ|thêm|nhé)|ngắn\s+thôi|[Cc]hào|[Cc]ảm\s+ơn|[Tt]rân\s+trọng|[Nn]hớ\s|PHIẾU|[Nn]gười\s+soạn|\bko\s+(?:kể|ghi|cần))', re.I)
 _CO_VIEC = re.compile(r'(?:chủ\s+trì|phối\s+hợp|báo\s+cáo|rà\s+soát|trình\s+(?:TTg|Thủ\s+tướng|CP|cấp)|trước\s+(?:ngày\s+)?\d|đồng\s+ý|giao\s|yêu\s+cầu|chịu\s+trách\s+nhiệm)', re.I)
-def soat(P, N):
-    """Soát nhãn của mô hình. Thiên về giữ nội dung: chỉ bỏ mẩu D khi chính câu ấy có dấu hiệu là lời dặn, hoặc ngắn và không chứa việc, số liệu. → nhãn đã soát"""
-    N = [n or 'V' for n in N]
+def hoi_can(P, loai, trich_yeu):
+    """Hỏi lại theo cách khác: người nhận văn bản có cần đọc câu này không. Hai câu hỏi cùng ý mà trả lời khác nhau thì là chỗ không chắc."""
+    return [{'role': 'system', 'content': HE}, {'role': 'user', 'content': f'''Người giao việc nói với người soạn các câu dưới đây để soạn một {loai.lower()} ({_gon(trich_yeu)}). Có câu nói nội dung phải đưa vào văn bản, có câu chỉ để người soạn biết cách làm.
+Với từng câu, hỏi: người nhận văn bản có cần đọc được ý của câu này trong văn bản không?
+CÓ: sự việc, căn cứ, ý kiến của lãnh đạo, việc giao cho cơ quan, thời hạn của việc.
+KHÔNG: nhờ soạn, dặn viết ngắn hay dài, dặn đừng ghi điều gì, dặn dùng chữ nào, nhắc rằng không có hạn, ai ký, gửi ai.
+LẪN: một câu có cả hai phần.
+
+''' + '\n'.join(f"{k}. {p['t']}" for k, p in enumerate(P, 1)) + f'\n\nTrả lời đúng {len(P)} dòng, mỗi dòng dạng "số=CÓ", "số=KHÔNG" hoặc "số=LẪN".'}]
+
+
+def doc_can(ra, n):
+    N = {int(a): {'C': 'C', 'K': 'K', 'L': 'L'}[b[0].upper()] for a, b in re.findall(r'(?mi)^\W*(\d{1,3})\s*[=:.)]\s*\W?(CÓ|KHÔNG|LẪN)(?![\wÀ-ỹ])', ra)}
+    return [N.get(k) for k in range(1, n + 1)]
+
+
+def hoi_phan(P, K):
+    return [{'role': 'system', 'content': 'Bạn là chuyên viên văn thư. Bạn chỉ chép lại chữ có sẵn, đúng từng chữ, không viết thêm, không viết đủ chữ tắt.'}, {'role': 'user', 'content': '''Mỗi câu dưới đây là lời người giao việc nói với người soạn văn bản, có thể lẫn lời dặn (nhờ soạn, cách viết, đừng ghi gì, ai ký, gửi ai) với nội dung phải đưa vào văn bản. Với mỗi câu, chép lại đúng từng chữ phần nội dung phải đưa vào văn bản, bỏ phần dặn. Cả câu chỉ là lời dặn thì ghi KHÔNG. Cả câu là nội dung thì chép cả câu.
+
+Ví dụ:
+"Mở đầu viết ngắn thôi: mưa lớn làm sạt lở ở 3 huyện" → mưa lớn làm sạt lở ở 3 huyện
+"Sở Y tế rà lại danh mục, cái này nhớ ghi đủ nhé" → Sở Y tế rà lại danh mục
+"Để ý chỗ này viết cho đúng tên cơ quan" → KHÔNG
+"Không có hạn, đừng tự đặt" → KHÔNG
+
+Các câu:
+''' + '\n'.join(f"{n}. {P[k]['t']}" for n, k in enumerate(K, 1)) + f'\n\nTrả lời đúng {len(K)} dòng, mỗi dòng dạng "số=phần chép".'}]
+
+
+def doc_phan(ra, P, K):
+    """→ {mẩu: phần chép ('' nếu cả câu là lời dặn)}; phần chép không đúng từng chữ thì không nhận."""
+    kq = {}
+    for a, b in re.findall(r'(?m)^\W*(\d{1,3})\s*[=:.)→]+\s*(.*)$', ra):
+        n = int(a) - 1; b = _gon(b).strip(' "“”')
+        if not 0 <= n < len(K) or K[n] in kq: continue
+        if re.match(r'KHÔNG\W*$', b): kq[K[n]] = ''; continue
+        g = _gon(P[K[n]]['t']); i = g.lower().find(b.lower().rstrip(' .;,'))
+        if b and i >= 0 and len(b.split()) >= 2: kq[K[n]] = g[i:i + len(b)].strip(' ;,')
+    return kq
+
+
+_co_ma = lambda t: {x for x in _so(t) if re.search(r'[A-ZĐ]', x)}
+def can_hoi(P, N, C):
+    """Các mẩu phải hỏi tách phần: hai lần trả lời không khớp nhau, hoặc có dấu hiệu lẫn lời dặn."""
+    return [k for k, p in enumerate(P) if N[k] not in ('G',) and ((N[k] == 'D') != (C[k] == 'K') or C[k] == 'L' or N[k] is None or C[k] is None or (N[k] != 'D' and _CAU_DAN.search(p['t'])) or (N[k] == 'D' and (_CO_VIEC.search(p['t']) or _co_ma(p['t']))))]
+
+
+def soat(P, N, C=None, F_=None, loai=''):
+    """Gộp các lần hỏi. Hai lần cùng nói là lời dặn thì là lời dặn. Không khớp thì theo phần chép; không có phần chép dùng được thì giữ làm nội dung, trừ câu có dấu hiệu rõ là lời dặn. → (mẩu, nhãn) đã soát"""
+    C = C or [None] * len(P); F_ = F_ or {}; N = list(N); P = [dict(p) for p in P]
     for k, p in enumerate(P):
-        t = p['t']
-        if N[k] == 'D' and not _CAU_DAN.search(t) and (_CO_VIEC.search(t) or _so(t) or len(t.split()) > 14): N[k] = 'V'
+        t = p['t']; dan = bool(_CAU_DAN.search(t)) and not _CO_VIEC.search(t); nd = 'H' if loai == 'Thông báo' and re.search(r'(?<![\wÀ-ỹ])họp(?![\wÀ-ỹ])', t, re.I) and re.search(r'\d{1,2}/\d{1,2}', t) else 'V' if _CO_VIEC.search(t) else 'B'
+        if N[k] is None: N[k] = 'D' if C[k] == 'K' else nd
+        if N[k] == 'G': continue
+        if k in F_:
+            e = F_[k]
+            if N[k] == 'D' and C[k] == 'K': N[k] = 'D' if not e or not (_CO_VIEC.search(e) or _co_ma(e)) else nd
+            elif e == '': N[k] = 'D' if N[k] == 'D' or C[k] in ('K', 'L') or dan else N[k]
+            elif N[k] == 'D': N[k] = 'D' if dan and len(e) > 0.9 * len(t) else nd
+            if N[k] in 'BVH' and e and len(e) < len(t): p['goc'] = t; p['t'] = e
+        elif N[k] == 'D' and C[k] != 'K' and not _CAU_DAN.search(t) and (_CO_VIEC.search(t) or _so(t) or len(t.split()) > 14): N[k] = nd
         if N[k] == 'M' and (len(t.split()) > 16 or _so(t)): N[k] = 'V'
         if N[k] == 'M' and not (k + 1 < len(P) and (P[k + 1]['dong'] > p['dong'] or P[k + 1].get('lk'))): N[k] = 'V'
-    if not any(n == 'V' for n in N): N = [n if n in 'GH' or (n == 'D' and _CAU_DAN.search(P[k]['t'])) else 'V' for k, n in enumerate(N)]
-    giu = ' '.join(P[k]['t'] for k in range(len(P)) if N[k] in 'BVH')
-    for k, p in enumerate(P):                                                        # số hiệu, ngày chỉ có trong câu bị coi là lời dặn: câu ấy là bối cảnh
-        if N[k] == 'D' and {x for x in _so(p['t']) if re.search(r'[A-ZĐ]', x)} - _so(giu): N[k] = 'B'
-    return N
+    if not any(n == 'V' for n in N): N = [n if n in 'GH' or (n == 'D' and (C[k] == 'K' or _CAU_DAN.search(P[k]['t']))) else 'V' for k, n in enumerate(N)]
+    giu = _co_ma(' '.join(P[k]['t'] for k in range(len(P)) if N[k] in 'BVH'))
+    for k, p in enumerate(P):                                                        # số hiệu chỉ có trong câu bị coi là lời dặn: câu ấy là bối cảnh
+        if N[k] == 'D' and _co_ma(p['t']) - giu: N[k] = 'B'
+    return P, N
 
 
 _MUC_BO = re.compile(r'^(?:chung|chuyện\s+chung|phần\s+chung|mở(?:\s+đầu)?|nội\s+dung(?:\s+giao)?|yêu\s+cầu|việc(?:\s+(?:xếp\s+theo\s+hạn|phải\s+làm|cần\s+làm))?|đánh\s+giá|kết\s+luận|ý\s+kiến(?:\s+chỉ\s+đạo)?|sắp\s+tới|đã\s+qua|còn\s+lại|khác)\s*:?$', re.I)
@@ -166,11 +223,30 @@ def ten_ky(ky, y, cq, loai, danh_ba=None):
     return chuc, ten, ghi
 
 
-def lap(P, N, F, y, loai, cq='', danh_ba=None):
+_CD = r'(?:PTTg|TTg|Phó\s+Thủ\s+tướng|Thủ\s+tướng|Phó\s+TTg)'
+def ten_day(x, y):
+    """"PTTg Hà" mà bản ghi có đúng một "PTTg Trần Hồng Hà" thì dùng họ tên đủ."""
+    m = re.match(r'^(' + _CD + r'(?:\s+(?:TT|Thường\s+trực))?(?:\s+(?:CP|Chính\s+phủ))?)\s+([' + HOA + r'][a-zà-ỹđ]+(?:\s+[' + HOA + r'][a-zà-ỹđ]+)?)$', _gon(x))
+    if not m: return x
+    D = {_gon(k) for k in re.findall(_CD + r'(?:\s+(?:TT|Thường\s+trực))?(?:\s+(?:CP|Chính\s+phủ))?\s+((?:[' + HOA + r'][a-zà-ỹđ]+\s+){1,3}' + re.escape(m[2]) + r')(?![\wÀ-ỹ])', y)}
+    return m[1] + ' ' + D.pop() if len(D) == 1 else x
+
+
+_BO_HOP = set('họp cuộc hội nghị thông báo tb kl kết luận chủ trì dự có tại ở ngày sáng chiều tối của các và với cùng thành phần tham do là về v/v việc trụ sở mời đi làm chuyến buổi'.split())
+def hop_thieu(P, N, F, trich_yeu):
+    """Thông tin họp nằm trong mẩu H mà các ô chép ra chưa có: đưa nguyên mẩu ấy vào, không để rơi."""
+    co = set(_chu(' '.join([F.get('NGAY') or '', F.get('NOI') or '', F.get('DU') or '', F.get('YKIEN') or '', trich_yeu or ''])).split()) | _BO_HOP; ra = []
+    for p, n in zip(P, N):
+        if n == 'H' and len([w for w in _chu(p['t']).split() if w not in co and not (w.isdigit() and len(w) < 2)]) >= (2 if len(p['t'].split()) < 8 else 4): ra.append(_gon(p['t']))
+    return ra
+
+
+def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     """→ (bản ghi theo khuôn, {'ghi': [...], 'hieu': [(nhãn, chữ)]})"""
     ghi, ra = [], []; vb = {'Công văn': 'công văn', 'Thông báo': 'thông báo kết luận', 'Công điện': 'công điện'}[loai]
     chuc, ten, g = ten_ky(F.get('KY') or '', y, cq, loai, danh_ba); ghi += [g] if g else []
-    dau = f'Vụ soạn {vb}'
+    F = {**F, **{a: [ten_day(x, y) for x in F.get(a) or []] for a in ('GUI', 'NHAN')}, 'YKIEN': ten_day(F.get('YKIEN') or '', y)}
+    dau = f'Vụ soạn {vb}' + (f" của {F['YKIEN']}" if loai == 'Thông báo' and F['YKIEN'] else '')
     if loai != 'Thông báo' and F.get('GUI'): dau += ' gửi ' + ', '.join(F['GUI'])
     if F.get('YKIEN') and loai == 'Công văn': dau += ', nêu ý kiến ' + F['YKIEN']
     dau += '.' + (f' Trình {chuc}{" " + ten if ten else ""} ký.' if chuc else ''); ra.append(dau)
@@ -179,6 +255,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None):
         h = [x for x in (f"ngày {F['NGAY']}" if F.get('NGAY') and not re.search(r'ngày', F['NGAY']) else F.get('NGAY') or '', f"tại {F['NOI']}" if F.get('NOI') and not re.match(r'(?:tại|ở)\s', F['NOI']) else F.get('NOI') or '') if x]
         if h: ra.append('- Họp ' + ', '.join(h) + '.')
         if F.get('DU'): ra.append('- Dự: ' + re.sub(r'\s*;\s*', '; ', F['DU']).rstrip(' .') + '.')
+        ra += ['- ' + re.sub(r'^(?:Mời|Có|TP|Thành\s+phần)\s*:', 'Dự:', x).rstrip(' ;,.') + '.' for x in hop_thieu(P, N, F, trich_yeu)]
     khoi = []                                                                        # gộp các câu liền nhau của một dòng
     dem = {}
     for k, p in enumerate(P): dem[p['dong']] = dem.get(p['dong'], 0) + (N[k] == 'V')
@@ -203,14 +280,26 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None):
     s = '\n'.join(ra); thieu = {x for x in _so(' '.join(p['t'] for p in P)) if re.search(r'[A-ZĐ]', x)} - _so(s)
     for p in P:                                                                      # chốt cuối: số hiệu nào còn rơi thì đưa nguyên mẩu ấy vào
         if thieu & _so(p['t']): ra.insert(1, '- ' + _gon(p['t']).rstrip(' ;,.') + '.'); thieu -= _so(p['t'])
-    return '\n'.join(ra), {'ghi': ghi, 'hieu': [(NHAN[n], _gon(p['t'])) for p, n in zip(P, N)], 'o': F}
+    return '\n'.join(ra), {'ghi': ghi, 'hieu': [(n, _gon(p['t'])) for p, n in zip(P, N)], 'o': F}
 
 
-def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None):
+def _sua(nhan_sua, P):
+    """'[["V", "chữ"], …]' đúng số mẩu, chữ phải nằm trong mẩu gốc → (mẩu, nhãn)"""
+    try: L = json.loads(nhan_sua or '')
+    except ValueError: return None
+    if not isinstance(L, list) or len(L) != len(P) or not all(isinstance(x, list) and len(x) == 2 and x[0] in NHAN and isinstance(x[1], str) for x in L): return None
+    return [dict(p, t=x[1]) if x[1].strip() and x[1] in _gon(p['t']) else p for p, x in zip(P, L)], [x[0] for x in L]
+
+
+def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
     """sinh(tin nhắn, số mã tối đa) → chữ. → (bản ghi theo khuôn, thông tin) hoặc None nếu không dùng được."""
     if loai not in ('Công văn', 'Thông báo', 'Công điện') or not (y or '').strip(): return None
     P = cat(y)
     if not P or len(P) > 90: return None
-    N = doc_nhan(sinh(hoi_nhan(P, loai, trich_yeu), 6 * len(P) + 30), len(P))
-    if sum(n is None for n in N) > max(1, len(P) // 5): return None
-    F = doc_o(sinh(hoi_o(y, loai, trich_yeu), 420), y, loai); s, tt = lap(P, soat(P, N), F, y, loai, cq, danh_ba); tt['nhan_tho'] = N; return s, tt
+    sua = _sua(nhan_sua, P)                                                          # người soạn đã xem và sửa cách hiểu: theo đúng người soạn, không hỏi lại
+    if sua: P, S = sua
+    else:
+        N = doc_nhan(sinh(hoi_nhan(P, loai, trich_yeu), 6 * len(P) + 30), len(P))
+        if sum(n is None for n in N) > max(1, len(P) // 5): return None
+        C = doc_can(sinh(hoi_can(P, loai, trich_yeu), 7 * len(P) + 30), len(P)); K = can_hoi(P, N, C); P, S = soat(P, N, C, doc_phan(sinh(hoi_phan(P, K), 60 + sum(3 * len(P[k]['t'].split()) + 8 for k in K)), P, K) if K else {}, loai)
+    F = doc_o(sinh(hoi_o(y, loai, trich_yeu), 420), y, loai); s, tt = lap(P, S, F, y, loai, cq, danh_ba, trich_yeu); return s, tt

@@ -510,6 +510,34 @@ def qd93_():
     b, g = SV.can_cu_theo_de(bq, 'Quyết định (cá biệt)', yq, 'Sở A'); k('văn bản sửa đổi: đúng văn bản gốc đề nêu; giữ lời đề nói văn bản về việc gì', '48/2026/NĐ-CP ngày 29/01/2026 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 08/2022/NĐ-CP' in b and 'tỉnh A về chức năng của Sở' in b, b[:900])
 
 
+def qd94_():
+    import chuan_yeu_cau as C, doc_de as D
+    P = D.cat('Em soạn hộ chị CV gửi TP. Hồ Chí Minh nhé. Đ/c An ký.\nPTTg giao: (1) Bộ A rà lại (trước 20/3. Không chậm). (2) Bộ B báo cáo\n--> hai bộ cùng làm\nTT | Việc | Chủ trì | Cùng | Hạn\n1 | gom nhân lực | BNV | BTC | 30/7/2025\n1/ v/v giá điện'); t = [p['t'] for p in P]
+    k('cắt đề: câu, khoản trên một dòng, bảng, dấu lạ', t == ['Em soạn hộ chị CV gửi TP. Hồ Chí Minh nhé.', 'Đ/c An ký.', 'PTTg giao:', 'Bộ A rà lại (trước 20/3. Không chậm).', 'Bộ B báo cáo', 'hai bộ cùng làm', 'BNV chủ trì, cùng BTC: gom nhân lực; hạn 30/7/2025', 'v/v giá điện'], t)
+    k('đọc nhãn mô hình trả về, thiếu dòng nào biết dòng ấy', D.doc_nhan('1=D\n2. D\n4 = V\nlời thừa', 4) == ['D', 'D', None, 'V'])
+    o = D.doc_o('GUI: Bộ A; Bộ Bịa Ra\nNHAN: KHÔNG\nKY: Đ/c An\nYKIEN: PTTg Hà', 'gửi Bộ A, đ/c An ký, ý kiến PTTg Hà', 'Công văn'); k('chép thông tin: chữ không có trong đề thì bỏ', o['GUI'] == ['Bộ A'] and o['NHAN'] == [] and o['KY'] == 'Đ/c An' and o['YKIEN'] == 'PTTg Hà', o)
+    M_ = lambda *x: [{'t': c, 'dong': i, 'cap': 0, 'dau': True} for i, c in enumerate(x)]
+    k('soát nhãn: việc giao bị coi là lời dặn thì giữ lại, lời dặn thật thì không', D.soat(M_('Bộ TC chủ trì, báo cáo trước 20/3/2024', 'Đ/c An ký', 'Bộ XD phối hợp'), list('DDV'))[1] == ['V', 'D', 'V'])
+    P_ = M_('Mở đầu ngắn thôi: mưa lớn làm sạt lở', 'Phó Thủ tướng để Bộ tự đặt hạn, thông báo không ghi thay', 'Bộ XD phối hợp', 'Bộ A rà lại, nhớ ghi đủ nhé'); K_ = D.can_hoi(P_, list('BDVV'), list('LKCC')); F_ = D.doc_phan('1=mưa lớn làm sạt lở\n2=chữ bịa ra', P_, K_)
+    k('câu lẫn lời dặn: hỏi lại, chỉ nhận phần chép đúng từng chữ', K_ == [0, 3], K_); q = D.soat(P_, list('BDVV'), list('LKCC'), F_); k('câu lẫn lời dặn: bỏ phần dặn, giữ phần nội dung', q[0][0]['t'] == 'mưa lớn làm sạt lở' and q[1] == list('BDVV') and q[0][3]['t'].startswith('Bộ A rà lại'), q)
+    k('soát nhãn: số hiệu chỉ có trong lời dặn thì thành bối cảnh', D.soat(M_('Em soạn CV trả lời VB 12/BC-UBND nhé', 'Bộ XD phối hợp'), list('DV'))[1] == ['B', 'V'])
+    k('soát nhãn: không còn việc giao thì không bỏ câu nào có nội dung', 'V' in D.soat(M_('Em soạn CV nhé', 'Tỉnh đề nghị thêm vốn'), list('DB'))[1])
+    y = 'Vụ CN: làm CV gửi Bộ KHĐT và UBND TP HN. PTTg Trần Hồng Hà đã xem VB 1497/UBND-ĐT ngày 15/5/2024 của TP. Ý kiến PTTg: Bộ KHĐT chủ trì xem đề nghị này. Viết gọn, ko kể lại vướng cái gì. Gửi thêm Bộ Tư pháp, PTTg Hà. Đ/c Hiệp ký.'
+    def sinh(tin, n):
+        x = tin[1]['content']
+        return '1=D\n2=B\n3=V\n4=D\n5=G\n6=D' if 'Xếp mỗi mẩu' in x else '1=KHÔNG\n2=CÓ\n3=CÓ\n4=KHÔNG\n5=KHÔNG\n6=KHÔNG' if 'có cần đọc' in x else '1=KHÔNG\n2=KHÔNG' if 'phần chép' in x else 'GUI: Bộ KHĐT; UBND TP HN\nNHAN: Bộ Tư pháp; PTTg Hà\nKY: Đ/c Hiệp\nYKIEN: PTTg Trần Hồng Hà'
+    s, tt = D.doc(sinh, y, 'Công văn', 'xử lý vướng mắc', 'Văn phòng Chính phủ', {'Văn phòng Chính phủ': ['Nguyễn Sỹ Hiệp']}); c = C.chuan(s, 'Công văn')
+    k('đề một đoạn liền: việc giao không bị nuốt, lời dặn không lọt', 'Bộ Kế hoạch và Đầu tư chủ trì xem đề nghị này' in c['y'] and '1497/UBND-ĐT' in c['y'] and 'Viết gọn' not in c['y'] and 'Hiệp' not in c['y'] and c['y'].startswith('- Kính gửi: Bộ Kế hoạch và Đầu tư, Ủy ban nhân dân thành phố Hà Nội.'), c['y'])
+    k('tên gọi ngắn: người ký theo danh bạ thì báo, lãnh đạo theo tên đủ trong đề', c['ky'] == {'chuc': 'PCN', 'ten': 'Nguyễn Sỹ Hiệp'} and tt['ghi'] and any('Trần Hồng Hà' in x for x in c['noi_nhan']), (c['ky'], tt['ghi'], c['noi_nhan']))
+    s2, _ = D.doc(sinh, y, 'Công văn', 'xử lý vướng mắc', 'Văn phòng Chính phủ', nhan_sua=json.dumps([[a, p['t']] for a, p in zip('DBVVGD', D.cat(y))])); k('người soạn sửa cách hiểu thì theo người soạn, không hỏi lại mô hình phần ấy', 'Viết gọn' in s2)
+    k('mô hình trả lời hỏng, hoặc quyết định: về cách đọc cũ', D.doc(lambda t, n: 'xin lỗi', y, 'Công văn', 'x') is None and D.doc(sinh, y, 'Quyết định (cá biệt)', 'x') is None)
+    ph = D.cat('TB kết luận họp ngày 08/02/2023, Trụ sở CP\nDự: Bộ A, Bộ B và 15 hiệp hội doanh nghiệp\nBộ A báo cáo trước 15/02/2023'); s3, _ = D.lap(ph, list('HHV'), {'NGAY': '08/02/2023', 'NOI': 'Trụ sở CP', 'DU': ''}, '', 'Thông báo'); k('thông tin họp mô hình chép thiếu thì giữ nguyên mẩu gốc', '15 hiệp hội doanh nghiệp' in s3 and '- Họp ngày 08/02/2023, tại Trụ sở CP.' in s3 and s3.count('08/02/2023') == 1, s3)
+    L_ = lambda x: C.chuan('- ' + x + '.', 'Công văn')['y']
+    k('chữ tắt hai nghĩa theo chỗ đứng', 'Bộ Chính trị' in L_('NQ 41-NQ/TW của BCT về doanh nhân') and 'Bộ Công Thương' in L_('BCT chủ trì') and 'Thanh tra Chính phủ' in L_('TTCP rà lại đơn') and 'phương án' in L_('lập p/a tổ chức') and 'Quốc hội' in L_('phải ra QH hoặc UBTVQH') and 'quy hoạch chi tiết' in L_('duyệt QH chi tiết').replace('Quy', 'quy'))
+    import may_chu as MC; m = object.__new__(MC.MaySoan); m.mh = type('H', (), {})(); m._sinh_goc = sinh; m.doc_de_bat = False; k('chưa bật thì đọc cách cũ', m._doc_de(y, 'Công văn', 'x', 'VPCP') == y and m.doc is None)
+    m.doc_de_bat = True; k('bật thì dùng cách đọc mới và ghi lại cách hiểu', m._doc_de(y, 'Công văn', 'x', 'Văn phòng Chính phủ') != y and [h for h, _ in m.doc['hieu']] == list('DBVDGD'))
+
+
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])
     lech = lambda: float(mx.max(mx.abs(h.model(x).astype(mx.float32) - goc(x).astype(mx.float32)))); h.bat_bo_day(False); t = lech(); h.bat_bo_day(True); s = lech(); h.bat_bo_day(False); t2 = lech()
@@ -521,6 +549,6 @@ def smol(m, a):
 
 
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

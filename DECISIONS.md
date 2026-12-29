@@ -2085,4 +2085,9 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
   4. số hiệu văn bản có trong mẩu nội dung mà bản ghi không còn: 0;
   5. người ký: đúng tên ở ít nhất 95% số đề có ghi tên; nơi gửi (công văn, công điện): đủ và không thừa ở ít nhất 90% số đề.
   Đạt cả năm ở cả hai bộ thì dùng thay cách cũ. Hỏng 5 thôi thì vẫn dùng nhưng để trống chỗ không chắc.
+- **Bổ sung lúc 14:20, vẫn TRƯỚC khi đo, chưa có câu trả lời nào của mô hình:**
+  - Thử nửa phần mềm bằng chính nhãn chuẩn thì bước soát tự nó đã làm lọt 8/109 lời dặn, vì lại dựa vào mẫu câu. Sửa: hỏi mô hình thêm một lần theo cách khác ("người nhận có cần đọc câu này không"). Hai lần khớp nhau thì theo; không khớp, hoặc câu lẫn cả lời dặn lẫn nội dung, thì hỏi lần ba để mô hình chép đúng từng chữ phần nội dung. Phần chép không có thật trong câu thì không nhận.
+  - Nhãn chuẩn (`ket_qua/qd94/chuan.jsonl`, AI gán, không phải người): 860 mẩu của 59 đề, trong đó 23 mẩu lẫn (L). Mẩu L tính là mẩu có nội dung. Mẩu L hoặc H không vào nội dung chỉ tính là mất khi số, ngày, tên riêng của nó không còn trong bản ghi hay trích yếu. Mẩu bị cắt còn dưới 60% chữ cũng tính là mất.
+  - Đo cả mô hình gốc 14B và 8B, vì bản đang dùng (v1.1) chạy trên gốc 8B. Mỗi mô hình phải tự đạt; mô hình nào không đạt thì trên mô hình đó giữ cách cũ.
+  - Với nhãn chuẩn, nửa phần mềm hiện đạt cả năm tiêu chuẩn ở cả hai bộ (0 mất, 0 lọt). Đây là mức trần, không phải kết quả.
 - Lượt xác nhận sau (33 văn bản m12 còn lại) phải do một người viết khác với hai bộ trước, và cổng "lọt câu dặn" chỉ tính theo người đọc.
