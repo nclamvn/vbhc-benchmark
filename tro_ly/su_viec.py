@@ -61,7 +61,7 @@ def _du_hop0(y):
 def _cau_du(du):
     if du.startswith('Trung ương có'): return 'Dự họp tại Trung ương có' + re.sub(r';\s*địa\s+phương\s+có', '; tại địa phương có', du[13:])
     du = re.sub(r'\s*\(báo cáo\)', '', du)
-    if ';' in du and ',' not in du and ':' not in du: du = re.sub(r'\s*;\s*', ', ', du)      # "Bộ Công an; Bộ Tư pháp"
+    if ';' in du and ',' not in du and ':' not in du and all(re.match(r'(?:Bộ(?!\s+trưởng)|Ủy\s+ban|UBND|Ngân|Tập|Tổng|Văn|Thanh|Kiểm|Bảo|Đài|Ban|Hội|Hiệp|EVN|PVN|VNPT|Viettel|Các|các)(?![a-zà-ỹ])', x.strip()) for x in du.split(';')): du = re.sub(r'\s*;\s*', ', ', du)      # "Bộ Công an; Bộ Tư pháp"
     du = re.sub(r'^(Cùng\s+đi\s+)?(?:(?:Đi\s+cùng|Cùng\s+đi)(?:\s+có)?\s*:?|có\s*:)\s*(?=\S)', lambda m: 'Cùng đi ', du, flags=re.I)      # "Dự: Đi cùng: Bộ trưởng …"
     if du.startswith('Cùng đi '): return 'Cùng đi có: ' + du[8:]
     return 'Dự họp có: ' + du
