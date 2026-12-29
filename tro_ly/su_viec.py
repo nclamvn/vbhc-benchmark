@@ -713,7 +713,14 @@ def nn_bo_trung(bai):
     for m in reversed(bo): duoi = duoi[:m.start()] + duoi[m.end():]
     ty = re.compile(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?tỉnh,\s*(?:thành\s+phố|TP\.?)(?:\s+trực\s+thuộc\s+(?:Trung\s+ương|trung\s+ương|TW))?[ \t]*[;.,]?[ \t]*\n'); U = list(ty.finditer(duoi))      # hai dòng cùng là UBND các tỉnh, thành phố
     for m in reversed(U[1:]): duoi = duoi[:m.start()] + duoi[m.end():]
-    return bai[:i] + duoi
+    if re.search(r'(?m)^[ \t]*-[ \t]*Các\s+[Bb]ộ(?:,\s*(?:ngành|cơ\s+quan(?:\s+(?:ngang\s+[Bb]ộ|thuộc\s+Chính\s+phủ))?))*[ \t]*[;.]?[ \t]*$', duoi): duoi = re.sub(r'(?m)^[ \t]*-[ \t]*Các\s+Bộ\s*:\s*[^\n]*\n', '', duoi)      # đã gửi "Các bộ" thì không kể thêm vài bộ
+    if not re.search(r'(?m)^[ \t]*Kính\s+gửi|điện\s*:', bai[:i]) and not re.search(r'(?m)^[ \t]*Điều\s+\d', bai[:i]): duoi = re.sub(r'(?m)^[ \t]*-[ \t]*Như\s+trên[ \t]*[;.]?[ \t]*\n', '', duoi)      # thông báo không có Kính gửi thì không có "Như trên"
+    da = set(); ra = []
+    for d in duoi.split('\n'):                                                       # "Ủy ban nhân dân tỉnh" rồi lại "UBND tỉnh (báo cáo)"
+        k = re.sub(r'\s*\([^)]*\)', '', re.sub(r'^[ \t]*-[ \t]*|[ \t]*[;.,]?[ \t]*$', '', d)).replace('Ủy ban nhân dân', 'UBND').lower() if re.match(r'[ \t]*-[ \t]*\S', d) else ''
+        if k and k in da: continue
+        da.add(k); ra.append(d)
+    return bai[:i] + '\n'.join(ra)
 
 
 def dan_y_kien(bai, loai, dan, y):
