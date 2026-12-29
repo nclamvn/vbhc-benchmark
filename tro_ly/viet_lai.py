@@ -271,6 +271,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         c = re.sub(r'^((?:Bộ trưởng\s+)?Bộ\s+(?:' + CY_._TB + r')|Chủ tịch\s[^,;.]{3,50}?|Ủy ban nhân dân\s[^,;.]{3,40}?)\s+yêu\s+cầu\s+(?=(?:xem|rà|thực|tổ|triển|hoàn|xây|chỉ|kiểm|tăng)[a-zà-ỹđ]*\s)', r'\1 ', c) if not re.search(r'yêu\s+cầu', g, re.I) else c      # "Bộ trưởng Bộ Y tế yêu cầu xem xét": người được giao, không phải người yêu cầu
         if re.search(r'huy\s+động\s+người(?!\s+dân)', g, re.I): c = re.sub(r'(?<=uy động )người\s+dân(?=\s)', 'nhân lực', c)      # "huy động người sửa nhà cho dân": không phải huy động người dân
         if re.search(r'rõ\s+chính\s+kiến', g, re.I) and 'chính kiến' not in c: c = re.sub(r'rõ\s+ràng(?:,\s+chính\s+xác)?', 'rõ chính kiến', c, count=1)
+        c = re.sub(r'(?:như\s+)?kiểu\s+(?:này|ấy|đó)(?=\s*[.;,]|$)', 'tương tự', c)
         c = re.sub(r'^Nối\s+(?=(?:dữ\s+liệu|hệ\s+thống|cơ\s+sở\s+dữ))', 'Kết nối ', c)
         c = re.sub(r'^Thông\s+thoáng\s+(?=(?:các\s+)?(?:tuyến\s+)?đường)', 'Khơi thông ', c)
         if re.search(r'(?<![\wÀ-ỹ])muốn(?![\wÀ-ỹ])', g) and not re.search(r'yêu\s+cầu', g, re.I): c = re.sub(r'(?<![\wÀ-ỹ])yêu\s+cầu(?=\s+(?:người|các|nhân|mọi|dân))', 'mong muốn', c, count=1)      # "CP muốn dân đón Tết vui"

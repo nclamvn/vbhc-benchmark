@@ -713,8 +713,8 @@ def nn_bo_trung(bai):
     for m in reversed(bo): duoi = duoi[:m.start()] + duoi[m.end():]
     ty = re.compile(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?tỉnh,\s*(?:thành\s+phố|TP\.?)(?:\s+trực\s+thuộc\s+(?:Trung\s+ương|trung\s+ương|TW))?[ \t]*[;.,]?[ \t]*\n'); U = list(ty.finditer(duoi))      # hai dòng cùng là UBND các tỉnh, thành phố
     for m in reversed(U[1:]): duoi = duoi[:m.start()] + duoi[m.end():]
-    if re.search(r'(?m)^[ \t]*-[ \t]*Các\s+[Bb]ộ(?:,\s*(?:ngành|cơ\s+quan(?:\s+(?:ngang\s+[Bb]ộ|thuộc\s+Chính\s+phủ))?))*[ \t]*[;.]?[ \t]*$', duoi): duoi = re.sub(r'(?m)^[ \t]*-[ \t]*Các\s+Bộ\s*:\s*[^\n]*\n', '', duoi)      # đã gửi "Các bộ" thì không kể thêm vài bộ
     if not re.search(r'(?m)^[ \t]*Kính\s+gửi|điện\s*:', bai[:i]) and not re.search(r'(?m)^[ \t]*Điều\s+\d', bai[:i]): duoi = re.sub(r'(?m)^[ \t]*-[ \t]*Như\s+trên[ \t]*[;.]?[ \t]*\n', '', duoi)      # thông báo không có Kính gửi thì không có "Như trên"
+    duoi = re.sub(r'(?m)^[ \t]*-[ \t]*((?:TTXVN|Đài\s+(?:THVN|TNVN))(?:,\s*(?:TTXVN|Đài\s+(?:THVN|TNVN)))+)[ \t]*[;.]?[ \t]*$', lambda m: '\n'.join('- ' + {'TTXVN': 'Thông tấn xã Việt Nam', 'Đài THVN': 'Đài Truyền hình Việt Nam', 'Đài TNVN': 'Đài Tiếng nói Việt Nam'}[_gon(x)] + ';' for x in m[1].split(',')), duoi) if re.search(r'Thông tấn xã|Đài Truyền hình|Đài Tiếng nói', duoi) else duoi
     da = set(); ra = []
     for d in duoi.split('\n'):                                                       # "Ủy ban nhân dân tỉnh" rồi lại "UBND tỉnh (báo cáo)"
         k = re.sub(r'\s*\([^)]*\)', '', re.sub(r'^[ \t]*-[ \t]*|[ \t]*[;.,]?[ \t]*$', '', d)).replace('Ủy ban nhân dân', 'UBND').lower() if re.match(r'[ \t]*-[ \t]*\S', d) else ''
@@ -839,7 +839,7 @@ def nn_gon(bai, ngay=''):
             B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and all(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg) for x in B) else m[0]
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:Các\s+)?Bộ:\s+([^\n;]+);?[ \t]*\n', trong_kg, nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*Bộ[ \t]+(' + CY._TB + r')[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<![\wÀ-ỹ])' + re.escape(m[1]) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
-        nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)[ \t]+((?:tỉnh|thành\s+phố|TP\.?)[ \t]+[^\n;:(),]+?)[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'Ủy ban nhân dân\s+' + re.escape(re.sub(r'^TP\.?', 'thành phố', m[1])) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
+        nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)[ \t]+((?:tỉnh|thành\s+phố|TP\.?)[ \t]+[^\n;:(),]+?)[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<!Chủ tịch )Ủy ban nhân dân\s+' + re.escape(re.sub(r'^TP\.?', 'thành phố', m[1])) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
         if 'Ngân hàng Nhà nước' in kg: nn = re.sub(r'(?m)^[ \t]*-[ \t]*Ngân\s+hàng\s+Nhà\s+nước(?:\s+Việt\s+Nam)?[ \t]*[;.]?[ \t]*\n', '', nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*((?:Công\s+ty|Tổng\s+công\s+ty|Tập\s+đoàn)\s[^\n;:()]+?);?[ \t]*\n', lambda m: '' if _gon(re.sub(r'^(?:Tổng\s+công\s+ty|Công\s+ty|Tập\s+đoàn)\s+', '', m[1])).lower() in kg.lower() else m[0], nn)
     D_ = nn.split('\n'); don = [k for k, d in enumerate(D_) if re.fullmatch(r'[ \t]*-[ \t]*Bộ[ \t]+(?:' + CY._TB + r')[ \t]*[;.]?[ \t]*', d)]; nhom = [k for k, d in enumerate(D_) if re.match(r'[ \t]*-[ \t]*Các\s+Bộ:\s+\S', d)]
@@ -1284,7 +1284,7 @@ def can_cu_theo_de(bai, loai, y, co_quan=''):
 _CQ_LA = [(r'Thanh\s+tra\s+Chính\s+phủ|TTCP$', r'thanh tra chính phủ|ttcp'), (r'Ban\s+Tuyên\s+giáo', r'tuyên giáo|btg'), (r'Văn\s+phòng\s+(?:Trung\s+ương|TW)|VPTW', r'văn phòng (?:trung ương|tw)|vptw'), (r'Văn\s+phòng\s+Quốc\s+hội|VPQH', r'quốc hội|vpqh'), (r'Văn\s+phòng\s+Chủ\s+tịch\s+nước|VPCTN', r'chủ tịch nước|vpctn'),
           (r'(?:Ủy\s+ban|UB)\s*(?:Trung\s+ương|TW)\s+M|UBTW\s*MTTQ', r'mttq|mặt trận tổ quốc'), (r'Tòa\s+án\s+nhân\s+dân|TAND', r'tòa án|tand'), (r'Viện\s+[Kk]iểm\s+sát|VKSND', r'viện kiểm sát|vksnd'), (r'Kiểm\s+toán\s+[Nn]hà\s+nước|KTNN', r'kiểm toán|ktnn'),
           (r'Đài\s+(?:Truyền\s+hình|THVN)', r'đài|thvn|vtv|báo chí'), (r'Đài\s+(?:Tiếng\s+nói|TNVN)', r'đài|tnvn|vov|báo chí'), (r'Thông\s+tấn\s+xã|TTXVN', r'thông tấn|ttxvn|báo chí'), (r'Báo\s+Nhân\s+[Dd]ân', r'báo nhân dân|báo chí')]
-def nn_la(bai, vao):
+def nn_la(bai, vao, nn=()):
     """QĐ-90 · Nơi nhận: bỏ dòng còn chỗ trống ("UBND tỉnh …"), bộ, tỉnh, Ngân hàng Nhà nước mà yêu cầu không hề nhắc. → (bài, [đã bỏ])"""
     import chuan_yeu_cau as CY, dung_than as DT
     v = list(NOI_NHAN.finditer(bai)); bo = []
@@ -1325,8 +1325,17 @@ def nn_la(bai, vao):
             if T and all(x in DT._TINH for x in T):
                 giu = [x for x in T if x.lower() in g]; bo += [f'{m2[1]} {x}' for x in T if x not in giu]
                 if len(giu) < len(T): ra += [f'- {m2[1]} {"các tỉnh: " if len(giu) > 1 else "tỉnh "}{", ".join(giu)};'] if giu else []; continue
-        if re.fullmatch(r'Ngân hàng Nhà nước(?: Việt Nam)?', s) and not re.search(r'ngân hàng nhà nước|nhnn', g): bo.append(s); continue
+        if re.fullmatch(r'(?:UBND|Ủy ban nhân dân)\s+(?:các\s+)?tỉnh,\s*(?:thành phố|TP\.?)(?:\s+trực thuộc\s+(?:[Tt]rung ương|TW))?', s) and not re.search(r'các tỉnh|tỉnh, (?:thành phố|tp)|địa phương|cấp tỉnh|\d\s+tỉnh|(?:hai|ba|bốn|năm) tỉnh|các ủy ban nhân dân', g): bo.append(s); continue      # đề chỉ nói một tỉnh
+        if re.fullmatch(r'Ngân hàng (?:Nhà nước(?: Việt Nam)?|NN(?:\s?VN)?)', s) and not re.search(r'ngân hàng nhà nước|nhnn', g): bo.append(s); continue
         q_ = next((q for q in _CQ_LA if re.match(q[0], s)), None)
         if q_ and not re.search(q_[1], g): bo.append(s); continue
         ra.append(d)
+    if any(re.fullmatch(r'[ \t]*-[ \t]*Các\s+[Bb]ộ(?:,\s*(?:ngành|cơ\s+quan(?:\s+(?:ngang\s+[Bb]ộ|thuộc\s+Chính\s+phủ))?))*[ \t]*[;.]?[ \t]*', d) for d in ra):      # đã gửi "Các bộ" thì không kể thêm vài bộ, trừ bộ được dặn đích danh
+        r2 = []; dan_ = [x[3:].strip() for x in nn if re.fullmatch(r'Bộ\s+(?:' + CY._TB + r')', x.strip())]
+        for d in ra:
+            m = re.match(r'[ \t]*-[ \t]*Các\s+Bộ\s*:\s*(.+?)[ \t]*[;.]?[ \t]*$', d)
+            if not m: r2.append(d); continue
+            X = [x.strip() for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; giu = [x for x in X if (CY.BO.get(x) or CY.BO.get(x.replace('&', '')) or x) in dan_]
+            if giu: r2.append(f'- {"Các Bộ: " if len(giu) > 1 else "Bộ "}{", ".join(giu) if len(giu) > 1 else CY.BO.get(giu[0], giu[0])};')
+        ra = r2
     return bai[:i] + '\n'.join(ra), bo

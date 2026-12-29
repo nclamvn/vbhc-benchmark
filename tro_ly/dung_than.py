@@ -200,7 +200,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         if len(nen) > 1 and not nen[0]['con'] and re.match(r'Nguồn\s+tin\s+(?:bao\s+gồm|gồm|là|từ|lấy\s+từ)\s+\S', nen[0]['t']):      # "Nguồn tin gồm một số báo. Sự việc là nhiều doanh nghiệp …" → "Theo thông tin từ một số báo, nhiều doanh nghiệp …"
             s = re.sub(r'^Sự\s+việc\s*(?:là|:)\s+', '', nen[1]['t']); nen = [dict(nen[1], t='Theo thông tin từ ' + re.sub(r'^Nguồn\s+tin\s+(?:bao\s+gồm|gồm|là|từ|lấy\s+từ)\s+', '', nen[0]['t']).rstrip(' .;') + ', ' + (s if re.match(r'(?:Bộ|Sở|Ủy|Công\s+ty|[' + HOA + r']\w*\s+[' + HOA + r'])', s) else s[:1].lower() + s[1:]))] + nen[2:]
         for n in nen: P.append(doan(n)) if n['con'] or not P or P[-1].count('\n') or len(P[-1]) > 700 else P.__setitem__(-1, P[-1] + ' ' + _cau(n['t']))
-        viec = [dict(n, t=bo_ai(n['t'])) for n in viec] if loai == 'Công văn' else [dict(n, t=n['t']) for n in viec]; v2 = []
+        viec = [dict(n, t=bo_ai(n['t'])) for n in viec] if loai == 'Công văn' else [dict(n, t=_hoa(re.sub(r'^Thủ\s+tướng(?:\s+Chính\s+phủ)?\s+yêu\s+cầu\s+(?:phải\s+)?(?=\S)', '', n['t'])) if 'Thủ tướng' in cq else n['t']) for n in viec]; v2 = []
         for n in viec: v2 += [n] if re.search(r'[\wÀ-ỹ]', n['t']) and not re.fullmatch(r'như\s+sau\s*:|(?:gồm\s+)?(?:\d{1,2}|hai|ba|bốn|năm|các)\s+(?:điểm|việc|ý|nội\s+dung|yêu\s+cầu)(?:\s+(?:sau|như\s+sau))?\s*[:.]?', n['t'], re.I) else [{'t': c, 'con': [], 'mo': False, 'cap': 1} for c in n['con']]
         viec = v2; xet = ''
         if viec and (san and re.match(AI.pattern + r'[^:]{0,160}ý\s+kiến\s+như\s+sau\s*:$', san) or not san and ten_ai) and loai == 'Công văn' and P and '\n' not in P[-1]:    # "Xét đề nghị … tại văn bản số …." đứng một mình là câu cụt: ghép vào câu dẫn

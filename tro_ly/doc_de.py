@@ -513,6 +513,9 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         i = int(g[1]) if g[1].isdigit() else _SO_CHU.get(g[1].lower(), 0)
         if re.search(r'không\s+(?:ấn\s+định|có|đặt|ghi)|chưa', g[2], re.I): T[k] = ''
         elif 1 <= i <= len(viec): T[viec[i - 1]] = T[viec[i - 1]].rstrip(' .;,') + '; ' + g[2][:1].lower() + g[2][1:]; T[k] = ''
+    for k in range(len(P) - 1):                                                      # "chủ trì, phối hợp với X và cơ quan liên quan" đứng riêng một dòng, chưa nói làm gì: nối với việc ngay sau
+        g = N[k] == 'V' and N[k + 1] == 'V' and P[k].get('cap') == P[k + 1].get('cap') and P[k].get('kieu') and P[k].get('kieu') == P[k + 1].get('kieu') and re.fullmatch(r'(Chủ\s+trì,?\s+(?:phối\s+hợp\s+với|cùng)\s+[^;:.]{5,160}?)\W*', re.sub(r'^(Chủ\s+trì),?\s+có\s+(.{5,160}?)\s+(?:cùng\s+)?phối\s+hợp(?=\W*$)', r'\1, phối hợp với \2', T[k]))
+        if g and not re.search(r'(?<![\wÀ-ỹ])(?:rà|kiểm\s+tra|xử|tổ\s+chức|xây\s+dựng|huy\s+động|hướng\s+dẫn|báo\s+cáo|trình|làm|lập|đánh\s+giá|giám\s+sát|thực\s+hiện|triển\s+khai|giải\s+quyết|theo\s+dõi|đôn\s+đốc|để|soạn|sửa|lo|tìm|khắc\s+phục|nghiên\s+cứu|bố\s+trí|thống\s+nhất|cho)(?![\wÀ-ỹ])', g[1]): T[k + 1] = g[1] + ' ' + T[k + 1][:1].lower() + T[k + 1][1:]; T[k] = ''
     P2, N2, T2, cu, con = [], [], [], None, 0
     k = 0
     while k < len(P):

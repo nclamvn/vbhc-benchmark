@@ -137,7 +137,7 @@ class MaySoan(loi.May):
         if yc.get('dan') or yc.get('noi_nhan'):                                      # lời dặn nội bộ: người ký, nơi nhận do phần mềm đặt đúng chỗ
             b, k = chuan_yeu_cau.khoi_ky(kq['ban_nhap'], yc.get('ky')); b, nn = chuan_yeu_cau.them_noi_nhan(b, yc.get('noi_nhan') or [], yc.get('nn_du')); kq['ban_nhap'] = b
             kq['ban_nhap'] = su_viec.nn_thu_tu(su_viec.nn_bo_trung(su_viec.nn_gon(su_viec.nn_bo_trung(su_viec.ten_pcn(kq['ban_nhap'], yc.get('dan') or '')), cb['truong'][3])))
-            kq['ban_nhap'], nl = su_viec.nn_la(kq['ban_nhap'], ' '.join([y or '', getattr(self, 'y_goc', '') or '', yc.get('dan') or '', yc.get('y') or '', *(yc.get('noi_nhan') or []), str(cb['truong'][4]) if len(cb.get('truong') or []) > 4 else ''])); kq['theo_dan'] += ['Nơi nhận: bỏ vì yêu cầu không nhắc: ' + x for x in nl]
+            kq['ban_nhap'], nl = su_viec.nn_la(kq['ban_nhap'], ' '.join([y or '', getattr(self, 'y_goc', '') or '', yc.get('dan') or '', yc.get('y') or '', *(yc.get('noi_nhan') or []), str(cb['truong'][4]) if len(cb.get('truong') or []) > 4 else '']), yc.get('noi_nhan') or ()); kq['theo_dan'] += ['Nơi nhận: bỏ vì yêu cầu không nhắc: ' + x for x in nl]
             kq['ban_nhap'], tdq = su_viec.theo_dan_quyet_dinh(kq['ban_nhap'], cb['truong'][0], yc.get('dan') or ''); kq['theo_dan'] += tdq
             kq['theo_dan'] += (['Khối ký: ' + k] if k else []) + ['Nơi nhận: ' + x for x in nn]
         else: kq['ban_nhap'] = chuan_yeu_cau.khoi_ky(kq['ban_nhap'])[0]
