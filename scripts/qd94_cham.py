@@ -6,7 +6,15 @@ GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC)
 import doc_de as D
 chu = lambda s: re.sub(r'\W+', ' ', (s or '').lower()).strip()
 def ten(s): return chu(D.ten_ky(s or '', '', '', '')[1] or re.sub(r'(?i)\b(?:đ/c|đồng chí|anh|chị|a|c|ông|bà|ký|trình|pcn|btcn|pttg|ttg|phó chủ nhiệm|bộ trưởng)\b', ' ', s or ''))
-def noi(L): return {z for z in (re.sub(r'^(?:(?:\d+|các|đc|đ c|đồng chí|bộ(?! trưởng)) )+|\b(?:đc|đ c|đồng chí)\b', '', chu(x)).strip() for y in L for x in re.split(r'[;,:]|\s+và\s+|\s*\+\s*', y) if chu(x)) if z and not re.fullmatch(r'(?:\d+ |các |hai )?bộ', z)}
+def noi(L):
+    """Tập tên cơ quan nhận, đã mở chữ tắt, bỏ chữ "Bộ", "các", "2 Bộ:", chức danh đứng đầu tính riêng."""
+    ra = set()
+    for y in [re.sub(r'\s*\([^)]*\)', '', ', '.join(L))] if L else []:
+        import chuan_yeu_cau as C
+        for x in re.split(r'[;,:]|\s+và\s+(?=(?:Bộ|UBND|Ủy|Chủ|các|cơ|thành|tỉnh|Thành|Sở))|\s*\+\s*', C.mo_viet_tat('Gửi ' + re.sub(r'(?<![\wÀ-ỹ])BT(?=\s+(?:Bộ|B[A-ZĐ])|,|$)', 'Bộ trưởng', re.sub(r'(?<![\wÀ-ỹ])CT(?=\s+UBND)', 'Chủ tịch', y)))[4:]):
+            z = re.sub(r'^(?:(?:gửi|\d+|năm|các|đc|đ c|đồng chí|bộ trưởng|bộ|chủ tịch) )+', '', chu(x)).strip()
+            if z and not re.fullmatch(r'(?:\d+ |các |hai )?(?:bộ|bộ trưởng)', z): ra.add(re.sub(r'^ủy ban nhân dân (?:thành phố|tỉnh) ', 'ủy ban nhân dân ', z))
+    return ra
 
 
 CHU_HOA = re.compile(r'(?<![\wÀ-ỹ])(?:\d[\d/.,]*\d|\d|[' + D.HOA + r'][\wÀ-ỹ&]*)')
@@ -34,7 +42,7 @@ def cham(de, chuan, may, ke=False):
             goc, nay = D._gon(P[k]['t']), D._gon(Q[k]['t']); c['tong'] += 1; c['dung'] += x == y or (x == 'L' and y in 'BVH')
             if x in 'BVHL':
                 c['nd'] += 1; giu = (y in 'BV' or (y == 'H' and x in 'HL')) and (x in 'HL' or len(nay) >= 0.6 * len(goc))
-                if not giu and not (x in 'HL' and con(goc, ca)) and not (y == 'H' and nay in s): c['mat'] += 1; K.append((i, k + 1, f'mất nội dung {x}→{y}', goc[:140]))
+                if not giu and not (x in 'HL' and con(goc, ca)) and not (y in 'HM' and nay.rstrip(' :.') in s): c['mat'] += 1; K.append((i, k + 1, f'mất nội dung {x}→{y}', goc[:140]))
             if x == 'D':
                 c['dan'] += 1
                 if y in 'BVM' or (y == 'H' and nay in s): c['lot'] += 1; c['de_lot'].add(i); K.append((i, k + 1, f'lọt lời dặn D→{y}', nay[:140]))
