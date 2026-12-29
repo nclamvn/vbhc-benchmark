@@ -2098,6 +2098,12 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
   - Người ký lấy theo chữ đứng ngay trước "ký" trong câu dặn, mô hình chỉ dùng khi câu không rõ. Câu cả hai lần đều bị coi là lời dặn nhưng không có dấu hiệu lời dặn thì hỏi lần ba.
   - Thước chấm: tiêu chuẩn 1 đếm mẩu "bị coi là lời dặn hoặc nơi gửi"; thước cũ đếm cả mẩu được giữ nguyên chữ làm tiêu đề nhóm, chặt hơn chữ đã ghi. Sửa cho đúng chữ đã ghi. Tên nơi gửi so sau khi mở chữ tắt. Ngưỡng không đổi.
   - Gốc 8B (15 đề đầu bộ d): mất 2,9%, lọt 9,5%, nơi gửi 6/15. Kém 14B rõ.
+- **Lượt 3 (15:47 và 16:07, phần mềm 44e39e2), gốc 14B: ĐẠT CẢ NĂM ở cả hai bộ.**
+  - Bộ d (30 đề): mất nội dung 0/335; lọt lời dặn 1/60, ở 1 đề; đề mất việc giao 0; số hiệu rơi 0; người ký 22/22; nơi gửi 17/18.
+  - Bộ c (29 đề): mất nội dung 0/322; lọt lời dặn 2/49, ở 2 đề; đề mất việc giao 0; số hiệu rơi 0; người ký 14/14; nơi gửi 19/19.
+  - Khoảng 34 giây một đề. **Bật cho gốc 14B** (`doc_de.BAT`). Gốc 8B giữ cách cũ.
+  - Giới hạn của kết quả này: phần mềm đã sửa ba lần trên chính hai bộ d và c, nhãn chuẩn do AI gán. Nó chỉ nói cách đọc mới đã đủ để đo tiếp, chưa nói nó đúng trên đề lạ. Câu ấy do QĐ-95 trả lời, trên bộ đề chưa ai trong nhóm sửa phần mềm đọc.
+  - Trong lúc chờ, dựng thử cả 59 bài từ câu trả lời thật (không cần mô hình, câu chưa viết lại) rồi đọc. Phần đọc đề đúng, nhưng **bước ghép bài có lỗi**, đã sửa: tiêu đề nhóm bị rơi hoặc gộp nhầm bối cảnh với việc giao; nhãn trong ngoặc vuông ("[Tỉnh – a]") mất cơ quan phải làm; tên tỉnh cuối danh sách bị lấy làm người ký; "Đồng kính gửi … để báo cáo", "UBND TP", "Bộ trưởng YT, QP, CA" ghi chưa đủ; dòng Dự lặp hai lần hoặc kể cả người chủ trì. Mỗi lần sửa đều chấm lại bằng câu trả lời lượt 3: vẫn đạt cả năm ở hai bộ.
 - Lượt xác nhận sau (33 văn bản m12 còn lại) phải do một người viết khác với hai bộ trước, và cổng "lọt câu dặn" chỉ tính theo người đọc.
 
 ## QĐ-95 (29/12/2026, 15:50, viết TRƯỚC khi đo): lượt xác nhận thứ tư, đo cả hệ thống mới với bản đang dùng

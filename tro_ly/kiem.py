@@ -542,6 +542,19 @@ def qd94_():
     import may_chu as MC; m = object.__new__(MC.MaySoan); m.mh = type('H', (), {})(); m._sinh_goc = sinh; m.doc_de_bat = False; k('chưa bật thì đọc cách cũ', m._doc_de(y, 'Công văn', 'x', 'VPCP') == y and m.doc is None)
     m.doc_de_bat = True; k('bật thì dùng cách đọc mới và ghi lại cách hiểu', m._doc_de(y, 'Công văn', 'x', 'Văn phòng Chính phủ') != y and [h for h, _ in m.doc['hieu']] == list('DBVDGD'))
 
+    F0 = {'GUI': [], 'NHAN': [], 'KY': '', 'YKIEN': '', 'NGAY': '', 'NOI': '', 'DU': ''}
+    def ghep(y, nhan, loai, cq='Văn phòng Chính phủ', ty='', **f): return D.lap(D.cat(y), list(nhan), {**F0, **f}, y, loai, cq, None, ty)[0]
+    s = ghep('[Vì sao] Nhiều nơi còn yếu.\n[Tỉnh – a] Chịu trách nhiệm toàn diện.\n[Tỉnh – b] Kiểm tra định kỳ.\n[Bộ Y tế] Hướng dẫn dinh dưỡng.\n[Đầu mối] Bộ Y tế đôn đốc.', 'BVVVV', 'Công điện', 'Thủ tướng Chính phủ', GUI=['Chủ tịch UBND các tỉnh'])
+    k('nhãn ngoặc vuông: không mất cơ quan phải làm', '- Chủ tịch UBND các tỉnh:\n  + Chịu trách nhiệm toàn diện.\n  + Kiểm tra định kỳ.\n- Bộ Y tế: hướng dẫn dinh dưỡng.\n- Bộ Y tế đôn đốc.' in s and '[' not in s, s)
+    k('người ký: tên tỉnh cuối danh sách, chữ "các Bộ" không phải tên người', D.ky_theo_cau(['làm công văn gửi Chủ tịch UBND năm tỉnh Hưng Yên, Phú Thọ, Tuyên Quang, trình Phó Chủ nhiệm ký thay Bộ trưởng.']) == 'Phó Chủ nhiệm' and D.ky_theo_cau(['gửi tỉnh Lai Châu và các Bộ liên quan, trình Phó Chủ nhiệm ký thay Bộ trưởng']) == 'Phó Chủ nhiệm' and 'Cao Huy' in D.ky_theo_cau(['Anh Cao Huy (Phó Chủ nhiệm) sẽ ký thay Bộ trưởng']))
+    k('nơi gửi đủ địa danh', D.du_dia_danh(['Bộ XD', 'Thành ủy, HĐND, UBND TP Cần Thơ'], 'Nơi nhận: Bộ XD, Thành ủy, HĐND, UBND TP Cần Thơ') == ['Bộ XD', 'Thành ủy Cần Thơ', 'HĐND TP Cần Thơ', 'UBND TP Cần Thơ'] and D.du_dia_danh(['Bộ', 'UBND TP'], 'gửi Bộ và UBND TP, dự án ở TP.HCM')[1] == 'UBND TP Hồ Chí Minh' and D.du_dia_danh(['Bộ trưởng YT', 'QP', 'CA'], 'Điện: Bộ trưởng YT, QP, CA.') == ['Bộ trưởng các Bộ YT, QP, CA'])
+    s = ghep('Kết luận họp ngày 02/3/2026.\nDự: PTTg Trần Văn An; Bộ Y tế; Bộ Công Thương là cơ quan thường trực báo cáo.\n- Bộ Y tế rà lại', 'HHV', 'Thông báo', ty='Kết luận của Phó Thủ tướng Trần Văn An tại cuộc họp về X', NGAY='02/3/2026', DU='Bộ Y tế')
+    k('thông báo: dòng Dự lấy nguyên từ đề, bỏ người chủ trì, người báo cáo vào lời dẫn', '- Dự: Bộ Y tế.' in s and s.count('Dự:') == 1, s)
+    s = ghep('Trong hồ sơ có:\n- Bộ Tài chính: 682/BTC-TCDN ngày 19/01/2022\n- Bộ Tư pháp: 168/BTP-PL ngày 17/01/2022\nUBND tỉnh giải trình thêm.', 'MBBV', 'Công văn', YKIEN='PTTg Lê Minh Khái')
+    k('công văn: danh sách văn bản gửi đến là một câu bối cảnh, có ranh giới với việc giao', s.index('168/BTP-PL') < s.index('có ý kiến như sau') < s.index('giải trình thêm') and s.count('\n- ') == 3, s)
+    import su_viec as SV
+    k('Nơi nhận: bỏ đoạn ký tự vô nghĩa, giữ tên thật', SV.nn_rac('- TTgCP, các PTTg; 5 Nà Ũ n;\n- VPCP: các Vụ: TH; ˆ l2 TKBT, CN;') .count('Ũ') == 0 and 'TKBT, CN' in SV.nn_rac('- VPCP: các Vụ: TH; ˆ l2 TKBT, CN;') and SV.nn_rac('- UBND tỉnh Đắk Lắk; Bộ Y tế;') == '- UBND tỉnh Đắk Lắk; Bộ Y tế;')
+    k('gạch ngang sau tên bộ thành dấu hai chấm, chỉ khi bộ ấy có ở nơi gửi', 'Bộ Quốc phòng, Bộ Công an: sẵn người' in C.bo_dau_dong('- Kính gửi: Các Bộ Quốc phòng, Công an.\n- Quốc phòng, Công an – sẵn người') and '- Xây dựng – sửa' in C.bo_dau_dong('- Kính gửi: Bộ Y tế.\n- Xây dựng – sửa'))
 
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])

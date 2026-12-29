@@ -250,9 +250,22 @@ def chuan(y, loai=''):
             X = [re.sub(r'^(?:lãnh đạo|đại diện)\s+(?:các\s+)?', '', re.sub(r'\s*\([^)]*\)', '', x)).strip(' .') for x in re.split(r'[,;]\s+(?!Thể thao)', d[1])]; X = [x for x in dict.fromkeys(X) if x and x != 'Văn phòng Chính phủ']
             if len(X) >= 2: nn, du = [x[0].upper() + x[1:] for x in X], True
     ra, _da, ngo = chu_tat.mo(ra, ' '.join(dan) + ' ' + ' '.join(nn), loai_tru=list(bao) + list(HAI_NGHIA))      # QĐ-89: chữ viết tắt chưa có trong bảng: chắc thì viết đủ, chưa chắc thì đưa các nghĩa có thể cho bước viết lại chọn
+    ra = bo_dau_dong(ra, nn); ra = re.sub(r'(?<![\wÀ-ỹ])TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng)(?![\wÀ-ỹ]))', 'thành viên', ra); nn = [re.sub(r'^TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng|BCĐ))', 'Thành viên', x) for x in nn]
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
         if w not in DUOC_GIU and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and not re.search(r'[A-ZĐ]{2,}\s+' + re.escape(w) + r'|' + re.escape(w) + r'\s+[A-ZĐ]{3,}', ra) and not re.search(r'(?:[Cc]ông\s+ty|[Tt]ập\s+đoàn|[Tt]ổng\s+công\s+ty|[Hh]ãng)\s[^,;.()\n]{0,70}?(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])|[a-zà-ỹ]\s\(' + re.escape(w) + r'\)', ra): bao.append(w)      # tên riêng của doanh nghiệp, chữ đã giải nghĩa trong ngoặc: không phải chữ chưa rõ
     return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': du, 'kiem_lai': kiem_lai, 'chua_ro': bao, 'ngo': {**ngo, **{w: [] for w in bao if w not in ngo and w not in HAI_NGHIA and re.search(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', ra) and not re.search(r'(?:là|nghĩa\s+là)\s[^;,)\n]{4,30}', ra[ra.find(w) + len(w):ra.find(w) + len(w) + 8])}}}
+
+
+def bo_dau_dong(t, nn=()):
+    """"Quốc phòng, Công an – sẵn người" → "Bộ Quốc phòng, Bộ Công an: sẵn người", chỉ khi đề có nhắc đúng các bộ ấy ở nơi gửi hay nơi nhận."""
+    gui = ' '.join([x for x in t.split('\n') if re.match(r'\s*-\s*Kính gửi', x)] + list(nn or [])); ra = []
+    for d in t.split('\n'):
+        m = re.match(r'(\s*[-+]\s+)((?:Bộ\s+)?(?:' + _TB + r')(?:\s*(?:,|và)\s*(?:Bộ\s+)?(?:' + _TB + r'))*)\s*(?::|–)\s+(?=\S)', d)
+        if m:
+            T = re.findall(_TB, m[2])
+            if all(x in gui for x in T): d = m[1] + ', '.join('Bộ ' + x for x in T) + ': ' + d[m.end():]
+        ra.append(d)
+    return '\n'.join(ra)
 
 
 _HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'

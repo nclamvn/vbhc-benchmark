@@ -788,12 +788,22 @@ def nn_pcn(bai):
     return bai[:v.start()] + re.sub(r'(?<![\wÀ-ỹ])(?:các\s+)?PCN\s+\[Họ\s+(?:và\s+)?tên\]', 'các PCN', bai[v.start():j]) + bai[j:]
 
 
+def nn_rac(nn):
+    """Mô hình thỉnh thoảng gõ ký tự vô nghĩa trong Nơi nhận ("5 Nà Ũ n", "ˆ l2 TKBT"): bỏ đoạn ấy."""
+    ra = []
+    for d in nn.split('\n'):
+        if re.match(r'[ \t]*-', d) and (re.search(r'[ˆ^~`´¨¸˜]|�', d) or re.search(r'(?<![\wÀ-ỹ.])[À-ỸĐ](?=\s+[a-zà-ỹ](?![\wÀ-ỹ]))', d)):
+            d = re.sub(r'\s*[ˆ^~`´¨¸˜�]+\s*(?:[a-z]{0,2}\d{0,2}(?=\s))?', ' ', d); X = [x for x in re.split(r'(?<=[;,:])\s*', d) if not re.search(r'(?<![\wÀ-ỹ.])[À-ỸĐ]\s+[a-zà-ỹ](?![\wÀ-ỹ])', x)]; d = ' '.join(X); d = re.sub(r';\s*(?=[A-Z&]{2,6}(?:[,;]|$))', ', ', d)
+        ra.append(d)
+    return '\n'.join(ra)
+
+
 def nn_gon(bai, ngay=''):
     """Nơi nhận: "Các Bộ X, Bộ Y, UBND tỉnh Z" viết đúng kiểu liệt kê; hai chỗ ghi các Vụ gộp vào dòng VPCP; tên người ký điền vào "PCN [Họ và tên]"; bộ đã ở Kính gửi thì "Như trên" là đủ."""
     import chuan_yeu_cau as CY
     v = list(NOI_NHAN.finditer(bai))
     if not v: return bai
-    i = v[-1].start(); nn = bai[i:].replace('QHỌT', 'QHQT').replace('DP&TG', 'DT&TG'); kg = re.search(r'(?m)^[ \t]*Kính\s+gửi[^\n]*(?:\n[ \t]*-[^\n]*)*', bai[:i]); kg = _gon(kg[0]) if kg else ''
+    i = v[-1].start(); nn = nn_rac(bai[i:]).replace('QHỌT', 'QHQT').replace('DP&TG', 'DT&TG'); kg = re.search(r'(?m)^[ \t]*Kính\s+gửi[^\n]*(?:\n[ \t]*-[^\n]*)*', bai[:i]); kg = _gon(kg[0]) if kg else ''
     def bo(m):
         X = [x.strip() for x in re.split(r',\s+(?=(?:Bộ|Ủy\s+ban|UBND|Ngân\s+hàng|Văn\s+phòng|Thanh\s+tra|Kiểm\s+toán|Tập\s+đoàn|Tổng\s+công\s+ty)\s)', m[2])]; B = [x for x in X if x.startswith('Bộ ')]; K = [x for x in X if not x.startswith('Bộ ')][0:]; dau = X[0] if not X[0].startswith('Bộ ') else ''
         if dau: B = ['Bộ ' + dau] + B; K = K[1:]
