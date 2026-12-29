@@ -222,6 +222,7 @@ def dat(goc, moi, nen='', muc=''):
     goc_v, moi_v = (re.sub(r'(?:Bộ|Sở|Các Bộ:?)\s+(?:' + CY._TB + r')|(?<=, )(?:' + CY._TB + ')', ' ', x) for x in (goc, moi))      # "Bộ Kế hoạch và Đầu tư" không phải là nói chuyện đầu tư
     viec = [m[0] for a, b in _VIEC if (m := a.search(moi_v)) and not b.search(goc_v) and not (m[0].lower() in ('dự án', 'quy hoạch', 'dịch bệnh', 'đầu tư công', 'ngân sách', 'kinh phí', 'giải ngân', 'đất đai', 'chuyển đổi số') and m[0].lower() in nen) and not trong_ten(m)]
     ai = [m[0] for m in re.finditer(r'(?<![\wÀ-ỹ])(?:lãnh đạo (?:tỉnh|bộ|thành phố|cơ quan|đơn vị|Chính phủ)|đoàn công tác|đoàn kiểm tra|chủ đầu tư|nhà thầu|cấp ủy)(?![\wÀ-ỹ])', moi, re.I) if m[0].lower() not in G and not (m[0].lower() in muc_ or re.search(r'chủ đầu tư|nhà thầu', m[0], re.I) and m[0].lower() in nen)]
+    if re.search(r'(?:ngoài|vượt|quá|không\s+thuộc)\s+(?:quá\s+)?thẩm\s+quyền', G) and not re.search(r'(?:ngoài|vượt|quá|không\s+thuộc)\s+(?:quá\s+)?(?:phạm\s+vi\s+)?thẩm\s+quyền', M): return 'đổi ý: đề ghi việc ngoài thẩm quyền'
     if re.search(r'vượt(?:\s+quá)?\s+thẩm\s+quyền', M) and not re.search(r'vượt|(?:ngoài|quá)\s+thẩm', G): return 'thêm "vượt thẩm quyền", ý gốc không nói'
     if re.search(r'thiếu\s+(?:kinh\s+phí|nguồn|tiền|vốn|ngân\s+sách)', M) and not re.search(r'kinh\s+phí|nguồn|tiền|vốn|ngân\s+sách|(?<![\wÀ-ỹ])kp(?![\wÀ-ỹ])', G): return 'thêm "thiếu kinh phí", ý gốc chỉ nói thiếu'
     if ai: return 'tự thêm người làm: ' + ', '.join(ai) + ' (ý gốc không nói ai thì là người chủ trì)'      # "Trước họp: dự lễ khởi công" không được thành "lãnh đạo tỉnh dự"
@@ -272,6 +273,7 @@ def giai_tat(sinh, y, tat, nen='', ve=''):
         y2 = y; y = re.sub(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', f, y2)
     return y, da
 _THO = [(re.compile(a), b) for a, b in (
+    (r'(?<![\wÀ-ỹ])([Ll])àm\s+xong(?![\wÀ-ỹ])', lambda m: 'Hoàn thành' if m[1] == 'L' else 'hoàn thành'),
     (r'(?<![\wÀ-ỹ])([Tt])ăng\s+(?=(?:tuyên\s+truyền|truyền\s+thông|kiểm\s+tra|thanh\s+tra|giám\s+sát|kiểm\s+soát|quản\s+lý|phối\s+hợp|đôn\s+đốc|hướng\s+dẫn|tuần\s+tra|theo\s+dõi|xét\s+nghiệm|chỉ\s+đạo)(?![\wÀ-ỹ]))', r'\1ăng cường '), (r'(?<![\wÀ-ỹ])([Pp])hối\s+hợp\s+(?=(?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Tổng\s+công\s+ty|Sở|Công\s+an|Thanh\s+tra|Văn\s+phòng)\s)', r'\1hối hợp với '),
     (r'(?<![\wÀ-ỹ])(?<!rà )(?<!Rà )(?<!kiểm )(?<!Kiểm )(?<!sơ )(?<!giám )([Ss])oát(?=\s)', lambda m: ('R' if m[1] == 'S' else 'r') + 'à soát'), (r'(?<![\wÀ-ỹ])([Rr])à(?!\s+soát)(?=\s|,)', r'\1à soát'),
     (r'(?<![\wÀ-ỹ])(?<!xét )(?<!Xét )(?<!cư )(?<!ứng )(?<!đối )(?<!phán )(?<!thử )([Xx])ử(?=\s+(?!lý|phạt|sự|trí|tử|án|thế))', r'\1ử lý'), (r'(?<![\wÀ-ỹ])(?:([Tt])háo\s+)?([Gg])ỡ\s+(?:cái\s+)?vướng(?!\s+mắc)(?![\wÀ-ỹ])', lambda m: ('Tháo' if 'T' == m[1] or m[2] == 'G' else 'tháo') + ' gỡ vướng mắc'), (r'(?<![\wÀ-ỹ])(?<!tháo )(?<!Tháo )([Gg])ỡ(?=\s)', lambda m: 'Tháo gỡ' if m[1] == 'G' else 'tháo gỡ'),

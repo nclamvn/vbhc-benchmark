@@ -834,7 +834,8 @@ def luu_theo_noi_soan(bai, y_goc):
     """"Cục KSTT dự thảo thông báo": dòng Lưu ghi mã của nơi soạn, không ghi mã vụ mà khung tự nhớ."""
     g = re.match(r'\W*(?:Cục|Vụ|Phòng)\s+([A-ZĐ][A-ZĐ&]{0,7})\s+(?:dự\s+thảo|soạn|thảo|làm|lập|chuẩn\s+bị|viết)\s', _gon(y_goc or '')); v = list(NOI_NHAN.finditer(bai))
     if not g or not v: return bai
-    i = v[-1].start(); return bai[:i] + re.sub(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)[ \t]*[,;][ \t]*([A-ZĐ][A-ZĐ&]{1,7})(?=[ \t]*(?:\(|[.;]|$))', lambda m: m[0] if m[2] == g[1] else f'{m[1]}, {g[1]}', bai[i:], count=1)
+    i = v[-1].start(); bai = bai[:i] + re.sub(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)[ \t]*[.;]?[ \t]*$', f'\\1, {g[1]}.', bai[i:], count=1)
+    return bai[:i] + re.sub(r'(?m)^([ \t]*-[ \t]*Lưu\s*:\s*VT)[ \t]*[,;][ \t]*([A-ZĐ][A-ZĐ&]{1,7})(?=[ \t]*(?:\(|[.;]|$))', lambda m: m[0] if m[2] == g[1] else f'{m[1]}, {g[1]}', bai[i:], count=1)
 
 
 def nn_gon(bai, ngay=''):

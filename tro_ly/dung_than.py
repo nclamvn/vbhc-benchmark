@@ -217,8 +217,9 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
                 g = re.match(r'Xét\s+(đề\s+nghị|báo\s+cáo|kiến\s+nghị|ý\s+kiến)\s+của\s+(.+?)\s+tại\s+((?:[Vv]ăn\s+bản|[Cc]ông\s+văn|[Tt]ờ\s+trình|[Bb]áo\s+cáo)\s+số\s+\S+(?:\s+ngày\s+\S+)?)(.*)$', C[k]) or re.match(r'Xét()\s+((?:[Vv]ăn\s+bản|[Cc]ông\s+văn|[Tt]ờ\s+trình|[Bb]áo\s+cáo)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?)\s+của\s+([^,;]+?)((?:,|\s+về\s|\s+xin\s|\s+đề\s+nghị\s).*|)$', C[k])
                 if g: cq_, vb = (g[2], g[3]) if g[1] else (g[3], g[2]); C[k] = _hoa(cq_) + ' có ' + vb + (' ' + g[1] if g[1] else '') + (re.sub(r'^,?\s*xin\s', ' đề nghị ', g[4]) if not g[1] else g[4]); P[-1] = _cau('. '.join(C)); k = None
             if k is not None: xet = C.pop(k).rstrip(' .;'); P[-1] = _cau('. '.join(C)) if C else ''; P = [p for p in P if p]
-        if viec and not xet and loai == 'Công điện' and P and '\n' not in P[-1] and (san or 'Thủ tướng' in cq):      # "Căn cứ Chỉ thị số …." đứng một mình trước câu dẫn: nối vào câu dẫn
+        if viec and not xet and (loai == 'Công điện' or loai == 'Công văn' and san and san.rstrip().endswith('yêu cầu:')) and P and '\n' not in P[-1] and (san or 'Thủ tướng' in cq):      # "Căn cứ Chỉ thị số …." đứng một mình trước câu dẫn: nối vào câu dẫn
             C = re.split(r'(?<=[\wÀ-ỹ)”"])(?<!\s[A-ZĐ])\.\s+(?=[' + HOA + r'])', P[-1])
+            C[-1] = re.sub(r'^((?:Xét|Căn\s+cứ)\s[^;]+);\s+((?:đề\s+xuất|ý\s+kiến|báo\s+cáo|đề\s+nghị)\s+của\s+[^;,]+)$', r'\1 và \2', C[-1].rstrip(' .'))
             if re.match(r'(?:Xét|Căn\s+cứ|Trên\s+cơ\s+sở)\s[^,;]{10,260}$', C[-1].rstrip(' .')) and re.search(r'\d/', C[-1]) and not re.search(r'thay\s+mặt', san): xet = C.pop().rstrip(' .;'); P[-1] = _cau('. '.join(C)) if C else ''; P = [p for p in P if p]; san = san or 'Thủ tướng Chính phủ yêu cầu:'
         if viec:
             if san and xet: P.append(f'{xet}, {san}')

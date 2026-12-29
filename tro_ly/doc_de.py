@@ -534,7 +534,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         if g and N[k] == 'V' and (loai != 'Công văn' or F.get('YKIEN')): t = _hoa(t[g.end():])
         t = re.sub(r',?\s*(?:và\s+)?(?:việc|nhiệm\s+vụ)\s+(?:sắp\s+|thời\s+gian\s+)?tới\s+(?:là|gồm)\W*$', '', t)
         t = re.sub(r'^Vẫn\s+(?:là\s+)?((?:\d+|hai|ba|bốn|năm|sáu|bảy|tám|các)\s+(?:bộ|tỉnh|cơ\s+quan|đơn\s+vị|địa\s+phương))\s+(?:này|trên|ấy|đó)\s*[–:-]\s*', lambda m: _hoa(m[1]) + ' nêu trên: ', t, flags=re.I)
-        g = re.match(r'(?:KN|Kiến\s+nghị|Đề\s+nghị|Mục|KL|Kết\s+luận|Ý)\s*(?:số\s+|thứ\s+)?\d{1,2}\s*[,.:–-]\s*(?=\S)', t)
+        g = re.match(r'(?:KN|Kiến\s+nghị|Đề\s+nghị|Mục|KL|Kết\s+luận|Ý)\s*(?:số\s+|thứ\s+)?\d{1,2}(?!-[A-ZĐ]{2,}/)\s*[,.:–-]\s*(?=\S)', t)
         if g:
             r = t[g.end():]; h = re.match(r'([^:]{3,150}?)\s*:\s*(?=\S)', r) if re.match(r'(?:KN|Kiến|Đề|Mục)', t) else None; t = (('Về ' + (h[1] if re.match(r'\S*[' + HOA + r'0-9]', h[1]) else h[1][:1].lower() + h[1][1:]) + ': ' + r[h.end():]) if h and not re.match(r'(?:Bộ|Các|UBND|Ủy|[Tt]ỉnh|Về)(?![\wÀ-ỹ])', h[1]) else _hoa(r))
         t = re.sub(r',?\s*' + _CD + r'(?:\s+[' + HOA + r'][a-zà-ỹđ]+){0,4}\s+(?:đã\s+)?chốt(?:\s+ngay)?(?:\s+(?:tại|ở)\s+(?:cuộc\s+|buổi\s+)?họp)?\s+(?:là|hạn(?:\s+là)?|mốc(?:\s+là)?)\s+(?=(?:trong|trước|hạn|chậm|muộn|đến)\s)', ' ', t)      # "…, Phó Thủ tướng chốt ngay tại họp là trong ngày 09/01/2026": hạn của việc đang nói
@@ -621,6 +621,10 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         g = re.fullmatch(r'\W*(?:Thời\s+)?[Hh]ạn(?:\s+(?:chung|cuối|chót))?\s*:?\s+(?:là\s+)?((?:(?:trước|trong|chậm\s+nhất|muộn\s+nhất|cuối|đầu|hết)\s+)?(?:(?:ngày|tháng|quý|Quý|năm)\s+)?[\dIVX][\dIVX/.]*?)\W*', T[k]) if N[k] in 'VBD' and N[k - 1] == 'V' and P[k].get('dong') == P[k - 1].get('dong') and T[k - 1] else None
         if g: h_ = g[1]; P[k - 1] = {**P[k - 1], 'han_': ('chậm nhất ngày ' if re.match(r'\d{1,2}/\d{1,2}', h_) else 'trong ' if re.match(r'(?:tháng|quý|năm|\d|cuối|đầu)', h_, re.I) else '') + re.sub(r'^((?:trước|chậm\s+nhất|muộn\s+nhất))\s+(?=\d{1,2}/\d{1,2})', r'\1 ngày ', h_)}; P[k] = {**P[k], 'bo_': True}
     giu_ = [k for k in range(len(P)) if not P[k].get('bo_')]; P, N, T = [P[k] for k in giu_], [N[k] for k in giu_], [T[k] for k in giu_]
+    for k in range(1, len(P)):                                                       # "…; cùng mốc 20/5 và 22/5" ngay sau "làm xong … trước 20/5/2026, báo cáo BTP trước 22/5/2026"
+        g = re.search(r'[;,]\s*(?:cũng\s+)?(?:cùng|theo|như)\s+(?:mốc|hạn|thời\s+hạn)(?:\s+(?:trên|như\s+trên|đó|ấy))?\s*:?\s+(\d{1,2}/\d{1,2})(?:/\d{4})?\s+và\s+(\d{1,2}/\d{1,2})(?:/\d{4})?\W*$', T[k]) if N[k] == 'V' else None
+        h = re.search(r'trước\s+(?:ngày\s+)?(' + re.escape(g[1]) + r'(?:/\d{4})?)\b.*?((?:báo\s+cáo|gửi|trình)\s[^,;.]{2,40}?)\s+trước\s+(?:ngày\s+)?(' + re.escape(g[2]) + r'(?:/\d{4})?)(?!\d)', T[k - 1]) if g else None
+        if h: T[k] = T[k][:g.start()] + f', xong trước {h[1]}, {h[2]} trước {h[3]}'
     P3, N3, T3 = [], [], []
     for k, (p, n, t) in enumerate(zip(P, N, T)):                                     # "NHNN: hoàn thiện …; siết …; cùng BCA …; cùng KHĐT …": mỗi vế một việc, thành các điểm a, b, c
         g = re.match(r'((?:(?:Các\s+)?[Bb]ộ|B[A-ZĐ&]{2,7}|UBND|CT\s|Chủ\s+tịch|Ủy|Ngân\s+hàng|NHNN|Văn\s+phòng|VPCP|Tổng|Tập|Thanh|TTCP|Các\s|Tỉnh|Thành\s+phố|Sở|Đài|Hiệp|' + CY_B + r')[^:;.]{0,90}?)\s*(?::|\s–)\s+(.{120,})$', t, re.S) if n == 'V' and p.get('lk') is None and not re.search(r'\(\d\)|\([a-c]\)', t) else None
@@ -897,6 +901,8 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         khoi = [x for x in khoi if not (x['n'] == 'B' and re.match(r'(?:Việc|Về\s+việc|V/v|Về|Chủ\s+đề|Nội\s+dung)\s*:', x['t']) and ty and not _co_ma(x['t']) and len(set(_mo(x['t']).split()) & ty) >= 0.6 * len(set(_mo(x['t']).split())))]      # nhắc lại trích yếu
     B = [x for x in khoi if x['n'] == 'B'] if loai != 'Thông báo' else []; C = [x for x in khoi if x not in B]
     for x in B: x['t'] = _hoa(bo_nhan_dau(re.sub(r'\s*\((?:không|ko|đừng)\s+(?:nêu|ghi|kể|cần)[^)]*\)', '', x['t'])))
+    if B and loai in ('Công văn', 'Công điện'):                                       # "Bối cảnh: KL 18-KL/TW ngày 02/4/2026; cùng ngày CP ban hành các NQ …" → "Thực hiện Kết luận …, cùng ngày Chính phủ …"
+        B[0]['t'] = re.sub(r'^((?:KL|Kết\s+luận|NQ|Nghị\s+quyết|CT|Chỉ\s+thị|QĐ|Quyết\s+định)\s+(?:số\s+)?\d\S*(?:\s+ngày\s+[\d/]+)?(?:\s+của\s+[^;,.]{3,60})?)\s*;\s+(cùng\s+ngày|sau\s+đó|ngày\s+\d)', r'Thực hiện \1, \2', B[0]['t'])
     for x in B:                                                                      # "Xét Công văn số … của Bộ A, xin cho ban hành …" → "Xét đề nghị của Bộ A tại Công văn số … về việc ban hành …"
         if loai == 'Công văn': x['t'] = re.sub(r'^(?:Xét\s+|(?:Văn\s+bản|VB)\s+đến\s*:\s*)?((?:Công\s+văn|Tờ\s+trình|[Vv]ăn\s+bản|Báo\s+cáo|CV|VB|TTr|BC)\s+(?:số\s+)?\d\S*(?:\s+ngày\s+[\d/]+)?)\s+của\s+([^,;:]{3,70}),\s*(?:xin|đề\s+nghị|kiến\s+nghị)\s+(?:được\s+)?(?:cho\s+(?:phép\s+)?(?:được\s+)?)?(?=\S)', r'Xét đề nghị của \2 tại \1 về việc ', x['t'])
     if loai == 'Công văn' and len(B) == 1 and B[0].get('xet') and (g := re.match(r'\s*(?:V/v|Về\s+việc)\s*:?\s*(\S.{8,200})$', _gon(trich_yeu or ''))) and ' về ' not in B[0]['t']:      # chỉ có văn bản đến, không câu nào nói về chuyện gì: lấy ở trích yếu
@@ -908,7 +914,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             if h: ty_ = set(_mo(g[1]).split()); B = [q for q in B if q is x or re.search(r'\d', q['t']) or len(set(_mo(q['t']).split()) & ty_) < 0.75 * len(set(_mo(q['t']).split()))]; break      # "Hai sự kiện: khánh thành …; lễ thông xe …" chỉ nhắc lại trích yếu
     for x in B: ra.append('- ' + x['t'].rstrip(' ;,') + ('' if x['t'].rstrip()[-1:] in '.:' else '.'))
     if loai == 'Công văn' and F.get('YKIEN') and C: ra.append('- ' + re.sub(r'\s+cho\s+ý\s+kiến$', '', F['YKIEN']) + ' có ý kiến như sau:')      # ranh giới bối cảnh và việc giao, các bước sau khỏi phải đoán
-    if loai == 'Công điện' and B and C and not dan_san and re.search(r'Thủ\s+tướng', cq): ra.append('- Thủ tướng Chính phủ yêu cầu:')
+    if (loai == 'Công điện' or loai == 'Công văn' and not F.get('YKIEN') and len(C) >= 2 and all(x['n'] in 'VM' for x in C)) and B and C and not dan_san and re.search(r'Thủ\s+tướng', cq): ra.append('- Thủ tướng Chính phủ yêu cầu:')
     if loai == 'Công điện' and C and not dan_san and not re.search(r'Thủ\s+tướng', cq) and re.match(_CD, F.get('YKIEN') or ''): ra.append('- ' + re.sub(r'\s+cho\s+ý\s+kiến$', '', F['YKIEN']) + ' có ý kiến như sau:')
     muc = None
     for j, x in enumerate(C):
@@ -944,6 +950,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     for p in P:                                                                      # chốt cuối: số hiệu nào còn rơi thì đưa nguyên mẩu ấy vào
         if thieu & _so(p['t']): ra.insert(1, '- ' + _gon(p['t']).rstrip(' ;,.') + '.'); thieu -= _so(p['t'])
     ra = [re.sub(r'^(\s*[-+]\s+(?:[^:;.]{3,80}:\s+))(?=(?:[Bb]ệnh|[Dd]ịch)\s)', r'\1phòng, chống ', re.sub(r'^(\s*[-+]\s+(?:[^:;.]{3,80}:\s+))(?=(?:[Kk]inh\s+phí|[Nn]guồn\s+vốn)(?:\s+(?:cho|để)\s[^;]{3,80})?\W*$)', r'\1bảo đảm ', x)) if loai != 'Thông báo' or re.match(r'\s*[-+]\s+(?:Bộ|UBND|Ủy|B[A-ZĐ])', x) else x for x in ra]      # "BYT: bệnh lây sang người. BTC: kinh phí."
+    ra = [re.sub(r'\((?:có\s+|gửi\s+)?kèm\s+(?:theo\s+)?bản\s+(?:chụp|sao)\)', '(bản chụp gửi kèm)', x) for x in ra]      # "theo Báo cáo 312 (kèm bản chụp)": tài liệu gửi kèm, không phải lời tự nhắc
     sh_ = {}                                                                         # "đã giao tại Thông báo 545" mà đề có "545/TB-VPCP": ghi đủ số hiệu
     for m in re.finditer(r'(?<![\w/])(\d{1,5})/((?:\d{4}/)?[A-ZĐ][\w&Đ-]*)', y + '\n' + (trich_yeu or '')): sh_.setdefault(m[1], set()).add(m[0])
     ra = [re.sub(r'(?<![\wÀ-ỹ])((?:Thông\s+báo|Công\s+văn|Quyết\s+định|Nghị\s+quyết|Chỉ\s+thị|Công\s+điện|Kế\s+hoạch|Nghị\s+định|Thông\s+tư|Tờ\s+trình|[Vv]ăn\s+bản))\s+(?:số\s+)?(\d{1,5})(?![\d/%]|[.,]\d|\s*[-–]\s*\d|\s+(?:ngày|tháng|người|việc|nội|điểm))', lambda m: f'{m[1]} số {next(iter(sh_[m[2]]))}' if len(sh_.get(m[2], ())) == 1 else m[0], x) for x in ra]
