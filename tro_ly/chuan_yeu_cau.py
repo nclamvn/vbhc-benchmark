@@ -62,6 +62,7 @@ def _bo(t, bao=None):
     t = re.sub(r'((?:Bộ|Thứ) trưởng) (?=(?:' + _B + ')' + _s + '|(?:' + _TB + r')(?![\wÀ-ỹ]))', r'\1 Bộ ', t)
     def bct(m):
         if re.search(r'(?:-(?:NQ|KL|CT|QĐ|TB|QC|HD)/TW|/TW)(?:\s+(?:ngày\s+[\d/]+\s+)?(?:của\s+)?|,\s*)$', t[:m.start()]) or re.match(r'BCT(?:\s+(?:khóa|khoá)\s|,?\s+(?:và\s+)?(?:BBT|Ban\s+Bí\s+thư|BCH(?:\s+)?TW|Ban\s+Chấp\s+hành\s+T))', t[m.start():]) or re.search(r'(?:BBT|Ban\s+Bí\s+thư|Tổng\s+Bí\s+thư)(?:\s+và|,)\s+$', t[:m.start()]): return 'Bộ Chính trị'      # QĐ-94
+        if re.search(r'(?:xin|có)\s+ý\s+kiến\s+(?:của\s+)?$', t[max(0, m.start() - 20):m.start()]) and re.search(r'(?:Ban\s+cán\s+sự|BCS|Đảng\s+ủy)', t[:m.start()].split('\n')[-1]): return 'Bộ Chính trị'      # "Ban cán sự Đảng BYT: … xin ý kiến BCT"
         if re.search(r'(?:ý kiến|trình|báo cáo|kết luận|KL|chỉ đạo của)\s*(?:của\s*)?$', t[max(0, m.start() - 14):m.start()]):
             if bao is not None and 'BCT' not in bao: bao.append('BCT')
             return m[0]

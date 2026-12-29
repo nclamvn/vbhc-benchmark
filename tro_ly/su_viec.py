@@ -79,6 +79,8 @@ def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
     b = re.search(r'(?:báo\s+cáo|văn\s+bản|tờ\s+trình)\s+(?:của\s+)?((?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Sở)\s[^\d(),.;\n]{2,60}?)\s*(?:\(?\s*(?:tại\s+)?(?:văn\s+bản|báo\s+cáo)?\s*(?:số\s+)?)(\d+/[A-ZĐ][\w&Đ-]*)(?:\s+ngày\s+(\d{1,2}/\d{1,2}/\d{4}))?', y, re.I)   # "Căn cứ báo cáo BGTVT 10277/BC-BGTVT ngày …"
     bc = f"{_gon(b[1])} báo cáo (văn bản số {b[2]}{' ngày ' + b[3] if b[3] else ''}) và " if b else 'báo cáo và '
     bh = re.search(r'(?m)^\s*-\s*Họp\s[^\n]*?;\s+([^;\n]{2,60}?)\s+báo\s+cáo(?:\s[^;\n]{0,12})?\.?$', y); bc = f'{_gon(bh[1])} báo cáo và ' if bh and not b else bc      # QĐ-94
+    dn_ = re.search(r'(?m)^\s*-\s*(?:Họp|Cuộc\s+họp|Phiên\s+họp|Hội\s+nghị)\s[^\n]*?(?<![\wÀ-ỹ])(theo\s+(?:đề\s+nghị|đề\s+xuất|kiến\s+nghị|yêu\s+cầu)\s+của\s+[^\n(;.]{3,80}?(?:\s*\([^()\n]{4,120}\)|(?=\s*[;,.\n])))', y)      # "Họp …, theo đề nghị của Bộ Công Thương (văn bản số …)"
+    if dn_ and not b: viec += ', ' + _gon(dn_[1])
     mo = f"{ngay or 'Ngày … tháng … năm …'}{', tại ' + noi if noi else ''}, {ai} đã {'thực hiện' if viec.startswith('chuyến') else 'chủ trì'} {viec}." + (f' {_cau_du(du) if not viec.startswith("chuyến") else _cau_du(du).replace("Dự họp có", "Cùng đi có", 1)}.' if du else '') + f'\n\nSau khi nghe {bc}ý kiến phát biểu của các đại biểu {'cùng đi' if viec.startswith('chuyến') else 'dự họp'}, {ngan} kết luận như sau:'
     th = re.search(r'(?m)^[ \t]*(Trước buổi làm việc, [^\n]{20,})$', bai[dau:dau + k.start()])      # việc của người chủ trì trước cuộc họp (dung_than đặt ở đây): giữ, đứng sau câu họp
     if th: mo = mo.replace('\n\nSau khi nghe', '\n\n' + th[1].strip() + '\n\nSau khi nghe', 1)

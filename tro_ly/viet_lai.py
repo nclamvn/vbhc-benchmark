@@ -269,6 +269,7 @@ def giai_tat(sinh, y, tat, nen='', ve=''):
         y2 = y; y = re.sub(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', f, y2)
     return y, da
 _THO = [(re.compile(a), b) for a, b in (
+    (r'(?<![\wÀ-ỹ])([Tt])ăng\s+(?=(?:tuyên\s+truyền|truyền\s+thông|kiểm\s+tra|thanh\s+tra|giám\s+sát|kiểm\s+soát|quản\s+lý|phối\s+hợp|đôn\s+đốc|hướng\s+dẫn|tuần\s+tra|theo\s+dõi|xét\s+nghiệm|chỉ\s+đạo)(?![\wÀ-ỹ]))', r'\1ăng cường '), (r'(?<![\wÀ-ỹ])([Pp])hối\s+hợp\s+(?=(?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Tổng\s+công\s+ty|Sở|Công\s+an|Thanh\s+tra|Văn\s+phòng)\s)', r'\1hối hợp với '),
     (r'(?<![\wÀ-ỹ])(?<!rà )(?<!Rà )(?<!kiểm )(?<!Kiểm )(?<!sơ )(?<!giám )([Ss])oát(?=\s)', lambda m: ('R' if m[1] == 'S' else 'r') + 'à soát'), (r'(?<![\wÀ-ỹ])([Rr])à(?!\s+soát)(?=\s|,)', r'\1à soát'),
     (r'(?<![\wÀ-ỹ])(?<!xét )(?<!Xét )(?<!cư )(?<!ứng )(?<!đối )(?<!phán )(?<!thử )([Xx])ử(?=\s+(?!lý|phạt|sự|trí|tử|án|thế))', r'\1ử lý'), (r'(?<![\wÀ-ỹ])(?:([Tt])háo\s+)?([Gg])ỡ\s+(?:cái\s+)?vướng(?!\s+mắc)(?![\wÀ-ỹ])', lambda m: ('Tháo' if 'T' == m[1] or m[2] == 'G' else 'tháo') + ' gỡ vướng mắc'), (r'(?<![\wÀ-ỹ])(?<!tháo )(?<!Tháo )([Gg])ỡ(?=\s)', lambda m: 'Tháo gỡ' if m[1] == 'G' else 'tháo gỡ'),
     (r'(?:(?<=^)|(?<=[;,:.] ))([Xx])ong(?=\s+(?:nhà|thủ\s+tục|hồ\s+sơ|khảo\s+sát|việc|dự\s+thảo|khối\s+lượng|các|nghị\s+định|đề\s+án))', lambda m: 'Hoàn thành' if m[1] == 'X' else 'hoàn thành'),

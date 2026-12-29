@@ -225,7 +225,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
             elif loai == 'Công điện': P.append('Thủ tướng Chính phủ yêu cầu:' if 'Thủ tướng' in cq else (f'Về việc này, {ten_ai} có ý kiến như sau:' if ten_ai else f'{cq} yêu cầu:'))
             elif xet: P.append(f'{xet}, {ten_ai} có ý kiến như sau:')
             elif ten_ai: P.append(('Về việc này, ' if P else '') + f'{ten_ai} có ý kiến như sau:')
-            danh = len(viec) >= 3 or any(n['con'] for n in viec) and len(viec) > 1 or loai == 'Công điện' and len(viec) > 1; P += [doan(n, k if danh else 0) for k, n in enumerate(viec, 1)]
+            cq_ = [m_[0] for n in viec if (m_ := re.match(r'(?:Giao\s+|Yêu\s+cầu\s+)?' + _CQ + r'\s\S+(?:\s\S+)?', n['t']))] if len(viec) == 2 else []; danh = len(viec) >= 3 or len(set(cq_)) == 2 or any(n['con'] for n in viec) and len(viec) > 1 or loai == 'Công điện' and len(viec) > 1; P += [doan(n, k if danh else 0) for k, n in enumerate(viec, 1)]
         if ket: P.append(ket)
         elif loai == 'Công điện' and P: P[-1] = P[-1].rstrip(' .') + './.'
     P = [re.sub(r'(?<=[A-ZĐ])(?<=[\w&Đ]),\s+(?=ngày\s+\d{1,2}/)', ' ', p) for p in P]      # "số 174/TTr-UBND, ngày 20/10/2020"

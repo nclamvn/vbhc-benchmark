@@ -314,6 +314,9 @@ def soat(P, N, C=None, F_=None, loai='', cq=''):
     if loai == 'Thông báo':                                                          # "TTg gặp IAEA tại Davos." ở cuối đề không phải thông tin về cuộc họp
         for k in range(1, len(N)):
             if N[k] == 'H' and 'V' in N[:k] and not re.search(r'(?<![\wÀ-ỹ])(?:họp|dự|đi\s+cùng|cùng\s+đi|báo\s+cáo|chủ\s+trì|địa\s+điểm|thời\s+gian|thành\s+phần|đại\s+biểu)(?![\wÀ-ỹ])', P[k]['t'], re.I) and not (_GIAO_SOAN.search(P[k]['t']) or _CAU_DAN.search(P[k]['t'])): N[k] = 'V'
+    if loai == 'Công điện':                                                          # "PTTg A, thay mặt CP, TTg, gửi lời chia buồn tới gia đình nạn nhân": lời của người ký, đứng trước các việc giao
+        for k in range(1, len(N)):
+            if N[k] == 'V' and all(n != 'V' for n in N[:k]) and re.search(r'(?:gửi|bày\s+tỏ|chuyển)\s+lời\s+(?:thăm\s+hỏi|chia\s+buồn)|(?:gửi|có)\s+lời\s+chia|xin\s+chia\s+buồn', P[k]['t'], re.I) and re.match(r'\W*(?:' + _CD + r'|TM\.?|Thay\s+mặt|CP|Chính\s+phủ|Gửi|Có\s+lời|Lời)', P[k]['t']) and not re.search(r'(?<![\wÀ-ỹ])(?:yêu\s+cầu|giao|chỉ\s+đạo)(?![\wÀ-ỹ])|;', P[k]['t']): N[k] = 'B'
     if loai in ('Công điện', 'Công văn'):                                             # "UBND Phú Thọ, Đắk Lắk: dốc sức tìm …" đứng ngay trên "UBND các tỉnh: …", "Bộ GD&ĐT: …": cùng một dãy giao việc
         co_quan_ = r'\W*(?:(?:CT|Chủ\s+tịch|BT|Bộ\s+trưởng)\s+)?(?:UBND|Ủy\s+ban|Bộ\s+[' + HOA + r']|B[A-ZĐ&]{2,8}(?![\wÀ-ỹ])|Sở\s+[' + HOA + r']|Công\s+an\s|Các\s+(?:bộ|tỉnh|địa\s+phương))[^:;.\d]{0,70}:\s+(?=[a-zà-ỹđ])'
         for k in range(len(N) - 2, -1, -1):
@@ -723,6 +726,15 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         F['GUI'][k] = (_gon(du_) if not re.search(r'\s(?:gửi|xin|đề\s+nghị|có|với|của|đã)\s', du_) else x) + (f' (địa chỉ: {_gon(dc[1])})' if dc else '')
     F['GUI'] = [re.sub(r'((?:UBND|Ủy\s+ban\s+nhân\s+dân))\s+(?:tỉnh|TP|thành\s+phố)\s*(?:,|và)\s*(?:TP|thành\s+phố|tỉnh)(?=\W*$|\s*[,;]|\s+trực\s)', r'\1 các tỉnh, thành phố', x) for x in F['GUI']]      # "CT UBND tỉnh, TP"
     if loai in ('Công điện', 'Công văn') and any(re.search(r'(?:UBND|nhân\s+dân)\s+các\s+tỉnh,\s+(?:TP|thành\s+phố)', x) for x in F['GUI']): P = [{**p, 't': re.sub(r'^(\W*(?:(?:CT|Chủ\s+tịch)\s+)?(?:UBND|Ủy\s+ban\s+nhân\s+dân))\s+(?:các\s+)?tỉnh\s*:', r'\1 các tỉnh, thành phố:', p['t'])} if n in 'VM' else p for p, n in zip(P, N)]
+    if loai in ('Công điện', 'Công văn'):                                              # "Bình Phước nghiên cứu, tiếp thu …" mà gửi UBND tỉnh Bình Phước: ghi đủ tên cơ quan
+        ub_ = {m[2]: m[1] for m in re.finditer(r'(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+((?:tỉnh|TP\.?|thành\s+phố)\s+)?(' + '|'.join(sorted(map(re.escape, _tinh_that()), key=len, reverse=True)) + r')(?![\wÀ-ỹ])', _gon(' ; '.join(F.get('GUI') or []) + ' ; ' + y))}
+        for k, p in enumerate(P):
+            g = re.match(r'(\W*(?:\d{1,2}[).]\s*)?)(?:(tỉnh|TP\.?|thành\s+phố)\s+)?(' + '|'.join(map(re.escape, ub_)) + r')(?=\s+[a-zà-ỹđ]|\s*:)(?!\s+(?:là|có|đã|đang|vừa|xảy|nằm)\s)', p['t'], re.I) if ub_ and N[k] == 'V' else None
+            if g and g[3] in ub_: import dung_than as DT; P[k] = {**p, 't': g[1] + 'UBND ' + ('thành phố ' if g[3] in DT._TPTW else 'tỉnh ') + g[3] + p['t'][g.end():]}
+    da_ = re.search(r'(?<![\wÀ-ỹ])[Dd]ự\s+án\s+([' + HOA + r'"“].{10,160})$', _gon(trich_yeu or '').rstrip(' .'))
+    for k, p in enumerate(P):                                                        # "chuyển đất lúa cho dự án thủy lợi nói trên": tên dự án ở trích yếu
+        g = re.search(r'(?<![\wÀ-ỹ])[Dd]ự\s+án\s+([^,.;:()]{2,40}?)\s+nói\s+trên', p['t']) if da_ and N[k] == 'B' and k <= 4 else None
+        if g and g[1].lower() in da_[1].lower(): P[k] = {**p, 't': p['t'][:g.start()] + 'dự án ' + da_[1] + p['t'][g.end():]}
     if loai != 'Thông báo' and F.get('GUI'): ra.append('- Kính gửi: ' + re.sub(r'^(?:đ/c|đồng\s+chí)\s+(?=Bộ|BT|Chủ|CT)', '', re.sub(r'(?<![\wÀ-ỹ])BT(?=\s*(?:,|Bộ|B[A-ZĐ]))', 'Bộ trưởng', ', '.join(F['GUI']))) + '.')
     if loai == 'Thông báo':
         hai = re.search(r'(?:trong\s+)?(?:hai|2)?\s*(?:ngày\s+)?(\d{1,2})\s*(?:và|-|–|,)\s*(\d{1,2}/\d{1,2}/\d{4})', F.get('NGAY') or '') or re.search(r'(?:hai|2)\s+ngày\s+(\d{1,2})\s*(?:và|-|–)\s*(\d{1,2}/\d{1,2}/\d{4})', y)
