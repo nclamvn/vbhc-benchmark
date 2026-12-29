@@ -712,7 +712,20 @@ def qd94b_():
     k('"gửi QH trước …" là Quốc hội', 'Gửi Quốc hội trước 01/10/2023' in C.chuan('- Gửi QH trước 01/10/2023, phục vụ Kỳ họp thứ 6.', 'Công văn')['y'])
 
 
+def qd96_():
+    import sap_de as S, doc_de as D
+    k('phần gửi: "sáu bộ QP", hai ủy ban nói gộp, ghi đủ tên có trong đề', D.tach_gui(['sáu bộ QP', 'Ủy ban Quốc gia và Ban Chỉ đạo nói trên'], 'Ban Chỉ đạo Trung ương về phòng, chống thiên tai trực 24/24. Ủy ban Quốc gia Tìm kiếm Cứu nạn chủ trì.') == ['Bộ QP', 'Ủy ban Quốc gia Tìm kiếm Cứu nạn', 'Ban Chỉ đạo Trung ương về phòng, chống thiên tai'], D.tach_gui(['sáu bộ QP', 'Ủy ban Quốc gia và Ban Chỉ đạo nói trên'], 'Ban Chỉ đạo Trung ương về phòng, chống thiên tai trực 24/24. Ủy ban Quốc gia Tìm kiếm Cứu nạn chủ trì.'))
+    for i, (l, t, d, r) in enumerate(S.VI_DU):
+        K, so = S.sap(lambda tin, n: r if n > 300 else '1=D', d, l, t, 'Văn phòng Chính phủ'); P, N, F = S.thanh_mau(K, l); s, _ = D.lap(P, N, F, d, l, 'Văn phòng Chính phủ', None, t)
+        k(f'sắp đề, ví dụ {i + 1}: không số lạ, không mất ý, không lời dặn trong bản ghi', not so['them_so'] and not so['thieu_so'] and not so['thay'] and 'đừng' not in s and 'xem' not in s, (so, s))
+    d = 'Bộ A lo máy bơm cho xã trước 05/3/2024. Bộ B kiểm tra đê sông Hồng, báo cáo Thủ tướng. Viết một trang thôi em nhé.'
+    K, so = S.sap(lambda tin, n: '[GỬI] Bộ A; Bộ B\n[VIỆC GIAO]\n1. Bộ A: lo máy bơm cho xã trước 15/3/2024.\n[LỜI DẶN NGƯỜI SOẠN]\n- Một trang.' if n > 300 else '1=V', d, 'Công văn', 'V/v chống hạn')
+    s = ' '.join(x for _, x in K['V']); k('sắp đề: hạn bị chép sai thì lấy lại câu gốc; ý bị bỏ sót được hỏi lại và đưa vào', '05/3/2024' in s and '15/3' not in s and 'đê sông Hồng' in s and 'trang' not in s, (K, so))
+    k('sắp đề: bỏ sót quá nhiều thì không dùng', S.sap(lambda tin, n: '[VIỆC GIAO]\n1. Bộ A lo máy bơm.' if n > 300 else '', '\n'.join(f'Bộ {c} kiểm tra công trình thủy lợi số {i} ở huyện miền núi phía {h}' for i, (c, h) in enumerate(zip('ABCDEFGH', 'bắc nam đông tây bắc nam đông tây'.split()), 1)), 'Công văn', 'V/v chống hạn') is None)
+    k('lời nói với người soạn nhận ra được; "anh em công nhân", "trẻ em" không phải lời dặn', S.la_dan('Chỗ này em cẩn thận kẻo viết thành phê duyệt') and S.la_dan('Cả bản chừng một trang') and not S.la_dan('Động cơ gặp sự cố, trúng anh em công nhân đang bảo dưỡng, sửa máy nghiền đá') and not S.la_dan('Bộ Y tế: tiêm vắc xin cho trẻ em từ 5 đến dưới 12 tuổi, báo cáo Thủ tướng'))
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

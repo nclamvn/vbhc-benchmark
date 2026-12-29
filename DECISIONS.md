@@ -2129,3 +2129,17 @@ Hai lượt chạy thật trên máy của Lâm, 30 đề `k3mp_c`, 29 đề d�
 - **Kết luận theo cổng:** đạt cả sáu thì X thay bản đang dùng, chờ anh Lâm nghiệm thu. Đạt 1 đến 5, hỏng 6: X thay trong ứng dụng thử, chưa coi là dùng được cho cán bộ. Hỏng bất kỳ cổng nào từ 1 đến 5: giữ bản đang dùng.
 - **Điều kiện được chạy:** (a) QĐ-94 đạt cả năm tiêu chuẩn trên `k3mp_d` và `k3mp_c` với gốc 14B; (b) đọc xong một lượt soạn thật cả bài trên hai bộ ấy mà không còn lỗi nặng do phần mềm. Sau đó đóng băng.
 - **Đọc mù:** hai AI độc lập, tên X/Y và thứ tự đảo riêng cho từng người, theo `ket_qua/qd90/doc_mu/huong_dan.md`; ghi rõ là AI, không phải người.
+
+## QĐ-96 (29/12/2026, 22:45, viết TRƯỚC khi đo): mô hình đọc cả bài rồi sắp lời giao việc vào các mục
+- **Vì sao:** lượt 22 chạy trên 24 đề kiểu hoàn toàn khác (hỏi đáp, ghi âm chuyển chữ, nhắn từng dòng, ghi ngược từ dưới lên, bảng, danh mục tích, viết không dấu). Năm bài đọc đầu tiên đều có lỗi nặng, phần lớn là lời dặn người soạn lọt vào văn bản. QĐ-94 cắt đề thành mẩu rồi hỏi từng mẩu là lời dặn hay việc giao. Khi một câu vừa dặn vừa cho nội dung ("chỗ ngang giá mở ngoặc nói rõ hai thứ: …") hoặc người giao dặn sắp lại thứ tự thì xếp loại từng mẩu không đủ, và vá thêm mẫu câu chỉ khớp bộ đề vừa đọc.
+- **Cách làm** (`tro_ly/sap_de.py`): mô hình gốc 14B đọc cả bài một lần, sắp thành chín mục (gửi, nơi nhận, người ký, người cho ý kiến, cuộc họp, bối cảnh, nhận xét, việc giao, lời dặn người soạn), giữ chữ của người giao. Phần mềm đối chiếu với đề: số, ngày, số hiệu không có trong đề thì lấy lại câu gốc; dòng có quá nhiều chữ lạ cũng vậy; mẩu nào của đề chưa thấy ở mục nào thì hỏi lại riêng mẩu ấy. Bỏ sót quá nhiều thì quay về cách QĐ-94.
+- **Khác QĐ-94 ở chỗ phải canh:** mô hình nay được viết vào bản ghi, nên có thể bịa hoặc đổi người làm. Hai ví dụ trong câu hỏi là tự đặt, không lấy từ bộ đề nào.
+- **Đo:**
+  1. `k3mp_e` (24 đề F) là bộ để chỉnh, được sửa câu hỏi tối đa ba vòng. Kết quả trên bộ này không dùng để kết luận.
+  2. Sau khi chốt câu hỏi: chạy lại `k3mp_d`, `k3mp_c` (59 đề), rồi một bộ mới 12 đề do AI khác viết, chưa ai trong khâu sửa đọc.
+- **Tiêu chuẩn nhận, tính trên bản ghi:** một AI đọc độc lập, không biết bản ghi do cách nào làm ra, đếm đề có **lỗi nặng khi đọc** (mất một việc hay điều kiện; lời dặn lọt vào nội dung; việc giao sai cơ quan; sai nơi gửi hoặc người ký; số, hạn, việc không có trong đề).
+  - bộ mới 12 đề: không quá 1 đề có lỗi nặng;
+  - `k3mp_d`, `k3mp_c`: số hiệu rơi 0, đề mất hết việc giao 0, số đề có lỗi nặng không nhiều hơn cách QĐ-94;
+  - số, ngày lạ còn lại sau đối chiếu: 0 ở mọi bộ.
+  Đạt cả ba thì thay QĐ-94 trên gốc 14B. Không đạt thì giữ QĐ-94, và nói rõ là hệ thống chưa đọc được các kiểu ghi lạ.
+- **Với QĐ-95:** nếu QĐ-96 được nhận trước khi đóng băng, X ở QĐ-95 đọc đề theo QĐ-96. Sáu cổng giữ nguyên.

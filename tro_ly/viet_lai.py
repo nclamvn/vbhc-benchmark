@@ -225,7 +225,7 @@ def dat(goc, moi, nen='', muc=''):
     if re.search(r'hộ\s+(?:dân\s+)?tái\s+định\s+cư', G) and re.search(r'(?:đã|được)\s+(?:được\s+)?(?:bố\s+trí\s+)?tái\s+định\s+cư', M) and not re.search(r'(?:đã|được|xong)\s+[^;.]{0,20}tái\s+định\s+cư', G): return 'thêm việc đã làm: tái định cư'      # hộ phải tái định cư, chưa phải đã được tái định cư
     if doi: return 'đổi mốc: đề ghi ' + ', '.join(doi)[:50]      # "trong tháng 6" không được thành "trước tháng 6"
     if muc(goc) - muc(moi): return 'mất chữ: ' + ', '.join(muc(goc) - muc(moi))
-    nhe = [a for a, b in (('cố', 'cố|phấn đấu'), ('phấn đấu', 'phấn đấu|cố gắng'), ('nên', 'nên|cần'), ('có thể', 'có thể'), ('dự kiến', 'dự kiến'), ('khuyến khích', 'khuyến khích'), ('đề nghị', 'đề nghị')) if re.search(r'(?<![\wÀ-ỹ])' + a + r'(?![\wÀ-ỹ])', G) and not re.search(r'(?<![\wÀ-ỹ])(?:' + b + r')(?![\wÀ-ỹ])', M) and not (a == 'cố' and re.search(r'sự cố|củng cố|cố tình|cố ý|cố vấn', G)) and not (a == 'nên' and re.search(r'nên\s+(?:phải|cần)|trở nên|,\s+nên', G))]
+    nhe = [a for a, b in (('cố', 'cố|phấn đấu'), ('phấn đấu', 'phấn đấu|cố gắng'), (r'nên(?!\s+(?:phó|thủ|bộ|các|ubnd|ủy|tỉnh|theo|đã|phải|cần|chính|chưa|không|người|dân|doanh|địa|việc|nhiều|mới|đang|còn)(?![\wà-ỹ]))', 'nên|cần|do đó|vì vậy|vì thế'), ('có thể', 'có thể'), ('dự kiến', 'dự kiến'), ('khuyến khích', 'khuyến khích'), ('đề nghị', 'đề nghị')) if re.search(r'(?<![\wÀ-ỹ])' + a + r'(?![\wÀ-ỹ])', G) and not re.search(r'(?<![\wÀ-ỹ])(?:' + b + r')(?![\wÀ-ỹ])', M) and not (a == 'cố' and re.search(r'sự cố|củng cố|cố tình|cố ý|cố vấn', G)) and not (a == 'nên' and re.search(r'nên\s+(?:phải|cần)|trở nên|,\s+nên', G))]
     if nhe: return 'mất mức độ: ' + ', '.join(nhe)      # "cố có ít nhất 02 dự án" không được thành "phải có"
     def trong_ten(m):                                                                 # "Hệ thống đo đạc, báo cáo và thẩm định" là tên lấy ở trích yếu, không phải thêm việc báo cáo
         tr, sa = re.findall(r'[\wÀ-ỹ]+[\s,]*$', moi[:m.start()]), re.findall(r'^[\s,]*[\wÀ-ỹ]+', moi[m.end():]); c = re.sub(r'\s+', ' ', ((tr or [''])[0] + m[0] + (sa or [''])[0]).lower()).strip(); return len(c.split()) >= len(m[0].split()) + 2 and c in re.sub(r'\s+', ' ', nen)
@@ -285,6 +285,7 @@ def giai_tat(sinh, y, tat, nen='', ve=''):
         y2 = y; y = re.sub(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', f, y2)
     return y, da
 _THO = [(re.compile(a), b) for a, b in (
+    (r',?\s*((?:địa\s+phương|tỉnh|xã|huyện|dân|cơ\s+sở)(?:\s+nào)?)\s+(?:đề\s+nghị|yêu\s+cầu|gọi|cần)\s+là\s+(?:đi|có|làm|đến)(?:\s+ngay)?(?=\s*(?:[.;,]|$))', r', sẵn sàng tham gia ngay khi \1 đề nghị'),
     (r'(?<![\wÀ-ỹ])([Ll])àm\s+xong(?![\wÀ-ỹ])', lambda m: 'Hoàn thành' if m[1] == 'L' else 'hoàn thành'),
     (r'(?<![\wÀ-ỹ])([Tt])ăng\s+(?=(?:tuyên\s+truyền|truyền\s+thông|kiểm\s+tra|thanh\s+tra|giám\s+sát|kiểm\s+soát|quản\s+lý|phối\s+hợp|đôn\s+đốc|hướng\s+dẫn|tuần\s+tra|theo\s+dõi|xét\s+nghiệm|chỉ\s+đạo)(?![\wÀ-ỹ]))', r'\1ăng cường '), (r'(?<![\wÀ-ỹ])([Pp])hối\s+hợp\s+(?=(?:Bộ|Ủy\s+ban|Ngân\s+hàng|Tập\s+đoàn|Tổng\s+công\s+ty|Sở|Công\s+an|Thanh\s+tra|Văn\s+phòng)\s)', r'\1hối hợp với '),
     (r'(?<![\wÀ-ỹ])(?<!rà )(?<!Rà )(?<!kiểm )(?<!Kiểm )(?<!sơ )(?<!giám )([Ss])oát(?=\s)', lambda m: ('R' if m[1] == 'S' else 'r') + 'à soát'), (r'(?<![\wÀ-ỹ])([Rr])à(?!\s+soát)(?=\s|,)', r'\1à soát'),
