@@ -485,6 +485,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         g = re.match(r'(?:KN|Kiến\s+nghị|Đề\s+nghị|Mục|KL|Kết\s+luận|Ý)\s*(?:số\s+|thứ\s+)?\d{1,2}\s*[,.:–-]\s*(?=\S)', t)
         if g:
             r = t[g.end():]; h = re.match(r'([^:]{3,150}?)\s*:\s*(?=\S)', r) if re.match(r'(?:KN|Kiến|Đề|Mục)', t) else None; t = (('Về ' + (h[1] if re.match(r'\S*[' + HOA + r'0-9]', h[1]) else h[1][:1].lower() + h[1][1:]) + ': ' + r[h.end():]) if h and not re.match(r'(?:Bộ|Các|UBND|Ủy|[Tt]ỉnh|Về)(?![\wÀ-ỹ])', h[1]) else _hoa(r))
+        t = re.sub(r',?\s*' + _CD + r'(?:\s+[' + HOA + r'][a-zà-ỹđ]+){0,4}\s+(?:đã\s+)?chốt(?:\s+ngay)?(?:\s+(?:tại|ở)\s+(?:cuộc\s+|buổi\s+)?họp)?\s+(?:là|hạn(?:\s+là)?|mốc(?:\s+là)?)\s+(?=(?:trong|trước|hạn|chậm|muộn|đến)\s)', ' ', t)      # "…, Phó Thủ tướng chốt ngay tại họp là trong ngày 09/01/2026": hạn của việc đang nói
         t = re.sub(r'^Phần\s+([^,.;:]{3,40}?)\s+thì\s+', lambda m: _hoa(m[1]) + ': ', t, flags=re.I); t = re.sub(r'^Chung\s+cho\s+(?:cả\s+)?((?:bộ|tỉnh|các)[^,.;:]{0,40}?)\s+(?:là|thì)\s+', lambda m: ('Các ' if not m[1].startswith('các') else 'C') + (m[1] if not m[1].startswith('các') else m[1][1:]) + ': ', t, flags=re.I)
         t = re.sub(r'^Vượt\s+(?:quá\s+)?(?:thẩm\s+quyền|TQ)\s*:\s*(?=\S)', 'Trường hợp vượt thẩm quyền, ', t); t = re.sub(r'^Làm\s+(?:trước|sau|tiếp)\s*:\s*(?=\S)', '', t); t = re.sub(r'^Dặn(?:\s+(?:thêm|dò))?\s*:\s*(?=\S)', '', t); T[k] = _hoa(t)
         g = N[k] == 'B' and re.match(r'Đã\s+có\s*:\s*(?=(?:Nghị|NQ|Chỉ|CT|Công|CĐ|CV|Thông|TB|Quyết|QĐ|Kết|KL|[Vv]ăn|VB)[^:]*\d)', t)
