@@ -4,6 +4,7 @@ Nguyên tắc: không chữ nào do mô hình tự viết được vào bản gh
 Hỏng ở đâu thì trả None, nơi gọi dùng lại cách đọc cũ."""
 import hashlib, json, re
 BAT = False      # bật khi đạt tiêu chuẩn đã ghi trong DECISIONS (QĐ-94)
+bat_cho = lambda mo_hinh: bool(BAT and '14b' in str(mo_hinh or '').lower())      # chỉ gốc 14B đọc đủ đúng; gốc 8B giữ cách đọc bằng mẫu câu
 HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
 _gon = lambda s: re.sub(r'\s+', ' ', s or '').strip()
 _DAU = re.compile(r'^(\s*)((?:-{1,2}>|→|>{1,2}|!!|[-–+•*▪●·]{1,3}|\.(?=\s)|\d{1,2}\s*[/.)](?!\d)|(?!v/v)\(?[a-zđ1-9][/)]|[A-HĐ]\d{1,2}\s*[–:.)-](?=\s)|[A-HĐ][.)]|[IVX]{1,4}[.)])\s*)?')

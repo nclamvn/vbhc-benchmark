@@ -23,7 +23,7 @@ class MaySoan(loi.May):
     """Đường soạn thảo đã đo của Bàn soạn thảo, dùng lại mô hình đang có trong bộ nhớ."""
     def __init__(self, mh):
         loi.Loi.__init__(self); from mlx_lm.sample_utils import make_logits_processors
-        self.mh = mh; self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
+        self.doc_de_bat = doc_de.bat_cho(getattr(mh, 'duong_dan', '')); self.mh = mh; self.model, self.tok, self.phat = mh.model, mh.tok, make_logits_processors(repetition_penalty=1.1, repetition_context_size=64) + [mh.chan_chu]
 
 
     def _sinh(self, loi_yeu_cau, max_tokens, tien_do=None, tien_to='', nhiet_do=0.0, hat=0, chong_chep=False):
@@ -53,7 +53,7 @@ class MaySoan(loi.May):
         qd = cb['truong'][0].startswith('Quyết định'); tho = (self._cac_dieu if qd else self._than_va_ket)(cb, tho, tien_do)
         kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return phan_ket.cat_sau_ky(kq), True
     dung_than_bat = True   # QĐ-90: dựng thân bài từ câu đã viết lại, không để mô hình viết lại lần nữa
-    doc_de_bat = doc_de.BAT   # QĐ-94: mô hình gốc đọc và xếp loại lời giao việc thay cho mẫu câu; bật khi đạt tiêu chuẩn đã ghi trong DECISIONS
+    doc_de_bat = False   # QĐ-94: mô hình gốc đọc và xếp loại lời giao việc thay cho mẫu câu; bật khi đạt tiêu chuẩn đã ghi trong DECISIONS
     def _doc_de(self, y, loai, trich_yeu, cq, nhan_sua=''):
         "→ bản ghi để bước sau dùng. Mô hình đọc không được, hoặc chưa bật, thì trả nguyên yêu cầu: bước sau đọc theo cách cũ."
         self.doc = None

@@ -49,7 +49,7 @@ def _ghi(ra, r):
 
 
 def _kq(kq, m, t0): return {'moi': kq['ban_nhap'], 'co': [[c['nhom'], c['ma'], c['doi_tuong'], c['giai_thich'][:60]] for c in kq['co']], 'bo': [[b['loai'], b['da_bo']] for b in kq.get('da_de_trong', [])],
-    'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'viet_lai': getattr(m, 'viet', []), 'da_bo': m.da_bo, 'noi_than': m.noi_than, 'co_ket': m.co_ket, 'qua_ngan': m.qua_ngan, 'noi_dieu': m.noi_dieu, 'giay': round(time.time() - t0, 1)}
+    'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'viet_lai': getattr(m, 'viet', []), 'hieu': (getattr(m, 'doc', None) or {}).get('hieu', []), 'doc_ghi': (getattr(m, 'doc', None) or {}).get('ghi', []), 'doc_moi': bool(getattr(m, 'doc_de_bat', False)), 'da_bo': m.da_bo, 'noi_than': m.noi_than, 'co_ket': m.co_ket, 'qua_ngan': m.qua_ngan, 'noi_dieu': m.noi_dieu, 'giay': round(time.time() - t0, 1)}
 
 
 def chay_ket(m, ten, ra, TuChoi, cach='AB'):
@@ -129,7 +129,8 @@ def cham(tep, ra=None):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'cham': cham(*sys.argv[2:4]); sys.exit()
-    p = argparse.ArgumentParser(); p.add_argument('viec', choices=('ket', 'y')); p.add_argument('--ten'); p.add_argument('--model'); p.add_argument('--adapter'); p.add_argument('--ra'); p.add_argument('--cach', default='AB'); p.add_argument('--de', default=''); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('viec', choices=('ket', 'y')); p.add_argument('--ten'); p.add_argument('--model'); p.add_argument('--adapter'); p.add_argument('--ra'); p.add_argument('--cach', default='AB'); p.add_argument('--de', default=''); p.add_argument('--doc', default='', choices=('', '0', '1')); a = p.parse_args()
     a.ra = os.path.abspath(os.path.expanduser(a.ra)); import may_chu as S, mo_hinh
     m = S.MaySoan(mo_hinh.MoHinh(os.path.expanduser(a.model), os.path.expanduser(a.adapter)))
+    m.doc_de_bat = m.doc_de_bat if a.doc == '' else a.doc == '1'
     chay_ket(m, a.ten, a.ra, S.loi.TuChoi, a.cach) if a.viec == 'ket' else chay_y(m, a.ra, S.loi.TuChoi, a.de); cham(a.ra)

@@ -29,7 +29,7 @@ class MoHinh:
     def __init__(self, model, adapter):
         import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts')); import lora_moe; lora_moe.bat()
         from mlx_lm import load
-        self.model, self.tok = load(model, adapter_path=adapter)
+        self.duong_dan = str(model); self.model, self.tok = load(model, adapter_path=adapter)
         self.lop = [(m, m.scale) for _, m in self.model.named_modules() if hasattr(m, 'lora_a') and hasattr(m, 'scale')]
         if not self.lop: raise RuntimeError('Không thấy phần huấn luyện trong mô hình đã nạp.')
         self.dang_bat = True; import mlx.core as mx; so_o = self.model(mx.array([[0]])).shape[-1]

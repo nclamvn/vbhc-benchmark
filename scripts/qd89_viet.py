@@ -5,12 +5,12 @@ GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(GOC)
 import chuan_yeu_cau, doc_de, viet_lai
 
 
-def chay(sinh, de, ra):
+def chay(sinh, de, ra, doc=False):
     xong = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); V = [json.loads(l) for l in open(de, encoding='utf-8')]
     for n, v in enumerate(V, 1):
         if v['id'] in xong: continue
         t0 = time.time(); y = v['y_chi_dao']; hieu = None
-        if doc_de.BAT:
+        if doc:
             try: d = doc_de.doc(sinh, y, v['loai'], v['trich_yeu'], v['co_quan']); y, hieu = (d[0], d[1]['hieu']) if d else (y, None)
             except Exception as e: hieu = 'lỗi: ' + str(e)[:120]
         yc = chuan_yeu_cau.chuan(y, v['loai'])
@@ -29,4 +29,4 @@ if __name__ == '__main__':
     import mo_hinh
     model, tok = load(os.path.expanduser(a.model)); import mlx.core as mx; chan, _ = mo_hinh.cam_chu_la(tok, model(mx.array([[0]])).shape[-1])
     def sinh(tin, toi_da): return re.sub(r'<think>.*?</think>\s*', '', ''.join(r.text for r in stream_generate(model, tok, tok.apply_chat_template(tin, add_generation_prompt=True, tokenize=False, enable_thinking=False), max_tokens=toi_da, logits_processors=[chan])), flags=re.S)
-    chay(sinh, a.de, ra)
+    chay(sinh, a.de, ra, doc_de.bat_cho(a.model))
