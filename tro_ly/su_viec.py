@@ -799,6 +799,7 @@ def nn_pcn(bai):
 
 def nn_rac(nn):
     """Mô hình thỉnh thoảng gõ ký tự vô nghĩa trong Nơi nhận ("5 Nà Ũ n", "ˆ l2 TKBT"): bỏ đoạn ấy."""
+    nn = re.sub(r'(?m)^([ \t]*-[ \t]*)(?:các\s+|Các\s+)?(?:PGĐ|Phó\s+Giám\s+đốc)(\s+Sở)?\s*\((?:Đ/c|đ/c|đồng\s+chí)?\s*\[Họ và tên\]\)', r'\1Các Phó Giám đốc\2', nn)
     ra = []; nn = re.sub(r'(?m)^([ \t]*-[ \t]*)(?:Các\s+)?[Cc]ơ\s+quan\s+ngang\s+[Bb]ộ\s*:\s*(?=(?:UBND|Ủy\s+ban))', r'\1Các cơ quan ngang bộ;\n\1', nn)      # "Cơ quan ngang bộ: UBND các tỉnh"
     for d in nn.split('\n'):
         if re.match(r'[ \t]*-', d) and (re.search(r'[ˆ^~`´¨¸˜]|�', d) or re.search(r'(?<![\wÀ-ỹ.])[ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?=\s+[a-zà-ỹ](?![\wÀ-ỹ]))|(?<![\wÀ-ỹ.])[a-zđàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ][ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?![\wÀ-ỹ])', d)):

@@ -124,6 +124,12 @@ def dat(goc, moi, nen='', muc=''):
     cap = lambda t: {(re.sub(r'\s', '', m[1]), tuple(int(x) for x in re.split(r'/', m[2]))) for m in re.finditer(r'(?<![\w/])(\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*)\s*[,(]?\s*(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4})', t)}
     sai = [a for a, b in cap(moi) - cap(goc0) - cap(nen) if any(a == a2 for a2, _ in cap(goc0) | cap(nen))]
     if sai: return 'ghép sai số và ngày: ' + ', '.join(sai)[:60]      # đề: "công điện ngày 09/9/2024, Công điện 96/CĐ-TTg ngày 16/9/2024"; máy gắn số 96 cho cả hai
+    so_ = lambda s: re.findall(r'(?<![\w/])\d{1,5}(?:/\d{4})?[/-][A-ZĐ][\w&Đ-]*', s); cau_ = re.split(r'(?<=[\wÀ-ỹ)”"%])\.\s+', goc); o_ = {}
+    for i_, c_ in enumerate(cau_):
+        for x_ in so_(c_): o_.setdefault(x_, set()).add(i_)
+    if len(cau_) >= 2:                                                               # "Dứt điểm dự án theo NQ 265. Dự án đủ điều kiện áp dụng NQ 170: báo cáo …" không được thành "đủ điều kiện áp dụng NQ 265 và NQ 170 phải báo cáo"
+        for m_ in re.finditer(r'(?<![\w/])(\d{1,5}(?:/\d{4})?[/-][A-ZĐ][\w&Đ-]*)(?:\s+ngày\s+[\d/]+)?\s*(?:,|và)\s+(?:(?:Nghị|Chỉ|Công|Quyết|Thông|Kế|Kết|văn)\s+\S+\s+)?(?:số\s+)?(\d{1,5}(?:/\d{4})?[/-][A-ZĐ][\w&Đ-]*)', moi):
+            if m_[1] in o_ and m_[2] in o_ and not (o_[m_[1]] & o_[m_[2]]): return f'gộp {m_[1]} với {m_[2]}, ý gốc nói ở hai câu khác nhau'
     la = [x for x in re.findall(r'\d+[a-z]?/(?:\d{4}/)?[A-ZĐ][\w&Đ-]*', moi) if re.sub(r'\s', '', x) not in re.sub(r'\s', '', goc0 + ' ' + nen)]
     if la: return 'số hiệu lạ: ' + ', '.join(la)[:60]
     dem = lambda t: {m[1].lower() for m in re.finditer(r'(?<![\wÀ-ỹ])(hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+(?=(?:vụ|người|cơ sở|doanh nghiệp|địa phương|bộ|tỉnh|xã|dự án|công trình|trường hợp|gia đình|nạn nhân|đơn vị|cơ quan)(?![\wÀ-ỹ]))', t, re.I)}; vs = {v: k for k, v in _CHU_SO.items()}
