@@ -170,3 +170,17 @@ def sap(sinh, y, loai, trich_yeu, cq=''):
             else: K['D'].append(t)
     if not K['V'] and not K['X']: return None
     d['thay'] = bo; return K, d
+
+
+def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
+    """Cùng dạng với doc_de.doc: (bản ghi theo khuôn, thông tin) hoặc None để bên gọi quay về cách QĐ-94."""
+    import json, doc_de as D
+    if loai not in ('Công văn', 'Thông báo', 'Công điện') or not (y or '').strip(): return None
+    r = sap(sinh, y, loai, trich_yeu, cq)
+    if not r: return None
+    K, so_ = r; P, N, F = thanh_mau(K, loai)
+    try: L = json.loads(nhan_sua or '')
+    except ValueError: L = None
+    if isinstance(L, list) and len(L) == len(P) and all(isinstance(x, list) and len(x) == 2 and x[0] in D.NHAN and isinstance(x[1], str) for x in L): P = [dict(p, t=x[1].strip() or p['t']) for p, x in zip(P, L)]; N = [x[0] for x in L]      # người soạn đã sửa cách hiểu
+    if loai != 'Thông báo': F['GUI'] = D.ro_noi(sinh, D._bo_noi_bo(F['GUI'], cq), y, F['NHAN'])
+    s, tt = D.lap(P, N, F, y, loai, cq, danh_ba, trich_yeu); tt['sap'] = so_; return s, tt

@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, soat_cuoi, su_viec, viet_lai, tu_van, vu_viec
+import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, sap_de, soat_cuoi, su_viec, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -62,12 +62,16 @@ class MaySoan(loi.May):
         kq, da = super().viet_tiep_cuoi(cb, tho, cham_het, tien_do); return phan_ket.cat_sau_ky(kq), True
     dung_than_bat = True   # QĐ-90: dựng thân bài từ câu đã viết lại, không để mô hình viết lại lần nữa
     doc_de_bat = False   # QĐ-94: mô hình gốc đọc và xếp loại lời giao việc thay cho mẫu câu; bật khi đạt tiêu chuẩn đã ghi trong DECISIONS
+    sap_de_bat = False   # QĐ-96: mô hình đọc cả bài rồi sắp vào các mục; bật khi đạt tiêu chuẩn đã ghi trong DECISIONS, không sắp được thì đọc theo QĐ-94
     def _doc_de(self, y, loai, trich_yeu, cq, nhan_sua=''):
         "→ bản ghi để bước sau dùng. Mô hình đọc không được, hoặc chưa bật, thì trả nguyên yêu cầu: bước sau đọc theo cách cũ."
         self.doc = None
         if not (y or '').strip() or not self.doc_de_bat or getattr(self, 'mh', None) is None or getattr(self.mh, 'gia', False): return y
-        try: r = doc_de.doc(self._sinh_goc, y, loai, trich_yeu, cq, nhan_sua=nhan_sua)
-        except Exception: r = None
+        r = None
+        for cach in ([sap_de] if self.sap_de_bat else []) + [doc_de]:
+            try: r = cach.doc(self._sinh_goc, y, loai, trich_yeu, cq, nhan_sua=nhan_sua)
+            except Exception: r = None
+            if r: break
         if not r: return y
         s, self.doc = r; return s
     viet_lai_bat = True   # QĐ-87: viết bút phê thành câu đủ trước khi soạn
