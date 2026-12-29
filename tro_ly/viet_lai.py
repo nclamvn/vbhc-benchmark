@@ -247,6 +247,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         c = re.sub(r'(?<![\wÀ-ỹ])([Bb])áo\s+cáo\s+(?:(?:cho|tới|đến)\s+)?(?=(?:các\s+)?(?:người\s+(?:dân|có\s+đơn|gửi\s+đơn|khiếu\s+nại|tố\s+cáo)|công\s+dân|nhân\s+dân|dân|doanh\s+nghiệp|tổ\s+chức,\s+hiệp\s+hội|hiệp\s+hội)(?:\s+(?:biết|để|được|rõ|và)|[,.;:]|$))', lambda m: 'T' * (m[1] == 'B') + 't' * (m[1] == 'b') + 'hông báo cho ', c)      # "báo cho người có đơn biết" không phải báo cáo
         c = bo_nguoi_la(g, c); la_ = lambda m, tat, cum: tat if ''.join(x[0] for x in cum.split()) == tat and cum.isascii() and cum not in g else m[0]
         c = re.sub(r'((?:[A-Z][a-z]+\s+){1,5}[A-Z][a-z]+)\s+\(([A-Z]{2,6})\)', lambda m: la_(m, m[2], m[1]), c); c = re.sub(r'([A-Z]{2,6})\s+\(((?:[A-Z][a-z]+\s+){1,5}[A-Z][a-z]+)\)', lambda m: la_(m, m[1], m[2]), c)      # "PCR" không cần viết thành tên tiếng Anh
+        c = re.sub(r'(\d+|hai|ba|bốn|năm|sáu|các)\s+(việc|nội\s+dung|nhiệm\s+vụ|yêu\s+cầu|vấn\s+đề|điểm)\s+(?:đã\s+)?nêu\s+trên\s*:$', r'\1 \2 sau:', c)      # đề mục đứng trước các ý
         if not re.search(r'gửi', g): c = re.sub(r'(?<=báo cáo )(?:được\s+)?gửi\s+(?=(?:Bộ|Sở|Ủy ban|Cục)\s)', 'của ', c)      # "nhất trí báo cáo Bộ Tư pháp": báo cáo của Bộ, không phải gửi Bộ
         if g.rstrip().endswith(':') and not c.rstrip().endswith(':'): c = c.rstrip(' .;,') + ':'
         if re.search(r'chủ\s+trì|đứng\s+ra|đứng\s+đầu|đầu\s+mối|thường\s+trực|(?<![\wÀ-ỹ])lo(?![\wÀ-ỹ])[^.;]*phối\s+hợp', g, re.I): return c
