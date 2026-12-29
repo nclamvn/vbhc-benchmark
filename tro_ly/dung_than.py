@@ -50,6 +50,18 @@ def _ten_rieng(bai, trich_yeu, dan):
     T = '|'.join(sorted(map(re.escape, _TINH), key=len, reverse=True))                 # chỉ nhận tên tỉnh thật: "Chủ tịch Ủy ban nhân dân tỉnh Trần Tiến Dũng" là tên người
     S = set(re.findall(r'(?:Ủy ban nhân dân|UBND|Chủ tịch Ủy ban nhân dân)\s+(tỉnh|thành phố)\s+(' + T + r')(?![\wÀ-ỹ])', bai + ' ' + dan)) or set(re.findall(r'(tỉnh|thành phố)\s+(' + T + r')(?![\wÀ-ỹ])', trich_yeu + ' ' + dan)); return next(iter(S)) if len(S) == 1 else None
 _MUC_GUI = r'(?:Tổng\s+Bí\s+thư|Tổng\s+Thanh\s+tra|Trưởng\s+[Bb]an|(?:Phó\s+)?Thủ\s+tướng|Bộ\s+trưởng|Thứ\s+trưởng|Thủ\s+trưởng|Chủ\s+tịch|Chủ\s+nhiệm|Tổng\s+[Gg]iám\s+đốc|Thống\s+đốc|Giám\s+đốc|Ủy\s+ban|[Cc]ác\s|Ban\s|Ngân\s+hàng|Văn\s+phòng|Tập\s+đoàn|Tổng\s+công\s+ty|Công\s+ty|Hiệp\s+hội|Sở|Bộ\s|Cục|Viện|Thanh\s+tra|Kiểm\s+toán|Đài|Công\s+an|Bí\s+thư|Tòa\s+án|cơ\s+quan\s+thuộc|VTV|VOV|TTXVN|Viettel|VNPT|EVN|PVN|TKV|VCCI)'
+_TPTW = {'Hà Nội', 'Hồ Chí Minh', 'Hải Phòng', 'Đà Nẵng', 'Cần Thơ', 'Huế'}
+def _du_tinh(x, y):
+    """“Ủy ban nhân dân Khánh Hòa” → “Ủy ban nhân dân tỉnh Khánh Hòa”; “Ủy ban nhân dân Nghệ An, Hà Tĩnh, Đà Nẵng” → “Ủy ban nhân dân các tỉnh, thành phố: Nghệ An, …”."""
+    g = re.match(r'((?:Chủ\s+tịch\s+)?Ủy\s+ban\s+nhân\s+dân)\s+(?!tỉnh|thành|các|cấp|huyện|xã|phường|quận)(.+)$', x)
+    if not g: return x
+    T = [t.strip() for t in re.split(r'\s*,\s*|\s+và\s+', g[2])]
+    if not T or not all(t in _TINH for t in T): return x
+    tp = lambda t: t in _TPTW or bool(re.search(r'(?:[Tt]hành\s+phố|TP\.?)\s+' + re.escape(t), y))
+    if len(T) == 1: return f"{g[1]} {'thành phố' if tp(T[0]) else 'tỉnh'} {T[0]}"
+    a, b = any(not tp(t) for t in T), any(tp(t) for t in T); return f"{g[1]} các {'tỉnh, thành phố' if a and b else 'tỉnh' if a else 'thành phố'}: " + ', '.join(T)
+
+
 def noi_gui(y):
     """Dòng "Kính gửi: …" trong yêu cầu → từng nơi gửi một dòng. Nơi gửi là việc của người giao, không để mô hình tự chọn."""
     m = re.search(r'(?m)^\s*-?\s*Kính gửi:\s*(.+?)\.?\s*$', y)
@@ -63,6 +75,7 @@ def noi_gui(y):
         ra.append(re.sub(r'^(?:đồng\s+chí\s+)?(.+?)\s+để\s+báo\s+cáo$', r'Đồng chí \1 (để báo cáo)', p))
     don = [x for x in ra if re.fullmatch(r'Bộ\s+(?!trưởng).+', x)]
     if len(don) >= 3: k = ra.index(don[0]); ra = [x for x in ra if x not in don]; ra.insert(k, 'Các Bộ: ' + ', '.join(x[3:].strip() for x in don))
+    ra = [_du_tinh(x, y) for x in ra]
     return [_hoa(re.sub(r'^((?:Bộ trưởng )?[Cc]ác Bộ):?\s+(?=[' + HOA + r'])', r'\1: ', x)) for x in ra]
 def _khoi_gui(dau, y, cq, loai=''):
     G = noi_gui(y); m = re.search(r'(?m)^[ \t]*(Kính\s+gửi\s*:?)[^\n]*(?:\n[ \t]*[-+•][^\n]*)*|^[ \t]*([^\n]{0,60}\sđiện\s*:)[^\n]*(?:\n[ \t]*[-+•][^\n]*)*', dau)

@@ -475,6 +475,14 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         if du: ra.append('- Dự: ' + '; '.join(du) + '.')
         ra += ['- ' + x.rstrip(' ;,.') + '.' for x in le]
     P0, N0 = P, list(N); P, N, T = nhan_ngoac(P, list(N), [bo_mui_ten(_gon(p['t'])) for p in P], F)
+    if loai == 'Công văn' and F.get('YKIEN'):                                        # "PTTg X đồng ý hết kiến nghị của Bộ A ở VB 139/…": là ý kiến, không phải bối cảnh
+        for k in range(len(P)):
+            g = N[k] in 'BV' and re.match(r'\W*' + _CD + r'[^.;:,]{0,60}?\s+(?:đã\s+)?((?:đồng\s+ý|nhất\s+trí|chấp\s+thuận)\s+\S.*)$', T[k], re.S)
+            if not g: continue
+            T[k], N[k] = _hoa(g[1]), 'V'
+            v = re.search(r'(?:kiến\s+nghị|đề\s+nghị|đề\s+xuất|ý\s+kiến|báo\s+cáo)[^.;:,]{0,20}?\s+(?:của\s+)?((?:Bộ|B[A-ZĐ]|UBND|Ủy|Sở|tỉnh|Tập|Tổng|Ngân)[^.;:\d]{0,60}?)\s+(?:ở|tại|trong|nêu\s+(?:ở|tại|trong))\s+(?:(?:VB|CV|TTr|BC|[Vv]ăn\s+bản|[Cc]ông\s+văn|[Tt]ờ\s+trình|[Bb]áo\s+cáo)\s+(?:số\s+)?)?(\d{1,5}/[A-ZĐ][\w&Đ-]*)\s*[,(]?\s*(?:ngày\s+)?(\d{1,2}/\d{1,2}/\d{4})', T[k])
+            if v and 'B' not in N: P, N, T = [{**P[k], 'dong': -1}] + list(P), ['B'] + list(N), [f"Xét kiến nghị của {v[1]} tại {'Tờ trình' if '/TTr' in v[2] else 'Báo cáo' if '/BC' in v[2] else 'Công văn'} số {v[2]} ngày {v[3]}."] + T
+            break
     if loai != 'Thông báo':
         for k in range(len(P)):                                                      # tiêu đề: cả nhóm là bối cảnh thì đi cùng bối cảnh, còn không thì cả nhóm là việc giao
             if N[k] != 'M': continue
@@ -506,7 +514,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         n, t = N[k], T[k]
         if not t: continue
         if n in 'DGH' or (loai == 'Công văn' and F.get('YKIEN') and re.fullmatch(r'\W*Ý\s+kiến\s+(?:chỉ\s+đạo\s+)?(?:của\s+)?' + _CD + r'[^.;:,]{0,50}[.;:]?', t)): continue
-        if khoi and n == khoi[-1]['n'] and n in 'BV' and p['dong'] == khoi[-1]['dong'] and not p.get('lk') and (n == 'B' or dem[p['dong']] <= 4) and not _THU_TU.match(t): khoi[-1]['t'] = khoi[-1]['t'].rstrip(' ;,') + (' ' if re.search(r'[.:;?!]$', khoi[-1]['t'].rstrip()) else '. ') + _hoa(t); continue
+        if khoi and n == khoi[-1]['n'] and n in 'BV' and p['dong'] == khoi[-1]['dong'] and not p.get('lk') and (n == 'B' or dem[p['dong']] <= 4) and not _THU_TU.match(t) and not re.match(r'(?:Đồng\s+ý|Nhất\s+trí|Chấp\s+thuận)\s', khoi[-1]['t']): khoi[-1]['t'] = khoi[-1]['t'].rstrip(' ;,') + (' ' if re.search(r'[.:;?!]$', khoi[-1]['t'].rstrip()) else '. ') + _hoa(t); continue
         khoi.append({'n': n, 't': _hoa(_THU_TU.sub('', t)) if n == 'V' else t, 'dong': p['dong'], 'cap': p['cap'], 'lk': p.get('lk'), 'kieu': p.get('kieu')})
     k3 = []
     for x in khoi:                                                                   # "TTg X giao 2 Bộ: Công Thương, NN&PTNT" rồi "Việc: theo dõi, xử lý …": một việc, đủ người làm

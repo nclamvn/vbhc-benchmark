@@ -794,6 +794,10 @@ def nn_rac(nn):
     for d in nn.split('\n'):
         if re.match(r'[ \t]*-', d) and (re.search(r'[ˆ^~`´¨¸˜]|�', d) or re.search(r'(?<![\wÀ-ỹ.])[À-ỸĐ](?=\s+[a-zà-ỹ](?![\wÀ-ỹ]))', d)):
             d = re.sub(r'\s*[ˆ^~`´¨¸˜�]+\s*(?:[a-z]{0,2}\d{0,2}(?=\s))?', ' ', d); X = [x for x in re.split(r'(?<=[;,:])\s*', d) if not re.search(r'(?<![\wÀ-ỹ.])[À-ỸĐ]\s+[a-zà-ỹ](?![\wÀ-ỹ])', x)]; d = ' '.join(X); d = re.sub(r';\s*(?=[A-Z&]{2,6}(?:[,;]|$))', ', ', d)
+        g = re.match(r'([ \t]*-[ \t]*(?:Các\s+)?Bộ\s*:\s*)([^\n]*?)([;.]?\s*)$', d)
+        if g:
+            import chuan_yeu_cau as CY
+            X = [x for x in re.split(r'\s*,\s*', g[2]) if x and not re.match(r'(?:TP\.?|Tp\.?|Thành\s+phố|[Tt]ỉnh|UBND)\s+\S', x)]; d = '- Bộ ' + CY.BO.get(X[0], X[0]) + g[3] if len(X) == 1 else g[1] + ', '.join(X) + g[3]      # "Các Bộ: TC, CT, TP Hồ Chí Minh"
         ra.append(d)
     return '\n'.join(ra)
 
@@ -1078,7 +1082,7 @@ def xet_de_nghi_cua(bai, loai, y):
 
 def them_dong_y(bai, y):
     """Người cho ý kiến "đồng ý theo Tờ trình" mà bài quên chữ đồng ý: thêm ngay sau lời dẫn."""
-    v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); m = re.search(r'(?m)^\s*[-–+•*]\s*(?:(?:Phó\s+)?Thủ\s+tướng[^.;:\n]{0,50}?|Chủ\s+tịch[^.;:\n]{0,40}?)?\s*((?:đã\s+)?[Đđ]ồng\s+ý\s+(?:theo|với|đề)[^.;\n]{3,200})', y)
+    v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); m = re.search(r'(?m)^\s*[-–+•*]\s*(?:(?:Phó\s+)?Thủ\s+tướng[^.;:\n]{0,50}?|Chủ\s+tịch[^.;:\n]{0,40}?)?\s*((?:đã\s+)?[Đđ]ồng\s+ý\s+(?:theo|với|đề)(?:[^.;\n]|(?<=\d)[.](?=\d)|(?<=TP)[.]){3,500})(?=[.;\n]|$)', y)
     k = re.search(r'ý\s+kiến(?:\s+chỉ\s+đạo)?\s+như\s+sau\s*:[ \t]*\n+', bai[:het])
     if not m or not k or re.search(r'đồng\s+ý|chấp\s+thuận|thống\s+nhất\s+(?:với|theo)', bai[k.start():het], re.I): return bai, ''
     cau = re.sub(r'^đã\s+', '', _gon(m[1])); cau = cau[0].upper() + cau[1:].rstrip('.') + '.'; return bai[:k.end()] + cau + '\n\n' + bai[k.end():], cau
