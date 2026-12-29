@@ -830,6 +830,10 @@ def nn_gon(bai, ngay=''):
             B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and all(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg) for x in B) else m[0]
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:Các\s+)?Bộ:\s+([^\n;]+);?[ \t]*\n', trong_kg, nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*((?:Công\s+ty|Tổng\s+công\s+ty|Tập\s+đoàn)\s[^\n;:()]+?);?[ \t]*\n', lambda m: '' if _gon(re.sub(r'^(?:Tổng\s+công\s+ty|Công\s+ty|Tập\s+đoàn)\s+', '', m[1])).lower() in kg.lower() else m[0], nn)
+    D_ = nn.split('\n'); don = [k for k, d in enumerate(D_) if re.fullmatch(r'[ \t]*-[ \t]*Bộ[ \t]+(?:' + CY._TB + r')[ \t]*[;.]?[ \t]*', d)]; nhom = [k for k, d in enumerate(D_) if re.match(r'[ \t]*-[ \t]*Các\s+Bộ:\s+\S', d)]
+    if len(nhom) == 1 and don or not nhom and len(don) >= 3:                          # "- Bộ Tài chính; - Bộ Tư pháp; - Các Bộ: XD, NN&MT": một dòng, một kiểu tên
+        ten = [re.sub(r'^[ \t]*-[ \t]*Bộ[ \t]+|[ \t]*[;.]?[ \t]*$', '', D_[k]) for k in don]; them_ = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', re.sub(r'^[^:]*:\s*|[ \t]*[;.]?[ \t]*$', '', D_[nhom[0]]))] if nhom else []
+        if all(x in CY.BO.values() for x in them_): D_[min(don + nhom)] = '- Các Bộ: ' + ', '.join(dict.fromkeys(ten + them_)) + ';'; bo_d = set(don + nhom) - {min(don + nhom)}; nn = '\n'.join(d for k, d in enumerate(D_) if k not in bo_d)
     if str(ngay) >= '2025-03-01': nn = re.sub(r'(?m)^([ \t]*-[ \t]*Các\s+Bộ:[^\n]*?),\s*(?:GT|GTVT|KH&ĐT|KHĐT|TN&MT|TNMT|NN&PTNT|TTTT|TT&TT|LĐTBXH)(?=[,;.\s])', r'\1', nn) if re.match(r'\d{4}-', str(ngay)) else nn
     return bai[:i] + nn
 
