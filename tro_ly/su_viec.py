@@ -799,7 +799,7 @@ def nn_pcn(bai):
 
 def nn_rac(nn):
     """Mô hình thỉnh thoảng gõ ký tự vô nghĩa trong Nơi nhận ("5 Nà Ũ n", "ˆ l2 TKBT"): bỏ đoạn ấy."""
-    ra = []
+    ra = []; nn = re.sub(r'(?m)^([ \t]*-[ \t]*)(?:Các\s+)?[Cc]ơ\s+quan\s+ngang\s+[Bb]ộ\s*:\s*(?=(?:UBND|Ủy\s+ban))', r'\1Các cơ quan ngang bộ;\n\1', nn)      # "Cơ quan ngang bộ: UBND các tỉnh"
     for d in nn.split('\n'):
         if re.match(r'[ \t]*-', d) and (re.search(r'[ˆ^~`´¨¸˜]|�', d) or re.search(r'(?<![\wÀ-ỹ.])[ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?=\s+[a-zà-ỹ](?![\wÀ-ỹ]))|(?<![\wÀ-ỹ.])[a-zđàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ][ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?![\wÀ-ỹ])', d)):
             d = re.sub(r'\s*[ˆ^~`´¨¸˜�]+\s*(?:[a-z]{0,2}\d{0,2}(?=\s))?', ' ', d); X = [x for x in re.split(r'(?<=[;,:])\s*', d) if not re.search(r'(?<![\wÀ-ỹ.])[ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ]\s+[a-zà-ỹ](?![\wÀ-ỹ])|(?<![\wÀ-ỹ.])[a-zđàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ][ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?![\wÀ-ỹ])', x)]; d = ' '.join(X); d = re.sub(r';\s*(?=[A-Z&]{2,6}(?:[,;]|$))', ', ', d)
@@ -854,7 +854,7 @@ def nn_thu_tu(bai):
     m = re.compile(r'((?:[ \t]*-[^\n]*\n)+)').search(bai, v[-1].end())
     if not m or m.start() - v[-1].end() > 3: return bai
     L = m[1].splitlines(True); nhu = [x for x in L if re.match(r'\s*-\s*Như\b', x)]; bc = [x for x in L if '(để b/c)' in x and x not in nhu]
-    moi = nhu + bc + [x for x in L if x not in nhu and x not in bc]; return bai[:m.start()] + ''.join(moi) + bai[m.end():] if moi != L else bai
+    lq = [x for x in L if re.match(r'\s*-\s*Các\s+(?:cơ\s+quan|đơn\s+vị)(?:,\s*đơn\s+vị)?\s+liên\s+quan\s*[;.]?\s*$', x)]; con = [x for x in L if x not in nhu and x not in bc and x not in lq]; k_ = next((i for i, x in enumerate(con) if re.match(r'\s*-\s*(?:VPCP|VP\b|Văn\s+phòng|Lưu)', x)), len(con)); moi = nhu + bc + con[:k_] + lq + con[k_:]; return bai[:m.start()] + ''.join(moi) + bai[m.end():] if moi != L else bai
 
 
 _KHONG_BU = re.compile(r'^(?:kính\s+gửi|căn\s+cứ|theo\s+đề\s+nghị|phụ\s+lục|mục\s+\d|hiệu\s+lực|thi\s+hành|họp\b|nơi\s+nhận|đồng\s+gửi|gửi\b|(?:quy\s+chế|quy\s+định|điều\s+lệ)[^:\n]{4,90}?:?\s*(?:ban\s+hành\s+)?kèm\s|[^\n]*(?:cùng\s+đi|đi\s+cùng|dự(?:\s+họp)?|tham\s+dự|thành\s+phần)\s*:|xét\s+đề\s+nghị\s)', re.I)

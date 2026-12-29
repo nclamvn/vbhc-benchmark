@@ -409,6 +409,7 @@ def noi_nhan_du(L):
     """Từng nơi nhận thành một tên đọc được: "TC", "Tư pháp" đứng một mình là bộ; "tỉnh" là UBND các tỉnh; mã vụ đi liền sau "các Vụ" thì gộp."""
     import chuan_yeu_cau as CY
     ra = []; bo = sum(bool(re.match(r'(?:[Cc]ác\s+)?[Bb]ộ\s|B[A-ZĐ&]{2,}', _gon(x))) or _gon(x) in CY.BO or _gon(x) in CY.BO.values() for x in L)
+    L = [z for x in L for z in re.split(r'\x00', re.sub(r'^((?:Bộ|UBND|Ủy|Sở|B[A-ZĐ])[^;]{2,60}?)(?:,|\s+và)\s+(?:các\s+)?(?:cơ\s+quan|đơn\s+vị)(?:,\s*(?:đơn\s+vị|địa\s+phương))?\s+(?:có\s+)?liên\s+quan$', '\\1\x00các cơ quan liên quan', _gon(x)))]      # "Bộ Tư pháp và cơ quan liên quan" là hai nơi nhận
     for x in map(_gon, L):
         if ra and re.fullmatch(r'Vụ\s+[A-ZĐ]{2,6}', x) and re.fullmatch(r'(?:Vụ|các\s+Vụ)\s+[A-ZĐ]{2,6}(?:,\s*[A-ZĐ]{2,6})*', ra[-1]): ra[-1] = 'các Vụ ' + ra[-1].split('ụ ', 1)[1] + ', ' + x[3:]; continue
         if ra and re.match(r'(?:[Cc]ác\s+)?[Vv]ụ(?=[\s:])', ra[-1]) and re.fullmatch(r'[A-ZĐ][A-ZĐ.]{0,5}|Cổng\s.*', x): ra[-1] += ', ' + x; continue

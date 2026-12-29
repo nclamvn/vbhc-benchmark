@@ -253,6 +253,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         c = re.sub(r'^Khen(?:\s+ngợi)?\s+(?!thưởng)', 'Biểu dương ', c)
         c = re.sub(r'^((?:Bộ trưởng\s+)?Bộ\s+(?:' + CY_._TB + r')|Chủ tịch\s[^,;.]{3,50}?|Ủy ban nhân dân\s[^,;.]{3,40}?)\s+yêu\s+cầu\s+(?=(?:xem|rà|thực|tổ|triển|hoàn|xây|chỉ|kiểm|tăng)[a-zà-ỹđ]*\s)', r'\1 ', c) if not re.search(r'yêu\s+cầu', g, re.I) else c      # "Bộ trưởng Bộ Y tế yêu cầu xem xét": người được giao, không phải người yêu cầu
         if re.search(r'huy\s+động\s+người(?!\s+dân)', g, re.I): c = re.sub(r'(?<=uy động )người\s+dân(?=\s)', 'nhân lực', c)      # "huy động người sửa nhà cho dân": không phải huy động người dân
+        c = re.sub(r'^Nối\s+(?=(?:dữ\s+liệu|hệ\s+thống|cơ\s+sở\s+dữ))', 'Kết nối ', c)
         c = re.sub(r'^Thông\s+thoáng\s+(?=(?:các\s+)?(?:tuyến\s+)?đường)', 'Khơi thông ', c)
         if re.search(r'(?<![\wÀ-ỹ])muốn(?![\wÀ-ỹ])', g) and not re.search(r'yêu\s+cầu', g, re.I): c = re.sub(r'(?<![\wÀ-ỹ])yêu\s+cầu(?=\s+(?:người|các|nhân|mọi|dân))', 'mong muốn', c, count=1)      # "CP muốn dân đón Tết vui"
         c = bo_nguoi_la(g, c); la_ = lambda m, tat, cum: tat if ''.join(x[0] for x in cum.split()) == tat and cum.isascii() and cum not in g else m[0]
