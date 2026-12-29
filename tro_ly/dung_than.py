@@ -185,7 +185,7 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
                 else: N3.append(n)
             if truoc_hop and N3: N = N3; P += [_cau(x) for x in truoc_hop]
         P.append(f'{kl[1]} kết luận như sau:' if kl else f'{cq} thông báo {t[:1].lower() + t[1:]} như sau:'); 
-        g = next((k for k, n in enumerate(N) if n['con'] or la_viec(n['t']) or re.search(r'(?<![\wÀ-ỹ])(?:giao|yêu\s+cầu|cần|phải)(?![\wÀ-ỹ])', n['t'], re.I) and not re.search(r'(?<![\wÀ-ỹ])(?:đã|không)\s+(?:giao|phải)', n['t'])), len(N))
+        g = next((k for k, n in enumerate(N) if n['con'] or la_viec(n['t']) or re.match(r'Thống\s+nhất\s', n['t']) or re.search(r'(?<![\wÀ-ỹ])(?:giao|yêu\s+cầu|cần|phải)(?![\wÀ-ỹ])', n['t'], re.I) and not re.search(r'(?<![\wÀ-ỹ])(?:đã|không)\s+(?:giao|phải)', n['t'])), len(N))
         if 2 <= g < len(N) and sum(len(n['t']) for n in N[:g]) < 1500: N = [{'t': ' '.join(_cau(n['t']) for n in N[:g]), 'con': [], 'mo': False, 'cap': 0}] + N[g:]
         P += [doan(n, k) for k, n in enumerate(N, 1)]
     else:
