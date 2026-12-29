@@ -250,10 +250,20 @@ def chuan(y, loai=''):
             X = [re.sub(r'^(?:lãnh đạo|đại diện)\s+(?:các\s+)?', '', re.sub(r'\s*\([^)]*\)', '', x)).strip(' .') for x in re.split(r'[,;]\s+(?!Thể thao)', d[1])]; X = [x for x in dict.fromkeys(X) if x and x != 'Văn phòng Chính phủ']
             if len(X) >= 2: nn, du = [x[0].upper() + x[1:] for x in X], True
     ra, _da, ngo = chu_tat.mo(ra, ' '.join(dan) + ' ' + ' '.join(nn), loai_tru=list(bao) + list(HAI_NGHIA))      # QĐ-89: chữ viết tắt chưa có trong bảng: chắc thì viết đủ, chưa chắc thì đưa các nghĩa có thể cho bước viết lại chọn
-    ra, nn = mo_doanh_nghiep(ra, nn); ra = bo_dau_dong(ra, nn); ra = re.sub(r'(?<![\wÀ-ỹ])TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng)(?![\wÀ-ỹ]))', 'thành viên', ra); nn = [re.sub(r'^TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng|BCĐ))', 'Thành viên', x) for x in nn]
+    if re.search(_t + r'BCT\s+\d+/BCT-', ra): ra = re.sub(_t + r'BCT(?=\s+\d+/BCT-)', 'Bộ Công Thương', ra); bao = [x for x in bao if x != 'BCT' or re.search(_t + 'BCT' + _s, ra)]
+    ra = loai_cua_so(ra); ra, nn = mo_doanh_nghiep(ra, nn); ra = bo_dau_dong(ra, nn); ra = re.sub(r'(?<![\wÀ-ỹ])TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng)(?![\wÀ-ỹ]))', 'thành viên', ra); nn = [re.sub(r'^TV(?=\s+(?:Ban|Tổ|Ủy\s+ban|Hội\s+đồng|BCĐ))', 'Thành viên', x) for x in nn]
     for w in re.findall(_t + r'([A-ZĐ]{2,}[A-ZĐ&]*)' + _s, ra):
         if w not in DUOC_GIU and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and not re.search(r'[A-ZĐ]{2,}\s+' + re.escape(w) + r'|' + re.escape(w) + r'\s+[A-ZĐ]{3,}', ra) and not re.search(r'(?:[Cc]ông\s+ty|[Tt]ập\s+đoàn|[Tt]ổng\s+công\s+ty|[Hh]ãng)\s[^,;.()\n]{0,70}?(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])|[a-zà-ỹ]\s\(' + re.escape(w) + r'\)', ra): bao.append(w)      # tên riêng của doanh nghiệp, chữ đã giải nghĩa trong ngoặc: không phải chữ chưa rõ
     return {'y': ra, 'dan': ' '.join(dan), 'ky': ky, 'noi_nhan': nn, 'nn_du': du, 'kiem_lai': kiem_lai, 'chua_ro': bao, 'ngo': {**ngo, **{w: [] for w in bao if w not in ngo and w not in HAI_NGHIA and re.search(r'(?<![\wÀ-ỹ/&.-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', ra) and not re.search(r'(?:là|nghĩa\s+là)\s[^;,)\n]{4,30}', ra[ra.find(w) + len(w):ra.find(w) + len(w) + 8])}}}
+
+
+_LOAI_SH = r'(?:BC|TTr|TB|QĐ|KH|NQ|NĐ|CT|CĐ|TT|KL|HD|PA|ĐA|GM|GP|BB|TTLT|VBHN|L|PL|QC|CTr|TTg|CP|HĐ|HĐND|QH)'
+def loai_cua_so(t):
+    """Số hiệu trần kiểu công văn: "Căn cứ 492/BCA-C04 ngày …" → "Căn cứ Công văn số 492/BCA-C04 …"; "ý kiến Bộ Y tế 1140/BYT-MT" → "ý kiến của Bộ Y tế tại Công văn số 1140/BYT-MT"."""
+    s = r'(\d{1,5}/(?!' + _LOAI_SH + r'(?![A-ZĐa-z]))[A-ZĐ&]{2,}[\w&]*-(?!TTg|CP|UBND(?!\w)|QH)[A-ZĐ][\w&Đ]*)'
+    t = re.sub(r'(?<![\wÀ-ỹ])(Căn cứ|[Xx]ét|[Tt]heo)\s+' + s, r'\1 Công văn số \2', t)
+    t = re.sub(r'(?<![\wÀ-ỹ])(ý kiến\s+)?(của\s+)?(Bộ\s+(?:' + _TB + r'))\s+' + s, lambda m: (m[1] or '') + ('của ' if m[1] or m[2] else '') + m[3] + ' tại Công văn số ' + m[4], t)
+    return t
 
 
 DN = {'ACV': 'Tổng công ty Cảng hàng không Việt Nam', 'VNA': 'Tổng công ty Hàng không Việt Nam', 'VEC': 'Tổng công ty Đầu tư phát triển đường cao tốc Việt Nam', 'VNR': 'Tổng công ty Đường sắt Việt Nam', 'EVN': 'Tập đoàn Điện lực Việt Nam', 'TKV': 'Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam', 'VNPT': 'Tập đoàn Bưu chính Viễn thông Việt Nam'}
