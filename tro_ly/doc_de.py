@@ -673,6 +673,8 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             g = re.match(r'(.*?\s(?:đã\s+)?(?:đọc|xem|nghiên\s+cứu|nhận|nghe)\s.*?)\s*(?:,|và|rồi)?\s*(?:đã\s+)?(?:giao|chỉ\s+đạo|yêu\s+cầu|(?:cho|có)\s+ý\s+kiến)[^:]*:$', t)
             if g and k <= dau_v: T[k], N[k] = g[1].rstrip(' ,;') + '.', 'B'
             elif F.get('YKIEN'): N[k] = 'D'
+        if loai == 'Công điện' and N[k] in 'BVM' and re.match(r'\W*' + _CD, t) and re.search(r'chia\s+buồn|thăm\s+hỏi', t) and re.search(r'[;,]\s*(?:và\s+|đồng\s+thời\s+)?(?:chỉ\s+đạo|yêu\s+cầu|giao)\s*:$', t) and k + 1 < len(T):      # "PTTg X thay mặt … chia buồn …; chỉ đạo:": lời chia buồn là bối cảnh, câu dẫn việc giao đứng riêng
+            T[k] = re.sub(r'\s*[;,]\s*(?:và\s+|đồng\s+thời\s+)?(?:chỉ\s+đạo|yêu\s+cầu|giao)\s*:$', '.', t); N[k] = 'B'; continue
         if loai == 'Công điện' and N[k] in 'BVM' and re.match(r'\W*' + _CD, t) and re.search(r'(?:chỉ\s+đạo|yêu\s+cầu|ý\s+kiến)[^.:;]{0,20}:$', t): dan_san = True
     khoi = []                                                                        # gộp các câu liền nhau của một dòng
     dem = {}

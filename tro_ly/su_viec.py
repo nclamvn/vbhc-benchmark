@@ -820,7 +820,7 @@ def nn_gon(bai, ngay=''):
     import chuan_yeu_cau as CY
     v = list(NOI_NHAN.finditer(bai))
     if not v: return bai
-    i = v[-1].start(); nn = nn_rac(bai[i:]).replace('QHỌT', 'QHQT').replace('DP&TG', 'DT&TG'); kg = re.search(r'(?m)^[ \t]*Kính\s+gửi[^\n]*(?:\n[ \t]*-[^\n]*)*', bai[:i]); kg = _gon(kg[0]) if kg else ''
+    i = v[-1].start(); nn = nn_rac(bai[i:]).replace('QHỌT', 'QHQT').replace('DP&TG', 'DT&TG'); kg = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi|[^\n]{0,60}\sđiện\s*:)[^\n]*(?:\n[ \t]*-[^\n]*)*', bai[:i]); kg = _gon(kg[0]) if kg else ''
     def bo(m):
         X = [x.strip() for x in re.split(r',\s+(?=(?:Bộ|Ủy\s+ban|UBND|Ngân\s+hàng|Văn\s+phòng|Thanh\s+tra|Kiểm\s+toán|Tập\s+đoàn|Tổng\s+công\s+ty)\s)', m[2])]; B = [x for x in X if x.startswith('Bộ ')]; K = [x for x in X if not x.startswith('Bộ ')][0:]; dau = X[0] if not X[0].startswith('Bộ ') else ''
         if dau: B = ['Bộ ' + dau] + B; K = K[1:]
@@ -838,6 +838,9 @@ def nn_gon(bai, ngay=''):
         def trong_kg(m):
             B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and all(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg) for x in B) else m[0]
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:Các\s+)?Bộ:\s+([^\n;]+);?[ \t]*\n', trong_kg, nn)
+        nn = re.sub(r'(?m)^[ \t]*-[ \t]*Bộ[ \t]+(' + CY._TB + r')[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<![\wÀ-ỹ])' + re.escape(m[1]) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
+        nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)[ \t]+((?:tỉnh|thành\s+phố|TP\.?)[ \t]+[^\n;:(),]+?)[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'Ủy ban nhân dân\s+' + re.escape(re.sub(r'^TP\.?', 'thành phố', m[1])) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
+        if 'Ngân hàng Nhà nước' in kg: nn = re.sub(r'(?m)^[ \t]*-[ \t]*Ngân\s+hàng\s+Nhà\s+nước(?:\s+Việt\s+Nam)?[ \t]*[;.]?[ \t]*\n', '', nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*((?:Công\s+ty|Tổng\s+công\s+ty|Tập\s+đoàn)\s[^\n;:()]+?);?[ \t]*\n', lambda m: '' if _gon(re.sub(r'^(?:Tổng\s+công\s+ty|Công\s+ty|Tập\s+đoàn)\s+', '', m[1])).lower() in kg.lower() else m[0], nn)
     D_ = nn.split('\n'); don = [k for k, d in enumerate(D_) if re.fullmatch(r'[ \t]*-[ \t]*Bộ[ \t]+(?:' + CY._TB + r')[ \t]*[;.]?[ \t]*', d)]; nhom = [k for k, d in enumerate(D_) if re.match(r'[ \t]*-[ \t]*Các\s+Bộ:\s+\S', d)]
     if len(nhom) == 1 and don or not nhom and len(don) >= 3:                          # "- Bộ Tài chính; - Bộ Tư pháp; - Các Bộ: XD, NN&MT": một dòng, một kiểu tên

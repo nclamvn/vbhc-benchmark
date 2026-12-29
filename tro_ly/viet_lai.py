@@ -219,7 +219,7 @@ def giai_tat(sinh, y, tat, nen='', ve=''):
 _THO = [(re.compile(a), b) for a, b in (
     (r'(?<![\wÀ-ỹ])(?<!rà )(?<!Rà )(?<!kiểm )(?<!Kiểm )(?<!sơ )(?<!giám )([Ss])oát(?=\s)', lambda m: ('R' if m[1] == 'S' else 'r') + 'à soát'), (r'(?<![\wÀ-ỹ])([Rr])à(?!\s+soát)(?=\s|,)', r'\1à soát'),
     (r'(?<![\wÀ-ỹ])(?<!xét )(?<!Xét )(?<!cư )(?<!ứng )(?<!đối )(?<!phán )(?<!thử )([Xx])ử(?=\s+(?!lý|phạt|sự|trí|tử|án|thế))', r'\1ử lý'), (r'(?<![\wÀ-ỹ])(?<!tháo )([Gg])ỡ(?=\s)', lambda m: 'Tháo gỡ' if m[1] == 'G' else 'tháo gỡ'),
-    (r'(?<![\wÀ-ỹ])([Xx])ong(?=\s+(?:nhà|thủ\s+tục|hồ\s+sơ|khảo\s+sát|việc|dự\s+thảo|khối\s+lượng|các|nghị\s+định|đề\s+án))', lambda m: 'Hoàn thành' if m[1] == 'X' else 'hoàn thành'),
+    (r'(?:(?<=^)|(?<=[;,:.] ))([Xx])ong(?=\s+(?:nhà|thủ\s+tục|hồ\s+sơ|khảo\s+sát|việc|dự\s+thảo|khối\s+lượng|các|nghị\s+định|đề\s+án))', lambda m: 'Hoàn thành' if m[1] == 'X' else 'hoàn thành'),
     (r'(?<![\wÀ-ỹ])tự\s+xếp(?=\s|,)', 'tự sắp xếp'), (r'(?<![\wÀ-ỹ])([Bb])àn\s+với(?=\s)', lambda m: 'Trao đổi với' if m[1] == 'B' else 'trao đổi với'), (r',\s*thiếu\s+thì\s+báo(?:\s+cáo)?(?=\s)', ', nếu thiếu thì báo cáo'), (r'(?<=thì )báo(?=\s+(?:Bộ|Ủy|Thủ|Chính|Văn|Sở|cho\s))', 'báo cáo'),
     (r'(?<=văn hóa )mình|(?<=hàng )mình|(?<=nước )mình', 'Việt Nam'), (r'rất\s+cần(?=\s*[,.;])', 'rất cần thiết'),
     (r'(?<![\wÀ-ỹ])làm\s+tiếp(?=\s)', 'tiếp tục thực hiện'), (r'(?<![\wÀ-ỹ])cứ\s+(?=(?:theo|đúng)\s)', 'thực hiện '), (r'\s+mà\s+làm(?:\s+tiếp)?(?=\s*[.;,]|$)', ''), (r'(?<![\wÀ-ỹ])([Gg])om(?=\s)', lambda m: 'Tổng hợp' if m[1] == 'G' else 'tổng hợp'),
@@ -270,6 +270,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
         c = re.sub(r'^Khen(?:\s+ngợi)?\s+(?!thưởng)', 'Biểu dương ', c)
         c = re.sub(r'^((?:Bộ trưởng\s+)?Bộ\s+(?:' + CY_._TB + r')|Chủ tịch\s[^,;.]{3,50}?|Ủy ban nhân dân\s[^,;.]{3,40}?)\s+yêu\s+cầu\s+(?=(?:xem|rà|thực|tổ|triển|hoàn|xây|chỉ|kiểm|tăng)[a-zà-ỹđ]*\s)', r'\1 ', c) if not re.search(r'yêu\s+cầu', g, re.I) else c      # "Bộ trưởng Bộ Y tế yêu cầu xem xét": người được giao, không phải người yêu cầu
         if re.search(r'huy\s+động\s+người(?!\s+dân)', g, re.I): c = re.sub(r'(?<=uy động )người\s+dân(?=\s)', 'nhân lực', c)      # "huy động người sửa nhà cho dân": không phải huy động người dân
+        if re.search(r'rõ\s+chính\s+kiến', g, re.I) and 'chính kiến' not in c: c = re.sub(r'rõ\s+ràng(?:,\s+chính\s+xác)?', 'rõ chính kiến', c, count=1)
         c = re.sub(r'^Nối\s+(?=(?:dữ\s+liệu|hệ\s+thống|cơ\s+sở\s+dữ))', 'Kết nối ', c)
         c = re.sub(r'^Thông\s+thoáng\s+(?=(?:các\s+)?(?:tuyến\s+)?đường)', 'Khơi thông ', c)
         if re.search(r'(?<![\wÀ-ỹ])muốn(?![\wÀ-ỹ])', g) and not re.search(r'yêu\s+cầu', g, re.I): c = re.sub(r'(?<![\wÀ-ỹ])yêu\s+cầu(?=\s+(?:người|các|nhân|mọi|dân))', 'mong muốn', c, count=1)      # "CP muốn dân đón Tết vui"
