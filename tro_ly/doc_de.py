@@ -179,7 +179,7 @@ def _o_mot(a, v, Y, y):
     if a in ('GUI', 'NHAN'): return [_them_chuc(x, y) for x in _noi(v) if ' ' + _chu(x) + ' ' in Y or _co_that(x, y) or _co_that(re.sub(r'\s*\([^)]*\)', '', x), y)]
     if a == 'DU': X = [_gon(z).strip(' .;,"') for z in re.split(r'\s*;\s*', v)]; return '; '.join(x for x in X if x and (' ' + _chu(x) + ' ' in Y or _co_that(re.sub(r'\s*\([^)]*\)', '', x), y)))
     if a == 'YKIEN': m = re.search(_NGUOI, v); v = m[0] if m else v
-    v = v.split(';')[0]; return v.strip(' .;,') if ' ' + _chu(v) + ' ' in Y else ''
+    v = v.split(';')[0]; return v.strip(' .;,') if ' ' + _chu(v) + ' ' in Y or a in ('NOI', 'YKIEN') and _co_that(v, y) else ''
 
 
 def doc_o(ra, y, loai):
@@ -546,9 +546,16 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             if _MUC_BO.match(t) or (j + 1 < len(C) and C[j + 1]['n'] == 'M'): continue
             ra.append('- ' + t + ':'); muc = x; continue
         t = re.sub(r'\s*\((?:không|ko|đừng)\s+(?:nêu|ghi|kể|cần)[^)]*\)', '', t); t = _hoa(bo_nhan_dau(t))
+        if x.get('gop'): continue
         con = muc is not None and (x['cap'] > muc['cap'] or (x['cap'] == muc['cap'] and x['kieu'] != muc['kieu']) or x['lk'])
         if muc is not None and not con: muc = None
         sau = C[j + 1] if j + 1 < len(C) else None
+        if con and sau and sau['n'] == 'V' and sau['lk'] and sau['dong'] == x['dong'] and (t.endswith(':') or not x['lk']):      # "BTP lo khâu thẩm định: (1) …; (2) …" đã nằm dưới một đề mục: giữ liền một ý, không để mất người làm
+            L = []
+            for q in C[j + 1:]:
+                if q['n'] == 'V' and q['lk'] and q['dong'] == x['dong']: L.append(q); q['gop'] = True
+                else: break
+            t = t.rstrip(' .:') + ': ' + '; '.join(f"({i}) " + q['t'].rstrip(' .;,')[:1].lower() + q['t'].rstrip(' .;,')[1:] for i, q in enumerate(L, 1)); sau = None
         if not con and sau and sau['n'] == 'V' and (sau['cap'] > x['cap'] or sau['kieu'] != x['kieu'] or sau['lk']) and (t.endswith(':') or re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|mấy|các)\s+(?:việc|ý|điểm|nội\s+dung|nhiệm\s+vụ|yêu\s+cầu|chuyện)(?:\s+(?:sau|này))?\s*[.]?$', t)): ra.append('- ' + t.rstrip(' .:') + ':'); muc = x; continue      # "… xin chủ trương 4 việc." rồi a, b, c, d
         ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
     F['NHAN'] = [z for x in F.get('NHAN') or [] for z in bo_noi_tren(x, ' '.join(x['t'] for x in B), F.get('GUI') or [])]

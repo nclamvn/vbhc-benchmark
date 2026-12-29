@@ -792,13 +792,15 @@ def nn_rac(nn):
     """Mô hình thỉnh thoảng gõ ký tự vô nghĩa trong Nơi nhận ("5 Nà Ũ n", "ˆ l2 TKBT"): bỏ đoạn ấy."""
     ra = []
     for d in nn.split('\n'):
-        if re.match(r'[ \t]*-', d) and (re.search(r'[ˆ^~`´¨¸˜]|�', d) or re.search(r'(?<![\wÀ-ỹ.])[À-ỸĐ](?=\s+[a-zà-ỹ](?![\wÀ-ỹ]))', d)):
-            d = re.sub(r'\s*[ˆ^~`´¨¸˜�]+\s*(?:[a-z]{0,2}\d{0,2}(?=\s))?', ' ', d); X = [x for x in re.split(r'(?<=[;,:])\s*', d) if not re.search(r'(?<![\wÀ-ỹ.])[À-ỸĐ]\s+[a-zà-ỹ](?![\wÀ-ỹ])', x)]; d = ' '.join(X); d = re.sub(r';\s*(?=[A-Z&]{2,6}(?:[,;]|$))', ', ', d)
+        if re.match(r'[ \t]*-', d) and (re.search(r'[ˆ^~`´¨¸˜]|�', d) or re.search(r'(?<![\wÀ-ỹ.])[ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?=\s+[a-zà-ỹ](?![\wÀ-ỹ]))|(?<![\wÀ-ỹ.])[a-zđàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ][ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?![\wÀ-ỹ])', d)):
+            d = re.sub(r'\s*[ˆ^~`´¨¸˜�]+\s*(?:[a-z]{0,2}\d{0,2}(?=\s))?', ' ', d); X = [x for x in re.split(r'(?<=[;,:])\s*', d) if not re.search(r'(?<![\wÀ-ỹ.])[ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ]\s+[a-zà-ỹ](?![\wÀ-ỹ])|(?<![\wÀ-ỹ.])[a-zđàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ][ĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ](?![\wÀ-ỹ])', x)]; d = ' '.join(X); d = re.sub(r';\s*(?=[A-Z&]{2,6}(?:[,;]|$))', ', ', d)
         g = re.match(r'([ \t]*-[ \t]*(?:Các\s+)?Bộ\s*:\s*)([^\n]*?)([;.]?\s*)$', d)
         if g:
             import chuan_yeu_cau as CY
             X = [x for x in re.split(r'\s*,\s*', g[2]) if x and not re.match(r'(?:TP\.?|Tp\.?|Thành\s+phố|[Tt]ỉnh|UBND)\s+\S', x)]; d = '- Bộ ' + CY.BO.get(X[0], X[0]) + g[3] if len(X) == 1 else g[1] + ', '.join(X) + g[3]      # "Các Bộ: TC, CT, TP Hồ Chí Minh"
-        ra.append(d)
+        d2 = re.sub(r'(?<=;)[ \t]*[a-zđ][ \t]*;', '', d)
+        if d.strip() and not d2.strip(' -;'): continue
+        ra.append(d2)
     return '\n'.join(ra)
 
 
@@ -1267,6 +1269,17 @@ def nn_la(bai, vao):
     i = v[-1].start(); D = bai[i:].split('\n'); g = _gon(vao).lower(); ra = []; co_bo = lambda b: 'bộ ' + b.lower() in g or bool(re.search(r'bộ[^.;\n]{0,200}(?<![\wà-ỹ])' + re.escape(b.lower()) + r'(?![\wà-ỹ])', g))
     for d in D:
         m = re.match(r'\s*-\s*(.+?)[ \t]*[;,.]?[ \t]*$', d); s = m[1] if m else ''
+        if m and re.match(r'(?:Thủ tướng|TTg|PTTg|Phó Thủ tướng|Các Phó|các PTTg)', s):      # "PTTg Lê Minh Hưng" mà đề chỉ nói PTTg Lê Tiến Châu: tên máy tự nhớ
+            HO = r'((?:PTTg|Phó Thủ tướng)(?:\s?TT|\s+Thường trực)?(?:\s+(?:CP|Chính phủ))?)\s+((?:[A-ZĐÀ-Ỹ][a-zà-ỹđ]+\s+){1,3}[A-ZĐÀ-Ỹ][a-zà-ỹđ]+)(?=\s*(?:[;,(.]|$))'; n0 = next(iter(dict.fromkeys(_gon(x[1]) for x in re.finditer(r'(?:PTTg|Phó Thủ tướng)(?:\s+(?:TT|Thường trực))?(?:\s+(?:CP|Chính phủ))?\s+((?:[A-ZĐÀ-Ỹ][a-zà-ỹđ]+\s+){1,3}[A-ZĐÀ-Ỹ][a-zà-ỹđ]+)', _gon(vao)))), '')
+            def ten_(x):
+                if x[2].lower() in g: return x[0]
+                bo.append(x[0]); return x[1] + ' ' + n0 if n0 else 'các PTTg'
+            d = re.sub(HO, ten_, d); ra.append(d); continue
+        k_ = m and re.match(r'(Các\s+Bộ\s*:\s*)([A-ZĐ&, ]+)$', s)
+        if k_:                                                                       # "TN&TG" không phải bộ nào
+            BO_ = {x.replace('&', '') for x in CY.BO} | {'DTTG', 'KTNN'}; X = [x.strip() for x in k_[2].split(',') if x.strip()]; giu = [x for x in X if x.replace('&', '') in BO_]
+            if len(giu) < len(X): bo += [x for x in X if x not in giu]; s = k_[1] + ', '.join(giu); d = '- ' + s + ';' if giu else ''
+            if not giu: continue
         if not m or re.match(r'(?:Như|Lưu|VPCP|Văn phòng Chính phủ|Thủ tướng|TTg|PTTg)', s): ra.append(d); continue
         if '…' in s: bo.append(s); continue
         if re.match(r'(?:Các\s+)?Bộ[\s:]', s) and not re.match(r'Bộ\s+trưởng', s):
