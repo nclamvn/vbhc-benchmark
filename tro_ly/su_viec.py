@@ -823,6 +823,7 @@ def nn_gon(bai, ngay=''):
     v = list(NOI_NHAN.finditer(bai))
     if not v: return bai
     i = v[-1].start(); nn = nn_rac(bai[i:]).replace('QHỌT', 'QHQT').replace('DP&TG', 'DT&TG'); kg = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi|[^\n]{0,60}\sđiện\s*:)[^\n]*(?:\n[ \t]*-[^\n]*)*', bai[:i]); kg = _gon(kg[0]) if kg else ''
+    nn = re.sub(r'(?<![\wÀ-ỹ])Giao thông Vận tải', 'Giao thông vận tải', nn)
     def bo(m):
         X = [x.strip() for x in re.split(r',\s+(?=(?:Bộ|Ủy\s+ban|UBND|Ngân\s+hàng|Văn\s+phòng|Thanh\s+tra|Kiểm\s+toán|Tập\s+đoàn|Tổng\s+công\s+ty)\s)', m[2])]; B = [x for x in X if x.startswith('Bộ ')]; K = [x for x in X if not x.startswith('Bộ ')][0:]; dau = X[0] if not X[0].startswith('Bộ ') else ''
         if dau: B = ['Bộ ' + dau] + B; K = K[1:]
@@ -838,7 +839,7 @@ def nn_gon(bai, ngay=''):
     if ky: nn = nn.replace('PCN [Họ và tên]', 'PCN ' + _gon(ky[1]))
     if kg and re.search(r'(?m)^[ \t]*-[ \t]*Như\s+trên', nn):
         def trong_kg(m):
-            B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and all(re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg) for x in B) else m[0]
+            B = [CY.BO.get(x.strip(), x.strip()) for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; con_ = [x for x in B if not re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', kg)]; X_ = [x.strip() for x in re.split(r',\s+(?!Thể\s+thao)', m[1])]; return '' if B and not con_ else m[0] if len(con_) == len(B) else '- ' + ('Các Bộ: ' if len(con_) > 1 else 'Bộ ') + ', '.join(x if len(con_) > 1 else CY.BO.get(x, x) for x in X_ if CY.BO.get(x, x) in con_) + ';\n'      # bộ đã ở phần gửi thì "Như trên" là đủ
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:Các\s+)?Bộ:\s+([^\n;]+);?[ \t]*\n', trong_kg, nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*Bộ[ \t]+(' + CY._TB + r')[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<![\wÀ-ỹ])' + re.escape(m[1]) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
         nn = re.sub(r'(?m)^[ \t]*-[ \t]*(?:UBND|Ủy\s+ban\s+nhân\s+dân)[ \t]+((?:tỉnh|thành\s+phố|TP\.?)[ \t]+[^\n;:(),]+?)[ \t]*[;.]?[ \t]*\n', lambda m: '' if re.search(r'(?<!Chủ tịch )Ủy ban nhân dân\s+' + re.escape(re.sub(r'^TP\.?', 'thành phố', m[1])) + r'(?![\wÀ-ỹ])', kg) else m[0], nn)
