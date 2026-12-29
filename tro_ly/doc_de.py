@@ -405,6 +405,21 @@ def du_ten(t, y):
     return re.sub(r'((?:PTTg|Phó\s+TTg|Phó\s+Thủ\s+tướng)(?:\s+(?:CP|Chính\s+phủ))?)\s+(?!Chính|Thường|Trực)([' + HOA + r'][a-zà-ỹđ]+)(?!\s+[' + HOA + r'])(?![\wÀ-ỹ])', f, t)
 
 
+def noi_nhan_du(L):
+    """Từng nơi nhận thành một tên đọc được: "TC", "Tư pháp" đứng một mình là bộ; "tỉnh" là UBND các tỉnh; mã vụ đi liền sau "các Vụ" thì gộp."""
+    import chuan_yeu_cau as CY
+    ra = []; bo = sum(bool(re.match(r'(?:[Cc]ác\s+)?[Bb]ộ\s|B[A-ZĐ&]{2,}', _gon(x))) or _gon(x) in CY.BO or _gon(x) in CY.BO.values() for x in L)
+    for x in map(_gon, L):
+        if ra and re.match(r'(?:[Cc]ác\s+)?[Vv]ụ(?=[\s:])', ra[-1]) and re.fullmatch(r'[A-ZĐ][A-ZĐ.]{0,5}|Cổng\s.*', x): ra[-1] += ', ' + x; continue
+        if (x in CY.BO or x in CY.BO.values()) and (x != 'TP' or bo >= 2): x = 'Bộ ' + (CY.BO.get(x) or x)
+        elif x.isupper() and x.title() in _tinh_that(): x = 'UBND tỉnh ' + x.title()
+        elif re.fullmatch(r'(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(.+)', x) and x.split(' ', 1)[1] in _tinh_that(): import dung_than as DT; x = 'UBND ' + ('thành phố ' if x.split(' ', 1)[1] in DT._TPTW else 'tỉnh ') + x.split(' ', 1)[1]
+        elif x == 'tỉnh': x = 'UBND các tỉnh, thành phố'
+        elif x == 'địa phương': x = 'các địa phương'
+        ra.append(x)
+    return ra
+
+
 def bo_noi_tren(x, t, gui=()):
     """“5 Bộ nói trên”: đúng 5 bộ có tên trong phần bối cảnh thì ghi tên, không đủ thì để nguyên."""
     import chuan_yeu_cau as CY
@@ -567,11 +582,12 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             t = t.rstrip(' .:') + ': ' + '; '.join(f"({i}) " + q['t'].rstrip(' .;,')[:1].lower() + q['t'].rstrip(' .;,')[1:] for i, q in enumerate(L, 1)); sau = None
         if not con and sau and sau['n'] == 'V' and (sau['cap'] > x['cap'] or sau['kieu'] != x['kieu'] or sau['lk']) and (t.endswith(':') or re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|mấy|các)\s+(?:việc|ý|điểm|nội\s+dung|nhiệm\s+vụ|yêu\s+cầu|chuyện)(?:\s+(?:sau|này))?\s*[.]?$', t)): ra.append('- ' + t.rstrip(' .:') + ':'); muc = x; continue      # "… xin chủ trương 4 việc." rồi a, b, c, d
         t = re.sub(r'\?\s*/\s*', '? ', t); t = re.sub(r'^(?:Phần|Ý|Mục)\s+(?:đầu(?:\s+tiên)?|một|hai|ba|bốn|cuối|sau|tiếp(?:\s+theo)?|thứ\s+\w+)\s+(?:là|thì|nói)\s+[^.;:]{0,60}[.:]\s+(?=\S.{20})', '', t); t = _hoa(t); ra.append(('  + ' if con else '- ') + t + ('' if t[-1:] in '.:?!' else '.'))
+    if loai == 'Thông báo': F['NHAN'] = list(dict.fromkeys((F.get('GUI') or []) + (F.get('NHAN') or [])))      # thông báo không có Kính gửi
     F['NHAN'] = [z for x in F.get('NHAN') or [] for z in (re.split(r'\s*,\s*', x) if re.search(r'(?:dự\s+họp|nói\s+trên|ở\s+trên)\s*,', x) else [x])]
     F['NHAN'] = [z for x in F.get('NHAN') or [] for z in bo_noi_tren(x, ' '.join(x['t'] for x in B), F.get('GUI') or [])]
     if F.get('DU') and any(re.search(r'dự\s+họp$', x, re.I) for x in F.get('NHAN') or []):      # "gửi 5 bộ dự họp": lấy đúng tên trong thành phần dự
-        X = [re.sub(r'^(?:lãnh\s+đạo|đại\s+diện|Bộ\s+trưởng|LĐ)\s+(?:các\s+(?:[Bb]ộ:?\s+)?)?', '', z).strip(' .:') for z in re.split(r'\s*[;,]\s*', re.sub(r'\([^)]*\)', '', F['DU']))]; X = [z for z in X if 1 < len(z) < 60 and not re.search(r'VPCP|Văn phòng Chính phủ|chuyên gia|\d', z)]; F['NHAN'] = [w for x in F['NHAN'] for w in (X if X and re.search(r'dự\s+họp$', x, re.I) else [x])]
-    if F.get('NHAN') or (loai == 'Thông báo' and F.get('GUI')): ra.append('- Nơi nhận thêm: ' + ', '.join(dict.fromkeys((F.get('GUI') or [] if loai == 'Thông báo' else []) + (F.get('NHAN') or []))) + '.')
+        X = [re.sub(r'^(?:lãnh\s+đạo|đại\s+diện|Bộ\s+trưởng|LĐ)\s+(?:các\s+(?:[Bb]ộ:?\s+)?)?', '', z).strip(' .:') for z in re.split(r'\s*[;,]\s*', re.sub(r'\([^)]*\)', '', F['DU']))]; X = [z for z in X if 1 < len(z) < 60 and not re.search(r'VPCP|Văn phòng Chính phủ|chuyên gia|\d', z)]; import chuan_yeu_cau as CY; XB = ['Bộ ' + (CY.BO.get(z2) or z2) for z in X if (z2 := re.sub(r'^Bộ\s+', '', z)) in CY.BO or z2 in CY.BO.values()]; F['NHAN'] = [w for x in F['NHAN'] for w in (XB if XB and re.search(r'[Bb]ộ\s+dự\s+họp$', x) else X if X and re.search(r'dự\s+họp$', x, re.I) else [x])]
+    if F.get('NHAN'): ra.append('- Nơi nhận thêm: ' + '; '.join(dict.fromkeys(noi_nhan_du(F['NHAN']))) + '.')
     s = '\n'.join(ra); thieu = {x for x in _so(' '.join(p['t'] for p in P)) if re.search(r'[A-ZĐ]', x)} - _so(s)
     for p in P:                                                                      # chốt cuối: số hiệu nào còn rơi thì đưa nguyên mẩu ấy vào
         if thieu & _so(p['t']): ra.insert(1, '- ' + _gon(p['t']).rstrip(' ;,.') + '.'); thieu -= _so(p['t'])
