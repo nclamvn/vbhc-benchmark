@@ -430,7 +430,7 @@ def noi_nhan_du(L):
     for x in ra:
         g = re.fullmatch(r'((?:Chủ\s+tịch\s+|CT\s+)?)(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:(?:tỉnh|thành\s+phố|TP\.?)(?:,\s*(?:thành\s+phố|TP))?\s*:?\s+)?(\S.*)', _gon(x)); T = [z.strip() for z in re.split(r',|\s+và\s+', g[2])] if g else []; T = [re.sub(r'^(?:tỉnh|thành\s+phố|TP\.?)\s+', '', z) for z in T]
         if g and T and all(z in _tinh_that() for z in T): r2.append([g[1], T, x]); continue
-        if r2 and isinstance(r2[-1], str) and re.fullmatch(r'(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:huyện|thị\s+xã)(?:,\s*thị\s+xã)?', _gon(r2[-1])) and re.fullmatch(r'(?:TP|TX|[Tt]hành\s+phố|[Tt]hị\s+xã)', _gon(x)): r2[-1] = re.sub(r'^(UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?!các)', r'\1 các ', _gon(r2[-1])) + ', ' + {'TP': 'thành phố', 'TX': 'thị xã'}.get(_gon(x), _gon(x).lower()); continue      # "UBND huyện, TP"
+        if r2 and isinstance(r2[-1], str) and re.fullmatch(r'(?:UBND|HĐND|(?:Ủy\s+ban|Hội\s+đồng)\s+nhân\s+dân)\s+(?:các\s+)?(?:tỉnh|huyện|thị\s+xã)(?:,\s*thị\s+xã)?', _gon(r2[-1])) and re.fullmatch(r'(?:TP|TX|[Tt]hành\s+phố|[Tt]hị\s+xã)', _gon(x)): r2[-1] = re.sub(r'^(UBND|HĐND|(?:Ủy\s+ban|Hội\s+đồng)\s+nhân\s+dân)\s+(?!các)', r'\1 các ', _gon(r2[-1])) + ', ' + {'TP': 'thành phố', 'TX': 'thị xã'}.get(_gon(x), _gon(x).lower()); continue      # "UBND huyện, TP"
         if r2 and isinstance(r2[-1], list) and _gon(x) in _tinh_that(): r2[-1][1].append(_gon(x)); continue
         r2.append(x)
     ra = [x if isinstance(x, str) else x[2] if len(x[1]) == 1 else x[0] + 'UBND các ' + ('tỉnh, thành phố' if any(z in DT._TPTW for z in x[1]) and any(z not in DT._TPTW for z in x[1]) else 'thành phố' if x[1][0] in DT._TPTW else 'tỉnh') + ': ' + ', '.join(dict.fromkeys(x[1])) for x in r2]
@@ -736,6 +736,9 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         ra += ['- ' + x.rstrip(' ;,.') + '.' for x in le]
     _co_viec = lambda t: re.sub(r'^(.{3,60}?)\s+có\s+(?:\d+|mấy|hai|ba|bốn|năm|sáu|các)\s+(?:việc|nhiệm\s+vụ|ý|đầu\s+việc)(?:\s+(?:sau|này|phải\s+làm))?\s*:?$', r'\1:', t)      # "Bộ Y tế có 5 việc" là đề mục "Bộ Y tế:"
     P0, N0 = P, list(N); P, N, T = nhan_ngoac(P, list(N), [_co_viec(du_ten(bo_mui_ten(_gon(p['t'])), y + '\n' + (trich_yeu or ''))) for p in P], F)
+    if loai == 'Công điện' and 'Thủ tướng' not in cq and not re.search(_CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*\s+[' + HOA + r']', F.get('YKIEN') or ''):      # "công điện của VPCP truyền đạt yêu cầu của TTg X"
+        g = re.search(r'(?:truyền\s+đạt|chuyển|nêu|thông\s+báo|báo|theo|triển\s+khai)\s+(?:lại\s+)?(?:ý(?:\s+kiến)?(?:\s+chỉ\s+đạo)?|yêu\s+cầu|chỉ\s+đạo|lệnh)(?:\s+của)?\s+(' + _CD + r'(?:\s+(?:TT|Thường\s+trực|CP|Chính\s+phủ))*(?:\s+[' + HOA + r'][a-zà-ỹđ]+){0,4})', y) or re.search(r'(?:^|[.\n])\W*Người\s+(?:chỉ\s+đạo|cho\s+ý\s+kiến|giao\s+việc)\s*[:>–]\s*(' + _CD + r'[^.;,\n]{0,60})', y)
+        if g: F['YKIEN'] = _gon(g[1])
     P, N, T = nhan_dong(P, N, T, F, loai, y, trich_yeu)
     if loai == 'Công văn' and F.get('YKIEN'):                                        # "PTTg X đồng ý hết kiến nghị của Bộ A ở VB 139/…": là ý kiến, không phải bối cảnh
         for k in range(len(P)):
@@ -834,6 +837,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     for x in B: ra.append('- ' + x['t'].rstrip(' ;,') + ('' if x['t'].rstrip()[-1:] in '.:' else '.'))
     if loai == 'Công văn' and F.get('YKIEN') and C: ra.append('- ' + re.sub(r'\s+cho\s+ý\s+kiến$', '', F['YKIEN']) + ' có ý kiến như sau:')      # ranh giới bối cảnh và việc giao, các bước sau khỏi phải đoán
     if loai == 'Công điện' and B and C and not dan_san and re.search(r'Thủ\s+tướng', cq): ra.append('- Thủ tướng Chính phủ yêu cầu:')
+    if loai == 'Công điện' and C and not dan_san and not re.search(r'Thủ\s+tướng', cq) and re.match(_CD, F.get('YKIEN') or ''): ra.append('- ' + re.sub(r'\s+cho\s+ý\s+kiến$', '', F['YKIEN']) + ' có ý kiến như sau:')
     muc = None
     for j, x in enumerate(C):
         t = x['t'].rstrip(' ;,')
@@ -841,6 +845,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             t = re.sub(r'\s*:$', '', re.sub(r'\s*\((?:không|ko)\s+(?:nêu|ghi|kể)[^)]*\)', '', t)); t = re.sub(r',?\s*(?:không|ko)\s+(?:ghi\s+ngày|có\s+hạn|ghi\s+hạn|đặt\s+hạn)$', '', t); muc = None
             if re.search(r'[' + HOA + r']{3,}\s+[' + HOA + r']{2,}', t): t = re.sub('|'.join(sorted((re.escape(x.upper()) for x in _tinh_that()), key=len, reverse=True)), lambda m: next(x for x in _tinh_that() if x.upper() == m[0]), t)
             if _MUC_BO.match(t) or (j + 1 < len(C) and C[j + 1]['n'] == 'M'): continue
+            t = re.sub(r'(?<=[\wÀ-ỹ])\s+(?:còn\s+(?:phải|có|cần)|có\s+trách\s+nhiệm)(?:\s+(?:làm|thêm))?$', '', t) if re.match(r'(?:(?:Bộ\s+trưởng|Chủ\s+tịch|BT|CT)\s+)?(?:Bộ|UBND|Ủy|Sở|B[A-ZĐ]|Ngân|NHNN|Thanh|TTCP|VPCP|Văn)', t) else t      # "Bộ VHTTDL còn phải:"
             t = re.sub(r'(?<![\wÀ-ỹ])(\d{1,2}|hai|ba|bốn|năm|sáu)\s+việc$', lambda m: {'2': 'hai', '3': 'ba', '4': 'bốn', '5': 'năm', '6': 'sáu'}.get(m[1], m[1]) + ' nội dung', t)
             ra.append('- ' + t + ':'); muc = x; continue
         t = re.sub(r'\s*\((?:không|ko|đừng)\s+(?:nêu|ghi|kể|cần)[^)]*\)', '', t); t = _hoa(bo_nhan_dau(t))
