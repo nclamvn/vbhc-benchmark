@@ -32,6 +32,8 @@ def don(t, y, nen=''):
     """Dọn phần còn sót trong bài: câu là lời dặn thì bỏ; nhãn đánh mã của người giao ("KN1,", "[Vì sao]") thì bỏ nhãn; chữ viết tắt chép từ yêu cầu thì viết đủ. → (bài, [ghi chú cho người soạn])"""
     ghi = []; nn = NN.search(t); t, bo = loi_dan.trong_bai(t, nn); ghi += ['Bỏ câu là lời dặn người soạn: “' + x[:160] + '”' for x in bo]
     nn = NN.search(t); i = nn.start() if nn else len(t); b, d = t[:i], t[i:]; b, n = _NHAN_MA.subn(lambda m: m[1] + m[2].upper(), b)
+    if bo and (so_ := [int(x) for x in re.findall(r'(?m)^[ \t]*(\d{1,2})\.[ \t]+\S', b)]) and so_[0] in (1, 2) and all(0 < y_ - x_ <= 1 + len(bo) for x_, y_ in zip(so_, so_[1:])) and so_ != list(range(1, len(so_) + 1)):      # bỏ một mục thì đánh số lại cho liền
+        dem_ = iter(range(1, 99)); b = re.sub(r'(?m)^([ \t]*)\d{1,2}(?=\.[ \t]+\S)', lambda m: m[1] + str(next(dem_)), b)
     if n: ghi.append(f'Bỏ {n} nhãn của người giao việc đầu dòng')
     k = b.find('Kính gửi'); k = k if k >= 0 else min(200, len(b)); con = [w for w in dict.fromkeys(soi(b)['tat']) if re.search(r'(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])', y)]
     if con:

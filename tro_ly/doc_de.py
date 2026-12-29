@@ -430,6 +430,7 @@ def noi_nhan_du(L):
     for x in ra:
         g = re.fullmatch(r'((?:Chủ\s+tịch\s+|CT\s+)?)(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:(?:tỉnh|thành\s+phố|TP\.?)(?:,\s*(?:thành\s+phố|TP))?\s*:?\s+)?(\S.*)', _gon(x)); T = [z.strip() for z in re.split(r',|\s+và\s+', g[2])] if g else []; T = [re.sub(r'^(?:tỉnh|thành\s+phố|TP\.?)\s+', '', z) for z in T]
         if g and T and all(z in _tinh_that() for z in T): r2.append([g[1], T, x]); continue
+        if r2 and isinstance(r2[-1], str) and re.fullmatch(r'(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?(?:huyện|thị\s+xã)(?:,\s*thị\s+xã)?', _gon(r2[-1])) and re.fullmatch(r'(?:TP|TX|[Tt]hành\s+phố|[Tt]hị\s+xã)', _gon(x)): r2[-1] = re.sub(r'^(UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?!các)', r'\1 các ', _gon(r2[-1])) + ', ' + {'TP': 'thành phố', 'TX': 'thị xã'}.get(_gon(x), _gon(x).lower()); continue      # "UBND huyện, TP"
         if r2 and isinstance(r2[-1], list) and _gon(x) in _tinh_that(): r2[-1][1].append(_gon(x)); continue
         r2.append(x)
     ra = [x if isinstance(x, str) else x[2] if len(x[1]) == 1 else x[0] + 'UBND các ' + ('tỉnh, thành phố' if any(z in DT._TPTW for z in x[1]) and any(z not in DT._TPTW for z in x[1]) else 'thành phố' if x[1][0] in DT._TPTW else 'tỉnh') + ': ' + ', '.join(dict.fromkeys(x[1])) for x in r2]
@@ -674,6 +675,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
     ghi, ra = [], []; vb = {'Công văn': 'công văn', 'Thông báo': 'thông báo kết luận', 'Công điện': 'công điện'}[loai]
     chuc, ten, g = ten_ky(F.get('KY') or '', y, cq, loai, danh_ba); ghi += [g] if g else []
     N = ['V' if n == 'B' and loai != 'Thông báo' and re.match(r'\W*(?:(?:(?:Yêu\s+cầu|Việc|Phần)\s+)?[Cc]hung|Ai\s+làm|Làm\s+cùng|Chủ\s+trì|Phối\s+hợp)\s*:', p['t']) else n for p, n in zip(P, N)]      # "Chung: bỏ các cuộc họp chưa cần"
+    if loai == 'Thông báo' and 'H' in N and re.search(r'kết\s+quả\s+(?:chỉ\s+đạo|điều\s+hành|công\s+tác|thực\s+hiện)|(?<![\wÀ-ỹ])tuần\s+\d', trich_yeu or '', re.I) and not re.search(r'cuộc\s+họp|tại\s+(?:hội\s+nghị|buổi|cuộc)|kết\s+luận', trich_yeu or '', re.I): N = [('D' if _GIAO_SOAN.search(p['t']) else 'B') if n == 'H' else n for p, n in zip(P, N)]; F = {**F, 'DU': '', 'NGAY': '', 'NOI': '', 'YKIEN': ''}      # thông báo tuần, thông báo kết quả điều hành: không có cuộc họp nào, "Hội nghị: …", "Dự: …" là việc đã làm
     F = {**F, **{a: [ten_day(z, y + '\n' + (trich_yeu or '')) for x in F.get(a) or [] for z in (re.split(r'\s*,\s*', x) if re.search(_CD + r'\s+[' + HOA + r'][a-zà-ỹđ]+$|' + _CD + r'\s+[' + HOA + r'][a-zà-ỹđ]+\s*,', x) else [x])] for a in ('GUI', 'NHAN')}, 'YKIEN': ten_day(F.get('YKIEN') or '', y)}
     dau = f'Vụ soạn {vb}' + (f" của {F['YKIEN']}" if loai == 'Thông báo' and F['YKIEN'] else '')
     if F.get('YKIEN') and loai == 'Công văn': dau += ', nêu ý kiến ' + F['YKIEN']
@@ -828,6 +830,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         for x in B:
             h = re.fullmatch(r'\W*((?:Bộ|B[A-ZĐ]{2,}|UBND|Ủy|Sở|Tập|Tổng|Ngân|NHNN|Thanh|Tỉnh)[^,;:\d]{0,50}?)\s+(?:đã\s+)?(?:đề\s+nghị|đề\s+xuất|kiến\s+nghị|xin(?:\s+ý\s+kiến)?|hỏi(?:\s+ý\s+kiến)?|trình|có\s+đề\s+nghị)\s+(?:ở|tại|trong|theo|bằng)\s+((?:TTr|CV|VB|BC|[Tt]ờ\s+trình|[Cc]ông\s+văn|[Vv]ăn\s+bản|[Bb]áo\s+cáo)\s+(?:số\s+)?\d\S*\s*,?\s*(?:ngày\s+)?\d{1,2}/\d{1,2}/\d{4})\W*', x['t'])
             if h: x['t'] = f"{h[1]} có {h[2]} về việc " + (g[1] if re.match(r'[' + HOA + r']\S*\s+[' + HOA + r']', g[1]) else g[1][:1].lower() + g[1][1:]).rstrip(' .')
+            if h: ty_ = set(_mo(g[1]).split()); B = [q for q in B if q is x or re.search(r'\d', q['t']) or len(set(_mo(q['t']).split()) & ty_) < 0.75 * len(set(_mo(q['t']).split()))]; break      # "Hai sự kiện: khánh thành …; lễ thông xe …" chỉ nhắc lại trích yếu
     for x in B: ra.append('- ' + x['t'].rstrip(' ;,') + ('' if x['t'].rstrip()[-1:] in '.:' else '.'))
     if loai == 'Công văn' and F.get('YKIEN') and C: ra.append('- ' + re.sub(r'\s+cho\s+ý\s+kiến$', '', F['YKIEN']) + ' có ý kiến như sau:')      # ranh giới bối cảnh và việc giao, các bước sau khỏi phải đoán
     if loai == 'Công điện' and B and C and not dan_san and re.search(r'Thủ\s+tướng', cq): ra.append('- Thủ tướng Chính phủ yêu cầu:')
