@@ -713,7 +713,7 @@ def qd94b_():
 
 
 def qd96_():
-    import sap_de as S, doc_de as D
+    import re, sap_de as S, doc_de as D
     k('phần gửi: "sáu bộ QP", hai ủy ban nói gộp, ghi đủ tên có trong đề', D.tach_gui(['sáu bộ QP', 'Ủy ban Quốc gia và Ban Chỉ đạo nói trên'], 'Ban Chỉ đạo Trung ương về phòng, chống thiên tai trực 24/24. Ủy ban Quốc gia Tìm kiếm Cứu nạn chủ trì.') == ['Bộ QP', 'Ủy ban Quốc gia Tìm kiếm Cứu nạn', 'Ban Chỉ đạo Trung ương về phòng, chống thiên tai'], D.tach_gui(['sáu bộ QP', 'Ủy ban Quốc gia và Ban Chỉ đạo nói trên'], 'Ban Chỉ đạo Trung ương về phòng, chống thiên tai trực 24/24. Ủy ban Quốc gia Tìm kiếm Cứu nạn chủ trì.'))
     for i, (l, t, d, r) in enumerate(S.VI_DU):
         K, so = S.sap(lambda tin, n: r if n > 300 else '1=D', d, l, t, 'Văn phòng Chính phủ'); P, N, F = S.thanh_mau(K, l); s, _ = D.lap(P, N, F, d, l, 'Văn phòng Chính phủ', None, t)
@@ -722,6 +722,14 @@ def qd96_():
     K, so = S.sap(lambda tin, n: '[GỬI] Bộ A; Bộ B\n[VIỆC GIAO]\n1. Bộ A: lo máy bơm cho xã trước 15/3/2024.\n[LỜI DẶN NGƯỜI SOẠN]\n- Một trang.' if n > 300 else '1=V', d, 'Công văn', 'V/v chống hạn')
     s = ' '.join(x for _, x in K['V']); k('sắp đề: hạn bị chép sai thì lấy lại câu gốc; ý bị bỏ sót được hỏi lại và đưa vào', '05/3/2024' in s and '15/3' not in s and 'đê sông Hồng' in s and 'trang' not in s, (K, so))
     k('sắp đề: bỏ sót quá nhiều thì không dùng', S.sap(lambda tin, n: '[VIỆC GIAO]\n1. Bộ A lo máy bơm.' if n > 300 else '', '\n'.join(f'Bộ {c} kiểm tra công trình thủy lợi số {i} ở huyện miền núi phía {h}' for i, (c, h) in enumerate(zip('ABCDEFGH', 'bắc nam đông tây bắc nam đông tây'.split()), 1)), 'Công văn', 'V/v chống hạn') is None)
+    K = {'B': ['Rồi chuyển ý: mưa lũ còn phức tạp.'], 'X': ['Khen Bộ A làm nhanh. Nhưng phải ghi luôn là khi làm còn vướng, đáng chú ý là bố trí công chức ở cấp xã. Chỉ khen mà quên vế này là lệch.'], 'V': [(0, 'Diện tích 14,80 ha đất lúa. Ghi "14,80", không rút thành 14,8. Nói rõ là theo thẩm định của Bộ A.'), (0, 'Bộ B điều tra nhanh, nếu có vi phạm thì xử nghiêm.')], 'D': []}
+    def got_(tin, n):
+        L = re.findall(r'(?m)^(\d+)\. (.+)$', tin[-1]['content'].split('Bài cần làm:')[-1]); return '\n'.join(f'{i}. ' + ('Theo thẩm định của Bộ A.' if 'Nói rõ' in x else '(bỏ)') for i, x in L)
+    S.got(got_, K); k('gọt lời dặn: bỏ câu nói riêng, giữ vế nội dung dù mô hình bảo bỏ cả câu', K['X'] == ['Khen Bộ A làm nhanh. Nhưng khi làm còn vướng, đáng chú ý là bố trí công chức ở cấp xã.'] and K['V'] == [(0, 'Diện tích 14,80 ha đất lúa. Theo thẩm định của Bộ A.'), (0, 'Bộ B điều tra nhanh, nếu có vi phạm thì xử nghiêm.')] and 'chuyển ý' not in K['B'][0], K)
+    K = {'B': [], 'X': [], 'V': [(0, 'Bộ A: sửa đê.'), (0, 'Bộ B: kiểm tra kho.'), (0, 'Bộ C: báo cáo.')], 'D': ['Mục 1 đến 2 đều có vế phối hợp với Sở Z.', 'Lời Thủ tướng chia buồn với gia đình người bị nạn.', 'Viết một trang.']}
+    S.vot(lambda tin, n: '1. (mục 1, 2) Phối hợp với Sở Z.\n2. Thủ tướng chia buồn với gia đình người bị nạn.', K, '', []); k('vớt nội dung nằm trong lời dặn: vế chung vào đúng mục, lời chia buồn vào bối cảnh', [x for _, x in K['V']] == ['Bộ A: sửa đê; phối hợp với Sở Z.', 'Bộ B: kiểm tra kho; phối hợp với Sở Z.', 'Bộ C: báo cáo.'] and K['B'] == ['Thủ tướng chia buồn với gia đình người bị nạn.'], K)
+    K = {'B': [], 'X': ['Khen các tỉnh.'], 'V': [(0, 'Giao hai bộ:'), (1, 'làm A;'), (0, 'Quốc hội quyết chủ trương.')], 'D': []}
+    S.xep_lai(lambda tin, n: '1, 3, 2', K, 'Anh ghi ngược từ dưới lên, em lắp lại cho đúng.', 'Thông báo'); k('sắp lại theo lời dặn "ghi ngược": đổi thứ tự mục, việc nhỏ đi theo mục', [x for _, x in K['V']] == ['Khen các tỉnh.', 'Quốc hội quyết chủ trương.', 'Giao hai bộ:', 'làm A;'], K)
     k('lời nói với người soạn nhận ra được; "anh em công nhân", "trẻ em" không phải lời dặn', S.la_dan('Chỗ này em cẩn thận kẻo viết thành phê duyệt') and S.la_dan('Cả bản chừng một trang') and not S.la_dan('Động cơ gặp sự cố, trúng anh em công nhân đang bảo dưỡng, sửa máy nghiền đá') and not S.la_dan('Bộ Y tế: tiêm vắc xin cho trẻ em từ 5 đến dưới 12 tuổi, báo cáo Thủ tướng'))
 
 
