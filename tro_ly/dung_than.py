@@ -201,14 +201,15 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
         viec = [dict(n, t=bo_ai(n['t'])) for n in viec] if loai == 'Công văn' else [dict(n, t=n['t']) for n in viec]; v2 = []
         for n in viec: v2 += [n] if re.search(r'[\wÀ-ỹ]', n['t']) and not re.fullmatch(r'như\s+sau\s*:|(?:gồm\s+)?(?:\d{1,2}|hai|ba|bốn|năm|các)\s+(?:điểm|việc|ý|nội\s+dung|yêu\s+cầu)(?:\s+(?:sau|như\s+sau))?\s*[:.]?', n['t'], re.I) else [{'t': c, 'con': [], 'mo': False, 'cap': 1} for c in n['con']]
         viec = v2; xet = ''
-        if viec and not san and ten_ai and loai == 'Công văn' and P and '\n' not in P[-1]:    # "Xét đề nghị … tại văn bản số …." đứng một mình là câu cụt: ghép vào câu dẫn
+        if viec and (san and re.match(AI.pattern + r'[^:]{0,160}ý\s+kiến\s+như\s+sau\s*:$', san) or not san and ten_ai) and loai == 'Công văn' and P and '\n' not in P[-1]:    # "Xét đề nghị … tại văn bản số …." đứng một mình là câu cụt: ghép vào câu dẫn
             C = re.split(r'(?<=[\wÀ-ỹ)”"])(?<!\s[A-ZĐ])\.\s+(?=[' + HOA + r'])', P[-1]); k = next((k for k, c in enumerate(C) if re.match(r'(?:Xét|Căn\s+cứ|Trên\s+cơ\s+sở)\s', c) and not AI.search(c)), None)
             if k is not None and len(C) > 1:                                         # còn câu sau nói tiếp về văn bản ấy: đổi thành câu kể đủ chủ ngữ, giữ thứ tự
                 g = re.match(r'Xét\s+(đề\s+nghị|báo\s+cáo|kiến\s+nghị|ý\s+kiến)\s+của\s+(.+?)\s+tại\s+((?:[Vv]ăn\s+bản|[Cc]ông\s+văn|[Tt]ờ\s+trình|[Bb]áo\s+cáo)\s+số\s+\S+(?:\s+ngày\s+\S+)?)(.*)$', C[k]) or re.match(r'Xét()\s+((?:[Vv]ăn\s+bản|[Cc]ông\s+văn|[Tt]ờ\s+trình|[Bb]áo\s+cáo)\s+số\s+\S+(?:\s+ngày\s+[\d/]+)?)\s+của\s+([^,;]+?)((?:,|\s+về\s|\s+xin\s|\s+đề\s+nghị\s).*|)$', C[k])
                 if g: cq_, vb = (g[2], g[3]) if g[1] else (g[3], g[2]); C[k] = _hoa(cq_) + ' có ' + vb + (' ' + g[1] if g[1] else '') + (re.sub(r'^,?\s*xin\s', ' đề nghị ', g[4]) if not g[1] else g[4]); P[-1] = _cau('. '.join(C)); k = None
             if k is not None: xet = C.pop(k).rstrip(' .;'); P[-1] = _cau('. '.join(C)) if C else ''; P = [p for p in P if p]
         if viec:
-            if san: P.append(('Về việc này, ' if P and not re.match(r'Xét|.*đã\s+(?:ký|có|gửi)|.*thay\s+mặt', san) else '') + san)
+            if san and xet: P.append(f'{xet}, {san}')
+            elif san: P.append(('Về việc này, ' if P and not re.match(r'Xét|.*đã\s+(?:ký|có|gửi)|.*thay\s+mặt', san) else '') + san)
             elif loai == 'Công điện': P.append('Thủ tướng Chính phủ yêu cầu:' if 'Thủ tướng' in cq else (f'Về việc này, {ten_ai} có ý kiến như sau:' if ten_ai else f'{cq} yêu cầu:'))
             elif xet: P.append(f'{xet}, {ten_ai} có ý kiến như sau:')
             elif ten_ai: P.append(('Về việc này, ' if P else '') + f'{ten_ai} có ý kiến như sau:')

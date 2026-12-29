@@ -1281,6 +1281,7 @@ def nn_la(bai, vao):
     for d in D:
         m = re.match(r'\s*-\s*(.+?)[ \t]*[;,.]?[ \t]*$', d); s = m[1] if m else ''
         if m and re.match(r'(?:Thủ tướng|TTg|PTTg|Phó Thủ tướng|Các Phó|các PTTg)', s):      # "PTTg Lê Minh Hưng" mà đề chỉ nói PTTg Lê Tiến Châu: tên máy tự nhớ
+            if not re.search(r'thường trực|pttg\s*tt|pttgtt', g): d = re.sub(r'PTTg\s?TT(?![\wÀ-ỹ])', 'PTTg', re.sub(r'(Phó Thủ tướng)\s+Thường trực', r'\1', d))      # đề không nói phó thủ tướng thường trực
             HO = r'((?:PTTg|Phó Thủ tướng)(?:\s?TT|\s+Thường trực)?(?:\s+(?:CP|Chính phủ))?)\s+((?:[A-ZĐÀ-Ỹ][a-zà-ỹđ]+\s+){1,3}[A-ZĐÀ-Ỹ][a-zà-ỹđ]+)(?=\s*(?:[;,(.]|$))'; n0 = next(iter(dict.fromkeys(_gon(x[1]) for x in re.finditer(r'(?:PTTg|Phó Thủ tướng)(?:\s+(?:TT|Thường trực))?(?:\s+(?:CP|Chính phủ))?\s+((?:[A-ZĐÀ-Ỹ][a-zà-ỹđ]+\s+){1,3}[A-ZĐÀ-Ỹ][a-zà-ỹđ]+)', _gon(vao)))), '')
             def ten_(x):
                 if x[2].lower() in g: return x[0]

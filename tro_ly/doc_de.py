@@ -488,9 +488,16 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
         t = re.sub(r'^Vượt\s+(?:quá\s+)?(?:thẩm\s+quyền|TQ)\s*:\s*(?=\S)', 'Trường hợp vượt thẩm quyền, ', t); t = re.sub(r'^Làm\s+(?:trước|sau|tiếp)\s*:\s*(?=\S)', '', t); t = re.sub(r'^Dặn(?:\s+(?:thêm|dò))?\s*:\s*(?=\S)', '', t); T[k] = _hoa(t)
         g = N[k] == 'B' and re.match(r'Đã\s+có\s*:\s*(?=(?:Nghị|NQ|Chỉ|CT|Công|CĐ|CV|Thông|TB|Quyết|QĐ|Kết|KL|[Vv]ăn|VB)[^:]*\d)', t)
         if g: T[k] = 'Căn cứ ' + t[g.end():]
+        T[k] = re.sub(r'^Theo\s+dõi\s*[–:-]\s*([^.;]{3,120}?)\s+đôn\s+đốc', r'\1 theo dõi, đôn đốc', T[k])
         T[k] = re.sub(r'^Đã\s+làm\s*:\s*(?=\S)', '', T[k]); T[k] = re.sub(r'^Bám\s*:\s*(?=(?:Nghị|NQ|Chỉ|CT|Công|CĐ|CV|Thông|TB|Quyết|QĐ|Kết|KL|[Vv]ăn|VB)[^:]*\d)', 'Thực hiện nghiêm ', T[k]); T[k] = _hoa(T[k])
         g = N[k] == 'B' and re.fullmatch(r'(Phiên\s+họp|Cuộc\s+họp|Hội\s+nghị)\s*:\s*((?:sáng|chiều|tối)?\s*(?:ngày\s+)?\d{1,2}/\d{1,2}/\d{4})\W*', T[k])
         if g and (h := re.search(_gon(g[1]) + r'\s.+$', _gon(trich_yeu or ''))): T[k] = h[0].rstrip(' .') + ' được tổ chức ' + ('' if re.match(r'sáng|chiều|tối|ngày', _gon(g[2])) else 'ngày ') + _gon(g[2]) + '.'
+    for k, t in enumerate(T):                                                        # 'Tên đủ của Đề án 06: "Phát triển …"': tên đủ ở lần nhắc đầu tiên
+        g = N[k] in 'BV' and re.match(r'Tên\s+(?:đầy\s+)?đủ\s+(?:của\s+)?([^:"“]{3,60}?)\s*(?::|là)\s*["“]?([^"”]{15,300})["”]?\W*$', t)
+        if not g: continue
+        x = re.compile(r'(?<![\wÀ-ỹ])(?:với\s+)?' + re.escape(g[1]) + r'(?![\wÀ-ỹ])'); j = next((j for j in range(len(P)) if j != k and N[j] in 'BV' and x.search(T[j])), None); loai_ = re.match(r'Đề\s+án|Chương\s+trình|Dự\s+án|Kế\s+hoạch|Chiến\s+lược', g[1]); ten_ = (loai_[0] + ' ' if loai_ and not g[2].startswith(loai_[0]) else '') + '"' + g[2].strip(' .') + '"'
+        if j is None: T[k] = f'{g[1]} là {ten_}.'
+        else: T[j] = x.sub(lambda m: ('với ' if m[0].startswith('với') or re.search(r'gắn\s$', T[j][:m.start()]) else '') + f'{ten_} ({g[1]})', T[j], count=1); T[k] = ''
     for k in range(len(P) - 1):                                                      # "Nguồn tin: mấy báo điện tử" rồi "Nhiều doanh nghiệp …"
         g = N[k] == 'B' and N[k + 1] == 'B' and re.match(r'Nguồn(?:\s+tin)?\s*:\s*(?=\S)', T[k])
         if g and len(T[k]) < 200: T[k + 1] = 'Theo phản ánh của ' + re.sub(r'^mấy\s', 'một số ', re.sub(r',\s*có\s+([^()]+?)\W*$', r' (\1)', T[k][g.end():].rstrip(' .;,'))) + ', ' + (lambda s: s[:1].lower() + s[1:])(bo_nhan_dau(T[k + 1])); T[k] = ''
@@ -539,7 +546,7 @@ def nhan_dong(P, N, T, F, loai, y, trich_yeu):
     return P2, N2, T2
 
 
-_NHAN_DAU = re.compile(r'^(?:Mở(?:\s+đầu)?|(?:Phần|Đoạn)\s+đầu|Lý\s+do|Nền|Bối\s+cảnh|Sự\s+việc|Tình\s+hình|Đơn\s+đến|Chỉ\s+đạo|(?:Trả|Báo)\s+kết\s+quả|Câu\s+chốt|Chốt(?:\s+lại)?|Nội\s+dung(?:\s+giao)?|Việc\s+giao|Xuất\s+phát(?:\s+(?:từ|điểm))?|Chung|Đánh\s+giá|Nhận\s+xét)(?:\s+(?:nêu\s+gọn|ngắn\s+(?:thôi|gọn)|viết\s+ngắn))?\s*[:–]\s*')
+_NHAN_DAU = re.compile(r'^(?:Mở(?:\s+đầu)?|(?:Phần|Đoạn)\s+đầu|Lý\s+do|Nền|Bối\s+cảnh|Sự\s+việc|Tình\s+hình|Đơn\s+đến|Chỉ\s+đạo|(?:Trả|Báo)\s+kết\s+quả|Câu\s+chốt|Chốt(?:\s+lại)?|Nội\s+dung(?:\s+giao)?|Việc\s+giao|Xuất\s+phát(?:\s+(?:từ|điểm))?|Chung|Đánh\s+giá|Nhận\s+xét|(?:Thực|Hiện)\s+trạng|Vướng(?:\s+mắc)?|Khó\s+khăn)(?:\s+(?:nêu\s+gọn|ngắn\s+(?:thôi|gọn)|viết\s+ngắn))?\s*[:–]\s*')
 _VU = r'(?:TH|KTTH|KGVX|NC|CN|NN|PL|QHĐP|QHQT|ĐMDN|TKBT|TCCB|KSTT|TCCV|PTDN|KTN|KTTV|HC|KHTC|V\.?I)(?![\wÀ-ỹ])'
 def du_tinh_mot(x, y):
     """"UBND tỉnh" đứng một mình mà cả đề chỉ nói một tỉnh → "UBND tỉnh Bạc Liêu"."""
@@ -616,6 +623,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
             elif x: nhom.append(x)
         cu = F.get('DU') or ''; F['DU'] = '; '.join(nhom)
         du, le = hop_thieu(P, N, {**F, 'DU': cu}, trich_yeu); du = [x for x in du if not re.search(r'(?<![\wÀ-ỹ])chủ\s+trì(?![\wÀ-ỹ])', x)]; F['DU'] = '; '.join(x for x in re.split(r'\s*;\s*', F.get('DU') or '') if x and not re.search(r'\schủ\s+trì$', x)); du = [x for x in [re.sub(r'\s*;\s*', '; ', _DU.sub('', F.get('DU') or '')).strip(' .;')] + du if x]
+        du = [re.sub(r'^(.{3,300}?)\s+cử\s+(lãnh\s+đạo|đại\s+diện)(?:\s+(?:dự|tham\s+dự|tới|đến)(?:\s+họp)?)?$', lambda m: _gon(m[2]) + ' ' + (m[1][:1].lower() + m[1][1:] if re.match(r'(?:Các|Một|Hai)\s', m[1]) else m[1]), z) for x in du for z in re.split(r'\s*;\s*', x)]      # "Bộ Tài chính, Bộ Tư pháp cử đại diện"
         if du: ra.append('- Dự: ' + '; '.join(du) + '.')
         ra += ['- ' + x.rstrip(' ;,.') + '.' for x in le]
     _co_viec = lambda t: re.sub(r'^(.{3,60}?)\s+có\s+(?:\d+|mấy|hai|ba|bốn|năm|sáu|các)\s+(?:việc|nhiệm\s+vụ|ý|đầu\s+việc)(?:\s+(?:sau|này|phải\s+làm))?\s*:?$', r'\1:', t)      # "Bộ Y tế có 5 việc" là đề mục "Bộ Y tế:"
