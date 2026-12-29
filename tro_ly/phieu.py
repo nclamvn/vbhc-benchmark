@@ -54,12 +54,21 @@ def ban_ghi(p, loai):
 
 def ap(yc, p, loai):
     """Bản ghi của máy, thay bằng đúng những gì người soạn đã xem và sửa."""
-    p = sach(p); goc = tu(yc, loai); yc = dict(yc, y=ban_ghi(p, loai))
+    p = sach(p); goc = tu(yc, loai); yc = dict(yc, y=ban_ghi(p, loai)); yc['_sua'] = ban_ghi(sach(goc), loai) != yc['y']
     if (p['ky_chuc'], p['ky_ten']) != (goc['ky_chuc'], goc['ky_ten']):
-        nguoc = {v.lower(): k for k, v in CHUC.items()}; chuc = nguoc.get(p['ky_chuc'].lower(), p['ky_chuc']); yc['ky'] = {'chuc': chuc, 'ten': p['ky_ten']} if chuc or p['ky_ten'] else None
+        nguoc = {v.lower(): k for k, v in CHUC.items()}; chu = p['ky_chuc'].strip(' .'); kt = re.match(r'KT\.\s*[^,]+,\s*(Phó\s.+)$', chu, re.I); chu = kt[1] if kt else chu; chuc = nguoc.get(chu.lower(), chu); yc['ky'] = {'chuc': chuc, 'ten': p['ky_ten'], 'dung': True} if chuc or p['ky_ten'] else None
         dan = re.sub(r'\s*Trình\s+[^.]{2,80}?\s+ký\.', '', yc.get('dan') or '').strip(); yc['dan'] = (dan + (f" Trình {_gon(chuc + ' ' + p['ky_ten'])} ký." if yc['ky'] else '')).strip()
     if p['nhan'] != goc['nhan']: yc['noi_nhan'] = [x + (' (để b/c)' if re.search(r'Thủ\s+tướng|TTg', x) and not re.search(r'[Tt]rợ\s+lý', x) else '') for x in p['nhan']]; yc['nn_du'] = bool(p['nhan'])
-    return yc
+    return _mo_tat(yc)
+
+
+def _mo_tat(yc):
+    """Người soạn gõ chữ viết tắt vào phiếu thì vẫn viết đủ như khi đọc đề; chữ chưa chắc nghĩa thì để bước sau hỏi mô hình và báo."""
+    import chu_tat, chuan_yeu_cau as C
+    bao = []; y = C.mo_viet_tat(yc['y'], bao); y, _, ngo = chu_tat.mo(y, (yc.get('dan') or '') + ' ' + ' '.join(yc.get('noi_nhan') or []), loai_tru=list(bao) + list(C.HAI_NGHIA)); con = lambda w: re.search(r'(?<![\wÀ-ỹ/&.-])' + re.escape(w) + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', y)
+    cu = [w for w in yc.get('chua_ro') or [] if con(w)]; la = [w for w in dict.fromkeys(re.findall(r'(?<![\wÀ-ỹ/&.-])([A-ZĐ]{2,}[A-ZĐ&]*)(?![\wÀ-ỹ/&]|-[A-ZĐ])', y)) if w not in C.DUOC_GIU and w not in cu and w not in bao and not re.fullmatch(r'[IVXLC]+', w) and f'({w})' not in y] if y != yc['y'] or yc.get('_sua') else []
+    nn = [C.mo_viet_tat(x) for x in yc.get('noi_nhan') or []]
+    return {**{k: x for k, x in yc.items() if k != '_sua'}, 'y': y, 'noi_nhan': nn, 'chua_ro': list(dict.fromkeys(cu + [w for w in bao if con(w)] + la)), 'ngo': {**{w: L for w, L in (yc.get('ngo') or {}).items() if con(w)}, **{w: L for w, L in ngo.items() if con(w)}, **{w: [] for w in la if w not in ngo and w not in (yc.get('ngo') or {}) and w not in C.HAI_NGHIA}}}
 
 
 def hieu(p):
@@ -103,9 +112,43 @@ def chua_thay(y, p, trich_yeu=''):
     return ra
 
 
+def _am(t):
+    """Chữ đã mở viết tắt, chữ thường, tách tiếng; kèm vị trí trong chữ gốc để trích lại."""
+    return [(m[0].lower(), m.start(), m.end()) for m in re.finditer(r'[\wÀ-ỹ]+(?:[/&-][\wÀ-ỹ]+)*', t)]
+def cum_roi(y, p, trich_yeu='', it_nhat=5):
+    """Cụm từ 5 tiếng liền trở lên của đề không thấy ở đâu trên phiếu: máy làm rơi một phần câu."""
+    import chuan_yeu_cau as C, chu_tat, doc_de as D
+    mo = lambda t: chu_tat.mo(C.mo_viet_tat(t), '', ep=True)[0]; P = '\n'.join([p['gui'], p['hop'], p['du'], p['cau_dan'], trich_yeu, p['ky_chuc'] + ' ' + p['ky_ten'], *p['nhan'], *(d['t'] for k in O_DONG for d in p[k]), *p['dan']])
+    co = set()
+    for d in (P + '\n' + mo(P)).split('\n'): w = [a for a, _, _ in _am(d)]; co |= set(zip(w, w[1:])); co |= set(w[:1]) if len(w) == 1 else set()
+    so = {x.lstrip('0') for x in re.findall(r'\d+', P)}; ra = []
+    for q in D.cat(y or ''):
+        t = _gon(mo(q['t'])); w = _am(t); thay = [False] * len(w)
+        for i in range(len(w) - 1):
+            if (w[i][0], w[i + 1][0]) in co: thay[i] = thay[i + 1] = True
+        thay = [x or bool(re.search(r'\d', a)) and a.split('/')[0].lstrip('0') in so for x, (a, _, _) in zip(thay, w)]
+        i = 0
+        while i < len(w):
+            if thay[i]: i += 1; continue
+            j = i
+            while j < len(w) and not thay[j]: j += 1
+            c = t[w[i][1]:w[j - 1][2]]
+            if j - i >= it_nhat and not giong_dan(c) and not re.match(r'\W*(?:kính\s+gửi|(?:nhờ|đề\s+nghị)\s|(?:làm|soạn|viết)\s+(?:công\s+văn|thông\s+báo|công\s+điện)|(?:phần|yêu\s+cầu|việc|ý)\s+(?:thứ\s+)?(?:một|nhất|hai|ba|bốn|tư|năm)\s+là)', c, re.I): ra.append(c)
+            i = j
+    return ra
+
+
+def _trich_thieu(x, p):
+    """Lời dặn có chữ trong ngoặc kép phải nằm trong bài ('nhớ chữ "nếu có"', 'có hạn "trước ngày …"') mà nội dung chưa có."""
+    nd = _gon(' '.join([p['cau_dan'], *(d['t'] for k in O_DONG for d in p[k])])).lower()
+    return not re.search(r'đừng|không\s+(?:ghi|viết|dùng|để)|bỏ', x, re.I) and any(q.strip(' .…').lower() not in nd for q in re.findall(r'["“]([^"”]{4,80})["”]', x) if q.strip(' .…'))
+
+
 def soat(y, p, loai, trich_yeu=''):
     p = sach(p); nghi = lambda L: [[[c, k] for c in _cau(d['t']) for k in [kieu_nghi(c)] if k] for d in L]
-    ra = {'boi_canh': nghi(p['boi_canh']), 'viec': nghi(p['viec']), 'dan': [giong_noi_dung(x) for x in p['dan']], 'chua_thay': chua_thay(y, p, trich_yeu), 'trong': []}
+    ra = {'boi_canh': nghi(p['boi_canh']), 'viec': nghi(p['viec']), 'dan': [giong_noi_dung(x) or _trich_thieu(x, p) for x in p['dan']], 'chua_thay': chua_thay(y, p, trich_yeu), 'trong': []}
+    try: ra['chua_thay'] += [c for c in cum_roi(y, p, trich_yeu) if not any(c in z or z in c for z in ra['chua_thay'])]
+    except Exception: pass                                                          # phép dò thêm, hỏng thì thôi, không chặn phiếu
     if loai in ('Công văn', 'Công điện') and not p['gui']: ra['trong'].append('Chưa thấy đề nói gửi ai.')
     if loai == 'Thông báo' and not re.search(r'\d{1,2}/\d{1,2}|ngày\s+\d', p['hop']) and re.search(r'họp|kết\s+luận|làm\s+việc', trich_yeu + ' ' + p['hop'], re.I): ra['trong'].append('Chưa thấy ngày họp.')
     if not p['ky_chuc'] and not p['ky_ten']: ra['trong'].append('Chưa thấy đề nói ai ký.')

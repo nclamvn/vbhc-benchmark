@@ -454,6 +454,10 @@ def khoi_ky(bai, ky=None):
     a = v[-1].end(); M = [m for m in _CHU_KY.finditer(bai, a)]
     if not M: return bai, ''
     m = M[-1]; cu = m[0]; d = [x.strip() for x in cu.split('\n') if x.strip()]
+    if ky and ky.get('dung') and ky['chuc'] and not _theo(ky['chuc']):                # QĐ-98: chức vụ người soạn tự ghi trên phiếu, không có trong bảng: lấy đúng chữ ấy
+        c = re.sub(r'\s+', ' ', ky['chuc']).strip(' .'); g = re.match(r'phó\s+(.+)$', c, re.I); g2 = re.match(r'((?:KT|TL|TM|TUQ|Q)\.\s*[^,]+),\s*(.+)$', c, re.I)
+        dong = [g2[1], g2[2]] if g2 else ['KT. ' + g[1], c] if g else [c]; moi = '\n'.join([x.upper() for x in dong] + ['', ky['ten'] or '[Họ và tên]']); dau = re.match(r'\s*', cu)[0]; ra = bai[:m.start()] + dau + moi + bai[m.end():]
+        return (ra, ' / '.join(x for x in moi.split('\n') if x)) if ra != bai else (bai, '')
     if ky and _theo(ky['chuc']) and any(re.match(r'(?:KT\.|TM\.|PHÓ|THỨ|THỦ|CHỦ|BỘ|TRƯỞNG|GIÁM)', x) for x in d[:-1]):
         tm = [x for x in d[:-1] if x.startswith('TM.') and not _theo(ky['chuc']).startswith('TL.')]; moi = '\n'.join(tm + [_theo(ky['chuc']), '', ky['ten'] or '[Họ và tên]'])
     elif ky and ky['ten']: moi = '\n'.join(d[:-1] + ([''] if d[:-1] else []) + [ky['ten']])
