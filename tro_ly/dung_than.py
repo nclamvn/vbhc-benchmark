@@ -141,6 +141,8 @@ def dung(bai, loai, cq, trich_yeu, y, dan=''):
     r = _ten_rieng(dau, trich_yeu, dan)
     def ten(t):
         if not r: return t
+        if r[0] == 'tỉnh' and re.fullmatch(r'Tỉnh\s*:', t): return f'Ủy ban nhân dân tỉnh {r[1]}:'
+        t = re.sub(r'(?:(?<=^)|(?<=[.;]\s))Tỉnh(?=\s+(?:là|miền|thuộc|nằm|giáp|còn|có\s+(?:vị|biên|địa|đường|chiều)|biên\s+giới|làm\s+tốt|đã\s|ở\s|vùng))', f'Tỉnh {r[1]}', t) if r[0] == 'tỉnh' else t      # "Tỉnh miền núi, biên giới": nói về địa phương, không phải về cơ quan
         t = re.sub(r'(?:(?<=^)|(?<=[.;]\s))(?:Ủy ban nhân dân tỉnh|Tỉnh)(?=\s+[a-zà-ỹđ])(?!\s+[' + HOA + '])', f'Ủy ban nhân dân {r[0]} {r[1]}', t) if r[0] == 'tỉnh' else re.sub(r'(?:(?<=^)|(?<=[.;]\s))Thành phố(?=\s+[a-zà-ỹđ])', f'Ủy ban nhân dân {r[0]} {r[1]}', t)
         return re.sub(r'(?<=: )giao tỉnh\.\s+(?=Ủy ban)', '', t)
     for n in N: n['t'] = ten(n['t']); n['con'] = [ten(c) for c in n['con']]
