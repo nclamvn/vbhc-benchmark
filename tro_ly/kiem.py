@@ -555,6 +555,18 @@ def qd94_():
     import su_viec as SV
     k('Nơi nhận: bỏ đoạn ký tự vô nghĩa, giữ tên thật', SV.nn_rac('- TTgCP, các PTTg; 5 Nà Ũ n;\n- VPCP: các Vụ: TH; ˆ l2 TKBT, CN;') .count('Ũ') == 0 and 'TKBT, CN' in SV.nn_rac('- VPCP: các Vụ: TH; ˆ l2 TKBT, CN;') and SV.nn_rac('- UBND tỉnh Đắk Lắk; Bộ Y tế;') == '- UBND tỉnh Đắk Lắk; Bộ Y tế;')
     k('gạch ngang sau tên bộ thành dấu hai chấm, chỉ khi bộ ấy có ở nơi gửi', 'Bộ Quốc phòng, Bộ Công an: sẵn người' in C.bo_dau_dong('- Kính gửi: Các Bộ Quốc phòng, Công an.\n- Quốc phòng, Công an – sẵn người') and '- Xây dựng – sửa' in C.bo_dau_dong('- Kính gửi: Bộ Y tế.\n- Xây dựng – sửa'))
+    import re, viet_lai as W, may_chu as S_
+    G = {1: 'Bộ Tài chính lo tiền sửa đường', 2: 'Soát nguồn đá, cát tại chỗ', 3: 'Nhà thầu phải đủ người, đủ máy', 4: 'Đánh giá rủi ro còn lại'}
+    A = {1: 'Bộ Tài chính bố trí kinh phí sửa đường.', 2: 'Bộ Tài chính lo kinh phí để sửa đường.', 3: 'Rà soát nguồn đá, cát tại chỗ.', 4: 'Nhà thầu phải bảo đảm đủ người, đủ máy.', 5: 'Đánh giá các rủi ro còn lại.'}
+    L = W.can_hang(G, A); k('viết lại: mô hình viết thừa một dòng thì xếp lại đúng ý', 'đá, cát' in L[2] and 'Nhà thầu' in L[3] and 'rủi ro' in L[4] and W.can_hang(G, {1: A[1], 2: A[3], 3: A[4], 4: A[5]}) == {1: A[1], 2: A[3], 3: A[4], 4: A[5]}, L)
+    y_ = '- Bộ Xây dựng:\n' + '\n'.join(f'  + Rà soát hạng mục số {i} của dự án, báo cáo kết quả bằng văn bản cho Bộ trước ngày {i}/3/2026, kèm danh mục khối lượng còn lại và nguyên nhân chậm.' for i in range(1, 29))
+    def gia_(tin, n): return '\n'.join(re.sub(r'Rà soát hạng mục', 'Khẩn trương rà soát hạng mục', d) for d in tin[-1]['content'].split('Ý ghi nhanh:\n')[-1].split('\n') if re.match(r'\d+\. ', d))
+    s, nk = W.viet_lai(gia_, y_, 'Công văn', toi_da=20000); s2, _ = W.viet_lai(gia_, y_, 'Công văn', toi_da=len(y_) + 40)
+    k('viết lại yêu cầu dài: không trả câu về gốc, không làm mất thứ bậc dưới đề mục', len(y_) > 3000 and not any(x['giu'] for x in nk) and all(d.startswith('  + ') for d in s.split('\n')[1:]) and all(d.startswith('  + ') for d in s2.split('\n')[1:]), s[:300])
+    r_ = S_.rut_y(y_, 2940); k('yêu cầu dài hơn 3.000 ký tự: mô hình đọc bản rút gọn, đủ số dòng', len(r_) <= 2940 and r_.count('\n') == y_.count('\n') and S_.rut_y('ngắn', 2940) == 'ngắn', len(r_))
+    t_, n_ = C.mo_doanh_nghiep('- Kính gửi: Bộ Xây dựng, ACV.\n- Bộ chỉ đạo ACV lập phương án.\n- ACV báo cáo.', ['VNA']); k('tên tắt doanh nghiệp nhà nước: viết đủ ở nơi gửi, lần đầu trong bài kèm tên tắt', 'Bộ Xây dựng, Tổng công ty Cảng hàng không Việt Nam.' in t_ and 'Tổng công ty Cảng hàng không Việt Nam (ACV) lập' in t_ and '- ACV báo cáo.' in t_ and n_ == ['Tổng công ty Hàng không Việt Nam'], t_)
+    k('số hiệu ghi gọn cả dãy', '9083/VPCP-CN ngày 07/9/2026. Ai' in C.so_hieu_gon('các VB 8871 (28/8), 9083 (07/9), đều /VPCP-CN năm 2026. Ai chậm'))
+    k('nhãn "Hạn:" đứng trước câu giao việc có hạn thì bỏ, đứng một mình thì giữ', D.bo_nhan_dau('Hạn chung: TC, KHCN báo cáo TTg trước 30/7/2025') == 'TC, KHCN báo cáo TTg trước 30/7/2025' and D.bo_nhan_dau('Hạn: 15/3/2026') == 'Hạn: 15/3/2026')
 
 def smol(m, a):
     import mo_hinh, mlx.core as mx; from mlx_lm import load; h = mo_hinh.MoHinh(m, a); goc, _ = load(m); x = mx.array([h.tok.encode('Kính gửi: Ủy ban nhân dân xã')])

@@ -66,6 +66,24 @@ def _so_ten(moi, goc, nen):
     for m in re.finditer(r'([\wÀ-ỹ]+(?:\s+số)?)\s+(\d+)(?![\w/.,]*\d|/)', moi):
         if m[2] not in _so(goc) and re.search(re.escape(m[1]) + r'\s+' + m[2] + r'(?![\w/])', nen, re.I) and not re.match(r'(?:tháng|ngày|năm|trước|đến|từ|là|khoảng|trên|hơn|số)$', m[1], re.I): ra.add(m[2])
     return ra
+def can_hang(goc, A):
+    """Mô hình viết thừa hoặc thiếu một dòng thì mọi dòng sau lệch số. So nội dung, xếp lại câu trả lời về đúng ý của nó (giữ thứ tự), chỉ khi cách xếp mới khớp rõ hơn. goc: {k: ý}; A: {k: câu}."""
+    w = lambda t: {x for x in re.findall(r'[\wÀ-ỹ]+', t.lower()) if len(x) > 1 or x.isdigit()}
+    K, J = sorted(goc), sorted(A); S, W = [w(goc[k]) for k in K], [w(A[j]) for j in J]
+    if len(K) < 2 or not J: return A
+    d = [[len(s & a) / max(1, len(s)) * .5 + len(s & a) / max(1, len(a)) * .5 for a in W] for s in S]
+    cu = sum(d[i][J.index(k)] for i, k in enumerate(K) if k in A); n, m = len(K), len(J); T = [[0.0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n):
+        for j in range(m): T[i + 1][j + 1] = max(T[i][j + 1], T[i + 1][j], T[i][j] + (d[i][j] if d[i][j] >= .3 else 0))
+    if T[n][m] < cu + .6: return A
+    i, j, ra = n, m, {}
+    while i and j:
+        if T[i][j] == T[i - 1][j]: i -= 1
+        elif T[i][j] == T[i][j - 1]: j -= 1
+        else: ra[K[i - 1]] = A[J[j - 1]]; i -= 1; j -= 1
+    return ra
+
+
 def con_noi(moi):
     """Câu viết lại dùng được nhưng còn lời nói thường: nhờ viết lại lần nữa, vẫn vậy thì chấp nhận."""
     import giong
@@ -129,7 +147,7 @@ def dat(goc, moi, nen='', muc=''):
         tr, sa = re.findall(r'[\wÀ-ỹ]+[\s,]*$', moi[:m.start()]), re.findall(r'^[\s,]*[\wÀ-ỹ]+', moi[m.end():]); c = re.sub(r'\s+', ' ', ((tr or [''])[0] + m[0] + (sa or [''])[0]).lower()).strip(); return len(c.split()) >= len(m[0].split()) + 2 and c in re.sub(r'\s+', ' ', nen)
     viec = [m[0] for a, b in _VIEC if (m := a.search(moi)) and not b.search(goc) and not (m[0].lower() == 'dự án' and 'dự án' in nen) and not trong_ten(m)]
     ai = [m[0] for m in re.finditer(r'(?<![\wÀ-ỹ])(?:lãnh đạo (?:tỉnh|bộ|thành phố|cơ quan|đơn vị|Chính phủ)|đoàn công tác|đoàn kiểm tra|chủ đầu tư|nhà thầu|cấp ủy)(?![\wÀ-ỹ])', moi, re.I) if m[0].lower() not in G and not (m[0].lower() in muc_ or re.search(r'chủ đầu tư|nhà thầu', m[0], re.I) and m[0].lower() in nen)]
-    if re.search(r'vượt(?:\s+quá)?\s+thẩm\s+quyền', M) and not re.search(r'vượt|ngoài\s+thẩm', G): return 'thêm "vượt thẩm quyền", ý gốc không nói'
+    if re.search(r'vượt(?:\s+quá)?\s+thẩm\s+quyền', M) and not re.search(r'vượt|(?:ngoài|quá)\s+thẩm', G): return 'thêm "vượt thẩm quyền", ý gốc không nói'
     if re.search(r'thiếu\s+(?:kinh\s+phí|nguồn|tiền|vốn|ngân\s+sách)', M) and not re.search(r'kinh\s+phí|nguồn|tiền|vốn|ngân\s+sách|(?<![\wÀ-ỹ])kp(?![\wÀ-ỹ])', G): return 'thêm "thiếu kinh phí", ý gốc chỉ nói thiếu'
     if ai: return 'tự thêm người làm: ' + ', '.join(ai) + ' (ý gốc không nói ai thì là người chủ trì)'      # "Trước họp: dự lễ khởi công" không được thành "lãnh đạo tỉnh dự"
     if 'phối hợp với' in M and not re.search(r'(?<![\wÀ-ỹ])(?:cùng|chủ trì|đứng đầu|đứng ra|đầu mối|thường trực|phối hợp(?=\s*(?:[.,;]|$|với|các|bộ|sở|công an|gia đình|địa phương|chính quyền|lực lượng|cơ quan|văn|y |tư|tài|quốc))|(?<!đối )(?<!so )(?<!kịp )(?<!phù hợp )với)(?![\wÀ-ỹ])', G): return 'tự thêm việc phối hợp với cơ quan khác, ý gốc không có'
@@ -214,12 +232,15 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     def bo_chu(k, c):                                                                    # dưới đề mục "Bộ Xây dựng:" thì không nhắc lại tên ở từng ý
         m = re.sub(r'\s*(?:\([^)]*\))?\s*:$', '', muc.get(chon[k - 1], '')).strip()
         if not m or not _CO_QUAN.match(m) or m.lower() in goc[k - 1].lower(): return c
-        c2 = re.sub('^' + re.escape(m) + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c, flags=re.I); c2 = c2 if re.search(r'chủ\s+trì|cùng|phối\s+hợp', goc[k - 1], re.I) else re.sub(r'^chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', '', c2, flags=re.I); c2 = re.sub(r'^thực\s+hiện\s+việc\s+(?=[a-zà-ỹđ])', '', c2, flags=re.I) if not re.search(r'thực\s+hiện\s+việc', goc[k - 1], re.I) else c2; return c2[:1].upper() + c2[1:]
+        import chuan_yeu_cau as CY
+        m_ = '(?:' + '|'.join(map(re.escape, [m] + [w for w, d in CY.DN.items() if d == m])) + ')'; c2 = re.sub('^' + m_ + r'\s+(?:cần\s+|phải\s+)?(?=[a-zà-ỹđ])', '', c, flags=re.I); c2 = c2 if re.search(r'chủ\s+trì|cùng|phối\s+hợp', goc[k - 1], re.I) else re.sub(r'^chủ\s+trì(?:,\s+|\s+)(?!phối\s+hợp)(?=[a-zà-ỹđ])', '', c2, flags=re.I); c2 = re.sub(r'^thực\s+hiện\s+việc\s+(?=[a-zà-ỹđ])', '', c2, flags=re.I) if not re.search(r'thực\s+hiện\s+việc', goc[k - 1], re.I) else c2; return c2[:1].upper() + c2[1:]
     doc = lambda ra: {k: bo_chu(k, bot(goc[k - 1], c)) for k, c in doc0(ra).items() if 0 < k <= len(goc)}
+    doc1 = doc0; doc0 = lambda ra, K=None: can_hang({k: goc[k - 1] for k in (K or range(1, len(goc) + 1))}, {k: c for k, c in doc1(ra).items() if 0 < k <= len(goc)})
+    doc = lambda ra, K=None: {k: bo_chu(k, bot(goc[k - 1], c)) for k, c in doc0(ra, K).items() if 0 < k <= len(goc)}
     L = doc(sinh(hoi(de), int(len(de) * 0.9) + 300)); LY = {k: dat(g, L.get(k, ''), nen_, muc.get(chon[k - 1], '')) for k, g in enumerate(goc, 1)}; hong = [k for k in LY if LY[k] or con_noi(L.get(k, ''))]
     if hong:                                                                             # câu bị giữ gốc: nhờ viết lại riêng những câu ấy một lần nữa, nói rõ sai gì
         de2 = ghep(hong); ly = '; '.join(f'ý {k} lần trước ' + (LY[k] or 'còn lời nói thường “' + con_noi(L[k]) + '”') for k in hong)
-        L2 = doc(sinh(hoi(de2, f'(Lưu ý, lần viết trước bị trả lại: {ly}. Bám sát từng chữ của ý gốc hơn, chỉ sửa cho thành câu.)\nViết lại:\n'), int(len(de2) * 0.9) + 300))
+        L2 = doc(sinh(hoi(de2, f'(Lưu ý, lần viết trước bị trả lại: {ly}. Bám sát từng chữ của ý gốc hơn, chỉ sửa cho thành câu.)\nViết lại:\n'), int(len(de2) * 0.9) + 300), hong)
         for k in hong:
             l2 = dat(goc[k - 1], L2.get(k, ''), nen_, muc.get(chon[k - 1], ''))
             if not l2 and (LY[k] or not con_noi(L2[k])): L[k], LY[k] = L2[k], ''
@@ -236,7 +257,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
     while len('\n'.join(D)) > toi_da:                                                    # đường soạn nhận tối đa 3.000 ký tự: trả câu dài thêm nhiều nhất về nguyên gốc
         X = [(len(D[i]) - len(g) - 2, k) for k, (i, g) in enumerate(zip(chon, goc)) if not nk[k]['giu']]
         if not X or max(X)[0] <= 0: break
-        k = max(X)[1]; D[chon[k]] = '- ' + goc[k]; nk[k]['giu'] = 'quá độ dài'
+        k = max(X)[1]; D[chon[k]] = (_GACH.match(D[chon[k]])[0] or '- ') + goc[k]; nk[k]['giu'] = 'quá độ dài'
     return re.sub(r'\n{2,}', '\n', '\n'.join(D)).strip(), nk
 
 

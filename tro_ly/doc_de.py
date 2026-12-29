@@ -419,7 +419,7 @@ def nhan_ngoac(P, N, T, F):
 _NHAN_DAU = re.compile(r'^(?:Mở(?:\s+đầu)?|(?:Phần|Đoạn)\s+đầu|Lý\s+do|Nền|Bối\s+cảnh|Sự\s+việc|Tình\s+hình|Đơn\s+đến|Chỉ\s+đạo|Câu\s+chốt|Chốt(?:\s+lại)?|Nội\s+dung(?:\s+giao)?|Việc\s+giao|Xuất\s+phát(?:\s+(?:từ|điểm))?|Chung)(?:\s+(?:nêu\s+gọn|ngắn\s+(?:thôi|gọn)|viết\s+ngắn))?\s*[:–]\s*')
 def bo_nhan_dau(t):
     g = _NHAN_DAU.match(t)
-    if not g: return t
+    if not g: return re.sub(r'^Hạn(?:\s+(?:chung|chót|cuối|cùng|riêng))*\s*:\s*(?=(?:Bộ|[Cc]ác|UBND|Ủy|Sở|B[A-ZĐ&]{1,7}|[A-ZĐ&]{2,8},|Chủ|Tỉnh|Địa)[^:]*?(?:trước|trong|chậm\s+nhất|vào|ngày)\s)', '', t)
     s = t[g.end():]; return ('Xét ' if re.match(r'(?:Công\s+văn|CV|Báo\s+cáo|BC|Tờ\s+trình|TTr|[Vv]ăn\s+bản|VB)\s+(?:số\s+)?\d', s) else '') + s
 
 
@@ -504,6 +504,7 @@ def lap(P, N, F, y, loai, cq='', danh_ba=None, trich_yeu=''):
         t = x['t'].rstrip(' ;,')
         if x['n'] == 'M':
             t = re.sub(r'\s*:$', '', re.sub(r'\s*\((?:không|ko)\s+(?:nêu|ghi|kể)[^)]*\)', '', t)); t = re.sub(r',?\s*(?:không|ko)\s+(?:ghi\s+ngày|có\s+hạn|ghi\s+hạn|đặt\s+hạn)$', '', t); muc = None
+            if re.search(r'[' + HOA + r']{3,}\s+[' + HOA + r']{2,}', t): t = re.sub('|'.join(sorted((re.escape(x.upper()) for x in _tinh_that()), key=len, reverse=True)), lambda m: next(x for x in _tinh_that() if x.upper() == m[0]), t)
             if _MUC_BO.match(t) or (j + 1 < len(C) and C[j + 1]['n'] == 'M'): continue
             ra.append('- ' + t + ':'); muc = x; continue
         t = re.sub(r'\s*\((?:không|ko|đừng)\s+(?:nêu|ghi|kể|cần)[^)]*\)', '', t); t = _hoa(bo_nhan_dau(t))

@@ -8,7 +8,7 @@ _CAP = """đây mạnh=đẩy mạnh|thê giới=thế giới|đấy mạnh=đ�
 thâm quyền=thẩm quyền|thâm quyển=thẩm quyền|thẩm quyển=thẩm quyền|thấm quyền=thẩm quyền|thầm quyền=thẩm quyền|thầm quyên=thẩm quyền|thấm quyên=thẩm quyền|thẩm quyên=thẩm quyền|thắm định=thẩm định|thâm định=thẩm định
 tô chức=tổ chức|bô sung=bổ sung|bỗ sung=bổ sung|phô biến=phổ biến|thành phô=thành phố|cuộc hợp=cuộc họp|phiên hợp=phiên họp|kỳ hợp=kỳ họp|phối họp=phối hợp|phù họp=phù hợp
 quyét định=quyết định|quyêt định=quyết định|kiêm soát=kiểm soát|biến pháp=biện pháp|chủ nhiêm=chủ nhiệm|chu nhiệm=chủ nhiệm|chính phù=chính phủ|chính quyên=chính quyền
-chỉ tiết=chi tiết|địch bệnh=dịch bệnh|đâu tư=đầu tư|khác phục=khắc phục|xã họi=xã hội|nhân dẫn=nhân dân|triên khai=triển khai|thông bảo=thông báo|kêt quả=kết quả|kêt luận=kết luận|vướng măc=vướng mắc"""
+chỉ tiết=chi tiết|địch bệnh=dịch bệnh|đâu tư=đầu tư|khác phục=khắc phục|xã họi=xã hội|nhân dẫn=nhân dân|triên khai=triển khai|thông bảo=thông báo|kêt quả=kết quả|kêt luận=kết luận|vướng măc=vướng mắc|hỗ chí=hồ chí"""
 CAP = [tuple(x.split('=')) for x in _CAP.replace('\n', '|').split('|')]
 _dau, _cuoi = r'(?<![\wÀ-ỹ])', r'(?![\wÀ-ỹ])'
 TRUOC = {'biến pháp': 'phổ|chuyển|đột|thị', 'nhân dẫn': 'nguyên|tác', 'khác phục': '', 'thông bảo': 'bình|hưng|long|trị|đại|nguyên'}      # chữ đứng ngay trước mà có thì không sửa
