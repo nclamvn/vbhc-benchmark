@@ -68,20 +68,22 @@ def chuan_bi(r, hat):
     return ng, H, [(('mo', 'dan', 'ket', 've')[0 if x in MO else 1 if x in DAN or x in GAN else 2 if x in KET else 3], x[0], k(x[1]), [k(y) for y in x[2]]) for x in C + ve]
 
 
-def main(nguon, mh, ra, hat='m26a'):
+def main(nguon, mh, ra, hat='m26a', bo='', toi_da='0'):
+    """bo: các tệp thô đã có, cách nhau dấu phẩy, đề nào đã viết ở đó thì bỏ qua. toi_da: đủ chừng ấy đề (tính cả đề đã có) thì dừng."""
     from mlx_lm import load, stream_generate
     import mo_hinh, mlx.core as mx
     from mlx_lm.sample_utils import make_sampler
-    model, tok = load(os.path.expanduser(mh)); chan, _ = mo_hinh.cam_chu_la(tok, model(mx.array([[0]])).shape[-1]); co = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); R = [json.loads(l) for l in open(nguon, encoding='utf-8')]
+    model, tok = load(os.path.expanduser(mh)); chan, _ = mo_hinh.cam_chu_la(tok, model(mx.array([[0]])).shape[-1]); co = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set(); co |= {json.loads(l)['id'] for f in bo.split(',') if f and os.path.exists(os.path.expanduser(f)) for l in open(os.path.expanduser(f), encoding='utf-8') if l.endswith('\n')}; R = [json.loads(l) for l in open(nguon, encoding='utf-8')]
     def sinh(tin, n, t, h): mx.random.seed(h); return ''.join(x.text for x in stream_generate(model, tok, tok.apply_chat_template(tin, add_generation_prompt=True, tokenize=False), max_tokens=n, sampler=make_sampler(temp=t, top_p=0.92), logits_processors=[chan]))
     with open(ra, 'a', encoding='utf-8') as f:
         for k, r in enumerate(R, 1):
             if r['id'] in co: continue
+            if int(toi_da) and len(co) >= int(toi_da): print(f'đủ {len(co)} đề, dừng', flush=True); break
             if os.path.exists(ra + '.dung'): print('dừng sớm theo tệp .dung', flush=True); break            # dừng êm giữa chừng: tạo tệp <ra>.dung
             t0 = time.time(); ng, H, V = chuan_bi(r, hat)
             y = sinh(loi_y(r, [t for _, t in H], ng), 200 + sum(len(t) for _, t in H) // 2, 0.7, k); d = sinh(loi_dan(r, [v[2] for v in V], ng), 60 * len(V) + 60, 0.9, k + 100000)
-            f.write(json.dumps({'id': r['id'], 'hat': hat, 'y': y, 'd': d, 'giay': round(time.time() - t0, 1)}, ensure_ascii=False) + '\n'); f.flush()
+            f.write(json.dumps({'id': r['id'], 'hat': hat, 'y': y, 'd': d, 'giay': round(time.time() - t0, 1)}, ensure_ascii=False) + '\n'); f.flush(); co.add(r['id'])
             print(f'{k}/{len(R)} {r["id"]} {len(H)} ý, {len(V)} lời dặn {time.time() - t0:.0f} giây', flush=True)
 
 
-if __name__ == '__main__': main(*sys.argv[1:5])
+if __name__ == '__main__': main(*sys.argv[1:7])
