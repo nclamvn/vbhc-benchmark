@@ -1,0 +1,47 @@
+{
+ "X_14b": {
+  "bai": 30,
+  "tu_choi": 0,
+  "du_kien": 108,
+  "du_kien_roi": 0,
+  "y": 329,
+  "y_vang": 0,
+  "bai_trong_hoac_ngoai_de": 4,
+  "lot_dan": [
+   "M12-0033"
+  ],
+  "viet_tat": [],
+  "khung_hong": [
+   "M12-0136",
+   "M12-0006"
+  ],
+  "giay_tb": 71.4,
+  "roi": [],
+  "vang": []
+ },
+ "Y_8b": {
+  "bai": 30,
+  "tu_choi": 0,
+  "du_kien": 108,
+  "du_kien_roi": 0,
+  "y": 329,
+  "y_vang": 0,
+  "bai_trong_hoac_ngoai_de": 6,
+  "lot_dan": [
+   "M12-0033"
+  ],
+  "viet_tat": [],
+  "khung_hong": [
+   "M12-0136",
+   "M12-0006"
+  ],
+  "giay_tb": 41.7,
+  "roi": [],
+  "vang": []
+ },
+ "cong": {
+  "1. hạn, số liệu rơi: X không quá nửa Y": true,
+  "2. ý vắng: X không hơn Y": true,
+  "3. bài phải để trống hoặc còn cờ ngoài đề: X không hơn Y quá 3": true
+ }
+}

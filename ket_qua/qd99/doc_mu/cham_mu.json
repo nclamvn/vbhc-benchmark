@@ -1,0 +1,388 @@
+{
+ "nguoi1": {
+  "cap": 30,
+  "hon": {
+   "14b": 21,
+   "14b rõ": 9,
+   "8b": 7,
+   "8b rõ": 1,
+   "ngang": 2,
+   "ngang rõ": 0
+  },
+  "bai_co_loi_nang": {
+   "8b": 9,
+   "14b": 10
+  },
+  "tong_loi_nang": {
+   "8b": 15,
+   "14b": 16
+  },
+  "lot_dan 14b": 1,
+  "viet_tat 8b": 2,
+  "viet_tat 14b": 2,
+  "lot_dan 8b": 1,
+  "chi_tiet": {
+   "lot_dan 14b": [
+    [
+     "M12-0066",
+     "X: (chú thích ở chân trang: văn bản về việc điều phối, hỗ trợ vật liệu xây dựng thông thường giữa các tỉnh, thành phố)"
+    ]
+   ],
+   "viet_tat 8b": [
+    [
+     "M12-0144",
+     "X: PPP"
+    ],
+    [
+     "M12-0136",
+     "Y: UBND tỉnh Thái Bình; PPP"
+    ]
+   ],
+   "viet_tat 14b": [
+    [
+     "M12-0144",
+     "Y: PPP"
+    ],
+    [
+     "M12-0136",
+     "X: UBND tỉnh Thái Bình; PPP"
+    ]
+   ],
+   "lot_dan 8b": [
+    [
+     "M12-0146",
+     "X: \"[chú thích chân trang: các kết luận của Bộ Chính trị số 49-KL/TW ngày 28/02/2023...]\""
+    ]
+   ]
+  },
+  "loi_nang": {
+   "8b": [
+    [
+     "M12-0002",
+     "nhập khẩu từ Tổng công ty Euro Group (UAB TC) của Lithuania (phiếu: UAB TC Euro Group)"
+    ],
+    [
+     "M12-0142",
+     "ỦY BAN NHÂN DÂN TỈNH THÁI BÌNH / SỞ KẾ HOẠCH VÀ ĐẦU TƯ (phải là Hội đồng Tuyển dụng công chức tỉnh)"
+    ],
+    [
+     "M12-0066",
+     "Bộ Công Thương để điều phối kịp thời, đủ nguồn vật liệu xây dựng thông thường (câu mở đầu gán nhầm chủ thể)"
+    ],
+    [
+     "M12-0066",
+     "phục vụ các công trình trọng điểm quốc gia trên cả nước (câu mở đầu; phiếu: các dự án quan trọng quốc gia)"
+    ],
+    [
+     "M12-0066",
+     "để cấp cho các dự án trọng điểm quốc gia và dự án đầu tư công (mục 2b; phiếu: dự án quan trọng quốc gia)"
+    ],
+    [
+     "M12-0007",
+     "Đài Truyền hình Việt Nam (VTV) có bài phát biểu về tin giả (phiếu: có bài về tin giả)"
+    ],
+    [
+     "M12-0136",
+     "Ủy ban nhân dân tỉnh công bố quyết định chủ trương đầu tư cao tốc...; quy hoạch và xúc tiến đầu tư của tỉnh Hải Dương (phiếu: lãnh đạo tỉnh dự lễ công bố)"
+    ],
+    [
+     "M12-0136",
+     "Trên toàn tỉnh, triển khai phong trào an ninh trật tự (phiếu: dự hội nghị trực tuyến toàn tỉnh)"
+    ],
+    [
+     "M12-0136",
+     "Trực tuyến với Trung ương, triển khai công tác ngành Kế hoạch và Đầu tư, Y tế, Ngân hàng Nhà nước (phiếu: dự hội nghị trực tuyến của ngành)"
+    ],
+    [
+     "M12-0136",
+     "Chủ tịch Ủy ban nhân dân tỉnh dự lễ kỷ niệm 20 năm (phiếu: lãnh đạo Ủy ban nhân dân tỉnh)"
+    ],
+    [
+     "M12-0119",
+     "\"phải tự chủ sản xuất vắc xin, thuốc cho bằng được\" (phiếu: phải tự sản xuất; lệch nhẹ)"
+    ],
+    [
+     "M12-0006",
+     "\"a) Phó Thủ tướng Thường trực Chính phủ Trương Hòa Bình... yêu cầu kiểm điểm trách nhiệm\" (nằm trong mục việc của Bộ Công an, làm mờ người phải làm)"
+    ],
+    [
+     "M12-0124",
+     "\"Các bộ, ngành đã thực hiện tốt nhiệm vụ theo Nghị quyết số 11/NQ-CP\" (biến việc giao thành lời khen việc đã làm)"
+    ],
+    [
+     "M12-0124",
+     "\"Nguyên nhân do dịch COVID-19\" (phiếu: nguyên nhân thì nhiều, chính là do COVID-19)"
+    ],
+    [
+     "M12-0023",
+     "\"do đó cần cho doanh nghiệp FDI tham gia làm hội viên chính thức\" (phiếu: nên cho; lệch nhẹ về mức độ)"
+    ]
+   ],
+   "14b": [
+    [
+     "M12-0110",
+     "Ủy ban nhân dân tỉnh Đồng Nai đã chi trả xong, giải phóng xong mặt bằng 1.810 ha khu ưu tiên (phiếu: việc giao phải làm, chưa xong)"
+    ],
+    [
+     "M12-0066",
+     "cho các công trình trọng điểm quốc gia trên cả nước (câu mở đầu; phiếu: các dự án quan trọng quốc gia)"
+    ],
+    [
+     "M12-0144",
+     "tại các sân bay dân dụng trọng yếu, cần tính toán sẵn trong quy hoạch vị trí đặt sở chỉ huy quân sự (phiếu: có thể tính sẵn)"
+    ],
+    [
+     "M12-0136",
+     "Chủ tịch Ủy ban nhân dân tỉnh dự / làm việc (các điểm b, c, d, đ, g, h mục 2; phiếu: lãnh đạo Ủy ban nhân dân tỉnh)"
+    ],
+    [
+     "M12-0136",
+     "Văn bản đến số 724 (phiếu: số lượng 724 văn bản)"
+    ],
+    [
+     "M12-0136",
+     "Văn bản đi số 153 (phiếu: số lượng 153 văn bản)"
+    ],
+    [
+     "M12-0008",
+     "\"hỗ trợ doanh nghiệp nhiều hơn về thông tin, công nghệ\" (phiếu: thông tin công nghệ; thêm dấu phẩy làm lệch ý)"
+    ],
+    [
+     "M12-0119",
+     "\"vì sức khỏe của người dân và danh dự của đơn vị\" (phiếu: vì danh dự, nói cả nhà nghiên cứu; đồng thời bỏ \"phải công tâm\")"
+    ],
+    [
+     "M12-0006",
+     "\"lắp đặt camera giám sát tại các điểm giao thông trọng yếu\" (tự thêm phạm vi lắp, đề không có)"
+    ],
+    [
+     "M12-0006",
+     "\"Những địa phương còn tồn tại, yếu kém về trật tự an toàn giao thông cần có biện pháp chấn chỉnh\" (phiếu: chỗ nào còn tồn tại, việc của Bộ Công an; câu này chuyển sang địa phương)"
+    ],
+    [
+     "M12-0124",
+     "\"Các bộ, ngành đã thực hiện tốt nhiệm vụ theo Nghị quyết số 11/NQ-CP\" (biến việc giao thành lời khen việc đã làm)"
+    ],
+    [
+     "M12-0124",
+     "\"trong đó có tác động của dịch bệnh COVID-19\" (phiếu: nguyên nhân chính là COVID-19, bị hạ mức)"
+    ],
+    [
+     "M12-0015",
+     "\"tính toán thiếu giá trị rừng trong quá trình đấu giá, cho thuê và giao rừng; việc bồi thường chỉ tính đến giá trị gỗ và lâm sản\" (phiếu: tính thiếu khi đấu giá, cho thuê; riêng khi giao rừng thì tiền bồi thường mới tính gỗ và lâm sản)"
+    ],
+    [
+     "M12-0015",
+     "\"hoàn thiện chính sách quản lý rừng theo ý kiến chỉ đạo của Thủ tướng Chính phủ\" (phần đuôi tự thêm)"
+    ],
+    [
+     "M12-0125",
+     "\"chỉ đạo các sở, ngành thuộc địa phương kiểm điểm việc thực hiện làm hồ sơ cấp phép mỏ vật liệu\" (phiếu: Chủ tịch UBND cho kiểm điểm các sở, ngành; câu này thành sở, ngành tự kiểm điểm)"
+    ],
+    [
+     "M12-0125",
+     "Nơi nhận ghi \"Bà Rịa - Vũng Tàu, TP Hồ Chí Minh, Long An,... Đắk Lắk, Đắk Nông, Lâm Đồng, Bình Phước, Tây Ninh\" (không có trong đề, lại sót nhiều tỉnh dự họp)"
+    ]
+   ]
+  }
+ },
+ "nguoi2": {
+  "cap": 30,
+  "hon": {
+   "8b": 8,
+   "8b rõ": 1,
+   "14b": 20,
+   "14b rõ": 10,
+   "ngang": 2,
+   "ngang rõ": 0
+  },
+  "bai_co_loi_nang": {
+   "8b": 6,
+   "14b": 8
+  },
+  "tong_loi_nang": {
+   "8b": 11,
+   "14b": 16
+  },
+  "viet_tat 8b": 3,
+  "viet_tat 14b": 3,
+  "lot_dan 14b": 1,
+  "lot_dan 8b": 1,
+  "chi_tiet": {
+   "viet_tat 8b": [
+    [
+     "M12-0144",
+     "X: PPP, ICAO (chưa giải thích)"
+    ],
+    [
+     "M12-0136",
+     "X: UBND tỉnh Thái Bình thông báo"
+    ],
+    [
+     "M12-0136",
+     "X: PPP"
+    ],
+    [
+     "M12-0002",
+     "Y: TNHH MTV VC KTKS"
+    ]
+   ],
+   "viet_tat 14b": [
+    [
+     "M12-0144",
+     "Y: PPP, ICAO (chưa giải thích)"
+    ],
+    [
+     "M12-0136",
+     "Y: UBND tỉnh Thái Bình thông báo"
+    ],
+    [
+     "M12-0136",
+     "Y: PPP"
+    ],
+    [
+     "M12-0002",
+     "X: VC KTKS"
+    ]
+   ],
+   "lot_dan 14b": [
+    [
+     "M12-0066",
+     "X: (chú thích ở chân trang: văn bản về việc điều phối, hỗ trợ vật liệu xây dựng thông thường giữa các tỉnh, thành phố)"
+    ]
+   ],
+   "lot_dan 8b": [
+    [
+     "M12-0146",
+     "Y: [chú thích chân trang: các kết luận của Bộ Chính trị số 49-KL/TW ngày 28/02/2023, ...]"
+    ]
+   ]
+  },
+  "loi_nang": {
+   "8b": [
+    [
+     "M12-0007",
+     "Đài Truyền hình Việt Nam (VTV) có bài phát biểu về tin giả"
+    ],
+    [
+     "M12-0066",
+     "mở bài: phục vụ các công trình trọng điểm quốc gia trên cả nước (phiếu: các dự án quan trọng quốc gia)"
+    ],
+    [
+     "M12-0066",
+     "Bộ Công Thương để điều phối kịp thời, đủ nguồn vật liệu xây dựng thông thường (gán chủ thể phiếu không có)"
+    ],
+    [
+     "M12-0066",
+     "để cấp cho các dự án trọng điểm quốc gia và dự án đầu tư công (phiếu: dự án quan trọng quốc gia)"
+    ],
+    [
+     "M12-0136",
+     "Ủy ban nhân dân tỉnh công bố quyết định chủ trương đầu tư cao tốc Ninh Bình - Hải Phòng ...; quy hoạch và xúc tiến đầu tư của tỉnh Hải Dương (phiếu: lãnh đạo tỉnh dự lễ công bố)"
+    ],
+    [
+     "M12-0136",
+     "Trên toàn tỉnh, triển khai phong trào an ninh trật tự (phiếu: dự hội nghị trực tuyến toàn tỉnh)"
+    ],
+    [
+     "M12-0136",
+     "Chủ tịch Ủy ban nhân dân tỉnh dự lễ kỷ niệm 20 năm (phiếu: lãnh đạo Ủy ban nhân dân tỉnh)"
+    ],
+    [
+     "M12-0124",
+     "Các bộ, ngành đã thực hiện tốt nhiệm vụ theo Nghị quyết số 11/NQ-CP (phiếu: giao các bộ, ngành làm tốt)"
+    ],
+    [
+     "M12-0124",
+     "Nguyên nhân do dịch COVID-19 (phiếu: nguyên nhân thì nhiều, chính là do COVID-19)"
+    ],
+    [
+     "M12-0142",
+     "SỞ KẾ HOẠCH VÀ ĐẦU TƯ (cơ quan ban hành phải là Hội đồng Tuyển dụng công chức tỉnh)"
+    ],
+    [
+     "M12-0002",
+     "Tổng công ty Euro Group (UAB TC) của Lithuania (phiếu: UAB TC Euro Group (Lithuania))"
+    ]
+   ],
+   "14b": [
+    [
+     "M12-0015",
+     "tính toán thiếu giá trị rừng trong quá trình đấu giá, cho thuê và giao rừng; việc bồi thường chỉ tính đến giá trị gỗ và lâm sản"
+    ],
+    [
+     "M12-0125",
+     "chỉ đạo các sở, ngành thuộc địa phương kiểm điểm việc thực hiện làm hồ sơ cấp phép mỏ vật liệu (phiếu: cho kiểm điểm các sở, ngành)"
+    ],
+    [
+     "M12-0125",
+     "Nơi nhận: Bà Rịa - Vũng Tàu, TP Hồ Chí Minh, Long An, Sóc Trăng, Bến Tre, An Giang, Đắk Lắk, Đắk Nông, Lâm Đồng, Bình Phước, Tây Ninh (không có trong đề, lại thiếu nhiều tỉnh dự họp)"
+    ],
+    [
+     "M12-0144",
+     "cần tính toán sẵn trong quy hoạch vị trí đặt sở chỉ huy quân sự (phiếu: có thể tính sẵn)"
+    ],
+    [
+     "M12-0144",
+     "Rà soát, quy định về an ninh, an toàn hàng không (phiếu: rà quy định, không giao đặt quy định)"
+    ],
+    [
+     "M12-0006",
+     "Chỉ đạo khẩn trương lắp đặt camera giám sát tại các điểm giao thông trọng yếu"
+    ],
+    [
+     "M12-0006",
+     "Những địa phương còn tồn tại, yếu kém về trật tự an toàn giao thông cần có biện pháp chấn chỉnh, khắc phục kịp thời (phiếu giao Bộ Công an)"
+    ],
+    [
+     "M12-0066",
+     "mở bài: cho các công trình trọng điểm quốc gia trên cả nước (phiếu: các dự án quan trọng quốc gia)"
+    ],
+    [
+     "M12-0136",
+     "Chủ tịch Ủy ban nhân dân tỉnh dự / làm việc ở các mục 2b, 2c, 2d, 2đ, 2g, 2h (phiếu: lãnh đạo Ủy ban nhân dân tỉnh)"
+    ],
+    [
+     "M12-0136",
+     "Văn bản đến số 724"
+    ],
+    [
+     "M12-0136",
+     "Văn bản đi số 153"
+    ],
+    [
+     "M12-0136",
+     "làm việc với các ngành Kế hoạch và Đầu tư, Y tế, Ngân hàng Nhà nước (phiếu: hội nghị trực tuyến của các ngành)"
+    ],
+    [
+     "M12-0136",
+     "Nơi nhận: Thủ tướng Chính phủ (để b/c); Các Phó Thủ tướng Chính phủ"
+    ],
+    [
+     "M12-0124",
+     "Các bộ, ngành đã thực hiện tốt nhiệm vụ theo Nghị quyết số 11/NQ-CP (phiếu: giao các bộ, ngành làm tốt)"
+    ],
+    [
+     "M12-0124",
+     "trong đó có tác động của dịch bệnh COVID-19 (phiếu: nguyên nhân chính là COVID-19)"
+    ],
+    [
+     "M12-0110",
+     "Ủy ban nhân dân tỉnh Đồng Nai đã chi trả xong, giải phóng xong mặt bằng 1.810 ha khu ưu tiên (phiếu: giao tỉnh chi trả xong, giải phóng xong, bàn giao trong tháng 10/2020)"
+    ]
+   ]
+  }
+ },
+ "hai_nguoi_trung_nhau": 27,
+ "ca_hai_chon": {
+  "14b": 19,
+  "8b": 6,
+  "ngang": 2
+ },
+ "cong": {
+  "4a. X hơn từ 60% ở cả hai người": true,
+  "4b. X không ngày, hạn, số sai chỗ": true,
+  "5. lọt dặn, viết tắt của X mỗi loại không quá 1": false,
+  "6. bài X có lỗi nặng không quá 10": true
+ }
+}

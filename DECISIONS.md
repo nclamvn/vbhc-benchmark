@@ -2235,3 +2235,27 @@ Thay cho cách đo của QĐ-95. Bộ đề giữ nguyên: 30 đề QĐ-95, SHA-
   - **Đạt mốc** (không quá 2/30). 60/83 lỗi nặng của máy là lời dặn riêng lọt vào nội dung.
   - **Đừng tin quá con số 0:** người sửa và người đọc đều là AI cùng họ, dễ bỏ sót giống nhau, và người sửa đọc rất kỹ. Người thật chưa thử.
   - **Dấu cam trên phiếu chỉ bắt được 35/83 lỗi nặng**, 7/30 phiếu có mọi lỗi nằm ở chỗ có dấu. Ai chỉ nhìn dấu thì phần lớn văn bản vẫn sai. Đã mở rộng dấu cho lời dặn về cách viết (58/83, 18/30, báo thừa 3/372 câu trên phiếu đúng), nhưng con số này đo trên chính bộ vừa dùng để sửa, chưa phải bằng chứng. Trên phiếu có dòng nhắc đọc cả phiếu.
+
+### QĐ-99 · Kết quả (30/12/2026, 08:20): KHÔNG ĐẠT, giữ bản 8B đang dùng
+Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình soạn đủ 30 bài. Người đọc là AI (mô phỏng, không phải người).
+
+| Cổng | 14B (X) | 8B đang dùng (Y) | |
+|---|---|---|---|
+| 1. Hạn, số liệu rơi, X không quá nửa Y | 0/108 | 0/108 | đạt |
+| 2. Ý vắng, X không hơn Y | 0/329 | 0/329 | đạt |
+| 3. Bài phải để trống hoặc còn cờ ngoài đề, X không hơn Y quá 3 | 4 | 6 | đạt |
+| 4a. Đọc mù, X hơn từ 60% ở cả hai người | 21/30 và 20/30 | 7/30 và 8/30 | đạt |
+| 4b. X không ngày, hạn, số sai chỗ | 0 | 0 | đạt |
+| 5. Bài lọt lời dặn, bài còn chữ viết tắt, mỗi loại không quá 1 | 1 và 1; **2 và 3** | 1 và 1; 2 và 3 | **không đạt** |
+| 6. Bài có lỗi nặng, X không quá 10 | 10 và 8 | 9 và 6 | đạt, sát mốc |
+
+- **Kết luận theo luật đã ghi:** hỏng cổng 5 thì giữ bản đang dùng. Không nới. Chữ viết tắt bị tính là PPP, ICAO, "UBND tỉnh Thái Bình" (chữ ở ô cơ quan ban hành), "VC KTKS" (người soạn không chắc nên để nguyên): đều từ phiếu hoặc phần mềm, hai mô hình như nhau.
+- **Đáng nói hơn cổng 5: 14B viết mượt hơn nhưng không ít lỗi nặng hơn.** Hai người đọc trùng nhau 27/30 cặp, cùng chọn 14B ở 19 cặp, 8B ở 6 cặp. Nhưng bài có lỗi nặng là 10 và 8 với 14B, 9 và 6 với 8B. Lớn hơn không tự làm bài đúng hơn.
+- **Lỗi nặng sinh ra ở đâu.** Truy từng lỗi về nhật ký: gần như tất cả nằm ở khâu **viết lại lời giao việc thành câu**, do mô hình **gốc** làm (phần huấn luyện tắt), trên câu mà người soạn đã duyệt và vốn đúng. Ví dụ "Đồng Nai chi trả xong, giải phóng xong mặt bằng" (việc giao) thành "đã chi trả xong"; "các bộ, ngành làm tốt nhiệm vụ" thành "đã thực hiện tốt"; "có thể tính sẵn" thành "cần tính toán sẵn"; "Văn bản đến: 724" thành "Văn bản đến số 724"; tự thêm "tại các điểm giao thông trọng yếu". Cả 14B lẫn 8B mắc cùng kiểu.
+- **Hệ quả:** huấn luyện thêm 14B không chữa được nhóm lỗi này, vì phần huấn luyện không chạy ở khâu ấy.
+- Bộ 30 đề nay đã đọc, đã lên kho (`ket_qua/qd95/de.jsonl`), từ đây chỉ dùng để chỉnh, không dùng để xác nhận.
+
+## QĐ-100 (30/12/2026, 08:25, viết TRƯỚC khi làm và đo): câu người soạn đã duyệt thì giữ nguyên chữ, chỉ viết lại câu còn thô
+- **Làm gì:** (a) dòng trên phiếu đã là câu văn bản thì vào bài nguyên chữ, chỉ mở chữ viết tắt; (b) chỉ câu cụt, câu khẩu ngữ mới đưa mô hình viết lại; (c) câu viết lại mà thêm "đã", đổi mức độ (có thể, nên, cần, phải), thêm cơ quan, chức danh, địa điểm, phạm vi không có trong câu gốc, hoặc bỏ điều kiện thì bỏ, dùng câu gốc; (d) người soạn thấy câu gốc và câu viết lại cạnh nhau, bấm một cái là lấy lại câu của mình.
+- **Chỉnh** trên 30 đề QĐ-99 (đã đọc). **Xác nhận** trên 12 đề G-13 đến G-24 (chưa ai đọc, SHA-256 `9a1dd281f14986e3e265c2c811e1f5d2a28988a470a86726f59951670ed16dc1`), cùng cách làm: đọc đề, người soạn mô phỏng sửa phiếu, soạn, hai AI đọc mù. B9 đã học văn bản nguồn của bộ này nên xác nhận bằng **bản 8B đang dùng**, và so cách viết lại mới với cách cũ trên cùng mô hình.
+- **Mốc nhận:** cả hai người đọc: bài có lỗi nặng của cách mới không quá 1/12, và không nhiều hơn cách cũ; "cần sửa ít hơn": cách mới không thua quá 5/12. Không đạt thì không bật.
