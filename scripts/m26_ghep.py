@@ -86,14 +86,14 @@ def ghep(r, tho, hat):
         nonlocal ve
         loai, nh, c = x; c = c.rstrip(' .;,') if nh != 'M' else c
         K = [(hoa(c), nh)]
-        if ve and nh != 'M' and len(c) > 25 and rd.random() < .45: v = ve.pop().strip(' .,()'); K += [(f' ({v[:1].lower() + v[1:]})', 'D')] if rd.random() < .5 else [(f', {v[:1].lower() + v[1:]}', 'D')]
+        if ve and nh != 'M' and len(c) > 25 and not c.endswith(':') and rd.random() < .45: v = ve.pop().strip(' .,()'); K += [(f' ({v[:1].lower() + v[1:]})', 'D')] if rd.random() < .5 else [(f', {v[:1].lower() + v[1:]}', 'D')]
         return loai, K
     TH = [dong(x) for x in than[0]] + ([('dan', [(hoa(rd.choice(('{ai} có ý kiến như sau', '{ai} cho ý kiến rồi, cụ thể', 'ý {ai} thế này', '{ai} chỉ đạo')).format(ai=ai)) + ':', 'B')])] if ai else []) + [dong(x) for x in than[1]]
     # nơi gửi, nơi nhận, người ký
     G_ = []; gui = ''
     if p['gui']:
         gui = [tat(x, rd) for x in p['gui'].split('; ')]; O['GUI'] = '; '.join(gui); G_.append([(rd.choice(('Gửi ', 'gửi: ', 'Kính gửi: ', 'cv này gửi ' if r['loai'] == 'Công văn' else 'điện cho ', 'nơi gửi: ')) + ', '.join(gui), 'G')])
-    if p['nhan'] and rd.random() < .4: n = [tat(x, rd) for x in p['nhan'][:rd.choice((1, 2, 3))] if not re.search(r'[()]', x)]; O['NHAN'] = '; '.join(n); G_ += [[(rd.choice(('Nơi nhận thêm: ', 'sao gửi ', 'gửi thêm ')) + ', '.join(n), 'G')]] if n else []
+    if p['nhan'] and rd.random() < .4: n = [tat(x, rd) for x in p['nhan'][:rd.choice((1, 2, 3))] if not re.search(r'[()]', x) and all(len(y.split()) >= 2 or y.strip() in ('TTg', 'HĐND', 'UBND') for y in re.split(r'[;,]', x))]; O['NHAN'] = '; '.join(n); G_ += [[(rd.choice(('Nơi nhận thêm: ', 'sao gửi ', 'gửi thêm ')) + ', '.join(n), 'G')]] if n else []
     if p['ky_chuc'] in _CHUC and len(p['ky_ten'].split()) >= 3 and rd.random() < .75: k = rd.choice(_CHUC[p['ky_chuc']]); O['KY'] = f"{k} {p['ky_ten']}"; G_.append([(rd.choice(('{k} ký', 'người ký: {k}', 'để {k} ký thay', 'trình {k} ký')).format(k=O['KY']), 'D')])
     mo = [[(x[2], 'D')] for x in dan if x[0] == 'mo']; ket = [[(x[2], 'D')] for x in dan if x[0] == 'ket']; gi = [[(x[2], 'D')] for x in dan if x[0] == 'dan']
     dau_, cuoi_ = ([], G_) if rd.random() < .45 else (G_, [])

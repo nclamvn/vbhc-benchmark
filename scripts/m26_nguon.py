@@ -85,7 +85,7 @@ def tach(r):
     nhan, ky_chuc, ky_ten = [], '', ''; L = [gon(x) for x in cuoi.split('\n') if x.strip()]
     for x in L:
         m = re.match(r'[-–•]\s*(.+)', x)
-        if m and not re.search(r'[=<>|{}~]', x): y = re.split(r'\s+(?:KT|TM|TL|TUQ|Q)\.\s|\s{2,}|\s[' + HOA + r']{4,}\s', m[1])[0].strip(' ;.,'); nhan += [y] if 3 < len(y) < 90 and not re.search(r'(?:KT|TM|TL|TUQ)\.|[' + HOA + r']{3,}\s+[' + HOA + r']{3,}|\s[IVl|]$', y) and not re.match(r'(?:Như|Lưu|VPCP|Các\s+Vụ|Trợ\s+lý)', y) else []
+        if m and not re.search(r'[=<>|{}~]', x): y = re.split(r'\s+(?:KT|TM|TL|TUQ|Q)\.\s|\s{2,}|\s[' + HOA + r']{4,}\s', m[1])[0].strip(' ;.,'); y = re.split(r'[;]', y)[0].strip(); nhan += [y] if 3 < len(y) < 90 and not re.search(r'(?:KT|TM|TL|TUQ)\.|[' + HOA + r']{3,}\s+[' + HOA + r']{3,}|\s[IVl|]$', y) and not re.match(r'(?:Như|Lưu|VPCP|Các\s+Vụ|Trợ\s+lý)', y) else []
     c = re.search(r'(?:KT|TM|TL|TUQ)\.\s*[' + HOA + r'][' + HOA + r'\s,]{5,60}', gon(cuoi)); p = re.search(r'PHÓ\s+(?:THỦ\s+TƯỚNG|CHỦ\s+NHIỆM|CHỦ\s+TỊCH|GIÁM\s+ĐỐC|TRƯỞNG\s+BAN)', cuoi); ky_chuc = gon(p[0]) if p else 'THỦ TƯỚNG' if re.search(r'(?m)^\W*THỦ\s+TƯỚNG\W*$', cuoi) else 'CHỦ TỊCH' if re.search(r'(?m)CHỦ\s+TỊCH', cuoi) else ''
     T = [x for x in L if re.fullmatch(r'(?:[' + HOA + r'][a-zà-ỹ]+\s?){2,5}', x) and not re.search(r'Bộ|Sở|Cổng|Văn|Phó|Ban|Tỉnh|Chính|Công|Thủ', x)]; ky_ten = T[-1] if T else ''
     XAU = re.compile(r'[=<>|{}~#^_\\]|[a-zà-ỹ][A-Z]{2,}[a-z]')
@@ -101,7 +101,7 @@ def tach(r):
         m = re.search(r'(?:Xét|Về\s+(?:việc|đề|kiến|báo|tình|vấn)|Theo|Căn\s+cứ|Ngày\s+\d|Báo\s+(?:điện|Lao|Tuổi|Thanh|Nhân|cáo)|(?:Phó\s+)?Thủ\s+tướng|Văn\s+phòng|Bộ\s+[' + HOA + r'][a-zà-ỹ]|Ủy\s+ban|Tại\s|Trước\s|Trong\s|Thực\s+hiện|Để\s|Vừa\s+qua|Hiện\s+nay|Thời\s+gian|Sau\s+khi|Từ\s)', x)
         return x[m.start():] if m and 0 < m.start() < 90 and (len(re.findall(r'[^\w\s,.;()-]|\d[a-z]|[a-z]\d|(?<![\wÀ-ỹ])[A-Z]{2,}(?![\wÀ-ỹ])', x[:m.start()])) >= 1 or m.start() < 25 and not re.match(r'[' + HOA + r'][a-zà-ỹ]+\s+[a-zà-ỹ]+\s', x)) else x
     nen = [dau_rac(x) if i == 0 else x for i, x in enumerate(nen)]; nen = [x for x in nen if not rac(x)]; viec = [(c, x) for c, x in viec if not rac(x)]
-    viec = [(c, ngan(x)) for c, x in viec if not XAU.search(x)]; viec = [(c, x) for c, x in viec if len(x) >= 14][:22]; nen = [y for y in (ngan(x) for x in nen if not XAU.search(x)) if y][:5]
+    viec = [(c, re.sub(r'^([^:]{8,70}:)\s+\S{1,6}(?:\s\S{1,6})?$', r'\1', x)) for c, x in viec]; viec = [(c, ngan(x)) for c, x in viec if not XAU.search(x)]; viec = [(c, x) for c, x in viec if len(x) >= 14][:22]; nen = [y for y in (ngan(x) for x in nen if not XAU.search(x)) if y][:5]
     if viec and viec[0][0]: viec[0] = (0, viec[0][1])
     if XAU.search(hop) or len(hop) > 700: hop = ''
     if XAU.search(du) or len(du) > 900: du = ''
@@ -126,7 +126,7 @@ def da_dung():
 
 
 def main(nguon, ra, giu):
-    R = [json.loads(l) for l in open(nguon, encoding='utf-8')]; D = da_dung(); chu = lambda t: [w for w in re.findall(r'(?<![\w/.-])[A-Za-zÀ-ỹĐđ]+(?![\w/-])', nf(t))]; TS = collections.Counter(w.lower() for r in R for w in set(chu(r['text']))); la = lambda t: (lambda W: sum(TS[w.lower()] < 12 for w in W) > .08 * len(W) + .5)(chu(t))      # chữ hiếm gặp trong cả kho: lỗi của máy quét
+    R = [json.loads(l) for l in open(nguon, encoding='utf-8')]; D = da_dung(); chu = lambda t: [w for w in re.findall(r'(?<![\w/.-])[A-Za-zÀ-ỹĐđ]+(?![\w/-])', nf(t))]; TS = collections.Counter(w.lower() for r in R for w in set(chu(r['text']))); la = lambda t: (lambda W: sum(TS[w.lower()] < 12 for w in W) > .04 * len(W) + .5)(chu(t))      # chữ hiếm gặp trong cả kho: lỗi của máy quét
     H = set(json.load(open(giu))) if os.path.exists(giu) else set(); dem = collections.Counter(); n = 0
     with open(ra, 'w', encoding='utf-8') as f:
         for r in R:

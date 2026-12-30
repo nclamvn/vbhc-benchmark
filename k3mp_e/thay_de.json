@@ -1,11 +1,11 @@
 {
- "_": "QĐ-106: viết ngược thử lần 3 rồi 30B gốc đọc",
+ "_": "QĐ-106: viết ngược đủ bộ để làm bài học đọc đề",
  "soan": {
   "chay": {
-   "viec": "m26doc",
+   "viec": "m26",
    "hat": "m26c",
-   "de": "~/Documents/vbhc-ketqua/qd95/m26_thu3.jsonl",
-   "sha": "97697d725938f46fbfdc98fe965cd27c86374105498f01272eb699d4e5f49139"
+   "de": "~/Documents/vbhc-ketqua/qd95/m26_du.jsonl",
+   "sha": "ac939fdb27cb08ac23901dad449af9a353cdcbc7498ba6102fef6532afe9ecb4"
   }
  }
 }
