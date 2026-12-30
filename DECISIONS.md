@@ -2306,3 +2306,19 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Điều đã đổi từ QĐ-102, QĐ-103:** lý do chính khiến 30B bị loại là khi tự soạn cả bài nó thêm tên cơ quan, thông tin không được giao. Nay phần mềm dựng bài từ phiếu, mô hình chỉ viết lại câu thô bằng bản gốc. Lý do loại ấy không còn áp vào luồng phiếu nữa, nên phải đo lại.
 - **Thăm dò (không phải xác nhận):** (1) 30B viết câu trong luồng phiếu trên 20 đề I đã đọc: số câu bị trả về, câu nào thêm hoặc đổi ý, thời gian; (2) 8B gốc làm 75 câu hỏi chung, so với 14B (67 đúng) và 30B (71 đúng) đã đo ở QĐ-74.
 - **Phỏng đoán ghi trước:** 8B đúng ít hơn 14B trên 75 câu: 75%; chênh giữa 8B và 30B đủ rõ (p < 0,05): 45%. 30B bị trả về không nhiều hơn 14B (15 câu): 55%.
+- **Kết quả (30/12, 13:48):**
+
+| | 8B | 14B | 30B |
+| --- | --- | --- | --- |
+| 75 câu hỏi chung, bản gốc, không công cụ | 62 | 67 | 71 |
+| trong đó 30 câu kiến thức phổ thông Việt Nam và thế giới | 18 | 23 | 27 |
+| Giây mỗi câu (trung vị) | 1,0 | 3,3 | 1,7 |
+| Luồng phiếu, 20 đề I: câu bị trả về trên 52 câu | 12 | 15 | 12 |
+| Luồng phiếu: giây mỗi bài (phần mềm QĐ-103) | 14,0 | chưa đo | 10,6 |
+
+- **So cặp:** 30B hơn 8B đủ rõ (chỉ 30B đúng 12 câu, chỉ 8B đúng 3, p = 0,035). 14B hơn 8B chưa đủ rõ (7 và 2, p = 0,18). 30B hơn 14B chưa đủ rõ (p = 0,34, đo ở QĐ-74). Ba điểm xếp đúng thứ tự theo số tham số.
+- **Đọc các câu 8B sai thì nặng cho nơi dùng là cơ quan nhà nước:** "Nhật ký trong tù" của Nguyễn Bính, Điện Biên Phủ kết thúc 5/5/1954, vua cuối triều Nguyễn là Tự Đức. Trang Hỏi chung của sản phẩm hiện dùng chính bản 8B gốc này.
+- **30B vẫn sai điều cơ bản:** Truyện Kiều viết bằng chữ Hán, Lê Đại Hành dời đô ra Thăng Long. Nhiều tham số hơn không thay được nguồn tra cứu.
+- **Câu 30B viết được nhận mà còn lỗi** (người sửa phần mềm đọc, không mù): "những tồn tại, hạn chế còn tồn tại" (I-20), "phải an toàn cho người" (I-16), lặp tên chức danh (I-04), "được dự báo trở thành bão số 7" (I-16).
+- **Hướng:** 30B là ứng viên số một làm bộ não chung cho cả ba trang. Chưa đổi mặc định: phải qua một lần xác nhận trên đề mới, mốc ghi trước.
+- **So với phỏng đoán:** 8B thấp hơn 14B: đúng. 8B và 30B chênh đủ rõ (45%): đúng. 30B bị trả về không nhiều hơn 14B: đúng.
