@@ -6,8 +6,8 @@
   "cach": "nhan"
  },
  "soan": {
-  "de": "~/Documents/vbhc-ketqua/qd95/de_g2_co_phieu.jsonl",
-  "sha": "1c19b584d8d22d5a40c9fdceec6e83b78f410af57aa7443fe22a7cdccc54ab83",
+  "de": "~/Documents/vbhc-ketqua/qd95/de_h_co_phieu.jsonl",
+  "sha": "46d6e876beca3af652f8809b9d3f41e449e52a61f2ebc7efc5ca6bb95c69acd6",
   "ban_dau": {
    "model": "mlx-community/Qwen3-8B-4bit",
    "adapter": "~/Documents/vbhc-ketqua/qd62/tot_nhat_B1_8b_l13",
