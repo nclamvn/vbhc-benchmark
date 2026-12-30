@@ -1,11 +1,11 @@
 {
- "_": "QĐ-106: viết ngược đủ bộ để làm bài học đọc đề",
+ "_": "QĐ-107: viết ngược 60 đề kiểm chấm máy rồi 30B gốc đọc",
  "soan": {
   "chay": {
-   "viec": "m26",
-   "hat": "m26c",
-   "de": "~/Documents/vbhc-ketqua/qd95/m26_du.jsonl",
-   "sha": "ac939fdb27cb08ac23901dad449af9a353cdcbc7498ba6102fef6532afe9ecb4"
+   "viec": "m26doc",
+   "hat": "m26k",
+   "de": "~/Documents/vbhc-ketqua/qd95/m26_kiem_nguon.jsonl",
+   "sha": "b7cfcdaf8f7d4fbec812f6b232bd50b59ca9298f059ab3d3083e153157c4c61b"
   }
  }
 }

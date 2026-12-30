@@ -2379,3 +2379,5 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Phỏng đoán ghi trước (Claude):** mốc 1: 85%; mốc 2: 60%; mốc 3: 90%; mốc 4: 50%.
 - **Đạt cả bốn** thì đưa B11 vào trợ lý. Hụt mốc 4 mà đạt mốc 1 nghĩa là học thuộc khuôn đề ghép: khi đó sửa dữ liệu, không đưa vào.
 - **Giới hạn đã biết:** thông báo tuần của tỉnh Thái Bình có khuôn giống nhau giữa phần học và phần kiểm; lời dặn và các vai người giao việc do AI soạn; chưa có ghi chép giao việc thật nào của cơ quan.
+- **Mốc (d) của lần 3, đủ 91 phiếu (17:44): đạt.** 30B gốc sai trung bình 2,87 lỗi mỗi phiếu, 7/91 phiếu sạch lỗi; nhãn đúng 80,8%, câu "cần hay không" 71,9%. Lỗi: lời dặn lọt 149, nhầm phần 30, mất ý 17, các ô 65. Số liệu: `ket_qua/qd106/lan3_30b_goc.json`. Lần 3 đạt cả bốn mốc.
+- **18:02, máy Mac chậm hẳn:** việc 60 bắt đầu 17:45 chỉ viết được khoảng 48 chữ mỗi giây, hai lần trước là 170 đến 175. Ước cũ (4 giờ rưỡi) cũng thấp vì đề của bộ này dài hơn: đúng ra khoảng 5 giờ rưỡi khi máy chạy hết sức. Chưa biết vì sao chậm (có thể do chế độ tiết kiệm pin, rút sạc hoặc ứng dụng nặng khác), từ xa không xem được.

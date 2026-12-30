@@ -77,6 +77,7 @@ def main(nguon, mh, ra, hat='m26a'):
     with open(ra, 'a', encoding='utf-8') as f:
         for k, r in enumerate(R, 1):
             if r['id'] in co: continue
+            if os.path.exists(ra + '.dung'): print('dừng sớm theo tệp .dung', flush=True); break            # dừng êm giữa chừng: tạo tệp <ra>.dung
             t0 = time.time(); ng, H, V = chuan_bi(r, hat)
             y = sinh(loi_y(r, [t for _, t in H], ng), 200 + sum(len(t) for _, t in H) // 2, 0.7, k); d = sinh(loi_dan(r, [v[2] for v in V], ng), 60 * len(V) + 60, 0.9, k + 100000)
             f.write(json.dumps({'id': r['id'], 'hat': hat, 'y': y, 'd': d, 'giay': round(time.time() - t0, 1)}, ensure_ascii=False) + '\n'); f.flush()
