@@ -1,0 +1,119 @@
+{
+ "nguoi1": {
+  "cap": 12,
+  "hon": {
+   "moi": 3,
+   "moi rõ": 2,
+   "ngang": 3,
+   "ngang rõ": 0,
+   "cu": 6,
+   "cu rõ": 2
+  },
+  "bai_co_loi_nang": {
+   "moi": 1,
+   "cu": 3
+  },
+  "loi_nang": {
+   "moi": [
+    [
+     "G-19",
+     "làm một số học sinh mầm non, học sinh tiểu học bị thương"
+    ]
+   ],
+   "cu": [
+    [
+     "G-24",
+     "Phó Thủ tướng Chính phủ Lê Văn Thành có ý kiến như sau"
+    ],
+    [
+     "G-24",
+     "Bộ Tài chính, Bộ Xây dựng và các cơ quan liên quan theo dõi, chỉ đạo triển khai Dự án"
+    ],
+    [
+     "G-19",
+     "làm một số học sinh mầm non, tiểu học bị thương và tử vong"
+    ],
+    [
+     "G-16",
+     "Tổ phân tích thông tin của Ban Chỉ đạo cần tăng cường hoạt động, hỗ trợ tình nguyện viên trong công tác quản lý F2, F3 và khai báo y tế"
+    ],
+    [
+     "G-16",
+     "gây tắc nghẽn giao thông"
+    ]
+   ]
+  },
+  "khac": {
+   "moi": [],
+   "cu": []
+  }
+ },
+ "nguoi2": {
+  "cap": 12,
+  "hon": {
+   "cu": 6,
+   "cu rõ": 3,
+   "moi": 4,
+   "moi rõ": 2,
+   "ngang": 2,
+   "ngang rõ": 0
+  },
+  "bai_co_loi_nang": {
+   "moi": 1,
+   "cu": 3
+  },
+  "loi_nang": {
+   "moi": [
+    [
+     "G-19",
+     "làm một số học sinh mầm non, học sinh tiểu học bị thương (phiếu: bị nạn)"
+    ]
+   ],
+   "cu": [
+    [
+     "G-16",
+     "để trong thời gian tới kiểm soát được dịch (phiếu: trong vài ngày tới)"
+    ],
+    [
+     "G-16",
+     "Khi phát hiện ca dương tính (phiếu: có ca chỉ điểm)"
+    ],
+    [
+     "G-16",
+     "hỗ trợ tình nguyện viên trong công tác quản lý F2, F3 và khai báo y tế (phiếu: cho tình nguyện viên hoạt động mạnh hơn, hỗ trợ thông tin quản lý F2, F3)"
+    ],
+    [
+     "G-16",
+     "gây tắc nghẽn giao thông (phiếu: làm tắc hàng hóa)"
+    ],
+    [
+     "G-19",
+     "làm một số học sinh mầm non, tiểu học bị thương và tử vong (phiếu: bị nạn, không nói tử vong)"
+    ],
+    [
+     "G-24",
+     "Phó Thủ tướng Chính phủ Lê Văn Thành có ý kiến như sau (phiếu để trống tên)"
+    ],
+    [
+     "G-24",
+     "Bộ Tài chính, Bộ Xây dựng và các cơ quan liên quan theo dõi, chỉ đạo (phiếu: Bộ Tài chính, Bộ Xây dựng và …)"
+    ],
+    [
+     "G-24",
+     "thông báo để Bộ Tài chính, Bộ Xây dựng, Ủy ban nhân dân tỉnh Bình Phước và các cơ quan liên quan biết, thực hiện (phiếu: tỉnh Bình Phước chỉ ở Nơi nhận)"
+    ]
+   ]
+  },
+  "khac": {
+   "moi": [],
+   "cu": []
+  }
+ },
+ "hai_nguoi_trung_nhau": 10,
+ "cong": {
+  "1. lỗi nặng cách mới ≤ 1/12": true,
+  "2. không nhiều hơn cách cũ": true,
+  "3. cách mới thua không quá 5/12": false
+ },
+ "DAT": false
+}

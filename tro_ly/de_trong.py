@@ -74,6 +74,7 @@ def de_trong(bai, dau_vao, ngay=''):
     t = loi.RE_NGAY_ND.sub(ng, t)
     def sl(m):
         if m.group(1) in dv and re.search(r'(?<![\d/.,])' + re.escape(m.group(1).rstrip('.,')) + r'(?![\d/]|[.,]\d)', RE_SO_LUAT.sub(' ', dg)): return m.group(0)   # số trong ký hiệu, ngày, điều khoản không phải là số liệu được giao
+        if re.fullmatch(r'(?:19|20)\d\d[,.]?', m.group(1)) and re.search(r'(?<![\wÀ-ỹ])năm\s+$', t[max(0, m.start() - 8):m.start()]): return m.group(0)      # "Từ đầu năm 2022, ca mắc …": là năm, không phải số ca
         ghi('so_lieu', m.group(0)); return '…' + m.group(0)[len(m.group(1)):]
     t = loi.RE_SO_LIEU.sub(sl, t)
     # 5. QĐ-80: diện tích và thời hạn đất (bộ bắt đóng băng của loi.py chưa có m2, năm); dòng ký hiệu người gõ máy chép từ văn bản cũ

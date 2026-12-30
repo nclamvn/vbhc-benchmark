@@ -1123,6 +1123,16 @@ def tham_quyen_ban_hanh(bai, loai, co_quan):
     return bai[:a] + dau.rstrip() + '\n\n' + tq + '\n\n' + bai[a + c.start():].lstrip('\n'), [f'dòng thẩm quyền ban hành đặt lại thành "{tq}"' + (f' (máy viết "{cu}")' if cu else '')]
 
 
+def dat_chuc_ky(bai, co_quan):
+    """Khối ký chỉ có tên hoặc "[Họ và tên]" mà không có dòng chức vụ: đặt dòng chức vụ. Văn phòng Chính phủ: đúng khối ký mặc định vẫn dùng khi đề không nói ai ký; nơi khác để chỗ trống."""
+    v = NOI_NHAN.search(bai)
+    if not v: return bai, []
+    k = bai.rfind('\n- ', v.start()); k = bai.find('\n', k + 1) if k > 0 else -1; duoi = bai[k:] if k > 0 else ''; D = [d.strip() for d in duoi.split('\n') if d.strip()]
+    if len(D) != 1 or not (D[0] == '[Họ và tên]' or re.fullmatch(r'(?:[^\W\d_a-z]\w*\s+){1,3}[^\W\d_a-z]\w*', D[0]) and not D[0].isupper()): return bai, []
+    ch = 'KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM' if re.match(r'Văn\s+phòng\s+Chính\s+phủ$', _gon(co_quan)) else '[Chức vụ người ký]'
+    return bai[:k].rstrip() + '\n\n' + ch + '\n\n' + D[0] + '\n', ['khối ký thiếu chức vụ, đã đặt "' + ch.replace('\n', ' / ') + '"']
+
+
 def dat_ten_co_quan(bai, co_quan):
     """Góc trên bên trái ghi một Sở, Cục khác hẳn cơ quan ban hành đã nhập (mô hình nhớ sang văn bản khác): đặt lại đúng cơ quan đã nhập."""
     cq = re.split(r'\s+(?:năm\s+\d{4}|theo\s+)', _gon(co_quan))[0].upper(); so = re.search(r'(?m)^[^\n]{0,40}Số\s*:', bai)
