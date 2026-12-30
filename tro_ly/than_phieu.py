@@ -99,7 +99,7 @@ def than(vai, dong, loai, co_quan, trich_yeu='', mo_dau='', len_tren=False):
         san = dan.rstrip(' .:'); san = re.sub(r'((?:Phó\s+)?Thủ\s+tướng(?:\s+Thường\s+trực)?)(?!\s+(?:Chính|Thường))(?=\s+(?:…|[' + HOA + r']))', r'\1 Chính phủ', san, count=1) if san else ''
         if san and not re.search(r'(?:như\s+sau|\ssau(?:\s+đây)?|cụ\s+thể|yêu\s+cầu|chỉ\s+đạo|giao|đề\s+nghị)$', san): san += ' như sau'
         C = _tach_cau(P[-1]) if P and not P[-1].endswith(':') else []; cut = C and cau_cut(C[-1])
-        if not san: san = 'Thủ tướng Chính phủ yêu cầu' if 'Thủ tướng' in co_quan and loai == 'Công điện' else ten_co_quan(co_quan) + ' có ý kiến như sau' if cut else ''
+        if not san: san = 'Thủ tướng Chính phủ yêu cầu' if 'Thủ tướng' in co_quan and loai == 'Công điện' else ten_co_quan(co_quan) + (' báo cáo như sau' if len_tren else ' có ý kiến như sau') if cut else ''
         if cut and san:
             v = C.pop().rstrip(' .;'); v = 'Xét ' + (v if v.startswith('Các ') is False else v[:1].lower() + v[1:]) if re.match(_VB_CUT, v) else v; P[-1:] = [DT._cau('. '.join(C))] if C else []
             san = re.sub(r'^Về\s+việc\s+này\s*,\s*', '', san); P.append(f'{v}, {san}:')
