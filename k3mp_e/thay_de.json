@@ -6,11 +6,17 @@
   "cach": "nhan"
  },
  "soan": {
-  "de": "~/Documents/vbhc-ketqua/qd95/de_co_phieu.jsonl",
-  "sha": "820a6c20138ad4dd9054caac1d05c7fe1ba3497dd9ddad913f4a4a183db80655",
+  "de": "~/Documents/vbhc-ketqua/qd95/de_g2_co_phieu.jsonl",
+  "sha": "1c19b584d8d22d5a40c9fdceec6e83b78f410af57aa7443fe22a7cdccc54ab83",
+  "ban_dau": {
+   "model": "mlx-community/Qwen3-8B-4bit",
+   "adapter": "~/Documents/vbhc-ketqua/qd62/tot_nhat_B1_8b_l13",
+   "bam": true
+  },
   "ban_hai": {
    "model": "mlx-community/Qwen3-8B-4bit",
-   "adapter": "~/Documents/vbhc-ketqua/qd62/tot_nhat_B1_8b_l13"
+   "adapter": "~/Documents/vbhc-ketqua/qd62/tot_nhat_B1_8b_l13",
+   "bam": false
   }
  }
 }
