@@ -206,7 +206,7 @@ class MaySoan(loi.May):
         if ngan != du: cb['y_chi_dao'] = re.sub(r'\n{3,}', '\n\n', du)
         return cb
     nhan_phieu = True
-    bam_goc_bat = False   # QĐ-100 chưa đạt mốc nên chưa bật; QĐ-101 đo lại. Ý: soạn từ phiếu người soạn đã duyệt thì giữ nguyên câu đã đúng, câu viết lại đổi ý thì bỏ
+    bam_goc_bat = True    # QĐ-102 đạt mốc ngày 30/12/2026 nên bật: soạn từ phiếu đã duyệt thì dựng cả bài từ phiếu, giữ nguyên câu đã đúng, câu viết lại đổi ý thì bỏ
     def doc_truoc(self, loai, co_quan, trich_yeu, y):
         "QĐ-98: chỉ đọc đề, chưa soạn → (bản ghi, phiếu cho người soạn xem)."
         yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}

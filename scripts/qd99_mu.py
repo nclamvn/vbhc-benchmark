@@ -9,7 +9,7 @@ D, A, B = doc(sys.argv[1]), doc(sys.argv[2]), doc(sys.argv[3]); ra = sys.argv[4]
 
 def phieu(v):
     p = F._tach_ket(F.sach(v['phieu'])); d = lambda L: [('  + ' if x['c'] else '- ') + x['t'] for x in L]
-    return '\n'.join(([f"- Kính gửi: {p['gui']}"] if p['gui'] and v['loai'] != 'Thông báo' else []) + ([f"- Cuộc họp: {p['hop']}"] if p['hop'] else []) + ([f"- Dự: {p['du']}"] if p['du'] else []) + d(p['boi_canh']) + ([f"- {p['cau_dan']}:"] if p['cau_dan'] else []) + d(p['viec']) + ([f"- (câu kết) {p['ket']}"] if p['ket'] else [])) + f"\n* Người ký: {(p['ky_chuc'] + ' ' + p['ky_ten']).strip() or '(không nói)'}\n* Nơi nhận thêm: {'; '.join(p['nhan']) or '(không nói)'}"
+    return '\n'.join(([f"- Trích yếu: {p['ty']}"] if p.get('ty') else []) + ([f"- Kính gửi: {p['gui']}"] if p['gui'] and v['loai'] != 'Thông báo' else []) + ([f"- Cuộc họp: {p['hop']}"] if p['hop'] else []) + ([f"- Dự: {p['du']}"] if p['du'] else []) + d(p['boi_canh']) + ([f"- {p['cau_dan']}:"] if p['cau_dan'] else []) + d(p['viec']) + ([f"- (câu kết) {p['ket']}"] if p['ket'] else [])) + f"\n* Người ký: {(p['ky_chuc'] + ' ' + p['ky_ten']).strip() or '(không nói)'}\n* Nơi nhận thêm: {'; '.join(p['nhan']) or '(không nói)'}"
 
 
 for n, hat in ((1, sys.argv[5]), (2, sys.argv[6])):

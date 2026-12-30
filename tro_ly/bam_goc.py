@@ -35,7 +35,7 @@ _PV_DUONG = {'trực tiếp': ('thẳng', 'tận nơi', 'tận'), 'toàn bộ': 
 _BO_KHONG = (      # (chữ của câu gốc không được mất, chữ cùng nghĩa được dùng thay)
     (('không', 'chưa', 'đừng', 'cấm'), ('không', 'chưa', 'khỏi', 'chẳng', 'tránh', 'ngừng', 'dừng', 'thiếu', 'cấm', 'nghiêm cấm', 'miễn', 'chống', 'mất', 'hạn chế')), (('nếu', 'nếu có'), ('nếu', 'trường hợp', 'khi', 'nếu có')), (('trừ', 'ngoại trừ'), ('trừ', 'ngoại trừ', 'ngoài')), (('chỉ',), ('chỉ', 'riêng', 'duy nhất')),
     (('chính là', 'chủ yếu', 'phần lớn'), ('chính là', 'nguyên nhân chính', 'chủ yếu', 'phần lớn', 'đa số')), (('nhất là', 'đặc biệt'), ('nhất là', 'đặc biệt', 'trọng tâm', 'trước hết', 'tập trung', 'chú trọng')), (('nhưng', 'tuy nhiên', 'mặc dù'), ('nhưng', 'tuy nhiên', 'song', 'tuy', 'mặc dù', 'dù')), (('hoặc', 'hay là'), ('hoặc', 'hay', 'hay là')), (('ít nhất', 'tối thiểu'), ('ít nhất', 'tối thiểu')), (('tối đa', 'không quá'), ('tối đa', 'nhiều nhất', 'không quá')),
-    (('phạt', 'xử phạt'), ('phạt', 'xử phạt', 'chế tài')), (('khoảng', 'xấp xỉ', 'chừng'), ('khoảng', 'chừng', 'gần', 'xấp xỉ', 'cỡ')), (('hơn',), ('hơn', 'trên', 'vượt', 'quá', 'nhất')), (('từng', 'mỗi'), ('từng', 'mỗi', 'mọi', 'các')), (('ngay', 'khẩn trương', 'lập tức', 'gấp'), ('ngay', 'khẩn trương', 'kịp thời', 'lập tức', 'sớm', 'gấp', 'nhanh', 'nhanh chóng')), (('công tâm',), ('công tâm',)), (('chủ động',), ('chủ động', 'tự', 'tự giác')), (('thay mặt',), ('thay mặt',)), (('làm việc với',), ('làm việc với', 'trao đổi với')), (('được phép', 'cho phép'), ('được phép', 'cho phép', 'được', 'cấp phép', 'đồng ý')), (('dứt điểm', 'dứt khoát', 'triệt để'), ('dứt điểm', 'dứt khoát', 'triệt để', 'dứt hẳn', 'kiên quyết')))
+    (('phạt', 'xử phạt'), ('phạt', 'xử phạt', 'chế tài')), (('khoảng', 'xấp xỉ', 'chừng'), ('khoảng', 'chừng', 'gần', 'xấp xỉ', 'cỡ')), (('hơn',), ('hơn', 'trên', 'vượt', 'quá', 'nhất')), (('từng', 'mỗi'), ('từng', 'mỗi', 'mọi', 'các')), (('ngay', 'khẩn trương', 'lập tức', 'gấp'), ('ngay', 'khẩn trương', 'kịp thời', 'lập tức', 'sớm', 'gấp', 'nhanh', 'nhanh chóng')), (('công tâm',), ('công tâm',)), (('chủ động',), ('chủ động', 'tự', 'tự giác')), (('thay mặt',), ('thay mặt',)), (('bộ trưởng',), ('bộ trưởng',)), (('thứ trưởng',), ('thứ trưởng',)), (('chủ tịch',), ('chủ tịch',)), (('giám đốc',), ('giám đốc',)), (('phó thủ tướng',), ('phó thủ tướng',)), (('người đứng đầu',), ('người đứng đầu', 'thủ trưởng')), (('làm việc với',), ('làm việc với', 'trao đổi với')), (('được phép', 'cho phép'), ('được phép', 'cho phép', 'được', 'cấp phép', 'đồng ý')), (('dứt điểm', 'dứt khoát', 'triệt để'), ('dứt điểm', 'dứt khoát', 'triệt để', 'dứt hẳn', 'kiên quyết')))
 _DEM = set('thực hiện tiến hành tổ chức triển khai các những việc và tại bảo đảm với trong phối hợp kịp thời theo được đến của là có do để nhằm về đối đó này tình trạng công tác hoạt động quá trình xảy ra gây nêu trên rõ ràng đầy đủ một cách hoàn thành thành khắc phục khó khăn vướng mắc bao gồm bổ sung sử dụng tháo gỡ tăng cường giải quyết xử lý hỗ trợ tạo điều kiện thuận lợi phù hợp yêu cầu nội dung lĩnh vực đồng thời tuy nhiên cho như sau trao đổi thảo luận thời gian tới thời điểm hiện nay hiện tại qua bằng ngày tháng năm quý số xây dựng dự thảo đề xuất kiến nghị xem xét rà soát soát chặt chẽ chủ động tiếp tục tiếp kết quả cụ thể vào từ bởi vì nên cùng khi thuộc nhiệm vụ mức độ đẩy mạnh nhanh thúc đẩy điều chỉnh lại quy nghiêm túc nghiêm góp phần phát huy đạt vấn đề thông tin người dân nhân lực tỷ đồng văn bản dẫn nguồn khác nhau giữa'.split())
 _THUA = set('làm ở cho thì cùng chỗ nơi là có giữ xong lo rồi của dùng về đó để nào nhưng việc giúp này giao cái được khi hết nói tới lại ra vào mình thôi gì tiền đi với ý nên mà cả ai còn cách xin và mở thẳng chuyện trong bàn giờ hôm lúc sao vì các lên mới sang thêm tiếp hạn vậy đâu nhé vài sẵn kèm đây dễ kiểu họ tận đầu đủ mấy đỡ từng chạy bằng kể anh em chị cứ thế như phía bên người đợt lần theo từ do nhau bị sẽ phải cần rất quá lắm đang đã sửa kỹ nêu trên dưới tại'.split())
 
@@ -68,7 +68,7 @@ def _lcs(a, b):
 
 _THEM_NANG = ((r'tử\s+vong|thiệt\s+mạng', r'chết|mất|qua\s+đời'), (r'bị\s+thương', r'thương\s+tích'), (r'(?:đảm|bảo)\s+(?:bảo|đảm)', r'đủ|chắc|lo|giữ|chắc\s+chắn|để\s+cho'), (r'nghiêm\s+minh', r'nghiêm'), (r'vi\s+phạm', r'sai|phạm|trái|không\s+đúng|lỗi'), (r'cho\s+rằng|nhận\s+định', r'nói|bảo|đánh\s+giá|coi|thấy|thẳng\s+thắn'),
     (r'(?:đi|đến|tới)\s+(?:thăm|viếng)', r'đi|đến|tới|ghé'), (r'tiếp\s+tục', r'tiếp|vẫn|còn|nữa|duy\s+trì|nốt|bám'), (r'(?<=chất lượng )cao|hiệu\s+quả\s+cao', r'cao'), (r'hết\s+sức|vô\s+cùng|sâu\s+sắc|to\s+lớn|đáng\s+kể', r'rất|lớn|sâu|quá|lắm|hết|nhiều|cực'),      # QĐ-102: thêm chuyến đi, thêm "tiếp tục", thêm mức độ
-    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'))
+    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'))
 
 
 _GO_DUOC = {'đã', 'đang', 'sẽ', 'phải', 'cần', 'nên', 'liên quan', 'trọng điểm', 'trọng yếu', 'nghiêm trọng', 'then chốt', 'chủ chốt', 'bền vững', 'đặc biệt', 'thường xuyên', 'nghiêm minh'}
@@ -88,7 +88,8 @@ def sua_nho(g, c, tren='', con_dung=lambda c: True, sau=4):
             d = ' '.join(g.split()[:2]); i = re.search(re.escape(d).replace(r'\ ', r'\s+'), c, re.I)
             if i and len(c[:i.start()].split()) <= 14: R.append(hoa(c[i.start():]))
         elif ly.startswith('bỏ nhãn liệt kê'):
-            n = re.match(r'([^:.;]{2,70}):\s+', g)[1]; R.append(n + ': ' + (c if re.match(r'\S*[A-ZĐ]\S*\s+[A-ZĐ]', c) or _DAU_AI.match(c) else c[:1].lower() + c[1:]))
+            n = re.match(r'([^:.;]{2,70}):\s+', g)[1]
+            if _am(c)[:1] != _am(n)[:1]: R.append(n + ': ' + (c if re.match(r'\S*[A-ZĐ]\S*\s+[A-ZĐ]', c) or _DAU_AI.match(c) else c[:1].lower() + c[1:]))
         elif x in _GO_DUOC or x.split(' ')[0] in ('đảm', 'bảo'):
             p = _CH + re.escape(x).replace(r'\ ', r'\s+') + (r'(?:\s+(?:cho|rằng|việc))?' if x.split(' ')[0] in ('đảm', 'bảo') else '') + _HET
             co_ = {m[1].lower() for m in re.finditer(p + r'\s+([\wÀ-ỹ]+)', g, re.I)}                 # chữ đi liền sau trong câu gốc: chỗ ấy không phải chữ máy thêm
@@ -141,6 +142,8 @@ def doi_y(g, c, tren=''):
         m = re.search(_CH + '(?:' + x + ')' + _HET, C, re.I)
         if m and not re.search(_CH + '(?:' + x + '|' + goc + ')' + _HET, G, re.I): return f'thêm “{re.sub(chr(92) + "s+", " ", m[0].lower())}”'
     if g1.count('…') > C.count('…'): return 'lấp chỗ để trống'
+    if (o := next((x for x in re.findall(r'\[[^\]\[]{2,30}\]', g1) if x not in C), '')): return f'mất ô “{o}”'
+    if len(re.findall(_CH + 'hơn' + _HET, g1, re.I)) > len(re.findall(_CH + '(?:hơn|nhất|trên|vượt|quá|tăng|thêm)' + _HET, C, re.I)): return 'mất chữ “hơn”'
     ngoac = lambda t: re.findall(r'\(([^()]*\s[^()]*\s[^()]*)\)', t)
     if ngoac(g1) and '(' not in C: return 'bỏ ngoặc đơn'
     dau = _DAU_AI.match(C); g0 = re.sub(r'^(?:Giao|Yêu\s+cầu|Đề\s+nghị)\s+', '', g1)
@@ -152,7 +155,7 @@ def doi_y(g, c, tren=''):
     for x in _ten(C):
         if chu(x) not in chu(G + ' . ' + T): return f'thêm tên “{x}”'
     nhan = re.match(r'([^:.;]{2,70}):\s+\S', g1)
-    if nhan and not _DAU_AI.match(nhan[1]) and not re.match(r'[^:]{2,110}:\s', C) and not re.match(r'(?:Về|Đối\s+với|Nhận\s+định|Tình\s+hình|Trường\s+hợp)', nhan[1]) and not set(_am(nhan[1])) - _THUA <= set(_am(C)[:len(nhan[1].split()) + 6]): return 'bỏ nhãn liệt kê “' + nhan[1][:40] + '”'
+    if nhan and _am(C)[:4] != _am(nhan[1])[:4] and not _DAU_AI.match(nhan[1]) and not re.match(r'[^:]{2,110}:\s', C) and not re.match(r'(?:Về|Đối\s+với|Nhận\s+định|Tình\s+hình|Trường\s+hợp)', nhan[1]) and not set(_am(nhan[1])) - _THUA <= set(_am(C)[:len(nhan[1].split()) + 6]): return 'bỏ nhãn liệt kê “' + nhan[1][:40] + '”'
     for giu, thay in _BO_KHONG:
         x = next((x for x in giu if _dem_cum((x,), re.sub(r'(?<![\wÀ-ỹ])[Cc]hỉ\s+cho(?=\s+(?:người\s+)?dân\s)', 'hướng dẫn', g1))), None)
         if x and not _dem_cum(thay, C): return f'mất chữ “{x}”'

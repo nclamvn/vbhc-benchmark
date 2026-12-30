@@ -1,0 +1,159 @@
+{
+ "nguoi1": {
+  "cap": 20,
+  "hon": {
+   "moi": 17,
+   "moi rõ": 10,
+   "ngang": 1,
+   "ngang rõ": 0,
+   "cu": 2,
+   "cu rõ": 0
+  },
+  "bai_co_loi_nang": {
+   "moi": 1,
+   "cu": 5
+  },
+  "loi_nang": {
+   "moi": [
+    [
+     "I-16",
+     "bão YINXING cách vị trí 18,5 độ vĩ Bắc, 118,8 độ kinh Đông"
+    ]
+   ],
+   "cu": [
+    [
+     "I-15",
+     "Phó Thủ tướng Thường trực Chính phủ Trương Hòa Bình yêu cầu miễn tiền thuê đất đối với dự án Trung tâm Quốc tế Khoa học và Giáo dục liên ngành tại tỉnh Bình Định."
+    ],
+    [
+     "I-04",
+     "Nộp hồ sơ trước 17 giờ 00 phút hằng ngày."
+    ],
+    [
+     "I-04",
+     "Sau thời hạn nêu trên, hồ sơ không được tiếp nhận."
+    ],
+    [
+     "I-04",
+     "theo mẫu tại Phụ lục I kèm theo hồ sơ (bản chụp hoặc bản sao)"
+    ],
+    [
+     "I-04",
+     "Trực tiếp tại Phòng I.3"
+    ],
+    [
+     "I-04",
+     "CHỦ NHIỆM"
+    ],
+    [
+     "I-04",
+     "Long Giang, ngày 05 tháng 9 năm 2024"
+    ],
+    [
+     "I-12",
+     "Bộ Y tế chủ trì trình Chính phủ báo cáo về quản lý, sử dụng Quỹ bảo hiểm y tế năm 2019"
+    ],
+    [
+     "I-11",
+     "cao tốc Thành phó Chí Minh - Long Thành"
+    ],
+    [
+     "I-20",
+     "Bộ Giao thông vận tải đã báo cáo (văn bản số 271/CĐ-TTg ngày 18/4/2023)"
+    ]
+   ]
+  },
+  "khac": {
+   "moi": [],
+   "cu": [
+    [
+     "I-20",
+     "han_sai_cho",
+     "X: ngày 18/4/2023 là ngày của Công điện số 271/CĐ-TTg, bị ghi thành ngày văn bản báo cáo của Bộ Giao thông vận tải"
+    ]
+   ]
+  }
+ },
+ "nguoi2": {
+  "cap": 20,
+  "hon": {
+   "moi": 16,
+   "moi rõ": 10,
+   "cu": 2,
+   "cu rõ": 0,
+   "ngang": 2,
+   "ngang rõ": 0
+  },
+  "bai_co_loi_nang": {
+   "moi": 1,
+   "cu": 5
+  },
+  "loi_nang": {
+   "moi": [
+    [
+     "I-16",
+     "bão YINXING cách vị trí 18,5 độ vĩ Bắc, 118,8 độ kinh Đông"
+    ]
+   ],
+   "cu": [
+    [
+     "I-20",
+     "văn bản số 271/CĐ-TTg ngày 18/4/2023"
+    ],
+    [
+     "I-15",
+     "Phó Thủ tướng Thường trực Chính phủ Trương Hòa Bình yêu cầu miễn tiền thuê đất đối với dự án Trung tâm Quốc tế Khoa học và Giáo dục liên ngành tại tỉnh Bình Định"
+    ],
+    [
+     "I-04",
+     "Nộp hồ sơ trước 17 giờ 00 phút hằng ngày"
+    ],
+    [
+     "I-04",
+     "Sau thời hạn nêu trên, hồ sơ không được tiếp nhận"
+    ],
+    [
+     "I-04",
+     "theo mẫu tại Phụ lục I kèm theo hồ sơ (bản chụp hoặc bản sao)"
+    ],
+    [
+     "I-04",
+     "Phòng I.3"
+    ],
+    [
+     "I-04",
+     "CHỦ NHIỆM"
+    ],
+    [
+     "I-04",
+     "Long Giang, ngày 05 tháng 9 năm 2024"
+    ],
+    [
+     "I-11",
+     "Thành phó Chí Minh - Long Thành"
+    ],
+    [
+     "I-12",
+     "Bộ Y tế chủ trì trình Chính phủ báo cáo về quản lý, sử dụng Quỹ bảo hiểm y tế năm 2019"
+    ]
+   ]
+  },
+  "khac": {
+   "moi": [],
+   "cu": [
+    [
+     "I-20",
+     "han_sai_cho",
+     "X: \"văn bản số 271/CĐ-TTg ngày 18/4/2023\" - ngày của Công điện bị gán cho báo cáo của Bộ Giao thông vận tải"
+    ]
+   ]
+  }
+ },
+ "hai_nguoi_trung_nhau": 19,
+ "cong": {
+  "1. lỗi nặng cách mới không quá 1 bài": true,
+  "2. không nhiều hơn cách cũ": true,
+  "3. cách mới thua không quá 5/12": true
+ },
+ "DAT": true
+}

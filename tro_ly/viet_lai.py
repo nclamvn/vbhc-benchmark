@@ -287,18 +287,32 @@ def giai_tat(sinh, y, tat, nen='', ve=''):
 def _hai_ca(L):
     """Mỗi luật viết bằng chữ thường, tự sinh thêm bản viết hoa đầu câu."""
     ra = []
-    for a, b in L: ra += [(r'(?<![\wÀ-ỹ])' + a, b), (r'(?<![\wÀ-ỹ])' + a[:1].upper() + a[1:], b[:1].upper() + b[1:])]
+    def hoa(a):                                                                      # mẫu mở đầu bằng một nhóm "(x|y)" hoặc "(?:x )?z" thì viết hoa từng khả năng
+        if a[0] != '(': return a if a.startswith('(?') else a[:1].upper() + a[1:]
+        if re.match(r'\(\?[<!=]', a): i = a.index(')') + 1; return a[:i] + hoa(a[i:])
+        s = i = 0
+        for i, x in enumerate(a):
+            s += (x == '(') - (x == ')')
+            if not s: break
+        dau = '(?:' if a.startswith('(?:') else '('; trong, sau, V, s, nay = a[len(dau):i], a[i + 1:], [], 0, ''
+        for x in trong:
+            s += (x == '(') - (x == ')')
+            if x == '|' and not s: V.append(nay); nay = ''
+            else: nay += x
+        nhom = dau + '|'.join(hoa(v) if v else v for v in V + [nay]) + ')'
+        return f'(?:{nhom}{sau[1:]}|{hoa(sau[1:])})' if sau.startswith('?') else nhom + sau
+    for a, b in L: ra += [(r'(?<![\wÀ-ỹ])' + a, b), (r'(?<![\wÀ-ỹ])' + hoa(a), b[:1].upper() + b[1:])]
     return ra
 _T102 = _hai_ca((      # QĐ-102: chữ nói thường còn sót ở bộ G, H. Chỉ thay chữ cùng nghĩa, không thêm ý. Chữ cái đầu của mẫu phải là chữ thường.
     (r'làm\s+xong\s*,', 'sau khi hoàn thành,'), (r'làm\s+(?:việc\s+)?gấp\s+với(?=\s)', 'khẩn trương làm việc với'), (r'chịu\s+nghe(?=\s)', 'lắng nghe'), (r'xoay\s+hẳn\s+về(?=\s)', 'chuyển hẳn về'),
     (r'(viết|nêu|làm|chỉ)\s+rõ\s+(hơn\s+nữa\s+|hơn\s+)?([^,;.:]{3,40}?)\s+được\s+gì,\s+vướng\s+gì', r'\1 rõ \2kết quả đạt được, vướng mắc của \3'), (r'(khoa\s+học(?:\s+và)?\s+công\s+nghệ|công\s+nghệ|chuyển\s+đổi\s+số)\s+đi\s+((?:rất|quá)\s+)?(nhanh|mạnh)', r'\1 phát triển \2\3'),
     (r'lo\s+(?=phần\s)', 'phụ trách '), (r'lo\s+(?=(?:cứu\s+chữa|chữa\s+trị|cấp\s+cứu|hậu\s+sự))', 'tổ chức '), (r'lo\s+(?=(?:chỗ\s+ở|nơi\s+ở))', 'bố trí '), (r'lo\s+(?=(?:môi\s+trường|thể\s+chế|hạ\s+tầng|nguồn|kinh\s+phí|nhân\s+lực|thuốc|vật\s+tư|an\s+toàn|đời\s+sống))', 'bảo đảm '),
     (r'sửa\s+tiếp(?=\s)', 'tiếp tục chỉnh sửa'), (r'làm\s+(?=(?:chương\s+trình|kế\s+hoạch|đề\s+án|quy\s+hoạch|dự\s+thảo)\s)', 'xây dựng '), (r'làm\s+(?=(?:báo\s+cáo|hồ\s+sơ|tờ\s+trình)(?:\s|[,.;]))', 'lập '), (r'lên\s+(?=(?:kế\s+hoạch|phương\s+án)(?:\s|[,.;]))', 'xây dựng '),
-    (r'(?:tháo\s+)?gỡ\s+cho\s+xong(?=\s|[,.;])', 'tháo gỡ dứt điểm'), (r'(xử\s+lý|giải\s+quyết|khắc\s+phục)\s+cho\s+xong', r'\1 dứt điểm'), (r'chủ\s+động\s+tự\s+đứng\s+ra(?=\s)', 'chủ động'), (r'những\s+(?:điều|cái)\s+(?=[^,;.:]{2,60}?\s(?:đề\s+xuất|kiến\s+nghị|đề\s+nghị))', 'các nội dung '),
+    (r'tháo\s+gỡ\s+cho\s+xong(?=\s|[,.;])', 'tháo gỡ dứt điểm'), (r'(?<!áo )gỡ\s+cho\s+xong(?=\s|[,.;])', 'tháo gỡ dứt điểm'), (r'(xử\s+lý|giải\s+quyết|khắc\s+phục)\s+cho\s+xong', r'\1 dứt điểm'), (r'chủ\s+động\s+tự\s+đứng\s+ra(?=\s)', 'chủ động'), (r'những\s+(?:điều|cái)\s+(?=[^,;.:]{2,60}?\s(?:đề\s+xuất|kiến\s+nghị|đề\s+nghị))', 'các nội dung '),
     (r'do\s+chính\s+([^,;.:]{3,70}?)\s+có\s+quyền\s+quyết(?:\s+định)?(?=\s*[,.;]|$)', r'thuộc thẩm quyền quyết định của chính \1'), (r'khớp\s+(?:với\s+)?(?=(?:quy\s+hoạch|kế\s+hoạch|quy\s+định|thực\s+tế|các\s+luật|luật))', 'phù hợp với '), (r'nối\s+(?=đồng\s+bộ)', 'kết nối '), (r'nối\s+(?=đầu\s+ra)', 'kết nối '),
     (r'(?:gộp|gom|làm)\s+số\s+liệu(?=\s|[,.;])', 'tổng hợp số liệu'), (r'gặp\s+khó(?!\s+khăn)(?![\wÀ-ỹ])', 'gặp khó khăn'), (r'hàng\s+đến\s+vụ(?=\s+(?:bị|ùn|không|khó))', 'hàng đến vụ thu hoạch'), (r'đứng\s+đầu\s+mối', 'làm đầu mối'), (r'đi\s+đúng\s+đích(?=\s)', 'đúng mục tiêu'),
     (r'luật\s+ra\s+rồi(?=\s)', 'luật sau khi ban hành'), (r'dùng\s+được\s+lâu(?!\s+dài)', 'áp dụng được lâu dài'), (r'nhấn\s+vào(?=\s)', 'chú trọng'), (r'tìm\s+cho\s+(?:hết|đủ)(?=\s)', 'xác định đầy đủ'), (r'(bổ\s+sung|kê\s+khai|kê|rà\s+soát|nêu|ghi|báo\s+cáo|chuẩn\s+bị|thực\s+hiện)\s+cho\s+(?:hết|đủ)(?=\s|[,.;])', r'\1 đầy đủ'),
-    (r'(?<!đề )(?<!Đề )(?<!vào )(?<!phát )ra\s+gấp\s+(?=(?:nghị\s+quyết|quyết\s+định|văn\s+bản|thông\s+tư|nghị\s+định|chỉ\s+thị|công\s+điện|Nghị|Quyết|Thông|Chỉ)\s)', 'khẩn trương ban hành '), (r'(?<=vừa )ra\s+(?=(?:Nghị\s+quyết|Quyết\s+định|Thông\s+tư|Nghị\s+định|Chỉ\s+thị|Công\s+điện|văn\s+bản)\s)', 'ban hành '), (r'(công\s+bố|rà\s+soát|ban\s+hành|xây\s+dựng|triển\s+khai|thực\s+hiện|báo\s+cáo|xử\s+lý|kiểm\s+tra)\s+gấp(?=\s|[,.;])', r'khẩn trương \1'),
+    (r'(?<!đề )(?<!Đề )(?<!vào )(?<!phát )ra\s+gấp\s+(?=(?:nghị\s+quyết|quyết\s+định|văn\s+bản|thông\s+tư|nghị\s+định|chỉ\s+thị|công\s+điện|Nghị|Quyết|Thông|Chỉ)\s)', 'khẩn trương ban hành '), (r'(?<=vừa )ra\s+(?=(?:Nghị\s+quyết|Quyết\s+định|Thông\s+tư|Nghị\s+định|Chỉ\s+thị|Công\s+điện|văn\s+bản)\s)', 'ban hành '),
     (r'kịp\s+chỉnh(?=\s)', 'kịp thời chỉnh'), (r'chỉnh\s+(?=dự\s+thảo)', 'chỉnh lý '), (r'phần\s+đông\s+(?=ý\s+kiến)', 'đa số '), (r'cho\s+khớp(?:\s+với)?(?=\s)', 'cho phù hợp với'), (r'đọc\s+kỹ(?=\s)', 'nghiên cứu kỹ'), (r'tập\s+trung\s+làm(?=\s*[,.;])', 'tập trung thực hiện'), (r'nói\s+trên(?=\s*[,.;]|\s|$)', 'nêu trên'), (r'phần\s+(?=quản\s+lý\s+nhà\s+nước\s+của\s+mình)', 'phạm vi '),
     (r'vì\s+(?:đợi|chờ)\s+(?=hướng\s+dẫn)', 'do chờ '), (r'lộ\s+ra\s+(?=(?:một\s+số|nhiều|những|các)\s)', 'bộc lộ '), (r'làm\s+(?=(?:cai\s+nghiện|tiêm\s+chủng|xét\s+nghiệm)\s)', 'tổ chức '), (r'làm\s+(?=dịch\s+vụ\s)', 'cung cấp '), (r'làm\s+đủ\s+(?=(?:những|các|mọi)\s)', 'thực hiện đầy đủ '), (r'tử\s+tế(?=\s*[,.;])', 'chu đáo'), (r'cả\s+(?:về\s+)?vật\s+chất\s+lẫn\s+tinh\s+thần', 'cả về vật chất và tinh thần'),
     (r'sớm\s+yên\s+(?:ổn\s+)?cuộc\s+sống', 'sớm ổn định cuộc sống'), (r'chỉ\s+cho\s+(?:người\s+)?dân\s+(?=cách\s)', 'hướng dẫn người dân '), (r'vì\s+sắp\s+(?:vào\s+)?(?:mùa\s+)?nắng\s+nóng', 'do sắp vào thời kỳ nắng nóng'), (r'làm\s+tiếp,\s+làm\s+mạnh(?=\s*,|\s)', 'tiếp tục thực hiện, thực hiện mạnh mẽ'), (r'làm\s+mạnh(?=\s*[,.;]|\s+(?:việc|các|hơn))', 'thực hiện mạnh mẽ'), (r'kết\s+quả\s+thật(?=\s|[,.;])', 'kết quả thực chất'),
@@ -310,8 +324,8 @@ _T102 = _hai_ca((      # QĐ-102: chữ nói thường còn sót ở bộ G, H. 
     (r'đang\s+vướng(?!\s+mắc)(?![\wÀ-ỹ])', 'đang vướng mắc'), (r'chốt\s+(?:chung\s+)?(?=(?:phần|phương\s+án|nội\s+dung|số\s+liệu|danh\s+sách)\s)', 'thống nhất '), (r'xong\s+mới\s+sửa(?=\s)', 'sau đó mới chỉnh sửa'), (r'để\s+xong\s+việc(?![\wÀ-ỹ])', 'để hoàn thành công việc'), (r'để\s+xong\s+(?=(?:hồ\s+sơ|thủ\s+tục|các))', 'để hoàn thành '),
     (r'đúng\s+luật(?=\s*[,.;]|$)', 'đúng quy định của pháp luật'), (r'theo\s+luật(?=\s+(?:cả|và|đối\s+với)\s)', 'theo quy định của pháp luật'), (r'chiếu\s+theo\s+luật(?=\s*,|\s)', 'theo quy định của pháp luật'), (r'(điều\s+tra|làm)\s+(ngay\s+|rõ\s+)?vì\s+sao\s+(?:lại\s+)?(?=(?:cháy|sập|xảy|chậm))', r'\1 \2nguyên nhân '), (r'tổ\s+chức\s+nào,\s+cá\s+nhân\s+nào\s+phải(?=\s+chịu\s+trách\s+nhiệm)', 'tổ chức, cá nhân phải'),
     (r'phải\s+hợp\s+(?:với\s+)?(?=(?:bối\s+cảnh|thực\s+tế|tình\s+hình|điều\s+kiện|xu\s+thế))', 'phải phù hợp với '), (r'bám\s+(?=(?:văn\s+kiện|[Nn]ghị\s+quyết|quy\s+hoạch|kế\s+hoạch|mục\s+tiêu|quy\s+định)(?:\s|[,.;]))', 'bám sát '), (r'làm\s+cho\s+hoàn\s+chỉnh(?=\s)', 'hoàn chỉnh'), (r'phải\s+có\s+luôn(?=\s)', 'phải có cả'),
-    (r'tiến\s+độ\s+(?:tới|đến)\s+đâu(?=\s*[,.;])', 'tiến độ thực hiện'), (r'nghiên\s+cứu\s+(?:ra|được)\s+(?:kết\s+quả\s+)?gì(?=\s*[,.;])', 'kết quả nghiên cứu'), (r'chuẩn\s+bị\s+đầu\s+tư\s+(?:thế\s+nào|ra\s+sao|(?:tới|đến)\s+đâu)', 'tình hình chuẩn bị đầu tư'), (r'giúp\s+(?=gia\s+đình\s+(?:nạn\s+nhân|người|các))', 'giúp đỡ '), (r'để\s+cả\s+(?=tuyến\s)', 'để toàn '), (r'phải\s+giữ\s+được\s*:', 'phải bảo đảm:'), (r'khâu\s+thực\s+hiện\s+chặt\s+hơn', 'khâu thực hiện chặt chẽ hơn'),
-)) + [(r'^Khen(?:\s+ngợi)?\s+(?!thưởng)', 'Biểu dương '), (r'(?<=ghi nhận và )khen\s+(?!thưởng)', 'biểu dương '), (r'^Làm\s+(?=(?:trong\s+thẩm|đúng\s|theo\s)(?!hết))', 'Thực hiện '), (r'^Làm\s+(?=nghĩa\s+vụ\s)', 'Thực hiện '), (r'^Chọn\s+([^,;.:]{2,24}?)\s+là\s+(?=hệ\s+thống\s)', r'Khi chọn \1, ')]
+    (r'tiến\s+độ\s+(?:tới|đến)\s+đâu(?=\s*[,.;])', 'tiến độ thực hiện'), (r'nghiên\s+cứu\s+(?:ra|được)\s+(?:kết\s+quả\s+)?gì(?=\s*[,.;])', 'kết quả nghiên cứu'), (r'chuẩn\s+bị\s+đầu\s+tư\s+(?:thế\s+nào|ra\s+sao|(?:tới|đến)\s+đâu)', 'tình hình chuẩn bị đầu tư'), (r'giúp\s+(?=gia\s+đình\s+(?:nạn\s+nhân|người|các))', 'giúp đỡ '), (r'để\s+cả\s+(?=tuyến\s)', 'để toàn '), (r'làm\s+khẩn(?:\s+trương)?(?=\s*[,.;])', 'thực hiện khẩn trương'), (r'hoàn\s+thành\s+luôn(?=\s)', 'hoàn thành ngay'), (r'xin\s+(?=(?:điều\s+chỉnh|gia\s+hạn|bổ\s+sung|chuyển|cấp|giao|phê\s+duyệt|miễn|giảm|hỗ\s+trợ)\s)', 'đề nghị '), (r'phải\s+giữ\s+được\s*:', 'phải bảo đảm:'), (r'khâu\s+thực\s+hiện\s+chặt\s+hơn', 'khâu thực hiện chặt chẽ hơn'),
+)) + [(r'(?<![\wÀ-ỹ])([Cc]ông\s+bố|[Rr]à\s+soát|[Bb]an\s+hành|[Xx]ây\s+dựng|[Tt]riển\s+khai|[Tt]hực\s+hiện|[Bb]áo\s+cáo|[Xx]ử\s+lý|[Kk]iểm\s+tra)\s+gấp(?=\s|[,.;])', lambda m: ('Khẩn trương ' if m[1][0].isupper() else 'khẩn trương ') + m[1][0].lower() + m[1][1:]), (r'(?<=Nông nghiệp và Phát triển )Nông\s+thôn', 'nông thôn'), (r'^Khen(?:\s+ngợi)?\s+(?!thưởng)', 'Biểu dương '), (r'(?<=ghi nhận và )khen\s+(?!thưởng)', 'biểu dương '), (r'^Làm\s+(?=(?:trong\s+thẩm|đúng\s|theo\s)(?!hết))', 'Thực hiện '), (r'^Làm\s+(?=nghĩa\s+vụ\s)', 'Thực hiện '), (r'^Chọn\s+([^,;.:]{2,24}?)\s+là\s+(?=hệ\s+thống\s)', r'Khi chọn \1, ')]
 _THO = [(re.compile(a), b) for a, b in (*_T102,
     (r'(?<![\wÀ-ỹ])([Cc])hỗ\s+nào(?=\s)', lambda m: 'Nơi nào' if m[1] == 'C' else 'nơi nào'), (r'(?<![\wÀ-ỹ])có\s+cách(?=\s+(?:chấn|khắc|xử|giải|tháo|làm|phòng))', 'có biện pháp'), (r'(?<=chấn chỉnh, )sửa(?=\s*[.;,]|$)', 'khắc phục'),
     # QĐ-101: thêm các chữ hai người đọc ở QĐ-100 chê là giọng nói
@@ -364,7 +378,7 @@ def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None, giu=(), bam=Fa
     D = y.split('\n'); dm = False; G_ = {re.sub(r'\W+', ' ', x).strip().lower() for x in giu}
     import bam_goc
     def xet(k, L):                                                                      # → '' nếu dùng được. QĐ-101: chỉ thừa một hai chữ thì gỡ đúng chữ ấy, ghi câu đã gỡ vào L
-        c = L.get(k, ''); g = goc[k - 1]; m = muc.get(chon[k - 1], ''); c = L[k] = cau_tho(c) if bam and c else c; ly = dat(g, c, nen_, m)
+        c = L.get(k, ''); g = goc[k - 1]; m = muc.get(chon[k - 1], ''); c = L[k] = re.sub(r'(?<![\wÀ-ỹ])(thành|và|của|các|để|về|là|được|trong|cho|với|tại|có|đã|sau|theo)\s+\1(?![\wÀ-ỹ])', r'\1', cau_tho(c), flags=re.I) if bam and c else c; ly = dat(g, c, nen_, m)
         if not bam or re.fullmatch(r'BỎ[ .]*', c or ''): return ly
         ly = ly or bam_goc.doi_y(g, c, m + ' ' + ve)
         if ly and c and (r := bam_goc.sua_nho(g, c, m + ' ' + ve, lambda x: not dat(g, x, nen_, m))): L[k] = r; return ''
