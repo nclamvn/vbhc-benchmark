@@ -289,7 +289,7 @@ _THO = [(re.compile(a), b) for a, b in (
     # QĐ-101: thêm các chữ hai người đọc ở QĐ-100 chê là giọng nói
     (r'(?<![\wÀ-ỹ])((?:[Pp]hối\s+hợp|[Gg]iám\s+sát|[Kk]iểm\s+soát|[Qq]uản\s+lý|[Tt]heo\s+dõi))\s+chặt(?!\s+chẽ)(?![\wÀ-ỹ])', r'\1 chặt chẽ'),
     (r'(?<![\wÀ-ỹ])((?:[Vv]ận\s+động|[Hh]ướng\s+dẫn|[Gg]iúp|[Đđ]ể|[Cc]ho|[Vv]ới|[Tt]ới|[Tt]uyên\s+truyền|[Pp]hục\s+vụ))\s+dân(?!\s+(?:tộc|số|sự|cư|sinh|chủ|dụng|vận|quân|phố|lập|nghèo|di\s+cư|tị|nguyện|làng|tình|trí|ca|gian|phòng))(?![\wÀ-ỹ])', r'\1 người dân'),
-    (r'(?<=xử phạt )theo\s+luật(?=\s*[.,;]|$)|(?<=xử lý )theo\s+luật(?=\s*[.,;]|$)|(?<=thực hiện )theo\s+luật(?=\s*[.,;]|$)|(?<=làm )theo\s+luật(?=\s*[.,;]|$)', 'theo quy định của pháp luật'),
+    (r'(?<![\wÀ-ỹ])theo\s+luật(?=\s*[.,;]|$)', 'theo quy định của pháp luật'),
     (r'(?<![\wÀ-ỹ])(?<!thành )(?<!Thành )(?<!độc )(?<!xác )(?<!thiết )([Ll])ập\s+(?=(?:[Tt]ổ|[Bb]an|[Đđ]oàn|[Hh]ội\s+đồng)\s)', lambda m: 'Thành lập ' if m[1] == 'L' else 'thành lập '),
     (r'(?<![\wÀ-ỹ])kéo\s+((?:số\s+)?(?:ca\s+)?(?:tử\s+vong|ca\s+mắc|tai\s+nạn|chi\s+phí)[^,;.]{0,30}?)\s+xuống\s+(?:mức\s+)?thấp\s+nhất', r'giảm \1 xuống mức thấp nhất'), (r'(?<=không )bó\s+trong(?=\s)', 'bó hẹp trong'),
     (r'(?<![\wÀ-ỹ])cho\s+hợp\s+(?:với\s+)?(?=(?:thực\s+tế|thực\s+tiễn|điều\s+kiện|tình\s+hình|quy\s+định))', 'cho phù hợp với '), (r'(?<=thực tế )(?=(?:cơ\s+quan|đơn\s+vị|địa\s+phương)\s+mình)', 'của '), (r'(?<![\wÀ-ỹ])([Tt])ừ\s+lúc(?=\s)', r'\1ừ khi'),

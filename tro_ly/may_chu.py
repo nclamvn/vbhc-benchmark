@@ -147,7 +147,7 @@ class MaySoan(loi.May):
             kq['ban_nhap'], tdq = su_viec.theo_dan_quyet_dinh(kq['ban_nhap'], cb['truong'][0], yc.get('dan') or ''); kq['theo_dan'] += tdq
             kq['theo_dan'] += (['Khối ký: ' + k] if k else []) + ['Nơi nhận: ' + x for x in nn]
         else: kq['ban_nhap'] = chuan_yeu_cau.khoi_ky(kq['ban_nhap'])[0]
-        kq['ban_nhap'], ck = su_viec.dat_chuc_ky(kq['ban_nhap'], cb['truong'][1]); kq.setdefault('theo_dan', []).extend('Khối ký: ' + x for x in ck)
+        kq['ban_nhap'], ck = su_viec.dat_chuc_ky(kq['ban_nhap'], cb['truong'][1], (yc or {}).get('ky') if y else None); kq.setdefault('theo_dan', []).extend('Khối ký: ' + x for x in ck)
         if y: kq['ban_nhap'] = su_viec.nn_pcn(su_viec.dau_ket(kq['ban_nhap'])); kq['co'] = su_viec.dem_cho_trong(kq['co'], kq['ban_nhap'])
         if yc.get('chua_ro'): kq['co'].append({'nhom': 'chua_xong', 'ma': 'viet_tat_chua_ro', 'doi_tuong': '', 'giai_thich': 'chữ viết tắt trong yêu cầu mà máy không chắc nghĩa, nên viết đủ: ' + ', '.join(x + (f' ({chuan_yeu_cau.HAI_NGHIA[x]})' if x in chuan_yeu_cau.HAI_NGHIA else '') for x in yc['chua_ro'])})
         if pl: kq['ban_nhap'] = su_viec.than_nhac_phu_luc(kq['ban_nhap'], pl).rstrip() + '\n\n' + pl; kq['theo_dan'].append('Phụ lục dựng nguyên văn từ yêu cầu, đặt sau chữ ký; xem lại cách trình bày')
