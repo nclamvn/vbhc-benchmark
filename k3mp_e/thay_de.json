@@ -1,10 +1,11 @@
 {
- "_": "QĐ-106: viết ngược thử 100 đề bằng 30B gốc",
+ "_": "QĐ-106: viết ngược thử lần 2, 100 đề, 30B gốc",
  "soan": {
   "chay": {
    "viec": "m26",
-   "de": "~/Documents/vbhc-ketqua/qd95/m26_thu.jsonl",
-   "sha": "e69f1c415ba14ebdc59091b82658a0577f6686508bed3ac90c706e6bf9246a37"
+   "hat": "m26b",
+   "de": "~/Documents/vbhc-ketqua/qd95/m26_thu2.jsonl",
+   "sha": "c46c500a4d770c8c499c713640a640518ec7b3fba518116139734fa597be298a"
   }
  }
 }

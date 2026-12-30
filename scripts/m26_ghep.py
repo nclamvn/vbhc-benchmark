@@ -17,15 +17,22 @@ def ngay_ngan(t, rd): return re.sub(r'(?:ngày\s+)?(\d{1,2})\s+tháng\s+(\d{1,2}
 
 so = lambda t: collections.Counter(x.lstrip('0') or '0' for x in re.findall(r'\d+', re.sub(r'(?<=\d)[. ](?=\d{3}(?!\d))', '', t)))
 _LA_DAN = re.compile(r'(?<![\wÀ-ỹ])(?:soạn|viết\s+(?:gọn|ngắn|cho|lại)|cỡ\s+chữ|chính\s+tả|dự\s+thảo\s+(?:này|cho)|trình\s+ký|xem\s+lại\s+giúp|đánh\s+số|gạch\s+đầu|em\s+(?:ơi|nhé|nha))(?![\wÀ-ỹ])', re.I)
+_NHAC = r'(?:coi\s+chừng|đừng\s+(?:để|quên|bỏ|có|làm)|tránh\s+(?:để|sai|nhầm|sót|rắc)|cho\s+(?:xong|kịp|chắc|kỹ|rõ|sâu)|nhé|nha|nghe|lo\s+(?:cho|trước|ngay|luôn)|lo$|(?:phải\s+)?(?:kiểm\s+tra|làm)\s+kỹ|không\s+(?:được\s+)?(?:chủ\s+quan|để\s+(?:sót|sai|chậm))|(?:phải|cần)\s+(?:nắm\s+)?rõ|nhớ\s|lưu\s+ý|để\s+khỏi|đúng\s+là)'
+_DUOI = re.compile(r'\s*[,;.–-]\s*(?:(?:thì|mà|và|nhưng|vậy|rồi|nên)\s+)*(?:[^,;.]{0,30}(?<![\wÀ-ỹ]))?' + _NHAC + r'(?![\wÀ-ỹ])[^,;.]{0,70}\s*[.!]?\s*$', re.I)
+def bo_duoi(g, c):
+    """Mô hình hay buột thêm câu nhắc ở cuối ("coi chừng sót, cho xong nhé"). Đó là lời dặn nằm trong dòng nội dung, sẽ làm sai nhãn: cắt đi."""
+    for _ in range(4):
+        m = _DUOI.search(c)
+        if not m or m.start() < .35 * len(c) or re.search(_NHAC, g, re.I) and re.search(_NHAC, m[0], re.I)[0].lower() in g.lower(): break
+        c = c[:m.start()]
+    return re.sub(r'\s+(?:nhé|nha|ạ|đó|đấy)\s*[.!]?$', '', c).strip()
+
+
 def nhan_dong(g, c):
-    """Dòng viết ngược có dùng được không: đủ số, đủ tên riêng, không thêm số, không chép nguyên, không lẫn lời dặn. → lý do không dùng, hoặc ''."""
-    if not c or len(c) < 8: return 'trống'
-    a, b = so(g), so(c)
-    if set(b) - set(a) - {'2', '3', '4', '5'}: return 'thêm số'
-    if [x for x in a if x not in b and len(x) > 1]: return 'mất số'
-    if _LA_DAN.search(c) and not _LA_DAN.search(g): return 'lẫn lời dặn'
-    if len(c) > 1.25 * len(g) + 20: return 'dài'
-    if len(c) < .22 * len(g): return 'cụt'
+    """Dòng viết ngược có dùng được không. Không cần khớp số với văn bản gốc: đáp án là nhãn và chữ chép từ chính lời giao việc này. Chỉ cần dòng ấy thuần nội dung, đọc được. → lý do không dùng, hoặc ''."""
+    if not c or len(c) < 12: return 'trống'
+    if _LA_DAN.search(c) and not _LA_DAN.search(g) or re.search(r'(?<![\wÀ-ỹ])(?:' + _NHAC[3:-1] + r')(?![\wÀ-ỹ])', c, re.I) and not re.search(_NHAC, g, re.I): return 'lẫn lời dặn'
+    if len(c) > 700: return 'dài'
     A, B = am(g), am(c)
     if len(A) > 12 and len(set(A) & set(B)) > .96 * len(set(A)) and len(B) > .95 * len(A): return 'chép nguyên'
     if re.search(r'[\u3400-\u9fff]|\*\*|^\W*$', c) or '|' in c or ' > ' in c: return 'chữ lạ'
@@ -45,12 +52,12 @@ def ghep(r, tho, hat):
     rd = random.Random(f'ghep-{hat}-{r["id"]}'); ng, H, DV = V.chuan_bi(r, tho['hat']); kieu = ng[1]; p = r['phieu']; Y = doc_dong(tho['y'], len(H)); X = doc_dong(tho['d'], len(DV)); hong = collections.Counter(); O = {}
     dan = []
     for (nhom, ma, ta, du), x in zip(DV, X):
-        if not x or not 2 <= len(x.split()) <= 30 or re.search(r'\d{2,}/|(?<![\wÀ-ỹ])(?:Bộ|Sở|UBND)\s+[A-ZĐ]', x) or (nhom == 've' and len(x.split()) > 9) or re.search(r'[\u3400-\u9fff]|\*\*', x): x = rd.choice(du); hong['lời dặn dùng câu dự phòng'] += 1
+        if not x or not 2 <= len(x.split()) <= 30 or re.search(r'\d{2,}/|(?<![\wÀ-ỹ])(?:Bộ|Sở|UBND)\s+[A-ZĐ]', x) and not ma.startswith('g_') or (nhom == 've' and len(x.split()) > 9) or re.search(r'[\u3400-\u9fff]|\*\*', x): x = rd.choice(du); hong['lời dặn dùng câu dự phòng'] += 1
         dan.append((nhom, ma, x.strip()))
     kc = rd.random() < .55                                                              # viết hoa đầu dòng hay không
     hoa = lambda t: (t[:1].upper() if kc else t[:1].lower() if not re.match(r'[' + D.HOA + r']{2}|\S+\s+[' + D.HOA + r']', t) else t[:1]) + t[1:]
     B = []                                                                             # mỗi phần tử: danh sách khúc (chữ, nhãn) của một dòng, kèm kiểu dòng
-    ND = []; co_con = [k + 1 < len(H) and H[k][0] == 'viec0' and H[k + 1][0] == 'viec1' for k in range(len(H))]
+    ND = []; Y = [bo_duoi(g, c) for (_, g), c in zip(H, Y)]; co_con = [k + 1 < len(H) and H[k][0] == 'viec0' and H[k + 1][0] == 'viec1' for k in range(len(H))]
     for k, ((loai, g), c) in enumerate(zip(H, Y)):
         if loai in ('hop', 'du'): continue
         dau = co_con[k] and len(g) < 130 and re.search(r':\s*$', g)
@@ -62,7 +69,7 @@ def ghep(r, tho, hat):
     if p['hop']:
         m = re.search(r'[Nn]gày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', p['hop']); n = re.search(r'tại\s+((?:[Tt]rụ\s+sở|[Tt]ỉnh|[Tt]hành\s+phố|[Hh]ội\s+trường|Văn\s+phòng)[^,.;]{2,60}?)(?=,|\.|;)', p['hop']); a = _AI.search(p['hop'])
         ng_ = f'{int(m[1])}/{int(m[2])}/{m[3]}' if m else ''; no = n[1] if n else ''; ai = tat(a[0], rd) if a else ''
-        t = rd.choice(('họp {ng} ở {no}, {ai} chủ trì', '{ng} tại {no}, {ai} chủ trì họp', 'cuộc họp ngày {ng}, {ai} chủ trì, ở {no}')) if ng_ and no and ai else 'họp ngày {ng}, {ai} chủ trì' if ng_ and ai else 'họp ngày {ng}' if ng_ else ''
+        t = rd.choice(('họp {ng} ở {no}, {ai} chủ trì', 'ngày {ng} tại {no}, {ai} chủ trì họp', 'cuộc họp ngày {ng}, {ai} chủ trì, ở {no}')) if ng_ and no and ai else 'họp ngày {ng}, {ai} chủ trì' if ng_ and ai else 'họp ngày {ng}' if ng_ else ''
         if t: B.append([(hoa(t.format(ng=ng_, no=no, ai=ai)), 'H')]); O['NGAY'] = ng_; O['NOI'] = no if '{no}' in t else ''
         if p['du'] and rd.random() < .7:
             x = re.sub(r'^\W*(?:Tham\s+dự|Cùng\s+(?:tham\s+)?dự|Dự)\s+(?:cuộc\s+họp|buổi\s+làm\s+việc|[^:;,]{0,30}?)\s*(?:có|gồm)\s*:?\s*', '', p['du']).strip(' .'); x = tat(re.sub(r'^(?:các\s+)?đồng\s+chí\s*:?\s*', '', x), rd)

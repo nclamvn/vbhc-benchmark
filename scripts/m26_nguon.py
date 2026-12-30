@@ -96,6 +96,11 @@ def tach(r):
             if ra and len(ra) + len(c) > 520: break
             ra = (ra + ' ' + c).strip()
         return ra if len(ra) <= 640 else ''
+    def rac(x): return bool(re.search(r'(?:Văn\s+phòng|VPCP|Sở|Ủy\s+ban)[^.]{0,60}thông\s+báo\s[^.]{0,200}(?:biết|thực\s+hiện)[^.]{0,30}\W*$', x) or re.match(r'\W*(?:KT|TM|TL|TUQ)\.|\W*G[ửưừ]i\s+(?:đến|các|kèm)\s', x) or re.search(r'BỘ\s+TRƯỞNG|CHỦ\s+NHIỆM|PHÓ\s+THỦ', x) or not re.match(r'["“(]?[' + HOA + r'0-9]', x) and not re.match(r'[a-zà-ỹđ]{2,}\s', x))
+    def dau_rac(x):                                                                 # chữ rác của con dấu, bút phê dính vào đầu đoạn đầu tiên
+        m = re.search(r'(?:Xét|Về\s+(?:việc|đề|kiến|báo|tình|vấn)|Theo|Căn\s+cứ|Ngày\s+\d|Báo\s+(?:điện|Lao|Tuổi|Thanh|Nhân|cáo)|(?:Phó\s+)?Thủ\s+tướng|Văn\s+phòng|Bộ\s+[' + HOA + r'][a-zà-ỹ]|Ủy\s+ban|Tại\s|Trước\s|Trong\s|Thực\s+hiện|Để\s|Vừa\s+qua|Hiện\s+nay|Thời\s+gian|Sau\s+khi|Từ\s)', x)
+        return x[m.start():] if m and 0 < m.start() < 90 and (len(re.findall(r'[^\w\s,.;()-]|\d[a-z]|[a-z]\d|(?<![\wÀ-ỹ])[A-Z]{2,}(?![\wÀ-ỹ])', x[:m.start()])) >= 1 or m.start() < 25 and not re.match(r'[' + HOA + r'][a-zà-ỹ]+\s+[a-zà-ỹ]+\s', x)) else x
+    nen = [dau_rac(x) if i == 0 else x for i, x in enumerate(nen)]; nen = [x for x in nen if not rac(x)]; viec = [(c, x) for c, x in viec if not rac(x)]
     viec = [(c, ngan(x)) for c, x in viec if not XAU.search(x)]; viec = [(c, x) for c, x in viec if len(x) >= 14][:22]; nen = [y for y in (ngan(x) for x in nen if not XAU.search(x)) if y][:5]
     if viec and viec[0][0]: viec[0] = (0, viec[0][1])
     if XAU.search(hop) or len(hop) > 700: hop = ''
