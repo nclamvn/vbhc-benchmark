@@ -26,4 +26,5 @@ def soan(de, ra):
     if os.environ.get('QD99_BAN_HAI'): return None, de, t.get('ban_hai') or json.loads(os.environ['QD99_BAN_HAI'])
     de = _dung(t, de); h = t.get('ban_hai')
     if not h: return None, de, t.get('ban_dau') or {}
+    if h.get('hoi_chung'): return ['scripts/hoi_chung.py', 'sinh', '--model', h['hoi_chung'], '--ra', ra[:-6] + '_hoi_chung.jsonl'], de, t.get('ban_dau') or {}      # lượt sau: 75 câu hỏi chung bằng mô hình gốc
     os.environ['QD99_BAN_HAI'] = json.dumps(h); return ['scripts/qd81_do.py', 'y', '--de', de, '--model', h['model'], '--adapter', os.path.expanduser(h['adapter']), '--ra', ra[:-6] + '_ban_hai.jsonl', '--doc', '0'], de, t.get('ban_dau') or {}
