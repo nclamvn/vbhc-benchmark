@@ -2366,3 +2366,16 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Mốc (d) của lần 2, đủ 99 đề (17:06): đạt.** 30B gốc sai trung bình 5,01 lỗi mỗi phiếu, 4/99 phiếu sạch lỗi. Nhãn đúng 81,8%, câu "cần hay không" đúng 64,9%. 384/496 lỗi là giữ lời dặn riêng làm nội dung. Số liệu: `ket_qua/qd106/lan2_30b_goc.json`. Đây là đề ghép có nhiều lời dặn hơn đề thật nên con số 5,01 không phải tỉ lệ lỗi ngoài đời; dùng để so trước và sau khi học trên cùng một loại đề.
 - **Lần 3 (hạt m26c, 100 đề, viết xong 17:29):** (a) **99/100** đề ghép được (bản ghép chạy trên Mac 91; sau đó nới một chỗ: dòng mô hình chép y nguyên không còn bị tính là hỏng, vì người thật cũng hay dán nguyên câu): đạt. (b) **99,9%** mẩu nội dung vào phiếu (837/838), lời dặn lọt **0/358**, mẩu lẫn lọt **0/118**: đạt. (c) đọc 20 đề chọn máy (hạt 2021): **17/20** giống lời giao việc thật (AI đọc, là chính người viết phần mềm, không phải người và không độc lập): đạt; ba đề hỏng vì chữ rác ở nơi nhận, dòng quét cụt, chữ quét sai còn sót, đã thêm bộ lọc. (d) xem trước 16 phiếu: 30B gốc sai 2,9 lỗi mỗi phiếu, không phiếu nào sạch lỗi: đang đạt, chờ đủ 91 phiếu. Lời dặn nay chiếm 29% số mẩu.
 - **Xếp việc viết ngược nốt 1.037 đề** (762 văn bản từ 4 ý trở lên, 275 văn bản ngắn; hạt m26c, `m26_du.jsonl` mã ac939fdb…), khoảng 4 giờ rưỡi. Bộ học = 100 đề lần 3 + bộ này. Đề lần 1, lần 2 không dùng để học.
+
+## QĐ-107 (30/12/2026, 17:50): huấn luyện B11, phần học riêng cho việc đọc lời giao việc của 30B; mốc ghi trước khi học
+- **Học gì:** chỉ năm câu hỏi mà trợ lý hỏi mô hình khi đọc lời giao việc (xếp nhãn, cần hay không, chép phần nội dung, chép các ô, nơi gửi và người ký). Từ mô hình 30B gốc, cấu hình như B10 (hạng 16 phần chú ý, hạng 2 mỗi chuyên gia, 16 lớp cuối), 12 chặng. Phần học này chỉ bật khi đọc lời giao việc; hỏi chung, hỏi luật, viết lại câu vẫn dùng như cũ nên không bị ảnh hưởng.
+- **Dữ liệu:** 100 đề lần 3 + 1.037 đề, ước khoảng 4.200 cặp hỏi đáp; tập kiểm trong lúc học lấy theo văn bản (4%). Đo tốc độ từ B10 (6,6 giây một bước với bài dài gấp hơn hai lần): ước **khoảng 4 giờ**.
+- **Đề kiểm chấm máy:** 60 văn bản lấy từ phần giữ riêng (`m26/kiem_may.json`: 24 cấp tỉnh, 36 trung ương), viết ngược bằng cùng cách, hạt khác (m26k). Phần giữ riêng còn lại để làm đề do AI khác viết tay theo vai.
+- **Mốc:**
+  1. Trên 60 đề chấm máy, B11 sai mỗi phiếu **không quá một nửa** 30B gốc, so theo cặp p < 0,05.
+  2. **Không đổi lỗi lấy lỗi:** số ý nội dung bị mất của B11 không nhiều hơn 30B gốc và không quá 0,3 ý mỗi phiếu. Mất nội dung nặng hơn lọt lời dặn, vì người dùng khó thấy.
+  3. Đọc được mọi đề (không đề nào trả lời hỏng khuôn).
+  4. Trên ít nhất 20 đề mới do AI khác đóng vai viết (không qua phần mềm ghép), người đọc AI không biết bản nào của mô hình nào: B11 ít lỗi hơn **ít nhất một phần ba**. Đây là mốc quyết định, vì đề ghép cùng khuôn với bài học nên mốc 1 dễ đạt hơn đời thật.
+- **Phỏng đoán ghi trước (Claude):** mốc 1: 85%; mốc 2: 60%; mốc 3: 90%; mốc 4: 50%.
+- **Đạt cả bốn** thì đưa B11 vào trợ lý. Hụt mốc 4 mà đạt mốc 1 nghĩa là học thuộc khuôn đề ghép: khi đó sửa dữ liệu, không đưa vào.
+- **Giới hạn đã biết:** thông báo tuần của tỉnh Thái Bình có khuôn giống nhau giữa phần học và phần kiểm; lời dặn và các vai người giao việc do AI soạn; chưa có ghi chép giao việc thật nào của cơ quan.

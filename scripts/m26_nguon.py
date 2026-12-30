@@ -125,7 +125,8 @@ def da_dung():
     return S
 
 
-def main(nguon, ra, giu):
+def main(nguon, ra, giu, chi_giu=''):
+    """chi_giu='kiem': ngược lại, chỉ lấy văn bản giữ riêng, để làm đề kiểm chấm máy."""
     R = [json.loads(l) for l in open(nguon, encoding='utf-8')]; D = da_dung(); chu = lambda t: [w for w in re.findall(r'(?<![\w/.-])[A-Za-zÀ-ỹĐđ]+(?![\w/-])', nf(t))]; TS = collections.Counter(w.lower() for r in R for w in set(chu(r['text']))); la = lambda t: (lambda W: sum(TS[w.lower()] < 12 for w in W) > .04 * len(W) + .5)(chu(t))      # chữ hiếm gặp trong cả kho: lỗi của máy quét
     H = set(json.load(open(giu))) if os.path.exists(giu) else set(); dem = collections.Counter(); n = 0
     with open(ra, 'w', encoding='utf-8') as f:
@@ -133,7 +134,7 @@ def main(nguon, ra, giu):
             if r['loai_van_ban'] not in ('Công văn', 'Thông báo', 'Công điện'): continue
             dem['xét'] += 1; so = re.sub(r'\s', '', r['so_ky_hieu'] or '')
             if so in D or 'docid:' + str(r['docid']) in D: dem['đã làm đề kiểm'] += 1; continue
-            if str(r['docid']) in H: dem['giữ riêng'] += 1; continue
+            if (str(r['docid']) in H) != (chi_giu == 'kiem'): dem['giữ riêng' if not chi_giu else 'không giữ riêng'] += 1; continue
             try: tin = float(r['do_tin_ocr'] or 95)
             except (ValueError, TypeError): tin = 95
             if tin < 88: dem['quét kém'] += 1; continue
@@ -147,4 +148,4 @@ def main(nguon, ra, giu):
     print(n, dict(dem))
 
 
-if __name__ == '__main__': main(*sys.argv[1:4])
+if __name__ == '__main__': main(*sys.argv[1:5])
