@@ -298,7 +298,7 @@ def soat(P, N, C=None, F_=None, loai='', cq=''):
         if N[k] == 'D' and C[k] == 'K' and (dan or not (F_.get(k) or (viec and k not in F_))): continue      # hai lần cùng nói là lời dặn; không có dấu hiệu lời dặn thì phần chép là lần hỏi thứ ba
         if N[k] == 'D' and C[k] == 'K': N[k] = nd(t); continue
         if k in F_:
-            e = '' if re.fullmatch(_CHI_TEN, F_[k]) else F_[k]; ca = len(e) > 0.9 * len(t) or bool(_CAU_DAN.search(e)); ma = bool(_co_ma(e) or re.search(r'\d{1,2}/\d{1,2}', e))
+            e = '' if re.fullmatch(_CHI_TEN, F_[k]) else F_[k]; thua = len(re.findall(r'[\wÀ-ỹ]+', t.replace(e, ' '))) if e and e in t else 0; ca = len(e) > 0.9 * len(t) and not (C[k] == 'L' and thua >= 3) or bool(_CAU_DAN.search(e)); ma = bool(_co_ma(e) or re.search(r'\d{1,2}/\d{1,2}', e))
             if e == '': N[k] = 'D' if N[k] == 'D' or C[k] in ('K', 'L') or dan else N[k]
             elif _GIAO_SOAN.search(t) and (k < 3 or N[k] == 'D' or C[k] != 'C') and not ma and not re.search(r'chủ\s+trì|phối\s+hợp|(?<![\wÀ-ỹ])giao\s+(?:Bộ|Sở|UBND|B[A-ZĐ])|yêu\s+cầu|trước\s+(?:ngày\s+)?\d', e): N[k] = 'D'      # câu giao soạn, phần còn lại chỉ nhắc chủ đề
             elif N[k] == 'D': N[k] = 'D' if dan and ca else nd(e)

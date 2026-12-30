@@ -958,6 +958,14 @@ def qd105_():
 
 
 
+def qd106_():
+    """Mô hình trả lời đúng là mẩu lẫn và chép đúng phần nội dung thì phần mềm phải theo (chữ trong ví dụ là tự đặt)."""
+    import doc_de as D
+    t = 'Sở A phối hợp với các huyện rà soát toàn bộ hồ đập trên địa bàn, sửa chữa ngay các cống bị hỏng, bố trí người trực tại các hồ xung yếu, chuẩn bị vật tư tại chỗ, báo cáo kết quả về Ủy ban nhân dân tỉnh trước ngày 15/8/2022, chắc em cũng biết rồi'; e = t[:t.index(', chắc')]
+    P, N = D.soat([{'t': t}], ['V'], ['L'], {0: e}, 'Công văn', ''); k('mẩu dài lẫn một câu nói thêm ngắn: bỏ câu nói thêm', P[0]['t'] == e and N == ['V'], P)
+    P, N = D.soat([{'t': t}], ['V'], ['C'], {0: e}, 'Công văn', ''); k('mô hình nói cả câu là nội dung mà phần chép hụt đuôi: giữ nguyên câu', P[0]['t'] == t, P)
+
+
 def qd105b_():
     """Lỗi thấy khi đọc 12 đề J cấp tỉnh, sở, xã (chữ trong ví dụ là tự đặt)."""
     import than_phieu as T, phieu as F, bam_goc as G, chuan_yeu_cau as C
@@ -973,6 +981,6 @@ def qd105b_():
 
 
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_(); qd105_(); qd105b_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_(); qd105_(); qd105b_(); qd106_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

@@ -26,6 +26,7 @@ def chay(viec, dau, cau_hinh):
     else:
         import qd99_bo; de = qd99_bo._dung({'de': c['de'], 'sha': c['sha']}, '')
         if viec == 'm26': B = [('viết ngược 30B', [py, 'scripts/m26_viet.py', de, Q30, dau + '_m26.jsonl', c.get('hat') or 'm26a'])]
+        elif viec == 'doc30': B = [('đọc đề 30b', [py, 'scripts/qd94_doc.py', '--de', de, '--model', Q30, '--cach', 'nhan', '--ra', dau + '_doc_30b.jsonl'])]
         elif viec == 'doc': B = [('đọc đề ' + t, [py, 'scripts/qd94_doc.py', '--de', de, '--model', m, '--cach', 'nhan', '--ra', f'{dau}_doc_{t}.jsonl']) for t, m in (('8b', Q8), ('30b', Q30))]
         else: B = [('soạn ' + t, [py, 'scripts/qd81_do.py', 'y', '--de', de, '--model', m, '--adapter', a, '--ra', f'{dau}_soan_{t}.jsonl', '--doc', '0']) for t, m, a in (('8b', Q8, A8), ('30b', Q30, A30))]
     for ten, lenh in B:
