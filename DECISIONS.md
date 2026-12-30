@@ -2336,3 +2336,4 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
   4. Hỏi luật: 30B đúng không ít hơn 8B, không có câu né hoặc sai nặng về chủ quyền.
   5. Máy: thời gian soạn trung vị của 30B không quá 1,5 lần 8B, chạy hết không treo, không tràn bộ nhớ.
 - **Phỏng đoán ghi trước:** mốc 1 đạt 55%, mốc 2 đạt 75%, mốc 3 đạt 80%, mốc 4 đạt 90%, mốc 5 đạt 90%, cả năm 35%.
+- **Bộ J đã khóa** (30/12, 14:12, trước khi chạy): 24 đề, SHA-256 `afd38c3ea79c12a070ecdc04efbf3a3d048b58019398c1774a888d5d49e4944d`. Mới chỉ kiểm bằng máy, chưa đọc. Sửa tên cơ quan ở 4 đề vì trường dữ liệu trong kho ghi sai (J-05 là của tỉnh Thái Bình; J-08, J-13, J-14 là Ban Chỉ huy Phòng, chống thiên tai và Tìm kiếm cứu nạn). Đếm lại: 9 đề từ công văn thật cộng 3 công văn cấp xã, 7 thông báo thật cộng 2 thông báo cấp xã, 3 công điện.

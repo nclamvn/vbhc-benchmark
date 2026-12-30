@@ -1,8 +1,10 @@
 {
- "_": "QĐ-105, việc 1: hỏi chung (105 câu mới) và luật; đề soạn văn bản chạy ở việc sau",
+ "_": "QĐ-105, việc 2: đọc 24 đề J thành phiếu bằng 8B rồi 30B",
  "soan": {
   "chay": {
-   "viec": "chung"
+   "viec": "doc",
+   "de": "~/Documents/vbhc-ketqua/qd95/de_j.jsonl",
+   "sha": "afd38c3ea79c12a070ecdc04efbf3a3d048b58019398c1774a888d5d49e4944d"
   }
  }
 }
