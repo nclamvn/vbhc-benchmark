@@ -2297,3 +2297,4 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Phép so ý sửa thêm** từ các lỗi thấy ở bản 14B: không nhận câu viết lại thêm số, thêm "hoàn thành", thêm "tại các cảng"; nhận lại vài kiểu viết đúng trước đây bị trả oan.
 - **Kiểm:** tính lại 82 bài có phiếu từ nhật ký: 22 bài khác, đều ở mục "Nơi nhận", riêng I-12 thì hai đề mục trước đây bị cắt bớt chữ nay đủ chữ như phiếu. Kiểm tự động 567 đạt, 0 hỏng.
 - **Giới hạn:** đây là sửa sau khi đo QĐ-102, chưa có người đọc mù chấm lại. Lần đo sau phải dùng đề mới.
+- **Chạy trên máy thật (30/12, 13:28 đến 13:33, 8B, 20 đề I đã đọc):** 20/20 bài xong, trung bình **14,0 giây mỗi bài thay vì 37,8**, bài lâu nhất 64 giây thay vì 112. 16/20 bài giống bản trước từng chữ. 4 bài khác: I-14, I-16 bỏ mã đơn vị tự đoán sau "Lưu: VT"; I-15 ghi "Các Phó Thủ tướng Chính phủ" thay cho một người mô hình tự chọn; I-02 một câu viết lại thành cụm có dấu hai chấm.
