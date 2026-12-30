@@ -1,10 +1,10 @@
 {
- "_": "QĐ-105, việc 3: soạn 12 đề nhóm B từ phiếu đã chốt, 8B rồi 30B",
+ "_": "QĐ-106: viết ngược thử 100 đề bằng 30B gốc",
  "soan": {
   "chay": {
-   "viec": "soan",
-   "de": "~/Documents/vbhc-ketqua/qd95/de_j_b_co_phieu.jsonl",
-   "sha": "8dfb22c5bf7588610d11f3ab8691ecdb821c759949f16b0dfe8a4fec23c53a16"
+   "viec": "m26",
+   "de": "~/Documents/vbhc-ketqua/qd95/m26_thu.jsonl",
+   "sha": "e69f1c415ba14ebdc59091b82658a0577f6686508bed3ac90c706e6bf9246a37"
   }
  }
 }

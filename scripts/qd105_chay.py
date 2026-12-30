@@ -25,7 +25,8 @@ def chay(viec, dau, cau_hinh):
         B = [('hỏi chung 8B', [py, 'scripts/hoi_chung.py', 'sinh', '--model', Q8, '--ra', dau + '_hc_8b.jsonl']), ('hỏi chung 30B', [py, 'scripts/hoi_chung.py', 'sinh', '--model', Q30, '--ra', dau + '_hc_30b.jsonl']), ('luật 8B v1.1', [py, 'scripts/qd105_chay.py', '_luat', Q8, A8, dau + '_luat_8b.jsonl'])]
     else:
         import qd99_bo; de = qd99_bo._dung({'de': c['de'], 'sha': c['sha']}, '')
-        if viec == 'doc': B = [('đọc đề ' + t, [py, 'scripts/qd94_doc.py', '--de', de, '--model', m, '--cach', 'nhan', '--ra', f'{dau}_doc_{t}.jsonl']) for t, m in (('8b', Q8), ('30b', Q30))]
+        if viec == 'm26': B = [('viết ngược 30B', [py, 'scripts/m26_viet.py', de, Q30, dau + '_m26.jsonl'])]
+        elif viec == 'doc': B = [('đọc đề ' + t, [py, 'scripts/qd94_doc.py', '--de', de, '--model', m, '--cach', 'nhan', '--ra', f'{dau}_doc_{t}.jsonl']) for t, m in (('8b', Q8), ('30b', Q30))]
         else: B = [('soạn ' + t, [py, 'scripts/qd81_do.py', 'y', '--de', de, '--model', m, '--adapter', a, '--ra', f'{dau}_soan_{t}.jsonl', '--doc', '0']) for t, m, a in (('8b', Q8, A8), ('30b', Q30, A30))]
     for ten, lenh in B:
         print(f'--- {ten} {time.strftime("%T")}', flush=True); r = subprocess.run(lenh, env=moi, stdin=subprocess.DEVNULL).returncode
