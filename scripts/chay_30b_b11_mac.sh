@@ -6,7 +6,7 @@ set -u
 GOC="${GOC:-$HOME/Documents/vbhc-benchmark}"; R="${R:-$HOME/Documents/vbhc-ketqua}"; KQ="${KQ:-$R/m26_30b}"
 GOC_MH="${GOC_MH:-$R/moe_hf/ban_tai/Qwen3-30B-A3B-Instruct-2507-4bit}"; SO_PHAN=12; TEN=B11_30b_m26; LOP=${LOP:-16}; NGHI=${NGHI:-60}
 if pgrep -f 'tro_ly/may_chu.py' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: trợ lý đang mở và giữ 17 GB bộ nhớ. Đóng cửa sổ Terminal của trợ lý rồi dán lại lệnh."; exit 1; fi
-if pgrep -f 'mlx_lm.lora|chay_mlx.py|qd94_doc.py|qd81_do.py' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: đã có một lượt 30B đang chạy trên máy này. Đợi Terminal kia xong rồi dán lại lệnh."; exit 1; fi
+if pgrep -f 'mlx_lm.lora|chay_mlx.py|qd94_doc.py|m26_viet.py' >/dev/null 2>&1; then echo "=== CHƯA CHẠY: đã có một lượt 30B đang chạy trên máy này. Đợi Terminal kia xong rồi dán lại lệnh."; exit 1; fi
 mkdir -p "$KQ"; exec > >(tee -a "$KQ/nhat_ky.txt") 2>&1
 echo "=== B11 bắt đầu $(date '+%F %T')"
 dung () { echo "=== B11 DỪNG VÌ LỖI $(date '+%F %T'): $1. Không xoá gì. Dán lại lệnh để làm tiếp, hoặc báo Claude."; exit 1; }

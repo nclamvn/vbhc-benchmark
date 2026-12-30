@@ -23,6 +23,7 @@ def main(f, in_=''):
         if thieu or lot: X.append((r['id'], thieu, lot))
     print(dict(dem)); print(f"nội dung vào phiếu {dem['nội dung có'] / max(1, dem['nội dung']):.1%}; lời dặn lọt {dem['lời dặn lọt']}/{dem['lời dặn']}")
     for x in X[:int(in_ or 0)]: print(x[0], '\n   THIẾU', [(a, b[:110]) for a, b in x[1]][:4], '\n   LỌT', [t[:110] for t in x[2]][:4])
+    return dem
 
 
 if __name__ == '__main__': main(*sys.argv[1:3])

@@ -68,8 +68,8 @@ def chuan_bi(r, hat):
     return ng, H, [(('mo', 'dan', 'ket', 've')[0 if x in MO else 1 if x in DAN or x in GAN else 2 if x in KET else 3], x[0], k(x[1]), [k(y) for y in x[2]]) for x in C + ve]
 
 
-def main(nguon, mh, ra, hat='m26a', bo='', toi_da='0'):
-    """bo: các tệp thô đã có, cách nhau dấu phẩy, đề nào đã viết ở đó thì bỏ qua. toi_da: đủ chừng ấy đề (tính cả đề đã có) thì dừng."""
+def main(nguon, mh, ra, hat='m26a', bo='', toi_da='0', han='0'):
+    """bo: các tệp thô đã có, cách nhau dấu phẩy, đề nào đã viết ở đó thì bỏ qua. toi_da: đủ chừng ấy đề (tính cả đề đã có) thì dừng. han: quá giờ này (giây, kiểu time.time) thì dừng."""
     from mlx_lm import load, stream_generate
     import mo_hinh, mlx.core as mx
     from mlx_lm.sample_utils import make_sampler
@@ -79,6 +79,7 @@ def main(nguon, mh, ra, hat='m26a', bo='', toi_da='0'):
         for k, r in enumerate(R, 1):
             if r['id'] in co: continue
             if int(toi_da) and len(co) >= int(toi_da): print(f'đủ {len(co)} đề, dừng', flush=True); break
+            if float(han) and time.time() > float(han): print(f'hết giờ dành cho việc viết, có {len(co)} đề', flush=True); break
             if os.path.exists(ra + '.dung'): print('dừng sớm theo tệp .dung', flush=True); break            # dừng êm giữa chừng: tạo tệp <ra>.dung
             t0 = time.time(); ng, H, V = chuan_bi(r, hat)
             y = sinh(loi_y(r, [t for _, t in H], ng), 200 + sum(len(t) for _, t in H) // 2, 0.7, k); d = sinh(loi_dan(r, [v[2] for v in V], ng), 60 * len(V) + 60, 0.9, k + 100000)
@@ -86,4 +87,4 @@ def main(nguon, mh, ra, hat='m26a', bo='', toi_da='0'):
             print(f'{k}/{len(R)} {r["id"]} {len(H)} ý, {len(V)} lời dặn {time.time() - t0:.0f} giây', flush=True)
 
 
-if __name__ == '__main__': main(*sys.argv[1:7])
+if __name__ == '__main__': main(*sys.argv[1:8])
