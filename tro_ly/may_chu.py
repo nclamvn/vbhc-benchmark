@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, viet_lai, tu_van, vu_viec
+import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, than_phieu, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -116,7 +116,7 @@ class MaySoan(loi.May):
     def hau_xu_ly(self, tho, cb):
         kq = self._hau_xu_ly(tho, cb)
         if (cb.get('y_chi_dao') or '').strip():                                       # QĐ-89: thước giọng ghi chú, dọn phần còn sót
-            yg = getattr(self, 'y_goc', '') or cb['y_chi_dao']; moi_, gh = giong.don(kq['ban_nhap'], yg, cb['truong'][4])
+            yg = getattr(self, 'y_goc', '') or cb['y_chi_dao']; moi_, gh = giong.don(kq['ban_nhap'], yg, cb['truong'][4], (getattr(self, 'doc', None) or {}).get('phieu', False))
             if gh: kq['ban_nhap'] = moi_; kq['theo_de'] = list(kq.get('theo_de') or []) + gh
         y = (cb.get('y_chi_dao') or '').strip(); yc_y = (getattr(self, 'yc', None) or {}).get('y') or y; T5 = cb['truong']; pl = su_viec.phu_luc(kq['ban_nhap'], yc_y, T5[0], T5[2], T5[3], T5[1]) if y else ''
         kq['chua_dua_vao'] = do_phu.thieu(yc_y, (kq['ban_nhap'].replace('Nơi nhận:', pl + '\nNơi nhận:', 1) if pl else kq['ban_nhap'])) if y else []; kq['co'] = [c for c in kq['co'] if c['nhom'] != 'bo_sot']   # danh sách từng ý thay cho cờ đếm cũ
@@ -195,6 +195,9 @@ class MaySoan(loi.May):
             moi, han, tl = su_viec.soat_dien(moi, y, han); sv += ['Trả lại chỗ trống, số không hợp với câu: ' + x + ' (“' + c + '”)' for x, c in tl]
         moi, vb = su_viec.bo_van_ban_tu_dan(moi, y) if y else (moi, []); sv += ['Bỏ văn bản không số máy tự dẫn: ' + x[:150] for x in vb]      # QĐ-86: sau khi số máy tự đoán đã thành chỗ trống
         moi, dc = su_viec.don_can_cu(moi, lo, y) if y else (moi, []); sv += dc; moi, tv = su_viec.them_van_ban_can_cu(moi, lo, y) if y else (moi, []); moi, xv = su_viec.xet_van_ban_de_nghi(moi, lo, y) if y else (moi, []); tv += xv; sv += ['Thêm vào căn cứ văn bản đề có nhắc: ' + x for x in tv]; moi, tnn = su_viec.nn_ten_nguoi(moi, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan, cb['truong'][1]) if y else (moi, []); sv += ['Nơi nhận: bỏ tên người máy tự đặt (' + x + ')' for x in tnn]; moi, tl = su_viec.nn_tinh_la(moi, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan) if y else (moi, []); moi, cl = su_viec.dat_ten_co_quan(moi, cb['truong'][1]); sv += [x[:1].upper() + x[1:] for x in tl + cl]
+        if y and yc.get('vai') and self.bam_goc_bat:                                # QĐ-102: người soạn đã duyệt phiếu thì thân bài đúng từng dòng của phiếu, không để các luật đoán ở trên thêm bớt
+            m2, dat_ = than_phieu.dat(moi, than_phieu.than(yc['vai'], (getattr(self, 'dong_phieu', '') or y).split('\n'), lo, cb['truong'][1], ty, yc.get('mo_dau') or ''), lo, ty, yc.get('ket') or than_phieu.cau_ket(lo, cb['truong'][1], self.doc_gui))
+            if dat_: moi = m2; sv = [x for x in sv if not x.startswith(('Mô hình bỏ sót', 'Bỏ câu', 'Bỏ mục', 'Bỏ nguyên nhân', 'Bỏ một câu', 'Bỏ vế', 'Đánh số', 'Thêm ý kiến', 'Thêm câu dẫn', 'Bỏ văn bản'))]; bo = [x for x in bo if str(x.get('da_bo') or '') not in m2]
         b = super().hau_xu_ly(moi, cb) if moi != a['ban_nhap'] else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def chuan_bi_soan(self, loai, co_quan, so_ky_hieu, ngay, trich_yeu, ngoai_pham_vi=False, y_chi_dao='', vi_du=''):
         """Yêu cầu dài hơn mức mô hình soạn thảo nhận (3.000 ký tự): mô hình đọc bản rút gọn, phần mềm vẫn dựng thân bài từ bản đủ."""
@@ -209,6 +212,9 @@ class MaySoan(loi.May):
         yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}
         return yc, phieu.tu(yc, loai, d.get('hieu') or [], d.get('ghi') or [])
     def soan_nhap(self, *a, **k):
+        if (ty_ := str((k.get('phieu') or {}).get('ty') or '').strip()):              # QĐ-102: trích yếu người soạn đã sửa trên phiếu
+            if len(a) > 4: a = (*a[:4], ty_, *a[5:])
+            else: k['trich_yeu'] = ty_
         goc_y = self.y_goc = k.get('y_chi_dao') or ''; lo_ = a[0] if a else k.get('loai', ''); ph, yc_ = k.pop('phieu', None), k.pop('yc', None); y_doc = goc_y if ph else self._doc_de(goc_y, lo_, str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), str(a[1] if len(a) > 1 else k.get('co_quan', '')), k.get('nhan_sua', '') or ''); k.pop('nhan_sua', None); self.yc = phieu.ap(yc_, ph, lo_, str(a[4] if len(a) > 4 else k.get('trich_yeu', ''))) if ph else chuan_yeu_cau.chuan(y_doc, lo_) if goc_y.strip() else None
         if ph: self.doc = {'hieu': phieu.hieu(ph), 'ghi': [], 'phieu': True}      # người soạn đã xem phiếu: theo đúng phiếu, không đọc lại đề
         if self.yc: k['y_chi_dao'] = self.yc['y'] or goc_y
@@ -221,7 +227,7 @@ class MaySoan(loi.May):
             except Exception as e: self.viet = [{'goc': '', 'moi': '', 'giu': 'không viết lại được: ' + str(e)[:80]}]; k['y_chi_dao'] = self.yc['y']
             k['y_chi_dao'], self.hieu_la, _ = chu_tat.mo(k['y_chi_dao'], (self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), loai_tru=list(chuan_yeu_cau.HAI_NGHIA), ep=True); self.hieu_la = hl0 + self.hieu_la      # chữ viết tắt còn sót: viết đủ theo nghĩa hợp nhất, có báo
         elif self.yc and getattr(self, 'viet_san', None): k['y_chi_dao'], self.viet = viet_lai.ap(self.yc['y'], self.viet_san, bam=bool(ph) and self.bam_goc_bat), self.viet_san      # tính lại từ nhật ký, không cần mô hình
-        self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
+        self.dong_phieu = k.get('y_chi_dao') if ph else ''; self.doc_gui = str((ph or {}).get('gui') or ''); self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')
         self.qua_ngan = self.qua_ngan or su_viec.ket_luan_rong(kq['ban_nhap'], a[0] if a else k.get('loai', ''), a[4] if len(a) > 4 else k.get('trich_yeu', ''))
         if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính; ghi các ý cần nêu vào ô Yêu cầu thêm rồi soạn lại')
@@ -230,6 +236,8 @@ class MaySoan(loi.May):
         if self.thieu_thi_hanh: kq['co'].append({'nhom': 'chua_xong', 'ma': 'thieu_dieu_thi_hanh', 'doi_tuong': '', 'giai_thich': 'quyết định chưa có điều giao trách nhiệm thi hành hoặc hiệu lực; người soạn viết thêm'})
         if self.noi_dieu: kq['co'].append({'nhom': 'chua_xong', 'ma': 'da_viet_tiep_dieu', 'doi_tuong': 'Điều ' + ', '.join(map(str, self.noi_dieu)), 'giai_thich': f'bản nháp bị dừng giữa chừng (máy chặn đoạn lặp); máy viết tiếp từ Điều {self.noi_dieu[0]}: đọc kỹ các điều từ đó trở đi và phần căn cứ ngay phía trên'})
         if ph: kq['ban_nhap'] = phieu.dat_chu(kq['ban_nhap'], self.yc)
+        if ph and self.bam_goc_bat:                                                 # QĐ-102
+            T_ = [str(a[i] if len(a) > i else k.get(n, '')) for i, n in enumerate(('loai', 'co_quan', 'so_ky_hieu', 'ngay', 'trich_yeu'))]; kq['ban_nhap'], x_ = than_phieu.khung(kq['ban_nhap'], *T_, phieu.sach(ph)); kq['theo_dan'] = list(kq.get('theo_dan') or []) + x_
         vao = ' '.join(str(x) for x in (*a, *k.values()) if isinstance(x, str)) + ' ' + goc_y
         kq['ban_nhap'] = re.sub(r'\[Họ và tên\]\s+((?:[' + loi.HOA_VIET + '][' + loi.THUONG_VIET + r']+\s?){2,4})', lambda m: m.group(1) if m.group(1).strip() in vao else m.group(0), kq['ban_nhap']); return kq
 
@@ -309,7 +317,7 @@ class Ban:
         if hasattr(self.soan, 'doc_truoc'): yc, p = self.soan.doc_truoc(lo, d.get('co_quan', ''), ty, y)
         else: yc = chuan_yeu_cau.chuan(y, lo); p = phieu.tu(yc, lo)
         if v.get('huy'): raise InterruptedError
-        v.update(tt='xem_hieu', yc=yc, phieu=p, soat=phieu.soat(y, p, lo, ty), tam='')
+        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty), tam='')
     def soan_theo(self, i, p):
         """Người soạn bấm Soạn trên phiếu. Việc đang chờ thì làm tiếp; việc đã xong thì mở việc mới với cùng bản ghi."""
         v = self.viec.get(i)
@@ -323,7 +331,7 @@ class Ban:
         d = v['d']; self.mh.bat_bo_day(True)
         if d.get('xem_truoc') and d.get('y_chi_dao', '').strip() and not d.get('nhan_sua') and 'phieu_soan' not in v: return self._doc_truoc(v)
         them = {'phieu': v['phieu_soan'], 'yc': v['yc']} if 'phieu_soan' in v and getattr(self.soan, 'nhan_phieu', False) else {}
-        kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''), **({'nhan_sua': d['nhan_sua']} if d.get('nhan_sua') else {}), **them)
+        kq = self.soan.soan_nhap(d.get('loai', ''), d.get('co_quan', ''), d.get('so_ky_hieu', ''), d.get('ngay', ''), (v.get('phieu_soan') or {}).get('ty') or d.get('trich_yeu', ''), tien_do=self._tien(v), y_chi_dao=d.get('y_chi_dao', ''), **({'nhan_sua': d['nhan_sua']} if d.get('nhan_sua') else {}), **them)
         v.update(tt='xong', kq={'ban_nhap': kq['ban_nhap'], 'co': kq['co'], 'the_thuc': kq['the_thuc'], 'canh_bao': kq['canh_bao'], 'giay': kq['giay'], 'loai': d['loai'], 'da_de_trong': kq.get('da_de_trong', []), 'da_sua_chinh_ta': kq.get('da_sua_chinh_ta', []), 'da_dien_han': kq.get('da_dien_han', []), 'chua_dua_vao': kq.get('chua_dua_vao', []), 'theo_dan': kq.get('theo_dan', []), 'tu_them': kq.get('tu_them', []), 'da_viet_lai': kq.get('da_viet_lai', []), 'doc': (getattr(self.soan, 'doc', None) or {}).get('hieu', []), 'doc_ghi': (getattr(self.soan, 'doc', None) or {}).get('ghi', []), 'phieu': v.get('phieu_soan')})
     def xem(self, i):
         v = self.viec.get(i)

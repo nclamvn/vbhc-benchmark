@@ -898,7 +898,32 @@ def qd100_():
     r = F.dat_chu(bai, {'y': '- Phó Thủ tướng Chính phủ Lê Văn Bình chủ trì họp.'}); k('đầu đề điền tên người chủ trì đã ghi trên phiếu, chỗ ký để trống', 'Kết luận của Phó Thủ tướng Chính phủ Lê Văn Bình\n' in r and r.endswith('[Họ và tên]'), r)
 
 
+def qd102_():
+    """Thân bài và khung dựng thẳng từ phiếu đã duyệt (chữ trong ví dụ là tự đặt)."""
+    import than_phieu as T, phieu as F, bam_goc as G, viet_lai as V, giong as GI
+    p = {'gui': 'Sở A, Sở B', 'hop': '', 'du': '', 'cau_dan': 'Phó Chủ tịch Ủy ban nhân dân tỉnh Lê Văn Bình có ý kiến', 'ket': '', 'boi_canh': [{'c': 0, 't': 'Xét đề nghị của Sở A tại Công văn số 12/SA-KT ngày 05/3/2026'}], 'viec': [{'c': 0, 't': 'Sở A:'}, {'c': 1, 't': 'Làm trong thẩm quyền, theo luật.'}, {'c': 1, 't': 'Rà soát kho giống trước ngày 15/4/2026'}, {'c': 0, 't': 'Sở B phối hợp với Sở A'}], 'ky_chuc': 'Phó Chủ tịch', 'ky_ten': '', 'nhan': ['Sở C', 'Sở A'], 'dan': []}
+    D = F.dong_vai(F.sach(p), 'Công văn', 'V/v kho giống'); th = T.than([(v, c) for v, c, _ in D], [t for _, _, t in D], 'Công văn', 'UBND tỉnh X', 'V/v kho giống')
+    k('thân bài đủ từng dòng của phiếu, đúng thứ tự, đúng cấp', th == 'Xét đề nghị của Sở A tại Công văn số 12/SA-KT ngày 05/3/2026, Phó Chủ tịch Ủy ban nhân dân tỉnh Lê Văn Bình có ý kiến như sau:\n\n1. Sở A:\n\na) Làm trong thẩm quyền, theo luật.\n\nb) Rà soát kho giống trước ngày 15/4/2026.\n\n2. Sở B phối hợp với Sở A.', th)
+    k('dòng phiếu giống lời dặn vẫn là nội dung', 'a) Làm trong thẩm quyền' in GI.don('X.\n\na) Làm trong thẩm quyền, theo luật.\n\nNơi nhận:\n- Lưu: VT.', 'y', '', True)[0])
+    b = 'UBND TỈNH KHÁC   CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n   Sắc 2023/     Độc lập - Tự do - Hạnh phúc\n\nSố: 9 /UBND-NN     X, ngày 10 tháng 3 năm 2026\nV/v ho giống\n\nKính gửi: Sở A.\n\n' + th + '\n\nNơi nhận:\n- Như trên;\n- VPCP: BTCN, các PCN;\n- Lưu: VT, KT (2).\n\nKT. CHỦ TỊCH THƯỜNG TRỰC\nPHÓ CHỦ TỊCH\n\n[Họ và tên]\n'
+    r, _ = T.khung(b, 'Công văn', 'UBND tỉnh X', '9/UBND-NN', '2026-05-10', 'V/v kho giống', p); L = r.split('\n')
+    k('phần đầu dựng lại từ ô đã nhập: tên cơ quan, số, ngày, trích yếu', L[0].startswith('ỦY BAN NHÂN DÂN ') and L[1].startswith('TỈNH X ') and 'Số: 9/UBND-NN' in r and 'ngày 10 tháng 5 năm 2026' in r and 'V/v kho giống' in r and 'Sắc' not in r and 'KHÁC' not in r, r[:300])
+    k('thân bài qua khung không đổi chữ nào', th in r); k('nơi gửi tách đủ, nơi nhận bỏ dòng cơ quan khác và nơi đã có ở "Kính gửi"', 'Kính gửi:\n- Sở A;\n- Sở B.' in r and 'Nơi nhận:\n- Như trên;\n- Sở C;\n- Lưu: VT, NN.' in r, r[-260:]); k('khối ký theo chức vụ trên phiếu', r.rstrip().endswith('KT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\n\n[Họ và tên]'), r[-80:])
+    import loi; k('phần đầu mới vẫn tách được khi xuất Word', (loi.tach_phan_dau(r) or {}).get('co_quan') == ['ỦY BAN NHÂN DÂN', 'TỈNH X'])
+    ck = lambda c: T.chuc_ky(c).split('\n\n')[0].split('\n')
+    k('khối ký: các cách gõ', ck('KT. Bộ trưởng, Chủ nhiệm / Phó Chủ nhiệm') == ck('PCN') == ['KT. BỘ TRƯỞNG, CHỦ NHIỆM', 'PHÓ CHỦ NHIỆM'] and ck('Phó Thủ tướng Thường trực') == ['KT. THỦ TƯỚNG', 'PHÓ THỦ TƯỚNG'] and ck('Thừa lệnh Chủ tịch, Phó Chánh Văn phòng') == ['TL. CHỦ TỊCH', 'KT. CHÁNH VĂN PHÒNG', 'PHÓ CHÁNH VĂN PHÒNG'] and ck('TM. UBND, Chủ tịch') == ['TM. ỦY BAN NHÂN DÂN', 'CHỦ TỊCH'] and ck('Giám đốc') == ['GIÁM ĐỐC'])
+    k('tách nơi gửi: không xé tên có dấu phẩy', T.tach_noi('Bộ A, Bộ Văn hóa, Thể thao và Du lịch; Các Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ') == ['Bộ A', 'Bộ Văn hóa, Thể thao và Du lịch', 'Các Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ'] and T.tach_noi('Bí thư Tỉnh ủy, Thành ủy và Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: X, Y') == ['Bí thư Tỉnh ủy, Thành ủy và Chủ tịch Ủy ban nhân dân các tỉnh, thành phố: X, Y'])
+    n = T.noi_nhan(['Thủ tướng Chính phủ (để báo cáo)', 'Bộ A', 'Bộ B', 'Văn phòng Chính phủ: Bộ trưởng, Chủ nhiệm', 'Văn phòng Chính phủ: các Phó Chủ nhiệm', 'Văn phòng Chính phủ: các Vụ TH, PL', 'Lưu: VT, PL'], 'Thông báo', 'Văn phòng Chính phủ', '1/TB-VPCP'); k('nơi nhận của Văn phòng Chính phủ gộp một dòng, một dòng Lưu', n == 'Nơi nhận:\n- Thủ tướng Chính phủ (để b/c);\n- Các Bộ: A, B;\n- VPCP: BTCN, các PCN, các Vụ: TH, PL;\n- Lưu: VT, PL.', n)
+    L = [{'c': c, 't': t} for c, t in ((0, 'Quan điểm:'), (1, 'i. Tư duy mới.'), (1, 'ii. Quy hoạch xa.'), (1, 'v. Làm ngay.'))]; k('bỏ số La Mã gõ sẵn', [t for _, t in F._xep_cap(L)] == ['Quan điểm:', 'Tư duy mới.', 'Quy hoạch xa.', 'Làm ngay.'])
+    d = lambda g, c: G.doi_y(g, c)
+    for ten, g, c in (('thêm chuyến đi', 'Phó Chủ tịch thay mặt tỉnh hỏi thăm, chia buồn với gia đình.', 'Phó Chủ tịch thay mặt tỉnh đi thăm hỏi, chia buồn với gia đình.'), ('bỏ "đối với …"', 'Cục Thuế quản lý khoản phí này đối với bên đứng ra thu, theo pháp luật về thuế.', 'Cục Thuế quản lý khoản phí này theo pháp luật về thuế.'), ('đổi "làm việc với" thành "phối hợp với"', 'Tỉnh chủ động làm việc với Bộ A để Bộ hướng dẫn.', 'Tỉnh phối hợp với Bộ A để Bộ hướng dẫn.'), ('thêm mức độ', 'Hồ sơ làm công phu, đạt chất lượng.', 'Hồ sơ làm công phu, đạt chất lượng cao.')): k('không nhận câu viết lại: ' + ten, bool(d(g, c)))
+    k('mất hẳn một vế thì không nhận', bool(G.mat_ve('Các sở lo cho tốt kế hoạch làm luật, rà soát hệ thống văn bản.', 'Các sở rà soát hệ thống văn bản.')) and not G.mat_ve('Các sở rà soát kho giống, báo cáo trước ngày 15/4.', 'Các sở rà soát kho giống và báo cáo trước ngày 15/4.'))
+    k('chữ nói thường: không sửa sai "tra soát", "Làm xong,"', V.cau_tho('Tra soát chứng từ.') == 'Tra soát chứng từ.' and V.cau_tho('Làm xong, Sở A báo cáo.') == 'Sau khi hoàn thành, Sở A báo cáo.' and V.cau_tho('Khen Sở A chịu nghe góp ý.') == 'Biểu dương Sở A lắng nghe góp ý.')
+    q = F.sach({**p, 'ty': ' V/v  kho giống mới '}); k('trích yếu sửa trên phiếu', q['ty'] == 'V/v kho giống mới')
+    m = F.mo_dau({**p, 'hop': 'Họp ngày 05/3/2026, tại trụ sở Ủy ban, do Phó Chủ tịch Lê Văn Bình chủ trì'}, 'Thông báo', 'Kết luận của Phó Chủ tịch Lê Văn Bình tại cuộc họp về kho giống'); k('"do … chủ trì" thành câu đủ', 'Phó Chủ tịch Lê Văn Bình đã chủ trì cuộc họp về kho giống.' in m and 'do Phó' not in m, m[:160])
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

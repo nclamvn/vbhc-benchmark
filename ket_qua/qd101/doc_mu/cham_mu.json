@@ -1,0 +1,207 @@
+{
+ "nguoi1": {
+  "cap": 20,
+  "hon": {
+   "ngang": 1,
+   "ngang rõ": 0,
+   "moi": 13,
+   "moi rõ": 8,
+   "cu": 6,
+   "cu rõ": 2
+  },
+  "bai_co_loi_nang": {
+   "moi": 2,
+   "cu": 10
+  },
+  "loi_nang": {
+   "moi": [
+    [
+     "H-11",
+     "đi thăm hỏi, chia buồn với người nhà các nạn nhân"
+    ],
+    [
+     "H-12",
+     "UBND TỈNH THÁI BÌNH"
+    ],
+    [
+     "H-12",
+     "VPCP: BTCN, các PCN,"
+    ]
+   ],
+   "cu": [
+    [
+     "H-20",
+     "Hồ sơ được làm công phu, đạt chất lượng cao"
+    ],
+    [
+     "H-07",
+     "hàng hóa đến vụ thu hoạch đang bị ùn ứ nghiêm trọng"
+    ],
+    [
+     "H-07",
+     "là đơn vị đứng đầu"
+    ],
+    [
+     "H-16",
+     "khu vực Trung Bộ dự báo có mưa lũ lớn"
+    ],
+    [
+     "H-16",
+     "đồng bộ hóa các khâu"
+    ],
+    [
+     "H-17",
+     "biết sẻ chia ngân sách trung ương với những nơi còn khó khăn cũng bị bão gây thiệt hại"
+    ],
+    [
+     "H-17",
+     "báo cáo lại là đã tự thu xếp được bằng nguồn của mình"
+    ],
+    [
+     "H-14",
+     "Bộ Lao động - Thương binh và Xã hội trình Chủ tịch nước tặng quà cho người có công với cách mạng"
+    ],
+    [
+     "H-01",
+     "Bộ Giao thông vận tải cung cấp thông tin về xe tạm nhập tái xuất theo hai văn bản"
+    ],
+    [
+     "H-12",
+     "không phân biệt quy định riêng của tỉnh Thái Bình"
+    ],
+    [
+     "H-12",
+     "chia thành 2 trường hợp: khoản được xác định qua Thông báo chấp nhận hồ sơ khai thuế điện tử gửi qua Cổng"
+    ],
+    [
+     "H-19",
+     "Bộ Giáo dục và Đào tạo tiếp tục triển khai các nhiệm vụ cụ thể đối với 100 trường phổ thông nội trú"
+    ],
+    [
+     "H-02",
+     "tiếp thu đầy đủ các ý kiến góp ý của các bộ, ngành, địa phương"
+    ],
+    [
+     "H-08",
+     "Nghị quyết số 66 ngày 26/6/2026 của Chính phủ"
+    ],
+    [
+     "H-08",
+     "tiếp thu ý kiến một cách xác đáng"
+    ],
+    [
+     "H-08",
+     "kịp thời chỉnh sửa dự thảo Luật để trình Quốc hội xem xét thông qua"
+    ]
+   ]
+  },
+  "khac": {
+   "moi": [],
+   "cu": []
+  }
+ },
+ "nguoi2": {
+  "cap": 20,
+  "hon": {
+   "cu": 5,
+   "cu rõ": 2,
+   "moi": 14,
+   "moi rõ": 10,
+   "ngang": 1,
+   "ngang rõ": 0
+  },
+  "bai_co_loi_nang": {
+   "moi": 4,
+   "cu": 10
+  },
+  "loi_nang": {
+   "moi": [
+    [
+     "H-05",
+     "Cục Thuế tỉnh quản lý khoản phí bảo vệ môi trường đối với khí thải theo quy định của pháp luật về quản lý thuế"
+    ],
+    [
+     "H-11",
+     "đi thăm hỏi, chia buồn với người nhà các nạn nhân"
+    ],
+    [
+     "H-01",
+     "V/v gia hạn giấy phép lấy xe tay lái"
+    ],
+    [
+     "H-12",
+     "UBND TỈNH THÁI BÌNH"
+    ]
+   ],
+   "cu": [
+    [
+     "H-19",
+     "Bộ Giáo dục và Đào tạo tiếp tục triển khai các nhiệm vụ cụ thể đối với 100 trường phổ thông nội trú"
+    ],
+    [
+     "H-14",
+     "Bộ Lao động - Thương binh và Xã hội trình Chủ tịch nước tặng quà cho người có công với cách mạng"
+    ],
+    [
+     "H-08",
+     "căn cứ Nghị quyết số 66 ngày 26/6/2026 của Chính phủ"
+    ],
+    [
+     "H-08",
+     "tiếp thu ý kiến một cách xác đáng"
+    ],
+    [
+     "H-08",
+     "kịp thời chỉnh sửa dự thảo Luật để trình Quốc hội xem xét thông qua"
+    ],
+    [
+     "H-01",
+     "Bộ Giao thông vận tải cung cấp thông tin về xe tạm nhập tái xuất theo hai văn bản"
+    ],
+    [
+     "H-01",
+     "V/v gia hạn giấy phép lấy xe tay lái"
+    ],
+    [
+     "H-07",
+     "Bộ Nông nghiệp và Phát triển nông thôn là đơn vị đứng đầu"
+    ],
+    [
+     "H-02",
+     "tiếp thu đầy đủ các ý kiến góp ý của các bộ, ngành, địa phương"
+    ],
+    [
+     "H-17",
+     "biết sẻ chia ngân sách trung ương với những nơi còn khó khăn"
+    ],
+    [
+     "H-20",
+     "Hồ sơ được làm công phu, đạt chất lượng cao"
+    ],
+    [
+     "H-12",
+     "không phân biệt quy định riêng của tỉnh Thái Bình"
+    ],
+    [
+     "H-12",
+     "chia thành 2 trường hợp: khoản được xác định qua Thông báo chấp nhận hồ sơ khai thuế điện tử"
+    ],
+    [
+     "H-16",
+     "khu vực Trung Bộ dự báo có mưa lũ lớn"
+    ]
+   ]
+  },
+  "khac": {
+   "moi": [],
+   "cu": []
+  }
+ },
+ "hai_nguoi_trung_nhau": 19,
+ "cong": {
+  "1. lỗi nặng cách mới không quá 1 bài": false,
+  "2. không nhiều hơn cách cũ": true,
+  "3. cách mới thua không quá 5/12": true
+ },
+ "DAT": false
+}
