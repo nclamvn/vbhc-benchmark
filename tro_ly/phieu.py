@@ -126,11 +126,15 @@ def hieu(p):
 # ---------- chỗ nên xem kỹ
 def _cau(t): return [c.strip() for c in re.split(r'(?<=[.;!?])\s+(?=[^\W\d_]|["“(\[])', _gon(t)) if c.strip()]
 _HOI_CHUYEN = re.compile(r'(?<![\wÀ-ỹ])(?:nhé|nha|nghen|ạ|hen|hả|giùm|giúp\s+(?:anh|chị|em|mình)|kẻo|khỏi\s+(?:cần|phải)|đừng|chừa|chấm\s+chấm|văn\s+thư\s+điền|bỏ\s+ngỏ|nhắn|gạch\s+đi|bản\s+nháp|trang\s+(?:rưỡi|thôi)|(?:nửa|một|hai|\d)\s+trang|đoạn\s+(?:này|đó|sau|trên)|câu\s+dẫn|ngắt\s+(?:câu|vế)|gộp\s+(?:một|vào|lại)|ý\s+này|lát\s+(?:chị|anh)|\?\s*$)(?![\wÀ-ỹ])|\?\s*$', re.I)
+_NOI_VE_BAI = re.compile(r"""(?<![\wÀ-ỹ])(?:mỗi\s+\S+\s+một\s+(?:mục|đoạn|câu)|gạch\s+(?:đầu\s+dòng|việc)|chủ\s+ngữ|chính\s+tả|(?:chữ|viết)\s+tắt|(?:để|đặt|tách|gộp|xếp)\s+(?:\S+\s+){0,2}(?:thành|trước|vào)\s+(?:một\s+|các\s+)?(?:mục|khoản|đoạn|gạch|câu)
+  |đoạn\s+(?:dẫn|một|hai|ba|đầu|cuối)|(?:hai|ba|bốn|\d)\s+đoạn|đủ\s+(?:hai|ba|bốn|\d)\s+(?:ý|mục)|(?:câu|dòng)\s+(?:cuối|kết|đầu|quen|mở|dẫn)|(?:cả\s+)?(?:bài|thông\s+báo|công\s+văn|văn\s+bản|công\s+điện)\s+chỉ\s+(?:có|cần|nêu)|chỉ\s+(?:vậy|thế|nhiêu)|(?:không|chưa|đừng)\s+(?:có|ghi|cần|đặt|thêm|nêu|nhắc|kê|liệt\s+kê)\s+(?:\S+\s+){0,2}(?:hạn|thêm|lại|tên|số|gì|ai)
+  |không\s+cần\s+(?:liệt|nêu|ghi|nhắc|kể|viết)|không\s+giao\s+việc|bỏ\s+hết|lấy\s+theo\s+(?:tin|bản|cái)|nhầm\s+(?:vai|người|nơi|nguồn|nghị|số|tên|chỗ)|chỗ\s+nhầm|cấm\s+lẫn|đừng\s+lẫn|chữ\s+dùng\s+là|dùng\s+chữ|(?:dựng|soạn|thảo|viết|làm)\s+(?:giúp\s+)?(?:thông\s+báo|công\s+văn|công\s+điện|cv|tb)|viết\s+(?:ra|từ\s+đầu|lại|liền|gọn|ngắn)|thứ\s+tự\s+(?:này|sau|dưới)|(?:nhóm|mục|ý)\s+dưới\s+đây|báo\s+cáo\s+lại\s*:\s*không|vay\s+thoi|khong\s+co\s+han|nhe)(?![\wÀ-ỹ])
+  |\[\s*[xX]?\s*\]|\[[^\]\d…]{4,}\]|\([^)]{0,60}(?:ghi|viết|để\s+trống|sửa\s+câu|gỡ\s+băng|đọc\s+lại|hỏi\s+lại)[^)]{0,60}\)|(?:^|[.;:]\s)(?:hạn|thủ\s+tục|ai\s+\S+)[^.;?]{0,40}\?""", re.I | re.X)
 def giong_dan(c):
     """Câu này giống lời nói riêng với người soạn?"""
     import sap_de as S
     c = _gon(c); q = re.sub(r'"[^"]*"|“[^”]*”', ' ', S._KHONG_DAN.sub(' ', c))
-    return S.la_dan(c) or bool(_HOI_CHUYEN.search(q)) or bool(re.search(r'(?<![\wÀ-ỹ])(?:em|anh|chị|tôi|mình|(?<!\()(?:e|a|c)(?!\)))(?![\wÀ-ỹ.])', q)) and not re.search(r'(?<![\wÀ-ỹ])(?:trẻ|các|những|đàn|người)\s+(?:em|anh|chị)', c)
+    return S.la_dan(c) or bool(_NOI_VE_BAI.search(q)) or bool(_HOI_CHUYEN.search(q)) or bool(re.search(r'(?<![\wÀ-ỹ])(?:em|anh|chị|tôi|mình|(?<!\()(?:e|a|c)(?!\)))(?![\wÀ-ỹ.])', q)) and not re.search(r'(?<![\wÀ-ỹ])(?:trẻ|các|những|đàn|người)\s+(?:em|anh|chị)', c)
 
 
 def kieu_nghi(c):

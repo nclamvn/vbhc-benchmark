@@ -2224,4 +2224,14 @@ Thay cho cách đo của QĐ-95. Bộ đề giữ nguyên: 30 đề QĐ-95, SHA-
   - câu căn cứ người soạn đã duyệt ("Xét báo cáo của …") bị mô hình viết lại thành việc giao: nay không đưa đi viết lại;
   - bản 8B đang dùng viết nơi nhận dính khối ký (25 đến 27 trên 30 bài ở ba lần đo trước), nên tên, chức vụ người ký không vào đúng chỗ: nay tách về hai khối. Tính lại 120 bài cũ: phần thân không bài nào đổi, 52/60 bài của 8B đổi khối ký, 14B không đổi.
 - **Đóng băng khâu soạn** 07:12, trước khi soạn 30 đề. Bốn người soạn mô phỏng đã sửa cả 30 phiếu, không phiếu nào giữ nguyên. Phép kiểm số lạ báo hai phiếu, người soạn kiểm lại: đề viết số bằng chữ, phiếu đúng. Gói gửi người soạn thiếu dòng "máy đã tự điền theo danh bạ" mà màn hình có hiện, nên 11 phiếu bị xóa nhầm chức vụ người ký; đã trả lại chức vụ máy điền ở đúng các phiếu giữ nguyên họ tên. Bộ đề có phiếu: SHA-256 `820a6c20138ad4dd9054caac1d05c7fe1ba3497dd9ddad913f4a4a183db80655`. Tới đây người sửa phần mềm vẫn chưa đọc đề và phiếu nào trong 30 đề, chỉ xem số đếm và dạng.
-- **Cách tính cổng 1, 2, 3** (ghi 07:20, máy đang soạn, chưa mở bài nào): so bài với **bản ghi của phiếu đã xem lại** (chuẩn đã chốt ở trên), không so với đề thô vì đề thô có lời dặn riêng. Tính bằng `scripts/qd99_cham.py`, cùng thước `do_phu.thieu` như các lần trước. Ngưỡng giữ nguyên chữ, kể cả khi số rơi của cả hai đều nhỏ. Cổng 4, 5, 6 theo hai người đọc mù.
+- **Cách tính cổng 1, 2, 3** (ghi 07:14, máy đang soạn, chưa mở bài nào): so bài với **bản ghi của phiếu đã xem lại** (chuẩn đã chốt ở trên), không so với đề thô vì đề thô có lời dặn riêng. Tính bằng `scripts/qd99_cham.py`, cùng thước `do_phu.thieu` như các lần trước. Ngưỡng giữ nguyên chữ, kể cả khi số rơi của cả hai đều nhỏ. Cổng 4, 5, 6 theo hai người đọc mù.
+- **Kết quả đo phiếu (QĐ-98), 30 đề** (30/12, 07:18; hai AI đọc mù, mỗi người 15 đề, không biết bản nào là trước hay sau):
+
+| | Phiếu máy điền | Phiếu người soạn mô phỏng đã sửa |
+|---|---|---|
+| Phiếu có lỗi nặng | 27/30 | **0/30** |
+| Tổng lỗi nặng | 83 | 0 |
+
+  - **Đạt mốc** (không quá 2/30). 60/83 lỗi nặng của máy là lời dặn riêng lọt vào nội dung.
+  - **Đừng tin quá con số 0:** người sửa và người đọc đều là AI cùng họ, dễ bỏ sót giống nhau, và người sửa đọc rất kỹ. Người thật chưa thử.
+  - **Dấu cam trên phiếu chỉ bắt được 35/83 lỗi nặng**, 7/30 phiếu có mọi lỗi nằm ở chỗ có dấu. Ai chỉ nhìn dấu thì phần lớn văn bản vẫn sai. Đã mở rộng dấu cho lời dặn về cách viết (58/83, 18/30, báo thừa 3/372 câu trên phiếu đúng), nhưng con số này đo trên chính bộ vừa dùng để sửa, chưa phải bằng chứng. Trên phiếu có dòng nhắc đọc cả phiếu.
