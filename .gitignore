@@ -76,3 +76,5 @@ m25/hoc.jsonl
 m25/kiem.jsonl
 m25/giau.jsonl
 m26/*.jsonl
+m26/phan_*/
+m26/thong_ke.json

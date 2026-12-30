@@ -23,6 +23,8 @@ def chay(viec, dau, cau_hinh):
     if viec == 'chung':
         moi['HC_DE'] = 'm105/de_hoi_chung.jsonl'
         B = [('hỏi chung 8B', [py, 'scripts/hoi_chung.py', 'sinh', '--model', Q8, '--ra', dau + '_hc_8b.jsonl']), ('hỏi chung 30B', [py, 'scripts/hoi_chung.py', 'sinh', '--model', Q30, '--ra', dau + '_hc_30b.jsonl']), ('luật 8B v1.1', [py, 'scripts/qd105_chay.py', '_luat', Q8, A8, dau + '_luat_8b.jsonl'])]
+    elif viec == 'hoc_b11':                                                          # huấn luyện B11 rồi đọc đề kiểm bằng bản vừa học
+        moi.update(CAU=os.path.expanduser(c['cau']), CAU_SHA=c['cau_sha'], HOC_SHA=c['hoc_sha']); de = os.path.expanduser(c['de']); B = [('huấn luyện B11', ['bash', 'scripts/chay_30b_b11_mac.sh']), ('đọc đề kiểm bằng B11', [py, 'scripts/qd94_doc.py', '--de', de, '--model', Q30, '--adapter', f'{R}/m26_30b/tot_nhat', '--cach', 'nhan', '--ra', dau + '_doc_b11.jsonl'])]
     else:
         import qd99_bo; de = qd99_bo._dung({'de': c['de'], 'sha': c['sha']}, '')
         if viec == 'm26': B = [('viết ngược 30B', [py, 'scripts/m26_viet.py', de, Q30, dau + '_m26.jsonl', c.get('hat') or 'm26a'])]
