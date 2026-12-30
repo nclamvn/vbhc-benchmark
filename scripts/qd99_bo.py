@@ -20,8 +20,10 @@ def doc(de, cach): t = _doc(de, 'doc'); return _dung(t, de), (t or {}).get('cach
 
 
 def soan(de, ra):
-    """→ (lệnh cho mô hình thứ hai hoặc None, tệp đề)"""
-    if os.environ.get('QD99_BAN_HAI'): return None, de
-    t = _doc(de, 'soan'); de = _dung(t, de); h = (t or {}).get('ban_hai')
-    if not h: return None, de
-    os.environ['QD99_BAN_HAI'] = '1'; return ['scripts/qd81_do.py', 'y', '--de', de, '--model', h['model'], '--adapter', os.path.expanduser(h['adapter']), '--ra', ra[:-6] + '_ban_hai.jsonl', '--doc', '0'], de
+    """→ (lệnh cho lượt thứ hai hoặc None, tệp đề, cấu hình lượt này). Tệp thay_de có "ban_dau": lượt đầu dùng mô hình ghi ở đó thay cho mô hình trong lệnh.
+    "bam": true/false bật tắt cách viết lại của QĐ-100, để so hai cách trên cùng một mô hình."""
+    t = _doc(de, 'soan') or {}
+    if os.environ.get('QD99_BAN_HAI'): return None, de, t.get('ban_hai') or json.loads(os.environ['QD99_BAN_HAI'])
+    de = _dung(t, de); h = t.get('ban_hai')
+    if not h: return None, de, t.get('ban_dau') or {}
+    os.environ['QD99_BAN_HAI'] = json.dumps(h); return ['scripts/qd81_do.py', 'y', '--de', de, '--model', h['model'], '--adapter', os.path.expanduser(h['adapter']), '--ra', ra[:-6] + '_ban_hai.jsonl', '--doc', '0'], de, t.get('ban_dau') or {}

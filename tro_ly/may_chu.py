@@ -193,7 +193,7 @@ class MaySoan(loi.May):
         if y and han:
             moi, han, tl = su_viec.soat_dien(moi, y, han); sv += ['Trả lại chỗ trống, số không hợp với câu: ' + x + ' (“' + c + '”)' for x, c in tl]
         moi, vb = su_viec.bo_van_ban_tu_dan(moi, y) if y else (moi, []); sv += ['Bỏ văn bản không số máy tự dẫn: ' + x[:150] for x in vb]      # QĐ-86: sau khi số máy tự đoán đã thành chỗ trống
-        moi, dc = su_viec.don_can_cu(moi, lo, y) if y else (moi, []); sv += dc; moi, tv = su_viec.them_van_ban_can_cu(moi, lo, y) if y else (moi, []); moi, xv = su_viec.xet_van_ban_de_nghi(moi, lo, y) if y else (moi, []); tv += xv; sv += ['Thêm vào căn cứ văn bản đề có nhắc: ' + x for x in tv]; moi, tnn = su_viec.nn_ten_nguoi(moi, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan, cb['truong'][1]) if y else (moi, []); sv += ['Nơi nhận: bỏ tên người máy tự đặt (' + x + ')' for x in tnn]
+        moi, dc = su_viec.don_can_cu(moi, lo, y) if y else (moi, []); sv += dc; moi, tv = su_viec.them_van_ban_can_cu(moi, lo, y) if y else (moi, []); moi, xv = su_viec.xet_van_ban_de_nghi(moi, lo, y) if y else (moi, []); tv += xv; sv += ['Thêm vào căn cứ văn bản đề có nhắc: ' + x for x in tv]; moi, tnn = su_viec.nn_ten_nguoi(moi, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan, cb['truong'][1]) if y else (moi, []); sv += ['Nơi nhận: bỏ tên người máy tự đặt (' + x + ')' for x in tnn]; moi, tl = su_viec.nn_tinh_la(moi, ' '.join(map(str, cb['truong'])) + ' ' + y + ' ' + dan) if y else (moi, []); moi, cl = su_viec.dat_ten_co_quan(moi, cb['truong'][1]); sv += [x[:1].upper() + x[1:] for x in tl + cl]
         b = super().hau_xu_ly(moi, cb) if moi != a['ban_nhap'] else a; b.update(ban_nhap_tho=goc, da_sua_chinh_ta=ct, da_dien_han=han, theo_de=sv, cau_chep=chep, da_dien_can_cu=a['da_dien_can_cu'], da_de_trong=bo); return b
     def chuan_bi_soan(self, loai, co_quan, so_ky_hieu, ngay, trich_yeu, ngoai_pham_vi=False, y_chi_dao='', vi_du=''):
         """Yêu cầu dài hơn mức mô hình soạn thảo nhận (3.000 ký tự): mô hình đọc bản rút gọn, phần mềm vẫn dựng thân bài từ bản đủ."""
@@ -202,6 +202,7 @@ class MaySoan(loi.May):
         if ngan != du: cb['y_chi_dao'] = re.sub(r'\n{3,}', '\n\n', du)
         return cb
     nhan_phieu = True
+    bam_goc_bat = True   # QĐ-100: soạn từ phiếu người soạn đã duyệt thì giữ nguyên câu đã đúng, câu viết lại đổi ý thì bỏ
     def doc_truoc(self, loai, co_quan, trich_yeu, y):
         "QĐ-98: chỉ đọc đề, chưa soạn → (bản ghi, phiếu cho người soạn xem)."
         yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}
@@ -215,10 +216,10 @@ class MaySoan(loi.May):
             ve_ = str(a[4] if len(a) > 4 else k.get('trich_yeu', '')); hl0 = []
             try: self.yc['y'], hl0 = viet_lai.giai_tat(self._sinh_goc, self.yc['y'], self.yc.get('ngo'), ve=ve_); self.yc['ngo'] = {w: L for w, L in (self.yc.get('ngo') or {}).items() if w not in dict(hl0)}; self.yc['chua_ro'] = [w for w in self.yc.get('chua_ro') or [] if w not in dict(hl0)]
             except Exception: hl0 = []
-            try: k['y_chi_dao'], self.viet = viet_lai.viet_lai(self._sinh_goc, self.yc['y'], a[0] if a else k.get('loai', ''), toi_da=20000, nen=(self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ve=str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ngo=self.yc.get('ngo'), giu=phieu.giu_nguyen(self.yc) if ph else ())
+            try: k['y_chi_dao'], self.viet = viet_lai.viet_lai(self._sinh_goc, self.yc['y'], a[0] if a else k.get('loai', ''), toi_da=20000, nen=(self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ve=str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), ngo=self.yc.get('ngo'), giu=phieu.giu_nguyen(self.yc) if ph else (), bam=bool(ph) and self.bam_goc_bat)
             except Exception as e: self.viet = [{'goc': '', 'moi': '', 'giu': 'không viết lại được: ' + str(e)[:80]}]; k['y_chi_dao'] = self.yc['y']
             k['y_chi_dao'], self.hieu_la, _ = chu_tat.mo(k['y_chi_dao'], (self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), loai_tru=list(chuan_yeu_cau.HAI_NGHIA), ep=True); self.hieu_la = hl0 + self.hieu_la      # chữ viết tắt còn sót: viết đủ theo nghĩa hợp nhất, có báo
-        elif self.yc and getattr(self, 'viet_san', None): k['y_chi_dao'], self.viet = viet_lai.ap(self.yc['y'], self.viet_san), self.viet_san      # tính lại từ nhật ký, không cần mô hình
+        elif self.yc and getattr(self, 'viet_san', None): k['y_chi_dao'], self.viet = viet_lai.ap(self.yc['y'], self.viet_san, bam=bool(ph) and self.bam_goc_bat), self.viet_san      # tính lại từ nhật ký, không cần mô hình
         self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')
         self.qua_ngan = self.qua_ngan or su_viec.ket_luan_rong(kq['ban_nhap'], a[0] if a else k.get('loai', ''), a[4] if len(a) > 4 else k.get('trich_yeu', ''))

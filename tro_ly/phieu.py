@@ -70,15 +70,41 @@ def mo_dau(p, loai, trich_yeu=''):
     return h + '.' + (' ' + su_viec._cau_du(_gon(p['du']).rstrip(' .;')) + '.' if p['du'] else '') + '\n\n' + (ng or 'Sau khi nghe báo cáo và ý kiến phát biểu của các đại biểu dự họp') + ', ' + dan + ':'
 
 
+def _chu_thich(t):
+    """Lời ghi "[chú thích chân trang: các kết luận …]" là chuyện trình bày: giữ phần nội dung, để trong ngoặc đơn."""
+    t = re.sub(r'(?<=[:;])\s+[-–+•]\s+(\S+)', lambda m: ' ' + (m[1] if re.match(r'(?:Bộ|Ủy|Sở|Thủ|Phó|Chủ|Văn|Ngân|Tổng|Tập|Công|UBND|Luật|Nghị|Quyết|Quốc|Chính|Hội|Ban|Thanh|Việt)$|[^\W\d_]*[A-ZĐ]{2}', m[1]) else m[1][:1].lower() + m[1][1:]), t)      # gạch đầu dòng dồn vào giữa câu
+    return re.sub(r'[\[(]\s*(?:ghi\s+)?chú\s+thích\s+(?:ở\s+|dưới\s+|cuối\s+)*(?:chân\s+|cuối\s+)?trang\s*:\s*(?:văn\s+bản\s+(?=về\s))?([^\[\]()]{6,600})[\])]', r'(\1)', t, flags=re.I)
+
+
+_CQ_VB = r'((?:Ủy\s+ban\s+nhân\s+dân|UBND|Bộ|Sở|Ngân\s+hàng|Thanh\s+tra|Văn\s+phòng|Tập\s+đoàn|Tổng\s+[Cc]ông\s+ty|Công\s+ty|Hiệp\s+hội|Ban|Viện|Liên\s+đoàn|Phòng)\s[^,;.:]{2,110}?)'
+def _xep_vb(t):
+    """"Văn bản số X ngày D của cơ quan A kiến nghị B." → "Cơ quan A có Văn bản số X ngày D kiến nghị B.": chỉ đảo chỗ, không đổi chữ nào khác."""
+    m = re.match(r'((?:Văn\s+bản|Công\s+văn|Tờ\s+trình|Báo\s+cáo)\s+số\s+\S+?(?:\s+ngày\s+\d{1,2}/\d{1,2}/\d{4})?)\s+của\s+' + _CQ_VB + r'(\s+(?:kiến\s+nghị|đề\s+nghị|báo\s+cáo|đề\s+xuất|xin\s+ý\s+kiến|gửi|trình)\s.+)$', t, re.S)
+    return f'{m[2]} có {m[1]}{m[3]}' if m else t
+
+
 def ban_ghi(p, loai, trich_yeu=''):
     ra = []; tb = loai == 'Thông báo'; mo = mo_dau(p, loai, trich_yeu)
     if p['gui'] and not tb: ra.append('- Kính gửi: ' + _cham(p['gui']))
     if p['hop']: ra.append('- ' + _cham(_dong_hop(p['hop']) if mo else p['hop']))
     if p['du']: ra.append('- Dự: ' + _cham(p['du']))
-    dong = lambda L: [('  + ' if d['c'] and i else '- ') + _hoa(_cham(d['t'])) for i, d in enumerate(L)]
-    ra += dong([d for d in p['boi_canh'] if not (mo and _NGHE.match(d['t']))])
+    dong = lambda L: [('  + ' if d['c'] and i else '- ') + _hoa(_cham(_chu_thich(d['t']))) for i, d in enumerate(L)]
+    ra += dong([dict(d, t=_xep_vb(d['t'])) for d in p['boi_canh'] if not (mo and _NGHE.match(d['t']))])
     if p['cau_dan'] and not mo: ra.append('- ' + p['cau_dan'].rstrip(' :.') + ':')
     return '\n'.join(ra + dong(p['viec']))
+
+
+_GIAI = {'PPP': 'đối tác công tư', 'ICAO': 'Tổ chức Hàng không dân dụng quốc tế', 'ODA': 'hỗ trợ phát triển chính thức', 'FDI': 'đầu tư trực tiếp nước ngoài'}
+def _giai_tat(t):
+    """Thân bài: "UBND" viết đủ; chữ tắt tiếng Anh quen dùng thì lần đầu viết đủ kèm chữ tắt trong ngoặc. Trong ngoặc kép giữ nguyên."""
+    P = re.split(r'("[^"]*"|“[^”]*”)', t); da = {w for w in _GIAI if re.search(r'\(' + w + r'\)', t) or re.search(_GIAI[w], t, re.I)}
+    for i in range(0, len(P), 2):
+        P[i] = re.sub(r'(?<![\wÀ-ỹ/&-])UBND(?=\s+(?:tỉnh|thành|huyện|xã|phường|các|cấp|quận|thị))', 'Ủy ban nhân dân', P[i])
+        for w, n in _GIAI.items():
+            if w in da: continue
+            m = re.search(r'(?<![\wÀ-ỹ/&(-])' + w + r'(?![\wÀ-ỹ/&)-])', P[i])
+            if m: P[i] = P[i][:m.start()] + f'{n} ({w})' + P[i][m.end():]; da.add(w)
+    return ''.join(P)
 
 
 def giu_nguyen(yc):
@@ -95,6 +121,12 @@ def dat_chu(bai, yc):
     """Chỗ người soạn ghi rõ trên phiếu thì vào bài đúng chữ ấy: câu kết, dòng "Đồng kính gửi"."""
     import su_viec
     if yc.get('ket'): bai = su_viec.dat_cau_ket(bai, yc['ket'])
+    a = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi|THÔNG\s+BÁO|QUYẾT\s+ĐỊNH|CÔNG\s+ĐIỆN)', bai); b = su_viec.NOI_NHAN.search(bai)
+    if a and b and a.start() < b.start(): bai = bai[:a.start()] + _giai_tat(bai[a.start():b.start()]) + bai[b.start():]
+    def ten(m):                                                                      # đầu đề "Kết luận của Phó Thủ tướng Chính phủ [Họ và tên]" mà phiếu ghi đúng một người giữ chức ấy: điền tên người ấy
+        N = set(re.findall(re.escape(re.sub(r'\s+', ' ', m[1])) + r'\s+((?:[^\W\d_a-zà-öø-ÿ]\w*\s+){1,3}[^\W\d_a-zà-öø-ÿ]\w*)(?=\s+(?:đã|chủ|kết|có|yêu|dự|giao)|\s*[,.;:])', re.sub(r'\s+', ' ', yc['y'] + ' ' + (yc.get('mo_dau') or ''))))
+        N = {x for x in N if all(w[0].isupper() for w in x.split())}; return m[0] if len(N) != 1 else m[1] + ' ' + N.pop()
+    if a and b and a.start() < b.start(): b = su_viec.NOI_NHAN.search(bai); bai = bai[:a.start()] + re.sub(r'((?:Phó\s+)?Thủ\s+tướng(?:\s+Thường\s+trực)?\s+Chính\s+phủ|(?:Phó\s+)?Thủ\s+tướng|Phó\s+Chủ\s+tịch(?:\s+Ủy\s+ban\s+nhân\s+dân\s+(?:tỉnh|thành\s+phố))?)\s+\[Họ và tên\]', ten, bai[a.start():b.start()]) + bai[b.start():]
     if yc.get('dong_gui'): bai = re.sub(r'(?m)^(\s*(-\s+)?)([^\n]*?)[;,]\s+đồng\s+kính\s+gửi\s*:\s*', lambda m: m[1] + m[3] + (';\n- Đồng kính gửi: ' if m[2] else '.\nĐồng kính gửi: '), bai, count=1, flags=re.I)
     return bai
 

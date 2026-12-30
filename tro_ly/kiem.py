@@ -861,7 +861,34 @@ def qd98_():
     v = cho(b.them({**d, 'xem_truoc': '1', 'y_chi_dao': ''}), ('xem_hieu', 'xong', 'loi')); k('không có yêu cầu thêm thì soạn luôn', v['tt'] == 'xong'); v = cho(b.them(d), ('xem_hieu', 'xong', 'loi')); k('gọi kiểu cũ vẫn soạn luôn', v['tt'] == 'xong')
 
 
+def qd100_():
+    """Câu người soạn đã duyệt giữ nguyên chữ, chỉ viết lại câu còn thô, viết lại đổi ý thì bỏ (chữ trong ví dụ là tự đặt)."""
+    import re, bam_goc as G, viet_lai as V, phieu as F, dung_than as DT
+    k('câu văn bản thì không viết lại', not any(G.can_sua(x) for x in ('Sở A chủ trì, phối hợp với Sở B rà soát kho giống trước ngày 15/4/2026.', 'Ủy ban nhân dân các xã tuyên truyền để người dân thực hiện nghiêm quy định về an toàn thực phẩm.', 'Bộ A xem xét, xử lý kiến nghị của tỉnh theo thẩm quyền.')))
+    k('câu cụt, khẩu ngữ thì đưa viết lại', all(G.can_sua(x) for x in ('Sở A lo cho xong vụ kho giống.', 'đốc các xã làm cho kỹ', 'Kho giống tỉnh.', 'Chỗ nào thiếu thì báo.')))
+    d = lambda g, c: G.doi_y(g, c); g = 'Sở A lo rà soát kho giống ở các xã, không để thiếu.'
+    k('viết lại đúng ý thì nhận', not d(g, 'Sở A rà soát kho giống tại các xã, không để thiếu.'), d(g, 'Sở A rà soát kho giống tại các xã, không để thiếu.'))
+    for ten, c in (('thêm "đã"', 'Sở A đã rà soát kho giống tại các xã, không để thiếu.'), ('thêm người', 'Chủ tịch tỉnh yêu cầu Sở A rà soát kho giống tại các xã, không để thiếu.'), ('thêm phạm vi', 'Sở A rà soát toàn bộ kho giống trọng điểm tại các xã, không để thiếu.'), ('mất phủ định', 'Sở A rà soát kho giống tại các xã.'), ('đổi tên', 'Sở B rà soát kho giống tại các xã, không để thiếu.')): k('viết lại đổi ý thì bỏ: ' + ten, bool(d(g, c)))
+    k('đổi người bị kiểm điểm thành người kiểm điểm', bool(d('Chủ tịch tỉnh cho kiểm điểm các sở, ngành về hồ sơ mỏ.', 'Chủ tịch tỉnh chỉ đạo các sở, ngành kiểm điểm về hồ sơ mỏ.')))
+    hoi = []
+    def sinh(tin, n): hoi.append(tin[-1]['content']); return '\n'.join(f'{m[1]}. ' + ('Sở B đã rà soát kho giống trọng điểm.' if 'kho' in m[2] else m[2]) for m in re.finditer(r'(?m)^(\d+)\. (.+)$', hoi[-1]))
+    y = '- Sở A chủ trì, phối hợp với Sở B kiểm tra trại giống trước ngày 15/4/2026.\n- Sở B lo xong vụ kho giống.'; ra, nk = V.viet_lai(sinh, y, 'Công văn', bam=True)
+    k('cả bài: câu đúng không gửi cho mô hình, câu đổi ý trả về chữ gốc', 'Sở A chủ trì, phối hợp với Sở B kiểm tra trại giống trước ngày 15/4/2026.' in ra and not any('trại giống' in h.split('1. ')[-1] for h in hoi) and 'đã rà soát' not in ra and 'trọng điểm' not in ra and len(nk) == 1 and nk[0]['giu'], (ra, nk))
+    k('thay chữ nói thường, không đụng từ ghép', V.cau_tho('Cho kiểm điểm người để xảy ra vi phạm ở tỉnh.') == 'Tổ chức kiểm điểm người để xảy ra vi phạm tại tỉnh.' and V.cau_tho('Phát triển nhà ở xã hội, giá điện giờ cao điểm.') == 'Phát triển nhà ở xã hội, giá điện giờ cao điểm.', V.cau_tho('Phát triển nhà ở xã hội, giá điện giờ cao điểm.'))
+    k('"Văn bản số … của cơ quan … kiến nghị" đảo thành câu có chủ ngữ', F._xep_vb('Văn bản số 12/UBND-KT ngày 05/3/2026 của Ủy ban nhân dân tỉnh X kiến nghị cấp vốn.') == 'Ủy ban nhân dân tỉnh X có Văn bản số 12/UBND-KT ngày 05/3/2026 kiến nghị cấp vốn.')
+    v = [{'t': t, 'con': [], 'mo': False, 'cap': 1} for t in ('Các sở trả lời 2 kiến nghị sau.', 'Kiến nghị về giống.', 'Cơ quan chủ trì: Sở A.', 'Kiến nghị về vốn.', 'Cơ quan chủ trì: Sở B.')]; R = DT.gom_y(v)
+    k('"Cơ quan chủ trì:" nhập vào mục ngay trước, "2 kiến nghị sau" nhận hai mục làm ý con', len(R) == 1 and R[0]['con'] == ['Kiến nghị về giống. Cơ quan chủ trì: Sở A.', 'Kiến nghị về vốn. Cơ quan chủ trì: Sở B.'], R)
+    k('câu bối cảnh cụt thì nối vào câu dẫn', DT._cau_cut('Về thông tin báo X nêu tình trạng ùn tắc đăng kiểm') and not DT._cau_cut('Về việc này, Sở A đã có công văn báo cáo'))
+    k('chữ tắt trong thân bài viết đủ một lần', F._giai_tat('UBND tỉnh X làm đường PPP; đường PPP khác. "UBND tỉnh"') == 'Ủy ban nhân dân tỉnh X làm đường đối tác công tư (PPP); đường PPP khác. "UBND tỉnh"', F._giai_tat('UBND tỉnh X làm đường PPP; đường PPP khác. "UBND tỉnh"'))
+    import su_viec as SV
+    r = SV.nn_tinh_la('Bài.\n\nNơi nhận:\n- UBND các tỉnh, thành phố: Hà Tĩnh, Bến Tre, TP Hồ Chí Minh, Cần Thơ;\n- Lưu: VT.', 'họp với Hà Tĩnh, TPHCM'); k('nơi nhận: tỉnh đề không nhắc thì bỏ', '- UBND các tỉnh, thành phố: Hà Tĩnh, TP Hồ Chí Minh;' in r[0] and len(r[1]) == 1, r)
+    dd = 'ỦY BAN NHÂN DÂN TỈNH X    CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nSỞ KẾ HOẠCH VÀ ĐẦU TƯ         Độc lập - Tự do - Hạnh phúc\n\n   Số: 197 /TB-HĐTD\n'
+    k('tên cơ quan ở góc trên: khác hẳn cơ quan đã nhập thì đặt lại, đúng thì để yên', 'HỘI ĐỒNG TUYỂN DỤNG CÔNG CHỨC TỈNH X         Độc lập' in SV.dat_ten_co_quan(dd, 'Hội đồng Tuyển dụng công chức tỉnh X năm 2024 theo Nghị định số 1')[0] and SV.dat_ten_co_quan(dd, 'Sở Kế hoạch và Đầu tư tỉnh X')[0] == dd and SV.dat_ten_co_quan(dd, 'Ủy ban nhân dân tỉnh X')[0] == dd)
+    bai = 'THÔNG BÁO\nKết luận của Phó Thủ tướng Chính phủ [Họ và tên]\ntại cuộc họp\n\nPhó Thủ tướng Chính phủ Lê Văn Bình đã chủ trì họp.\n\nNơi nhận:\n- Lưu: VT.\n\n[Họ và tên]'
+    r = F.dat_chu(bai, {'y': '- Phó Thủ tướng Chính phủ Lê Văn Bình chủ trì họp.'}); k('đầu đề điền tên người chủ trì đã ghi trên phiếu, chỗ ký để trống', 'Kết luận của Phó Thủ tướng Chính phủ Lê Văn Bình\n' in r and r.endswith('[Họ và tên]'), r)
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

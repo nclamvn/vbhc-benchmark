@@ -1123,6 +1123,32 @@ def tham_quyen_ban_hanh(bai, loai, co_quan):
     return bai[:a] + dau.rstrip() + '\n\n' + tq + '\n\n' + bai[a + c.start():].lstrip('\n'), [f'dòng thẩm quyền ban hành đặt lại thành "{tq}"' + (f' (máy viết "{cu}")' if cu else '')]
 
 
+def dat_ten_co_quan(bai, co_quan):
+    """Góc trên bên trái ghi một Sở, Cục khác hẳn cơ quan ban hành đã nhập (mô hình nhớ sang văn bản khác): đặt lại đúng cơ quan đã nhập."""
+    cq = re.split(r'\s+(?:năm\s+\d{4}|theo\s+)', _gon(co_quan))[0].upper(); so = re.search(r'(?m)^[^\n]{0,40}Số\s*:', bai)
+    if not so or len(cq.split()) < 3: return bai, []
+    dau = bai[:so.start()]; phang = lambda t: re.sub(r'\W+', ' ', t).upper().strip()
+    if phang(' '.join(cq.split()[:4])) in phang(dau): return bai, []
+    L = [m for m in re.finditer(r'(?m)^[ \t]*((SỞ|CỤC|CHI CỤC|TRUNG TÂM|PHÒNG)\s[^\n]*?)(?=\s{2,}|\s+Độc lập|\s+CỘNG|\s*$)', dau) if m[1].isupper()]
+    if not L or cq.startswith(L[-1][2] + ' ') or phang(L[-1][1]) in phang(co_quan): return bai, []
+    m = L[-1]; return bai[:m.start(1)] + cq + bai[m.end(1):], [f'tên cơ quan ở đầu văn bản đặt lại thành "{cq}" (máy viết "{m[1]}")']
+
+
+_TINH_TAT = {'hồ chí minh': ('hcm', 'tphcm'), 'bà rịa vũng tàu': ('brvt', 'br vt'), 'thừa thiên huế': ('tt huế', 'tth', 'huế'), 'huế': ('thừa thiên huế',)}
+def nn_tinh_la(bai, vao):
+    """Nơi nhận "UBND các tỉnh, thành phố: A, B, C": tỉnh nào đề, phiếu và thân bài không nhắc thì bỏ, vì là máy tự nhớ ra."""
+    v = NOI_NHAN.search(bai)
+    if not v: return bai, []
+    phang = lambda t: re.sub(r'\W+', ' ', t).lower().strip(); co = ' ' + phang(vao) + ' ' + phang(bai[:v.start()]) + ' '; da = []
+    def f(m):
+        T = [x.strip(' .;') for x in re.split(r',|\s+và\s+', m[2]) if x.strip(' .;')]; ten = lambda x: phang(re.sub(r'^(?:tỉnh|thành\s+phố|TP\.?)\s+', '', x, flags=re.I)); co_ = lambda x: x.isupper() and len(x) <= 5 or any(f' {y} ' in co for y in (ten(x), *_TINH_TAT.get(ten(x), ())))
+        giu = [x for x in T if co_(x)]; bo = [x for x in T if x not in giu]
+        if len(T) < 2 or not bo or re.search(r'\d|\(', m[2]): return m[0]
+        da.append('nơi nhận bỏ các tỉnh đề không nhắc: ' + ', '.join(bo)); return m[1] + (': ' + ', '.join(giu) if giu else '') + m[3]
+    duoi = re.sub(r'(?m)^(\s*-\s*(?:UBND|Ủy\s+ban\s+nhân\s+dân)\s+(?:các\s+)?tỉnh(?:,\s*thành\s+phố)?)\s*:\s*([^\n;]+?)([;.]?[ \t]*)$', f, bai[v.start():])
+    return bai[:v.start()] + duoi, da
+
+
 def nn_ten_nguoi(bai, vao, co_quan=''):
     """Nơi nhận: dòng "Các PCT: [năm cái tên]" mà đầu vào không có tên nào thì chỉ giữ chức danh, không để tên máy tự nhớ ra."""
     v = NOI_NHAN.search(bai)
