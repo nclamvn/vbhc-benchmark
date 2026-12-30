@@ -73,6 +73,49 @@ def ngay_hop_du_nam(vao, ngay):
     return f'{int(m[1]):02d}/{int(m[2]):02d}/{int(n[1]) - (int(m[2]) > int(n[2]))}' if m and n else ''
 
 
+_CHUC_HOA = r'(?:(?:KT|TM|TL|TUQ|Q)\.\s*)?(?:(?:PHÓ|THỨ)\s+)?(?:BỘ\s+TRƯỞNG|CHỦ\s+NHI[ỆÊE]M|THỦ\s+TƯỚNG|CHỦ\s+TỊCH|(?:TỔNG\s+)?GIÁM\s+ĐỐC|(?:CHI\s+)?CỤC\s+TRƯỞNG|TRƯỞNG\s+[A-ZĐ]{2,}|CHÁNH\s+VĂN\s+PHÒNG|TRƯỞNG|ỦY\s+BAN\s+NHÂN\s+DÂN)(?:[ ,]+(?:CHỦ\s+NHI[ỆÊE]M|[A-ZĐÀ-Ỹ]{2,}))*'
+def tach_hai_cot(bai):
+    """Mô hình học từ bản quét hai cột nên viết "Nơi nhận: KT. BỘ TRƯỞNG, CHỦ NHIỆM / - Như trên; PHÓ CHỦ NHIỆM": trả nơi nhận và khối ký về hai khối riêng, nối dòng bị ngắt. Khối đã đúng thì để nguyên."""
+    V = list(re.finditer(r'(?m)^[ \t]*N[ơo]i\s+nh[ậa]n[ \t]*:?[ \t]*([^\n]*)$', bai))
+    if not V: return bai
+    v = V[-1]; duoi = bai[v.end():]; k = re.search(r'(?m)^[ \t]*(?:\[Họ và tên\]|PHỤ\s+LỤC)', duoi); ds, sau = (duoi[:k.start()], duoi[k.start():]) if k else (duoi, ''); D = ds.split('\n'); ch = []
+    g = re.fullmatch(r'[\s_:]*(' + _CHUC_HOA + r')[\s_:.]*', v[1])
+    if not g and not any(re.search(r'[;.,)]\s*[_:\s]*' + _CHUC_HOA + r'[\s_:.]*$', d) for d in D if d.strip().startswith('-')): return bai
+    if g: ch.append(g[1])
+    L = []
+    for d in D:
+        x = d.strip(); m = re.search(r'(?:^|(?<=[;.,)\s]))[_:\s]*(' + _CHUC_HOA + r')[\s_:.]*$', x)
+        if m and (x[:m.start()].strip() == '' or x.startswith('-')): ch.append(m[1]); x = x[:m.start()].strip()
+        x = re.sub(r'(?<=[;.])\s*[_:]+$', '', x).strip()
+        if not x or re.fullmatch(r'[\W_]+', x): continue
+        if x.startswith('-') or not L: L.append(x)
+        else: L[-1] = L[-1].rstrip() + ' ' + x                                       # dòng bị ngắt giữa chừng: "- UBND các tỉnh: Bình Dương,\nĐồng Tháp, …"
+    if L: L[-1] = re.sub(r'^(-\s*Lưu\s*:[^\n]*?(?:\(\s*\d+\s*\w?\s*\)|VT(?:,\s*[A-ZĐ]\w{0,7}(?:\s*\(\w+\))?)?)\s*\.)[^;]{1,12}$', r'\1', L[-1])
+    ch = [re.sub(r'NHI[ÊE]M', 'NHIỆM', re.sub(r'\s+', ' ', c)) for c in ch]; ch = list(dict.fromkeys(ch))
+    return bai[:v.start()] + 'Nơi nhận:\n' + '\n'.join(L) + '\n\n' + '\n'.join(ch) + '\n\n' + (sau.lstrip() if sau.strip() else '[Họ và tên]')
+
+
+def dat_mo_dau(bai, mo):
+    """QĐ-98: đoạn mở đầu thông báo kết luận họp lấy đúng chữ người soạn ghi trên phiếu, thay đoạn mô hình viết."""
+    v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); t0 = re.search(r'^[ \t]*THÔNG\s+BÁO[ \t]*\n', bai, re.M)
+    if not t0: return bai, ''
+    dau = bai.find('\n\n', t0.end())
+    if not 0 < dau < het: return bai, ''
+    k = re.search(r'như\s+sau\s*:', bai[dau:min(het, dau + 3200)]); m = re.search(r'(?m)^\s*1\s*[.)]\s', bai[dau:het]); cat = dau + k.end() if k and not (m and m.start() < k.start() - 1200) else dau + m.start() if m else None
+    if cat is None: return bai, ''
+    return bai[:dau] + '\n\n' + mo + '\n\n' + bai[cat:].lstrip('\n '), mo
+
+
+def dat_cau_ket(bai, ket):
+    """QĐ-98: câu kết người soạn ghi trên phiếu: thay câu kết theo mẫu, không để hai câu."""
+    v = NOI_NHAN.search(bai)
+    if not v or not ket: return bai
+    P = [x for x in re.split(r'\n\s*\n', bai[:v.start()].rstrip()) if x.strip()]
+    if P and re.search(r'(?:thông\s+báo|đề\s+nghị|báo\s+cáo)[^\n]{0,400}?(?:biết|thực\s+hiện|triển\s+khai|xem\s+xét|quyết\s+định)', P[-1]) and not re.match(r'\s*(?:\d+\s*[.)]|[a-zđ]\))\s', P[-1]): P.pop()
+    if P: P[-1] = re.sub(r'\s*\./\.\s*$', '.', P[-1])
+    return '\n\n'.join(P + [ket.strip().rstrip(' ./;,') + './.']) + '\n\n' + bai[v.start():].lstrip('\n')
+
+
 def mo_dau_hop(bai, loai, trich_yeu, y, dan=''):
     """→ (bài, đoạn mở đầu đã dựng hoặc ''). Chỉ làm khi trích yếu nói rõ ai kết luận và mô hình có đoạn dẫn "… như sau:"."""
     m = re.match(r'\s*(?:Thông báo\s+)?(?:ý\s+kiến\s+)?kết\s+luận\s+của\s+(.+?),?\s+(tại|về)\s+(.+)$', _gon(trich_yeu), re.I)
@@ -301,6 +344,7 @@ def bo_van_ban_tu_dan(bai, y):
     v = NOI_NHAN.search(bai); het = v.start() if v else len(bai); gon = lambda x: re.sub(r'\s', '', x).upper(); co = gon(bai[:het]); da = []
     con = {gon(m[2]) for m in re.finditer(r'(\d+[a-z]?)\s*/\s*((?:\d{4}\s*/\s*)?[A-ZĐ][\w&Đ-]*)', y) if gon(m[0]) not in co}
     if not y.strip(): return bai, da
+    con |= {gon(x) for x in re.findall(r'…\s*/\s*((?:\d{4}\s*/\s*)?[A-ZĐ][\w&Đ-]*)', y)}      # QĐ-98: người giao việc cố ý chừa số ("văn bản số …/BTP-PLDSKT ngày …"): giữ để văn thư điền
     ngay_y = {(int(a), int(b), c) for a, b, c in re.findall(r'(?<![\d/])(\d{1,2})/(\d{1,2})/(\d{4})', y)}
     liet_ke = len(re.findall(r'(?:Nghị định|Luật|Nghị quyết|Thông tư)\s', ' '.join(d for d in y.split('\n') if re.match(r'\s*[-–+•*]\s*Căn\s+cứ', d, re.I)))) >= 3
     dau, than = bai[:bai.find('\n\n') + 1], bai[bai.find('\n\n') + 1:het]

@@ -309,9 +309,10 @@ def cau_tho(g):
     return ''.join(P)
 
 
-def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None):
+def viet_lai(sinh, y, loai, toi_da=2900, nen='', ve='', ngo=None, giu=()):
     """sinh(tin nhắn, số mã tối đa) → chữ. nen: trích yếu, câu dặn (tên có ở đó thì câu viết lại được dùng). ngo: chữ viết tắt chưa chắc và các nghĩa có thể. Trả (yêu cầu đã viết lại, [{'goc','moi','giu'}])."""
-    D = y.split('\n'); dm = False
+    D = y.split('\n'); dm = False; G_ = {re.sub(r'\W+', ' ', x).strip().lower() for x in giu}
+    if G_: D = [re.match(r'\s*', d)[0] + '⁣' + d.lstrip() if re.sub(r'\W+', ' ', d).strip().lower() in G_ else d for d in D]      # QĐ-98: câu căn cứ người soạn đã duyệt trên phiếu
     for i, d in enumerate(D):                                                        # "Bộ Tài chính hướng dẫn hai nội dung:" rồi "+ quy định của nghị định mà …": danh mục là danh từ, viết lại thành câu thì đổi nghĩa
         g = _GACH.sub('', d).strip()
         if g.endswith(':'): dm = bool(re.search(r'(?<![\wÀ-ỹ])(?:\d{1,2}|hai|ba|bốn|năm|các|mấy)\s+(?:việc|nội\s+dung|điểm|vấn\s+đề|quy\s+định|nghị\s+định|quyết\s+định|thông\s+tư|văn\s+bản|hồ\s+sơ|dự\s+án|đề\s+án)(?:\s+(?:sau|này))?\s*:$', g)); continue

@@ -7,15 +7,22 @@ import do_phu
 _gon = lambda s: re.sub(r'\s+', ' ', str(s or '')).strip()
 _CAU_DAN = re.compile(r'^(?P<ai>[^:]{3,160}?),?\s+(?:có\s+ý\s+kiến(?:\s+chỉ\s+đạo)?(?:\s+như\s+sau)?|yêu\s+cầu|kết\s+luận(?:\s+như\s+sau)?|chỉ\s+đạo(?:\s+như\s+sau)?)\s*:\s*$')
 CHUC = {'PCN': 'Phó Chủ nhiệm', 'BTCN': 'Bộ trưởng, Chủ nhiệm', 'PTTg': 'Phó Thủ tướng', 'TTg': 'Thủ tướng', 'PCT': 'Phó Chủ tịch', 'CT': 'Chủ tịch', 'PCVP': 'Phó Chánh Văn phòng', 'CVP': 'Chánh Văn phòng', 'PGĐ': 'Phó Giám đốc', 'GĐ': 'Giám đốc', 'BT': 'Bộ trưởng'}
-O_CHU = ('gui', 'hop', 'du', 'cau_dan'); O_DONG = ('boi_canh', 'viec')
+O_CHU = ('gui', 'hop', 'du', 'cau_dan', 'ket'); O_DONG = ('boi_canh', 'viec')
 
 
 def _hoa(s): return s[:1].upper() + s[1:]
 def _cham(s): s = _gon(s).rstrip(' ;,'); return s if not s or s[-1] in '.:?!…' else s + '.'
 
 
+_KET = re.compile(r'^(?:(?:Thừa\s+lệnh|Văn\s+phòng|Ủy\s+ban|UBND|VPCP|Sở|Bộ|Cục|Ban|Chi\s+cục)\s(?:[^.;:]{0,90}?\s)?)?(?:xin\s+|trân\s+trọng\s+|kính\s+)?(?:thông\s+báo\s+(?:để\s+|tới\s+|đến\s+|cho\s+)?|báo\s+(?:để\s+|tới\s+|cho\s+))[^;:]{2,300}?\s(?:biết|thực\s+hiện)(?:\s*,?\s*(?:và\s+)?(?:tổ\s+chức\s+|triển\s+khai\s+|phối\s+hợp\s+)?thực\s+hiện)?\W*$', re.I)
+def _tach_ket(p):
+    """Dòng cuối của nội dung là câu kết ("Văn phòng Chính phủ thông báo để … biết, thực hiện"): đưa về ô câu kết, khỏi bị đánh số thành một mục."""
+    if not p.get('ket') and len(p['viec']) >= 2 and _KET.match(p['viec'][-1]['t']): p['ket'] = p['viec'].pop()['t']
+    return p
+
+
 def tu(yc, loai, hieu=(), ghi=()):
-    p = {'gui': '', 'hop': '', 'du': '', 'cau_dan': '', 'boi_canh': [], 'viec': []}; L = []
+    p = {'gui': '', 'hop': '', 'du': '', 'cau_dan': '', 'ket': '', 'boi_canh': [], 'viec': []}; L = []
     for d in ((yc or {}).get('y') or '').split('\n'):
         if not d.strip(): continue
         g = re.match(r'(\s*)([-–+•*])?\s*(.*)$', d); t = _gon(g[3]); c = 1 if g[2] == '+' or len(g[1]) >= 2 and L else 0
@@ -29,7 +36,7 @@ def tu(yc, loai, hieu=(), ghi=()):
     ky = (yc or {}).get('ky') or {}; p['ky_chuc'], p['ky_ten'] = CHUC.get(ky.get('chuc') or '', ky.get('chuc') or ''), ky.get('ten') or ''
     p['nhan'] = [re.sub(r'\s*\(để\s+b/c\)$', '', x) for x in (yc or {}).get('noi_nhan') or []]
     p['dan'] = [_gon(t) for n, t in hieu if n == 'D' and _gon(t)] if hieu else [x for x in [_gon((yc or {}).get('dan'))] if x]
-    p['bao'] = [_hoa(_gon(x)) for x in ghi]; return p
+    p['bao'] = [_hoa(_gon(x)) for x in ghi]; return _tach_ket(p)
 
 
 def sach(p):
@@ -41,20 +48,60 @@ def sach(p):
     return ra
 
 
-def ban_ghi(p, loai):
-    ra = []
-    if p['gui'] and loai != 'Thông báo': ra.append('- Kính gửi: ' + _cham(p['gui']))
-    if p['hop']: ra.append('- ' + _cham(p['hop']))
+_NGAY = r'(?:ngày\s+)?(\d{1,2})(?:/|\s+tháng\s+)(\d{1,2})(?:/|\s+năm\s+)(\d{4})'
+def _la_cau_hop(t): return bool(re.search(r'(?<![\wÀ-ỹ])(?:chủ\s+trì|làm\s+việc\s+với|kiểm\s+tra|dự\s+và\s+chỉ\s+đạo)(?![\wÀ-ỹ])', t))
+def _dong_hop(t):
+    """Chữ người soạn gõ ở ô cuộc họp → dòng "Họp …" mà các bước sau nhận ra (chỉ để chúng không coi đó là một mục nội dung)."""
+    if not t or re.match(r'Họp\s', t): return t
+    m = re.search(_NGAY, t, re.I); b = re.search(r'(?<![\wÀ-ỹ])(sáng|chiều|tối)(?![\wÀ-ỹ])', t, re.I); n = re.search(r'tại\s+((?:[Tt]rụ\s+sở|[Vv]ăn\s+phòng|[Hh]ội\s+trường|[Tt]rung\s+tâm)\s[^,;.]{2,60})', t)
+    return 'Họp ' + (b[1].lower() + ' ' if b else '') + (f'{int(m[1]):02d}/{int(m[2]):02d}/{m[3]}' if m and b else f'ngày {int(m[1]):02d}/{int(m[2]):02d}/{m[3]}' if m else 'ngày …') + (', tại ' + n[1].strip() if n else '')
+def _viet_ngay(t): return re.sub(r'(?<![\d/])(\d{1,2})/(\d{1,2})/(\d{4})(?![\d/])', lambda m: f'{int(m[1]):02d} tháng {int(m[2]):02d}'.replace(f'tháng {int(m[2]):02d}', f'tháng {int(m[2]):02d}' if int(m[2]) < 3 else f'tháng {int(m[2])}') + f' năm {m[3]}', t)
+_NGHE = re.compile(r'^Sau\s+khi\s+(?:nghe|xem\s+xét)\s', re.I)
+def mo_dau(p, loai, trich_yeu=''):
+    """Đoạn mở đầu thông báo kết luận họp, đúng chữ trên phiếu. Ô cuộc họp chưa thành câu (không nói ai chủ trì) thì để phần mềm dựng như cũ."""
+    import su_viec
+    if loai != 'Thông báo' or not _la_cau_hop(p['hop']): return ''
+    h = _gon(p['hop']).rstrip(' .;,'); h = re.sub(r'^(?:Họp\s+)(?=(?:sáng|chiều|tối|ngày|tại|trong)\s)', '', h, flags=re.I); h = _hoa(h); h = re.sub(r'(?<!đã\s)(?<![\wÀ-ỹ])chủ\s+trì(?![\wÀ-ỹ])', 'đã chủ trì', h, count=1); i = re.search(_NGAY, h, re.I)
+    if i: h = h[:i.start()] + _viet_ngay(h[i.start():i.end()]) + h[i.end():]
+    ng = next((d['t'] for d in p['boi_canh'] if _NGHE.match(d['t'])), ''); ng = re.sub(r',?\s+(?:đồng\s+chí\s+)?(?:Phó\s+)?(?:Thủ\s+tướng|Chủ\s+tịch|Bộ\s+trưởng|Giám\s+đốc)[^,;]{0,90}?(?:kết\s+luận|có\s+ý\s+kiến|chỉ\s+đạo)[^,;]*$', '', ng).rstrip(' .;,:')
+    ai = re.match(r'\s*(?:Thông\s+báo\s+)?(?:ý\s+kiến\s+)?kết\s+luận\s+của\s+(.+?),?\s+(?:tại|về)\s', trich_yeu, re.I); dan = p['cau_dan'].rstrip(' :.') or (ai[1].strip(' ,') + ' kết luận như sau' if ai else '')
+    if not dan: return ''
+    if not re.search(r'như\s+sau$', dan): dan += ' như sau' if re.search(r'(?:kết\s+luận|ý\s+kiến|chỉ\s+đạo|yêu\s+cầu)$', dan) else ' kết luận như sau'
+    return h + '.' + (' ' + su_viec._cau_du(_gon(p['du']).rstrip(' .;')) + '.' if p['du'] else '') + '\n\n' + (ng or 'Sau khi nghe báo cáo và ý kiến phát biểu của các đại biểu dự họp') + ', ' + dan + ':'
+
+
+def ban_ghi(p, loai, trich_yeu=''):
+    ra = []; tb = loai == 'Thông báo'; mo = mo_dau(p, loai, trich_yeu)
+    if p['gui'] and not tb: ra.append('- Kính gửi: ' + _cham(p['gui']))
+    if p['hop']: ra.append('- ' + _cham(_dong_hop(p['hop']) if mo else p['hop']))
     if p['du']: ra.append('- Dự: ' + _cham(p['du']))
     dong = lambda L: [('  + ' if d['c'] and i else '- ') + _hoa(_cham(d['t'])) for i, d in enumerate(L)]
-    ra += dong(p['boi_canh'])
-    if p['cau_dan']: ra.append('- ' + p['cau_dan'].rstrip(' :.') + ':')
+    ra += dong([d for d in p['boi_canh'] if not (mo and _NGHE.match(d['t']))])
+    if p['cau_dan'] and not mo: ra.append('- ' + p['cau_dan'].rstrip(' :.') + ':')
     return '\n'.join(ra + dong(p['viec']))
 
 
-def ap(yc, p, loai):
+def giu_nguyen(yc):
+    """Câu căn cứ mở đầu ("Xét báo cáo của … tại văn bản số …") người soạn đã duyệt: không cho mô hình viết lại, vì hay đổi thành việc giao hoặc đổi người làm."""
+    ra = []
+    for d in yc['y'].split('\n'):
+        t = re.sub(r'^\s*[-–+•*]\s*', '', d).strip()
+        if re.match(r'.{3,160}như\s+sau\s*:$|.{3,80}yêu\s+cầu\s*:$', t): break
+        if re.match(r'(?:Xét|Căn\s+cứ|Theo|Thực\s+hiện|Trên\s+cơ\s+sở)\s', t) and len(t.split()) >= 6: ra.append(t)
+    return ra
+
+
+def dat_chu(bai, yc):
+    """Chỗ người soạn ghi rõ trên phiếu thì vào bài đúng chữ ấy: câu kết, dòng "Đồng kính gửi"."""
+    import su_viec
+    if yc.get('ket'): bai = su_viec.dat_cau_ket(bai, yc['ket'])
+    if yc.get('dong_gui'): bai = re.sub(r'(?m)^(\s*(-\s+)?)([^\n]*?)[;,]\s+đồng\s+kính\s+gửi\s*:\s*', lambda m: m[1] + m[3] + (';\n- Đồng kính gửi: ' if m[2] else '.\nĐồng kính gửi: '), bai, count=1, flags=re.I)
+    return bai
+
+
+def ap(yc, p, loai, trich_yeu=''):
     """Bản ghi của máy, thay bằng đúng những gì người soạn đã xem và sửa."""
-    p = sach(p); goc = tu(yc, loai); yc = dict(yc, y=ban_ghi(p, loai)); yc['_sua'] = ban_ghi(sach(goc), loai) != yc['y']
+    p = _tach_ket(sach(p)); goc = tu(yc, loai); yc = dict(yc, y=ban_ghi(p, loai, trich_yeu), ket=p['ket'], mo_dau=mo_dau(p, loai, trich_yeu), dong_gui=bool(re.search(r'đồng\s+kính\s+gửi', p['gui'], re.I))); yc['_sua'] = ban_ghi(sach(goc), loai, trich_yeu) != yc['y']
     if (p['ky_chuc'], p['ky_ten']) != (goc['ky_chuc'], goc['ky_ten']):
         nguoc = {v.lower(): k for k, v in CHUC.items()}; chu = p['ky_chuc'].strip(' .'); kt = re.match(r'KT\.\s*[^,]+,\s*(Phó\s.+)$', chu, re.I); chu = kt[1] if kt else chu; chuc = nguoc.get(chu.lower(), chu); yc['ky'] = {'chuc': chuc, 'ten': p['ky_ten'], 'dung': True} if chuc or p['ky_ten'] else None
         dan = re.sub(r'\s*Trình\s+[^.]{2,80}?\s+ký\.', '', yc.get('dan') or '').strip(); yc['dan'] = (dan + (f" Trình {_gon(chuc + ' ' + p['ky_ten'])} ký." if yc['ky'] else '')).strip()
@@ -73,7 +120,7 @@ def _mo_tat(yc):
 
 def hieu(p):
     """Phiếu → các mẩu có nhãn, cho bước soát bài cuối cùng so từng ý."""
-    p = sach(p); return [('B', d['t']) for d in p['boi_canh']] + [('V', d['t']) for d in p['viec']] + [('H', x) for x in (p['hop'], p['du']) if x] + [('D', x) for x in p['dan']]
+    p = sach(p); return [('B', d['t']) for d in p['boi_canh']] + [('V', d['t']) for d in p['viec']] + [('H', x) for x in (p['hop'], p['du'], p['cau_dan'] if p['hop'] else '') if x] + [('D', x) for x in p['dan']]
 
 
 # ---------- chỗ nên xem kỹ

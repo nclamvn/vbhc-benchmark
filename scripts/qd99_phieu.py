@@ -24,7 +24,7 @@ def goi(de, nk, ra):
         for v in doc(de):
             y, lo = v['y_chi_dao'], v['loai']; k = D.doc(phat_lai(H[v['id']]), y, lo, v['trich_yeu'], v['co_quan']) if v['id'] in H else None; n += k is not None
             yc = C.chuan(k[0] if k else y, lo); d = k[1] if k else {'hieu': [], 'ghi': []}; p = F.tu(yc, lo, d['hieu'], d['ghi']); s = F.soat(y, p, lo, v['trich_yeu'])
-            f.write(json.dumps({'id': v['id'], 'loai': lo, 'co_quan': v['co_quan'], 'trich_yeu': v['trich_yeu'], 'de': y, 'phieu': {x: z for x, z in p.items() if x != 'bao'}, 'canh_bao': {'dan': [c for o in ('boi_canh', 'viec') for L in s[o] for c, t in L if t == 'dan'], 'lan': [c for o in ('boi_canh', 'viec') for L in s[o] for c, t in L if t == 'lan'], 'chua_thay': s['chua_thay'], 'trong': s['trong']}, '_goc': {**v, 'yc': yc}}, ensure_ascii=False) + '\n')
+            f.write(json.dumps({'id': v['id'], 'loai': lo, 'co_quan': v['co_quan'], 'trich_yeu': v['trich_yeu'], 'de': y, 'phieu': {x: z for x, z in p.items() if x != 'bao'}, 'may_da_dien': p['bao'], 'canh_bao': {'dan': [c for o in ('boi_canh', 'viec') for L in s[o] for c, t in L if t == 'dan'], 'lan': [c for o in ('boi_canh', 'viec') for L in s[o] for c, t in L if t == 'lan'], 'chua_thay': s['chua_thay'], 'trong': s['trong']}, '_goc': {**v, 'yc': yc}}, ensure_ascii=False) + '\n')
     print('mô hình đọc được', n)
 
 
@@ -32,7 +32,7 @@ _so = lambda t: set(re.findall(r'\d+(?:[.,/]\d+)*', re.sub(r'(?<=\d)\.(?=\d{3}\b
 def so_la(p, v):
     """Số, ngày, số hiệu trên phiếu mà đề không có."""
     co = v['de'] + ' ' + v['trich_yeu'] + ' ' + json.dumps(v['phieu'], ensure_ascii=False); c = _so(co); c |= {x.lstrip('0') for x in c} | {q for x in c for q in re.split(r'[/.,]', x)} | {q.lstrip('0') for x in c for q in re.split(r'[/.,]', x)}
-    chu = ' '.join([p['gui'], p['hop'], p['du'], p['cau_dan'], *(d['t'] for k in ('boi_canh', 'viec') for d in p[k]), *p['nhan']])
+    chu = ' '.join([p['gui'], p['hop'], p['du'], p['cau_dan'], p.get('ket', ''), *(d['t'] for k in ('boi_canh', 'viec') for d in p[k]), *p['nhan']])
     return sorted(x for x in _so(chu) if x not in c and x.lstrip('0') not in c and not all(q in c or q.lstrip('0') in c for q in re.split(r'[/.,]', x)))
 
 
@@ -40,14 +40,16 @@ def nhan(g, sua, ra):
     G = {v['id']: v for v in doc(g)}; S = {}
     for f in sua:
         for r in doc(f): S[r['id']] = r
-    thieu = [i for i in G if i not in S]; hong = 0
+    thieu = [i for i in G if i not in S]; hong = 0; bu = []
     with open(ra, 'w', encoding='utf-8') as f:
         for i, v in G.items():
             if i not in S: continue
-            p = F.sach(S[i]['phieu']); la = so_la(p, v); yc = F.ap(v['_goc']['yc'], p, v['loai'])
+            p = F.sach(S[i]['phieu']); la = so_la(p, v); m = v['phieu']
+            if not p['ky_chuc'] and p['ky_ten'] and m['ky_chuc'] and p['ky_ten'] == m['ky_ten']: p['ky_chuc'] = m['ky_chuc']; bu.append(i)      # gói gửi người soạn quên kèm dòng "máy đã tự điền theo danh bạ" mà màn hình có hiện
+            yc = F.ap(v['_goc']['yc'], p, v['loai'], v['trich_yeu'])
             if la or not p['viec']: hong += 1; print(i, 'số lạ:', la, '' if p['viec'] else 'không có việc nào')
             f.write(json.dumps({**{k: x for k, x in v['_goc'].items() if k != 'yc'}, 'phieu': p, 'yc': v['_goc']['yc']}, ensure_ascii=False) + '\n')
-    print(len(S), 'phiếu, thiếu', thieu, ', cần xem lại', hong)
+    print('giữ chức vụ máy điền theo danh bạ:', bu); print(len(S), 'phiếu, thiếu', thieu, ', cần xem lại', hong)
 
 
 if __name__ == '__main__':

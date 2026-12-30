@@ -168,6 +168,7 @@ ${cv || p.gui ? o('gui', 'Kính gửi') : ''}${tb || p.hop ? o('hop', 'Cuộc h�
 <section><h3>Bối cảnh, căn cứ</h3>${p.boi_canh.map((d, i) => dongPhieu('boi_canh', i, d, 'b')).join('')}${them('boi_canh')}</section>
 ${o('cau_dan', 'Ai cho ý kiến, chỉ đạo')}
 <section><h3>Nội dung, việc giao</h3>${p.viec.map((d, i) => dongPhieu('viec', i, d, d.c ? 'c' : 'v')).join('')}${them('viec')}</section>
+${o('ket', 'Câu kết (để trống thì máy viết theo mẫu)')}
 <div class="doi"><label class="nhan">Chức vụ người ký<input data-k="ky_chuc" value="${E(p.ky_chuc)}" autocomplete="off"></label><label class="nhan">Họ tên người ký<input data-k="ky_ten" value="${E(p.ky_ten)}" autocomplete="off"></label></div>
 <label class="nhan">Nơi nhận thêm, mỗi nơi một dòng<textarea rows="1" data-k="nhan">${E(p.nhan.join('\n'))}</textarea></label>
 <section><h3>Lời dặn riêng <small>không đưa vào bài</small></h3>${p.dan.map((d, i) => dongPhieu('dan', i, d, 'd')).join('')}${them('dan')}</section>
@@ -179,7 +180,7 @@ function chuyenDong(tu, i, den) {   // b bối cảnh, v nội dung, c ý con, d
   p[tu].splice(i, 1); if (den === 'x') return vePhieu(); const m = {t: d.t, c: den === 'c' ? 1 : 0, nh: den === 'd' ? 0 : []};
   if (den === 'b') p.boi_canh.push(m); else if (den === 'd') p.dan.push(m); else if (tu === 'boi_canh') p.viec.unshift(m); else p.viec.push(m); vePhieu();
 }
-const guiPhieu = p => { const bo = x => x.t.trim(); return {gui: p.gui, hop: p.hop, du: p.du, cau_dan: p.cau_dan, boi_canh: p.boi_canh.filter(bo).map(d => ({c: 0, t: d.t})), viec: p.viec.filter(bo).map(d => ({c: d.c, t: d.t})), ky_chuc: p.ky_chuc, ky_ten: p.ky_ten, nhan: p.nhan.map(x => x.trim()).filter(Boolean), dan: p.dan.filter(bo).map(d => d.t)}; };
+const guiPhieu = p => { const bo = x => x.t.trim(); return {gui: p.gui, hop: p.hop, du: p.du, cau_dan: p.cau_dan, ket: p.ket, boi_canh: p.boi_canh.filter(bo).map(d => ({c: 0, t: d.t})), viec: p.viec.filter(bo).map(d => ({c: d.c, t: d.t})), ky_chuc: p.ky_chuc, ky_ten: p.ky_ten, nhan: p.nhan.map(x => x.trim()).filter(Boolean), dan: p.dan.filter(bo).map(d => d.t)}; };
 async function soanTheoPhieu() {
   if (!PH || dang) return; const {m, p} = PH, moiViec = m.tt === 'xong'; let id;
   try { id = (await goi('/api/soan', {id: m.id, phieu: guiPhieu(p)})).id; } catch (x) { const l = $('ph_loi'); l.textContent = x.message; l.scrollIntoView({block: 'nearest'}); return; }

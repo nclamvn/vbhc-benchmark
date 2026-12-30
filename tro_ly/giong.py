@@ -20,6 +20,7 @@ def soi(t, de=''):
         x = bg(d); m = re.match(r'(\[[^\]\n]{2,30}\]|(?:KN|B|M)\s?\d{1,2}|[^:>\n;,.–]{2,30}?(?:,\s+(?:việc|ý|kiến\s+nghị)\s+\w+)?)\s*(?::|>|\s[–-]|,(?=\s))\s*(?=\S)', x)
         if not m or not de: continue
         n = m[1].strip(' [],'); dau = m[0].strip()[-1:]
+        if dau in '–-' and re.search(r'(?:Lao\s+động|[Kk]inh\s+tế|[Cc]hính\s+trị|Than|Bắc|[Bb]ưu\s+chính)$', n): continue      # "Bộ Lao động - Thương binh và Xã hội": gạch nối trong tên, không phải nhãn
         if (dau in ':>–-' or re.match(r'(?:KN|B|M)\s?\d|Kiến nghị \d|\[', m[0])) and re.search(r'(?m)(?:^|[.;]\s|\n)\s*(?:[-–+•*]\s*|\d{1,2}[.)]\s*)?\[?' + re.escape(n) + r'\]?\s*(?:[:>–-]|,)', de) and not re.match(r'(?:Bộ|Sở|Ủy ban|Các|UBND|Chủ tịch|Văn phòng|Về|Đối với|Căn cứ|Trong đó|Cụ thể|Điều|Họ|Mục|\[?HỌ|\[?SỐ|Ông|Bà|Kính)(?![\wÀ-ỹ])', n): nhan.append(m[0].strip())
     # nhãn nằm giữa đoạn ("… Khen: 10 tháng …")
     if de: nhan += [m[1] for m in re.finditer(r'(?<=[.;] )([A-ZĐÀ-Ỹ][^:.;,\n]{2,24}?):\s', s) if re.search(r'(?m)(?:^|[.;]\s)\s*(?:[-–+•*]\s*)?' + re.escape(m[1]) + r'\s*:', de) and not re.match(r'(?:Bộ|Sở|Ủy|Các|Chủ|Văn|Về\s|Đối\s+với)', m[1]) and not re.search(r'(?:các\s+[Bb]ộ|có)$', m[1])]
