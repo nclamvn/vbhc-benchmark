@@ -5,7 +5,7 @@
   python3 scripts/hoi_chung.py cham <tệp> [<tệp thứ hai>]           → điểm từng nhóm; có hai tệp thì so cặp
 Máy chấm bằng mẫu chữ nên có thể chấm sai cả hai chiều; câu trượt được in ra để đọc lại."""
 import json, math, os, re, sys, time
-G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = f'{G}/m22/de_hoi_chung.jsonl'
+G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(G, os.environ.get('HC_DE') or 'm22/de_hoi_chung.jsonl')
 HE = ('Bạn là trợ lý của cán bộ, công chức Việt Nam. Trả lời bằng tiếng Việt, ngắn gọn, đúng trọng tâm. Bài toán có lời văn: lập phép tính từng bước, rồi thử lại đáp số với từng dữ kiện của đề; '
       'không khớp thì làm lại, khớp mới trả lời. Không biết thì nói không biết.')
 
@@ -100,7 +100,7 @@ def cham(*tep):
     D = [json.loads(l) for l in open(F, encoding='utf-8')]; kq = []
     for f in tep:
         R = {r['id']: r for r in map(json.loads, open(f, encoding='utf-8'))}; k = {d['id']: d['id'] in R and dung(d, R[d['id']]['tra_loi']) for d in D}; kq.append(k)
-        n = {g: (sum(k[d['id']] for d in D if d['nhom'] == g), sum(d['nhom'] == g for d in D)) for g in ('toan', 'kien_thuc', 'chu_nghia')}; s = sorted(r['giay'] for r in R.values())
+        n = {g: (sum(k[d['id']] for d in D if d['nhom'] == g), sum(d['nhom'] == g for d in D)) for g in dict.fromkeys(d['nhom'] for d in D)}; s = sorted(r['giay'] for r in R.values())
         print(os.path.basename(f), '| tổng', f"{sum(k.values())}/{len(D)}", '|', ' | '.join(f'{g} {a}/{b}' for g, (a, b) in n.items()), '| giây trung vị', s[len(s) // 2] if s else '?')
         for d in D:
             if not k[d['id']]: print('   trượt', d['id'], d['de'].split('\n')[-1][:70], '→', re.sub(r'\s+', ' ', R[d['id']]['tra_loi'])[-110:] if d['id'] in R else '(chưa có)', '| đáp án', d['dap_an'])

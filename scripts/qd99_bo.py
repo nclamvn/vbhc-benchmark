@@ -23,6 +23,7 @@ def soan(de, ra):
     """→ (lệnh cho lượt thứ hai hoặc None, tệp đề, cấu hình lượt này). Tệp thay_de có "ban_dau": lượt đầu dùng mô hình ghi ở đó thay cho mô hình trong lệnh.
     "bam": true/false bật tắt cách viết lại của QĐ-100, để so hai cách trên cùng một mô hình."""
     t = _doc(de, 'soan') or {}
+    if t.get('chay'): import sys; sys.stdout.flush(); os.execv(sys.executable, [sys.executable, 'scripts/qd105_chay.py', t['chay']['viec'], ra[:-6], os.path.join(os.path.dirname(os.path.abspath(de)), 'thay_de.json')])      # QĐ-105: một việc gồm nhiều lượt
     if os.environ.get('QD99_BAN_HAI'): return None, de, t.get('ban_hai') or json.loads(os.environ['QD99_BAN_HAI'])
     de = _dung(t, de); h = t.get('ban_hai')
     if not h: return None, de, t.get('ban_dau') or {}

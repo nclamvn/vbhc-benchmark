@@ -1,0 +1,38 @@
+"""QĐ-105 · Chạy lần lượt các lượt đo 30B và 8B trên máy Mac. Vòng việc đang mở (do_qd89_mac.sh) gọi qua tệp thay_de.json có mục "chay".
+  python3 scripts/qd105_chay.py <chung|doc|soan> <tiền tố tệp ra> <tệp cấu hình json>
+Mỗi lượt là một tiến trình riêng để trả hết bộ nhớ của mô hình trước. Chạy lại thì làm tiếp chỗ dở, không làm lại từ đầu."""
+import json, os, subprocess, sys, time
+G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(G); R = os.path.expanduser('~/Documents/vbhc-ketqua')
+Q8, A8, Q30, A30, L30 = 'mlx-community/Qwen3-8B-4bit', f'{R}/qd62/tot_nhat_B1_8b_l13', f'{R}/m23_30b/nen', f'{R}/m23_30b/tot_nhat', f'{R}/m20_30b/tot_nhat'
+
+
+def luat(model, adapter, ra):
+    """Đề luật m20 (92 câu, có sẵn từ QĐ-70), tắt chế độ suy nghĩ cho công bằng."""
+    from mlx_lm import load, generate
+    sys.path[:0] = ['scripts']; import lora_moe; lora_moe.bat(); model, tok = load(model, adapter_path=adapter); D = [json.loads(l) for l in open('m20/de_kiem.jsonl', encoding='utf-8')]; co = {json.loads(l)['id'] for l in open(ra, encoding='utf-8')} if os.path.exists(ra) else set()
+    with open(ra, 'a', encoding='utf-8') as f:
+        for n, d in enumerate(D, 1):
+            if d['id'] in co: continue
+            p = tok.apply_chat_template([{'role': 'system', 'content': d['he_thong']}, {'role': 'user', 'content': d['de']}], add_generation_prompt=True, tokenize=False, enable_thinking=False); t0 = time.time()
+            f.write(json.dumps({'id': d['id'], 'tra_loi': generate(model, tok, prompt=p, max_tokens=1200, verbose=False), 'giay': round(time.time() - t0, 1)}, ensure_ascii=False) + '\n'); f.flush()
+            if n % 20 == 0: print(f'  luật {n}/{len(D)} {time.strftime("%T")}', flush=True)
+
+
+def chay(viec, dau, cau_hinh):
+    c = json.load(open(cau_hinh, encoding='utf-8'))['soan']['chay']; py = sys.executable; moi = dict(os.environ); B = []
+    if viec == 'chung':
+        moi['HC_DE'] = 'm105/de_hoi_chung.jsonl'
+        B = [('hỏi chung 8B', [py, 'scripts/hoi_chung.py', 'sinh', '--model', Q8, '--ra', dau + '_hc_8b.jsonl']), ('hỏi chung 30B', [py, 'scripts/hoi_chung.py', 'sinh', '--model', Q30, '--ra', dau + '_hc_30b.jsonl']), ('luật 8B v1.1', [py, 'scripts/qd105_chay.py', '_luat', Q8, A8, dau + '_luat_8b.jsonl'])]
+    else:
+        import qd99_bo; de = qd99_bo._dung({'de': c['de'], 'sha': c['sha']}, '')
+        if viec == 'doc': B = [('đọc đề ' + t, [py, 'scripts/qd94_doc.py', '--de', de, '--model', m, '--cach', 'nhan', '--ra', f'{dau}_doc_{t}.jsonl']) for t, m in (('8b', Q8), ('30b', Q30))]
+        else: B = [('soạn ' + t, [py, 'scripts/qd81_do.py', 'y', '--de', de, '--model', m, '--adapter', a, '--ra', f'{dau}_soan_{t}.jsonl', '--doc', '0']) for t, m, a in (('8b', Q8, A8), ('30b', Q30, A30))]
+    for ten, lenh in B:
+        print(f'--- {ten} {time.strftime("%T")}', flush=True); r = subprocess.run(lenh, env=moi, stdin=subprocess.DEVNULL).returncode
+        if r: print(f'{ten}: LỖI mã {r}', flush=True)
+        time.sleep(5)
+
+
+if __name__ == '__main__':
+    sys.path[:0] = [os.path.join(G, 'scripts')]
+    luat(*sys.argv[2:5]) if sys.argv[1] == '_luat' else chay(*sys.argv[1:4])

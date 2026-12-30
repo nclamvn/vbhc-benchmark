@@ -1,20 +1,8 @@
 {
- "_": "QĐ-104, thăm dò: 30B viết câu trong luồng phiếu (phần huấn luyện tắt), rồi 8B gốc làm 75 câu hỏi chung để so với 14B và 30B đã đo ở QĐ-74; đề đã đọc, không tính là lần xác nhận",
- "doc": {
-  "de": "~/Documents/vbhc-ketqua/qd95/de_i.jsonl",
-  "sha": "48739179783316a28b6e566cfd8fc2fc4c32d633ab1ad648e6bcf3ae23350c97",
-  "cach": "nhan"
- },
+ "_": "QĐ-105, việc 1: hỏi chung (105 câu mới) và luật; đề soạn văn bản chạy ở việc sau",
  "soan": {
-  "de": "~/Documents/vbhc-ketqua/qd95/de_i_co_phieu.jsonl",
-  "sha": "9b567b1dcc4eb58b2c0f25c2cb6c53518d9b84520993541ab39db8a0d00c0e24",
-  "ban_dau": {
-   "model": "~/Documents/vbhc-ketqua/m23_30b/nen",
-   "adapter": "~/Documents/vbhc-ketqua/m23_30b/tot_nhat",
-   "bam": true
-  },
-  "ban_hai": {
-   "hoi_chung": "mlx-community/Qwen3-8B-4bit"
+  "chay": {
+   "viec": "chung"
   }
  }
 }

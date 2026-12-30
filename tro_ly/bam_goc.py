@@ -68,7 +68,7 @@ def _lcs(a, b):
 
 _THEM_NANG = ((r'tử\s+vong|thiệt\s+mạng', r'chết|mất|qua\s+đời'), (r'bị\s+thương', r'thương\s+tích'), (r'(?:đảm|bảo)\s+(?:bảo|đảm)', r'đủ|chắc|lo|giữ|chắc\s+chắn|để\s+cho|(?:cho|để)\s+đúng'), (r'nghiêm\s+minh', r'nghiêm'), (r'vi\s+phạm', r'sai|phạm|trái|không\s+đúng|lỗi'), (r'cho\s+rằng|nhận\s+định', r'nói|bảo|đánh\s+giá|coi|thấy|thẳng\s+thắn'),
     (r'(?:đi|đến|tới)\s+(?:thăm|viếng)', r'đi|đến|tới|ghé'), (r'tiếp\s+tục', r'tiếp|vẫn|còn|nữa|duy\s+trì|nốt|bám'), (r'(?<=chất lượng )cao|hiệu\s+quả\s+cao', r'cao'), (r'hết\s+sức|vô\s+cùng|sâu\s+sắc|to\s+lớn|đáng\s+kể', r'rất|lớn|sâu|quá|lắm|hết|nhiều|cực'),      # QĐ-102: thêm chuyến đi, thêm "tiếp tục", thêm mức độ
-    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'), (r'hoàn\s+(?:thành|tất)', r'xong|hoàn|hết|rồi|kịp|làm|đạt|chốt|dứt'), (r'(?:tại|ở)\s+(?:các\s+)?(?:cảng|bến|trụ\s+sở|kho|trường\s+học|bệnh\s+viện|công\s+trường)', r'cảng|bến|trụ\s+sở|kho|trường|bệnh\s+viện|công\s+trường|viện'))
+    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'), (r'(?:được\s+)?dự\s+(?:báo|đoán|kiến)', r'dự|sẽ|có\s+thể|khả\s+năng|ước|cảnh\s+báo|sắp|định|tính'), (r'hoàn\s+(?:thành|tất)', r'xong|hoàn|hết|rồi|kịp|làm|đạt|chốt|dứt'), (r'(?:tại|ở)\s+(?:các\s+)?(?:cảng|bến|trụ\s+sở|kho|trường\s+học|bệnh\s+viện|công\s+trường)', r'cảng|bến|trụ\s+sở|kho|trường|bệnh\s+viện|công\s+trường|viện'))
 
 
 _GO_DUOC = {'đã', 'đang', 'sẽ', 'phải', 'cần', 'nên', 'liên quan', 'trọng điểm', 'trọng yếu', 'nghiêm trọng', 'then chốt', 'chủ chốt', 'bền vững', 'đặc biệt', 'thường xuyên', 'nghiêm minh'}
@@ -119,6 +119,22 @@ def mat_ve(g, c):
     return ''
 
 
+_GAY = r'(?<![\wÀ-ỹ])(?:(?:phải|cần|để|nhằm)\s+an\s+toàn\s+(?:cho|về)|(?:để|nhằm|cho)\s+tính\s+[\wÀ-ỹ]+)(?![\wÀ-ỹ])'      # "phải an toàn cho người", "để tính chặt chẽ"
+_DUOC_LAP = set('nội dung|phong trào|tháo gỡ|lao động|triển khai|số nhà|trường hợp|khu vực|đối với|thực hiện|phối hợp|cơ quan|người dân|nhân dân|ủy ban|thành phố|chính phủ|thẩm quyền|kiến nghị|đơn vị|địa phương|quy định|pháp luật|bảo đảm|tổ chức|xây dựng|kế hoạch|báo cáo|dự án|văn bản|giai đoạn|liên quan'.split('|'))
+def _lap_cum(g, c):
+    """Cụm hai chữ có nghĩa nhắc lại sát nhau mà câu gốc không nhắc ("những tồn tại, hạn chế còn tồn tại"), hoặc nguyên một cụm bảy chữ nói hai lần trong câu."""
+    from collections import Counter
+    A, B = _am(g), _am(c); dem = lambda W, n: Counter(tuple(W[i:i + n]) for i in range(len(W) - n + 1))
+    a7, a2 = dem(A, 7), dem(A, 2)
+    for k, v in dem(B, 7).items():
+        if v > max(1, a7[k]): return ' '.join(k)
+    for k, v in dem(B, 2).items():
+        if v > max(1, a2[k]) and (not set(k) & _THUA or k == ('tồn', 'tại')) and ' '.join(k) not in _DUOC_LAP and not any(w.isdigit() for w in k):
+            i = [m.start() for m in re.finditer(r'\W+'.join(k), c.lower())]
+            if len(i) >= 2 and i[1] - i[0] <= 24: return ' '.join(k)
+    return ''
+
+
 def doi_y(g, c, tren=''):
     import chu_tat, viet_lai as VL
     mo = lambda t: chu_tat.mo(CY.mo_viet_tat(t), '', ep=True)[0]; G = re.sub(r'\s+', ' ', mo(g) + ' ' + VL.cau_tho(mo(g))); C = re.sub(r'\s+', ' ', c); T = mo(tren); g1 = re.sub(r'\s+', ' ', mo(g)); G = re.sub(r'(?<=,)\s+nên(?=\s)|(?<![\wÀ-ỹ])nên(?=\s+(?:phải|cần|chưa|không|mới|đã)\s)', ' do đó', G)      # ", nên phải" là chữ nối, không phải mức độ
@@ -132,9 +148,11 @@ def doi_y(g, c, tren=''):
         x = re.sub(r'\s+', ' ', m[0].lower()); goc = re.sub(r'^(?:các) ', '', x)
         if (b_ := re.match(r'(?:cơ\s+quan|đơn\s+vị|lực\s+lượng)\s+(báo\s+chí|chức\s+năng|truyền\s+thông|công\s+an|quân\s+đội|chuyên\s+môn)', C[m.start():], re.I)) and _co(re.sub(r'\s+', r'\\s+', b_[1]), G): continue      # "báo chí" → "các cơ quan báo chí"
         if re.match(_CO_TQ, C[m.start():], re.I) and re.search(r'có\s+thẩm\s+quyền', G, re.I): continue
+        if x == 'trung ương' and re.search(r'thành\s+phố\s+trực\s+thuộc\s+$', C[:m.start()], re.I) and re.search(r'các\s+tỉnh,\s+thành\s+phố', G, re.I): continue      # cách gọi đủ của "các tỉnh, thành phố"
         if not _co(re.escape(goc).replace(r'\ ', r'\s+'), G + ' ' + T) and not _dem_cum(_TUONG_DUONG.get(goc, ()), G): return f'thêm “{x}”'
     for m in re.finditer(_CH + '(?:' + _PHAM_VI + ')' + _HET, C, re.I):
         x = re.sub(r'\s+', ' ', m[0].lower())
+        if x == 'trên địa bàn' and (n_ := re.match(r'\s+([\wÀ-ỹ]+\s+[\wÀ-ỹ]+)', C[m.end():])) and _co(r'(?:ở|tại|trong|của)\s+(?:địa\s+bàn\s+)?' + re.sub(r'\s+', r'\\s+', n_[1]), G): continue      # "ở tỉnh X" → "trên địa bàn tỉnh X"
         if not _co(re.escape(x).replace(r'\ ', r'\s+'), G) and not _dem_cum(_PV_DUONG.get(x, ()), G): return f'thêm phạm vi “{x}”'
     for m in re.finditer(_CH + '(?:' + _QUYEN + ')' + _HET, C, re.I):
         x = re.sub(r'\s+', ' ', m[0].lower())
@@ -142,17 +160,21 @@ def doi_y(g, c, tren=''):
     for x, goc in _THEM_NANG:                                                        # sự kiện, lời bảo đảm không có trong câu gốc
         m = re.search(_CH + '(?:' + x + ')' + _HET, C, re.I)
         if m and not re.search(_CH + '(?:' + x + '|' + goc + ')' + _HET, G, re.I): return f'thêm “{re.sub(chr(92) + "s+", " ", m[0].lower())}”'
+    if (la_ := _lap_cum(g1, C)): return f'lặp “{la_}”'
+    if (la_ := re.search(_GAY, C, re.I)): return f'câu gãy “{la_[0]}”'
     if g1.count('…') > C.count('…'): return 'lấp chỗ để trống'
     if (o := next((x for x in re.findall(r'\[[^\]\[]{2,30}\]', g1) if x not in C), '')): return f'mất ô “{o}”'
     if len(re.findall(_CH + 'hơn' + _HET, g1, re.I)) > len(re.findall(_CH + '(?:hơn|nhất|trên|vượt|quá|tăng|thêm)' + _HET, C, re.I)): return 'mất chữ “hơn”'
     ngoac = lambda t: re.findall(r'\(([^()]*\s[^()]*\s[^()]*)\)', t)
-    if ngoac(g1) and '(' not in C and any(sum(w in set(_am(C)) for w in _am(x)) < .8 * len(_am(x)) for x in ngoac(g1)): return 'bỏ ngoặc đơn'
+    if ngoac(g1) and '(' not in C and any(sum(w in set(_am(C)) for w in x_) < .8 * len(x_) for x in ngoac(g1) for x_ in [[w for w in _am(x) if w not in _THUA]]): return 'bỏ ngoặc đơn'
     so = lambda t: {x.lstrip('0') or '0' for x in re.findall(r'\d+', t)}; chu_so = {'một': '1', 'hai': '2', 'ba': '3', 'bốn': '4', 'năm': '5', 'sáu': '6', 'bảy': '7', 'tám': '8', 'chín': '9', 'mười': '10', 'đôi': '2'}
     if (la := so(C) - so(G) - {chu_so[w] for w in _am(g1) if w in chu_so}): return f'thêm số “{sorted(la)[0]}”'      # số có ở đề mục mà câu gốc không nói
     dau = _DAU_AI.match(C); g0 = re.sub(r'^(?:Giao|Yêu\s+cầu|Đề\s+nghị)\s+', '', g1)
     if dau and not re.match(re.escape(' '.join(C.split()[:2])).replace(r'\ ', r'\s+'), g0, re.I) and not re.match(r'(?:Các\s+)?(?:Bộ|Sở|Ủy|Thủ|Phó|Chủ|Văn|Ngân|Tập|Tổng|Chính|Quốc|Lãnh)\s', g0): return 'thêm chủ ngữ “' + ' '.join(C.split()[:5]) + '”'
     chu = lambda x: ' ' + ' '.join(_am(x)) + ' '
+    gop_ = bool(re.search(r'(?:Các|các)\s+Bộ\s*:\s*[A-ZĐ]', C)); C_ = re.sub(r'(?:Các|các)\s+Bộ\s*:\s*', '', C) if gop_ else C
     for x in _ten(re.sub(r'^(?:Cùng|Giao|Nhờ|Theo|Với|Tại|Do|Để|Khi|Các)\s+(?=[A-ZĐ])', '', g1)):
+        if gop_ and x.startswith('Bộ ') and chu(x[3:]) in chu(C_): continue      # "Bộ A, Bộ B" gộp thành "Các Bộ: A, B"
         if chu(x) not in chu(C): return f'đổi tên “{x}”'
         if len(x.split()) >= 3 and not re.search(re.escape(x).replace(r'\ ', r'\s+'), C, re.I): return f'xé tên “{x}”'
     for x in _ten(C):
@@ -166,6 +188,7 @@ def doi_y(g, c, tren=''):
     if any(not re.search(r'số\s+' + re.escape(x) + r'(?!\d)', G) for x in re.findall(r'(?<![\wÀ-ỹ])số\s+(\d+(?:[.,]\d+)?)(?![\d/])', C)): return 'thêm chữ “số” trước con số'
     ga, ca = _am(G), _am(C); gs, cs, ts = set(ga), set(ca), set(_am(T)); them = [w for w in dict.fromkeys(ca) if w not in gs and w not in _DEM and w not in ts]; g1a = _am(g1); bot = [w for w in dict.fromkeys(g1a) if w not in cs and w not in _THUA]
     n = max(1, len(set(g1a))); xoa = [w for w in _am(VL.cau_tho(g1))]; xoa = [(a, b) for a, b in zip(xoa, xoa[1:]) if not {a, b} & (cs | _THUA | _DEM)]
+    xoa = [x for x in xoa if x != ('tập', 'trung') or not re.search(r'tập\s+trung\s+(?:chỉ\s+đạo|triển\s+khai|thực\s+hiện|rà\s+soát|xử\s+lý|giải\s+quyết|khắc\s+phục|tháo\s+gỡ|hoàn\s+thiện)', g1, re.I)]
     if xoa: return 'mất cụm “' + ' '.join(xoa[0]) + '”'
     if (v_ := mat_ve(VL.cau_tho(g1), C)): return 'mất vế “' + v_[:60] + '”'
     if len(them) > max(3, .2 * n): return 'thêm nhiều chữ: ' + ' '.join(them[:8])

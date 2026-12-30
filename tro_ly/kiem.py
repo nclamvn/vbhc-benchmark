@@ -945,7 +945,19 @@ def qd103_():
     k('"báo chí" thành "cơ quan báo chí", số viết bằng chữ: vẫn nhận', not d('Sở A cung cấp thông tin cho báo chí.', 'Sở A cung cấp thông tin cho cơ quan báo chí.') and 'thêm số' not in (d('Sở A lập ba tổ kiểm tra.', 'Sở A lập 03 tổ kiểm tra.') or ''))
 
 
+
+def qd105_():
+    """Phép so ý sửa trước lần đo 30B (chữ trong ví dụ là tự đặt)."""
+    import bam_goc as G
+    d = G.doi_y
+    k('nhận: "(ở tỉnh X)" thành "tại tỉnh X", "trên địa bàn tỉnh X"', not d('Về việc miễn tiền thuê đất dự án Trung tâm Khoa học (ở tỉnh Hòa An).', 'Về việc miễn tiền thuê đất đối với dự án Trung tâm Khoa học tại tỉnh Hòa An.') and not d('Về việc miễn tiền thuê đất dự án Trung tâm Khoa học (ở tỉnh Hòa An).', 'Về việc miễn tiền thuê đất đối với dự án Trung tâm Khoa học trên địa bàn tỉnh Hòa An.'))
+    k('vẫn không nhận "trên địa bàn" tự thêm', 'trên địa bàn' in d('Giữ an toàn đê điều, hồ đập.', 'Bảo đảm an toàn đê điều, hồ đập trên địa bàn.'))
+    k('nhận: "tập trung chỉ đạo" thành "chỉ đạo"', 'mất cụm' not in d('Sở A tập trung chỉ đạo chủ đầu tư khắc phục chỗ còn yếu.', 'Sở A chỉ đạo chủ đầu tư khắc phục những điểm còn yếu.'))
+    k('không nhận câu lặp cụm, câu gãy', 'lặp' in d('Chủ đầu tư khắc phục chỗ còn yếu, còn tồn tại.', 'Chủ đầu tư khắc phục những tồn tại, hạn chế còn tồn tại.') and 'câu gãy' in d('Nơi bão vào thì phải giữ an toàn cho dân.', 'Đối với nơi bão vào, phải an toàn cho người dân.') and 'câu gãy' in d('Sửa dự thảo cho chặt chẽ, khả thi.', 'Sửa dự thảo để tính chặt chẽ, khả thi.'))
+    k('không nhận tự thêm "dự kiến", "được dự báo"', bool(d('Phiên họp diễn ra từ ngày 12 đến ngày 14/10.', 'Phiên họp dự kiến diễn ra từ ngày 12 đến ngày 14/10.')) and bool(d('Sáng 08/11, bão vào Biển Đông, thành bão số 7.', 'Sáng 08/11, bão vào Biển Đông, được dự báo trở thành bão số 7.')))
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_(); qd105_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)
