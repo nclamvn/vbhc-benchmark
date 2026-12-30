@@ -67,7 +67,7 @@ def ghep(r, tho, hat):
         if ly or dau: hong['dòng ' + (ly or 'tiêu đề')] += bool(ly); c = ngay_ngan(tat(g, rd), rd).strip(' .;')
         if dau: c = c.rstrip(' :;.,') + ':'
         ND.append((loai, 'B' if loai == 'nen' else 'M' if dau else 'V', c.strip()))
-    if sum(bool(nhan_dong(g, c)) for (l, g), c in zip(H, Y) if l not in ('hop', 'du')) > .5 * max(1, len(ND)): return 'quá nửa số dòng viết ngược hỏng'
+    if sum(nhan_dong(g, c) not in ('', 'chép nguyên') for (l, g), c in zip(H, Y) if l not in ('hop', 'du')) > .5 * max(1, len(ND)): return 'quá nửa số dòng viết ngược hỏng'
     if p['hop']:
         m = re.search(r'[Nn]gày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', p['hop']); n = re.search(r'tại\s+((?:[Tt]rụ\s+sở|[Tt]ỉnh|[Tt]hành\s+phố|[Hh]ội\s+trường|Văn\s+phòng)[^,.;]{2,60}?)(?=,|\.|;)', p['hop']); a = _AI.search(p['hop'])
         ng_ = f'{int(m[1])}/{int(m[2])}/{m[3]}' if m else ''; no = n[1] if n else ''; ai = tat(a[0], rd) if a else ''
@@ -94,7 +94,7 @@ def ghep(r, tho, hat):
     if p['gui']:
         gui = [tat(x, rd) for x in p['gui'].split('; ')]; O['GUI'] = '; '.join(gui); G_.append([(rd.choice(('Gửi ', 'gửi: ', 'Kính gửi: ', 'cv này gửi ' if r['loai'] == 'Công văn' else 'điện cho ', 'nơi gửi: ')) + ', '.join(gui), 'G')])
     if p['nhan'] and rd.random() < .4: n = [tat(x, rd) for x in p['nhan'][:rd.choice((1, 2, 3))] if not re.search(r'[()]', x)]; O['NHAN'] = '; '.join(n); G_ += [[(rd.choice(('Nơi nhận thêm: ', 'sao gửi ', 'gửi thêm ')) + ', '.join(n), 'G')]] if n else []
-    if p['ky_chuc'] in _CHUC and p['ky_ten'] and rd.random() < .75: k = rd.choice(_CHUC[p['ky_chuc']]); O['KY'] = f"{k} {p['ky_ten']}"; G_.append([(rd.choice(('{k} ký', 'người ký: {k}', 'để {k} ký thay', 'trình {k} ký')).format(k=O['KY']), 'D')])
+    if p['ky_chuc'] in _CHUC and len(p['ky_ten'].split()) >= 3 and rd.random() < .75: k = rd.choice(_CHUC[p['ky_chuc']]); O['KY'] = f"{k} {p['ky_ten']}"; G_.append([(rd.choice(('{k} ký', 'người ký: {k}', 'để {k} ký thay', 'trình {k} ký')).format(k=O['KY']), 'D')])
     mo = [[(x[2], 'D')] for x in dan if x[0] == 'mo']; ket = [[(x[2], 'D')] for x in dan if x[0] == 'ket']; gi = [[(x[2], 'D')] for x in dan if x[0] == 'dan']
     dau_, cuoi_ = ([], G_) if rd.random() < .45 else (G_, [])
     if rd.random() < .3: rd.shuffle(cuoi_)
