@@ -964,6 +964,7 @@ def qd106_():
     t = 'Sở A phối hợp với các huyện rà soát toàn bộ hồ đập trên địa bàn, sửa chữa ngay các cống bị hỏng, bố trí người trực tại các hồ xung yếu, chuẩn bị vật tư tại chỗ, báo cáo kết quả về Ủy ban nhân dân tỉnh trước ngày 15/8/2022, chắc em cũng biết rồi'; e = t[:t.index(', chắc')]
     P, N = D.soat([{'t': t}], ['V'], ['L'], {0: e}, 'Công văn', ''); k('mẩu dài lẫn một câu nói thêm ngắn: bỏ câu nói thêm', P[0]['t'] == e and N == ['V'], P)
     P, N = D.soat([{'t': t}], ['V'], ['C'], {0: e}, 'Công văn', ''); k('mô hình nói cả câu là nội dung mà phần chép hụt đuôi: giữ nguyên câu', P[0]['t'] == t, P)
+    n = lambda t, m, c: D.soat([{'t': 'Sở A rà soát hồ đập.'}, {'t': t}], ['V', m], ['C', c], {1: ''}, 'Công văn', '')[1][1]; k('"Gửi bản thảo trước 17 giờ": lời dặn; "Gửi Bộ B trước 02/3": việc giao', n('Gửi bản thảo trước 17 giờ hôm nay.', 'D', 'K') == 'D' and n('Gửi Bộ B trước 02/3/2026.', 'D', 'K') == 'V')
 
 
 def qd105b_():

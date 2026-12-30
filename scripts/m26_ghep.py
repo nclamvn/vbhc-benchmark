@@ -69,13 +69,14 @@ def ghep(r, tho, hat):
     if p['hop']:
         m = re.search(r'[Nn]gày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', p['hop']); n = re.search(r'tại\s+((?:[Tt]rụ\s+sở|[Tt]ỉnh|[Tt]hành\s+phố|[Hh]ội\s+trường|Văn\s+phòng)[^,.;]{2,60}?)(?=,|\.|;)', p['hop']); a = _AI.search(p['hop'])
         ng_ = f'{int(m[1])}/{int(m[2])}/{m[3]}' if m else ''; no = n[1] if n else ''; ai = tat(a[0], rd) if a else ''
-        t = rd.choice(('họp {ng} ở {no}, {ai} chủ trì', 'ngày {ng} tại {no}, {ai} chủ trì họp', 'cuộc họp ngày {ng}, {ai} chủ trì, ở {no}')) if ng_ and no and ai else 'họp ngày {ng}, {ai} chủ trì' if ng_ and ai else 'họp ngày {ng}' if ng_ else ''
-        if t: B.append([(hoa(t.format(ng=ng_, no=no, ai=ai)), 'H')]); O['NGAY'] = ng_; O['NOI'] = no if '{no}' in t else ''
+        chu_tri = ai; t = rd.choice(('họp {ng} ở {no}, {ai} chủ trì', 'ngày {ng} tại {no}, {ai} chủ trì họp', 'cuộc họp ngày {ng}, {ai} chủ trì, ở {no}')) if ng_ and no and ai else 'họp ngày {ng}, {ai} chủ trì' if ng_ and ai else 'họp ngày {ng}' if ng_ else ''
+        if t: B.append([(hoa(t.format(ng=ng_, no=no, ai=ai)), 'H')]); O['NGAY'] = ng_; O['NOI'] = no if '{no}' in t else ''; O['CHU_TRI'] = ai if '{ai}' in t else ''
         if p['du'] and rd.random() < .7:
-            x = re.sub(r'^\W*(?:Tham\s+dự|Cùng\s+(?:tham\s+)?dự|Dự)\s+(?:cuộc\s+họp|buổi\s+làm\s+việc|[^:;,]{0,30}?)\s*(?:có|gồm)\s*:?\s*', '', p['du']).strip(' .'); x = tat(re.sub(r'^(?:các\s+)?đồng\s+chí\s*:?\s*', '', x), rd)
+            x = re.sub(r'^\W*(?:Tham\s+dự|Cùng\s+(?:tham\s+)?dự|Dự)\s+(?:cuộc\s+họp|buổi\s+làm\s+việc|[^:;,]{0,30}?)\s*(?:có|gồm)\s*:?\s*', '', p['du']); x = re.split(r',?\s*(?:Sau\s+khi\s+)?nghe\s|\.\s+(?:Sau|Trước|Tại|Kết)\s', x)[0].strip(' .,;'); x = tat(re.sub(r'^(?:các\s+)?đồng\s+chí\s*:?\s*', '', x), rd)
             if 10 < len(x) < 420 and not re.match(r'(?:Tham|Cùng|Dự)', x): x = re.sub(r'\.\s+', ', ', x); B.append([(rd.choice(('dự có ', 'thành phần dự: ', 'có mặt: ')) + x, 'H')]); O['DU'] = x
     a = _AI.search(p['cau_dan']); ai = ''
     if a and (a[2] or 'Chủ tịch' in a[0] or 'ủ tướng' in a[0]) and rd.random() < .85: ai = tat(re.sub(r'\s+Chính\s+phủ', '', a[0]), rd); O['YKIEN'] = ai
+    if O.pop('CHU_TRI', '') and not O.get('YKIEN'): O['YKIEN'] = chu_tri                    # chỉ nói ai chủ trì: người ấy là người kết luận
     than = [x for x in ND if x[1] == 'B'], [x for x in ND if x[1] != 'B']; N = B; C_ = []
     muc = lambda: [(rd.choice(L.NHAN_MUC[:6]), 'D')] if rd.random() < .22 and kieu in ('o', 'so', 'gach', 'thu') else None
     ve = [x[2] for x in dan if x[0] == 've']

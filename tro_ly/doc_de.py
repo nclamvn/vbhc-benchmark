@@ -288,7 +288,7 @@ def soat(P, N, C=None, F_=None, loai='', cq=''):
         if N[k] == 'M' and (g := re.match(r'\W*\((\d{1,2})\)\s', t)) and not t.rstrip().endswith(':') and any(re.match(r'\W*\(%d\)\s' % (int(g[1]) + e), P[j]['t']) for e, j in ((1, k + 1), (-1, k - 1)) if 0 <= j < len(P)): N[k] = 'V'      # "(1) NĐ quy định chi tiết …;" rồi "(2) NĐ về …": một dãy, không phải đề mục
         if re.match(r'\W*(?:Đồng\s+)?[Kk]ính\s+gửi|\W*Đồng\s+gửi', t): N[k] = 'G'; continue
         if N[k] == 'G' and re.search(r'Văn\s+phòng\s+Chính\s+phủ', cq) and re.search(r'gửi\s+(?:cho\s+|về\s+)?(?:VPCP|Văn\s+phòng\s+Chính\s+phủ)', t) and not re.search(r'nơi\s+nhận|kính\s+gửi', t, re.I): N[k] = 'V'; continue      # gửi về chính cơ quan ban hành là việc giao, không phải nơi nhận
-        if N[k] in 'GD' and re.match(r'\W*(?:Gửi|Báo\s+cáo|Nộp|Trình)\s+[^.;]{2,200}?\s+(?:trước|chậm\s+nhất|muộn\s+nhất|trong)\s+(?:ngày\s+|tháng\s+|quý\s+)?\d', t) and not re.search(r'(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])', t): N[k] = 'V'; continue      # "Gửi BCA trước 02/3/2026": việc có hạn, không phải nơi nhận
+        if N[k] in 'GD' and re.match(r'\W*(?:Gửi|Báo\s+cáo|Nộp|Trình)\s+[^.;]{2,200}?\s+(?:trước|chậm\s+nhất|muộn\s+nhất|trong)\s+(?:ngày\s+|tháng\s+|quý\s+)?\d', t) and not re.search(r'(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])', t) and not (N[k] == 'D' and C[k] == 'K' and re.search(r'bản\s+thảo|(?<![\wÀ-ỹ])duyệt|\d\s*(?:h|giờ)(?![\wÀ-ỹ])', t, re.I)): N[k] = 'V'; continue      # "Gửi BCA trước 02/3/2026": việc có hạn, không phải nơi nhận
         if N[k] == 'G' and not dan and not re.search(r'(?<![\wÀ-ỹ])(?:gửi|nhận|kính|điện|thêm|sao|nơi|đồng|chuyển|cho|tới|đến|cc)(?![\wÀ-ỹ])', t, re.I) and re.match(r'\W*(?:Giữ|Bảo\s+đảm|Đảm\s+bảo|Làm|Rà|Soát|Lo|Siết|Kiểm|Tăng|Không|Chú\s+ý|Tập\s+trung|Phối|Báo\s+cáo|Hoàn|Xử|Gỡ|Thực\s+hiện|Triển)(?![\wÀ-ỹ])', t): N[k] = 'V'; continue      # "Giữ chắc QP, AN.": việc phải làm, không phải danh sách nơi nhận
         if loai != 'Thông báo' and N[k] == 'B' and re.match(r'\W*(?:Tất\s+cả|Các\s+(?:bộ|nơi|cơ\s+quan|địa\s+phương)[^.;:]{0,40}?)\s+(?:tiếp\s+tục|phải|cần|vẫn)\s', t): N[k] = 'V'; continue      # "Tất cả tiếp tục làm theo Chỉ thị …"
         if N[k] == 'G':
@@ -298,7 +298,7 @@ def soat(P, N, C=None, F_=None, loai='', cq=''):
         if N[k] == 'D' and C[k] == 'K' and (dan or not (F_.get(k) or (viec and k not in F_))): continue      # hai lần cùng nói là lời dặn; không có dấu hiệu lời dặn thì phần chép là lần hỏi thứ ba
         if N[k] == 'D' and C[k] == 'K': N[k] = nd(t); continue
         if k in F_:
-            e = '' if re.fullmatch(_CHI_TEN, F_[k]) else F_[k]; thua = len(re.findall(r'[\wÀ-ỹ]+', t.replace(e, ' '))) if e and e in t else 0; ca = len(e) > 0.9 * len(t) and not (C[k] == 'L' and thua >= 3) or bool(_CAU_DAN.search(e)); ma = bool(_co_ma(e) or re.search(r'\d{1,2}/\d{1,2}', e))
+            e = '' if re.fullmatch(_CHI_TEN, F_[k]) else F_[k]; thua = len(re.findall(r'[\wÀ-ỹ]+', t.replace(e, ' '))) if e and e in t else 0; ca = (len(e) > 0.9 * len(t) or bool(_CAU_DAN.search(e))) and not (C[k] == 'L' and thua >= 3 and N[k] in 'BVH'); ma = bool(_co_ma(e) or re.search(r'\d{1,2}/\d{1,2}', e))
             if e == '': N[k] = 'D' if N[k] == 'D' or C[k] in ('K', 'L') or dan else N[k]
             elif _GIAO_SOAN.search(t) and (k < 3 or N[k] == 'D' or C[k] != 'C') and not ma and not re.search(r'chủ\s+trì|phối\s+hợp|(?<![\wÀ-ỹ])giao\s+(?:Bộ|Sở|UBND|B[A-ZĐ])|yêu\s+cầu|trước\s+(?:ngày\s+)?\d', e): N[k] = 'D'      # câu giao soạn, phần còn lại chỉ nhắc chủ đề
             elif N[k] == 'D': N[k] = 'D' if dan and ca else nd(e)
