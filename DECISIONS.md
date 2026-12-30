@@ -2345,7 +2345,7 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Sửa phần mềm sau khi đọc nhóm B** (chưa đo lại): công điện của cơ quan tên dài mất dòng "… điện:" và lặp câu dẫn; "VPCP: Văn phòng Chính phủ" trong nơi nhận của tỉnh; nhãn "Phần 1." gõ sẵn; thiếu câu dẫn khi phiếu có bối cảnh mà bỏ trống ô "Ai có ý kiến" (gửi lên cấp trên thì không thêm); chữ tắt CT, BTC, NK ở văn bản cấp tỉnh; phép so ý bắt thêm bốn kiểu sai vừa thấy. Kiểm tự động 578 đạt, 0 hỏng.
 - **Nơi cần dạy mô hình nhất là đọc đề thành phiếu:** trong 50 lỗi trên 12 phiếu của 30B, nhóm gặp ở gần như mọi đề là lời dặn riêng lọt vào nội dung; rồi tới sai nơi gửi, nơi nhận, người ký; rồi sót việc, sót số liệu.
 
-## QĐ-106 (30/12/2026, 16:20): dạy 30B đọc lời giao việc thành phiếu, dữ liệu đi ngược từ văn bản thật
+## QĐ-106 (30/12/2026, 15:50): dạy 30B đọc lời giao việc thành phiếu, dữ liệu đi ngược từ văn bản thật
 - **Anh Lâm đồng ý (15:44):** dừng QĐ-105 ở 12 đề nhóm B, 12 đề nhóm A bỏ hẳn; làm phần mềm tạo dữ liệu dạy 30B đọc đề, chạy thử 100 đề trước.
 - **Vì sao:** đọc đề thành phiếu sai khoảng 4 chỗ mỗi phiếu ở cả 30B lẫn 8B, là khâu yếu nhất (QĐ-105).
 - **Cách làm:** (1) phần mềm tách văn bản hành chính thật thành phiếu (`scripts/m26_nguon.py`, tất định): phiếu là đáp án; (2) 30B gốc trên máy Mac viết từng dòng phiếu thành lời người bận, và viết mấy câu dặn riêng theo loại cho trước (`scripts/m26_viet.py`, `scripts/m26_loi_dan.py`); (3) phần mềm ghép thành lời giao việc nên biết chắc từng mẩu là nội dung, lời dặn, nơi gửi hay lẫn, rồi dựng đáp án đúng khuôn năm câu hỏi mà trợ lý đang hỏi mô hình (`scripts/m26_ghep.py`).
@@ -2353,3 +2353,4 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Không lẫn đề kiểm:** bỏ mọi văn bản đã làm đề kiểm; giữ riêng 239 văn bản (`m26/giu_rieng.json`, chọn máy, hạt 106: 70 cấp tỉnh, 150 trung ương, 19 của bộ J) cho lần đo sau.
 - **Nguồn:** 4.282 công văn, thông báo, công điện trong kho v4; tách chắc được 1.385.
 - **Mốc của lần thử 100 đề, ghi trước:** (a) ít nhất 80/100 đề ghép được, mọi mẩu biết chắc nhãn; (b) khi thay mô hình bằng đáp án, phần mềm lắp ra phiếu đủ ít nhất 95% dòng nội dung và không lọt lời dặn nào; (c) đọc 20 đề: ít nhất 15 đề giống lời giao việc của người thật. Không đạt thì sửa cách làm, chưa làm đủ bộ, chưa huấn luyện.
+- **Đã viết phần ghép và phần kiểm** (`scripts/m26_ghep.py`, `scripts/m26_kiem.py`), thử với bản thô giả (chưa có câu của mô hình): 99/100 đề ghép được; khi mọi câu hỏi được trả lời đúng hoàn toàn thì phần mềm đưa 99,0% mẩu nội dung vào phiếu và không lọt lời dặn nào (0/661). Nghĩa là lỗi đọc đề hiện nay chủ yếu do mô hình xếp nhãn sai, không phải do phần mềm lắp, nên dạy mô hình đúng việc xếp nhãn là đúng chỗ.
