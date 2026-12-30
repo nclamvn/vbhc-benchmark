@@ -126,8 +126,7 @@ def dat(bai, th, loai, trich_yeu, ket=''):
     else:
         k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi[^\n]*|[^\n]{0,60}\sđiện\s*:[^\n]*)(?:\n[ \t]*[-+•][^\n]*)*', dau); a = k.end() if k else -1
     if a < 0: return bai, False
-    D = [p.strip() for p in re.split(r'\n[ \t]*\n+', dau[a:]) if p.strip()]; cu = D[-1] if D and loai != 'Công điện' and re.match(r'(?:Trên\s+đây|Trân\s+trọng|(?:[^.;:]{3,90}\s)?thông\s+báo\s+(?:để|tới|đến)\s)', _gon(D[-1])) and len(D[-1]) < 420 and not re.match(r'\d+\.|[a-zđ]\)', D[-1]) else ''
-    ket = _gon(ket) or _gon(cu); het = lambda x: x.rstrip(' .;:/\n') + './.'; th = th.rstrip() if ket else het(th)
+    ket = _gon(ket); het = lambda x: x.rstrip(' .;:/\n') + './.'; th = th.rstrip() if ket else het(th)
     return dau[:a].rstrip() + '\n\n' + th + ('\n\n' + het(ket) if ket else '') + '\n\n' + bai[v.start():], True
 
 
@@ -187,15 +186,28 @@ def _dong_vpcp(L):
     return 'VPCP: ' + ', '.join(khac) if khac else ''
 
 
-def noi_nhan(nhan, loai, co_quan, so_ky_hieu, cu=(), gui=''):
+def noi_tu_bai(than_):
+    """Thông báo kết luận mà phiếu không ghi nơi nhận: lấy đúng các cơ quan có tên trong bài (cơ quan được giao việc phải nhận được văn bản), theo thứ tự xuất hiện. Không thêm nơi nào bài không nhắc."""
+    import chuan_yeu_cau as CY
+    bo = sorted(set(CY.BO.values()), key=len, reverse=True); RI = r'[' + HOA + r']\w*(?:\s+[' + HOA + r']\w*){0,3}'
+    t = re.sub(r'\s+', ' ', than_ or ''); mau = '|'.join([r'Bộ (?:' + '|'.join(re.escape(x) for x in bo) + r')', r'Ngân hàng Nhà nước(?: Việt Nam)?', r'Thanh tra Chính phủ', r'Bảo hiểm xã hội Việt Nam', r'Ủy ban Dân tộc', r'(?:Ủy ban nhân dân|UBND) (?:tỉnh|thành phố) (?:Hồ Chí Minh|Bà Rịa - Vũng Tàu|Thừa Thiên Huế|' + RI + r')',
+        r'(?:Tập đoàn|Tổng công ty) ' + RI + r'(?:\s+(?:lực|không|khí|sắt|hàng|và|bay|sản|tử|thông|cảng|quản|lý|nhà|nước|tư|phát|triển|đường|cao|tốc|[' + HOA + r']\w*)){0,8}(?<=Việt Nam)', r'Ủy ban nhân dân (?:các )?tỉnh, thành phố trực thuộc Trung ương', r'Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương'])
+    ra = []
+    for m in re.finditer(r'(?<![\wÀ-ỹ])(?:' + mau + r')(?![\wÀ-ỹ])', t):
+        x = re.sub(r'^UBND', 'Ủy ban nhân dân', m[0]); x = 'Ngân hàng Nhà nước Việt Nam' if x.startswith('Ngân hàng Nhà nước') else re.sub(r'^Ủy ban nhân dân (?:các )?tỉnh, thành', 'Ủy ban nhân dân các tỉnh, thành', x)
+        if x not in ra: ra.append(x)
+    return [x for x in ra if x.startswith('Bộ ')] + [x for x in ra if not x.startswith(('Bộ ', 'Ủy ban nhân dân'))] + [x for x in ra if x.startswith('Ủy ban nhân dân')]
+
+
+def noi_nhan(nhan, loai, co_quan, so_ky_hieu, cu=(), gui='', bai=''):
     """nhan: các dòng người soạn đã duyệt. cu: các dòng đang có ở bản nháp, chỉ lấy lại phần khuôn mẫu (gửi Thủ tướng, dòng VPCP, dòng Lưu) khi người soạn không ghi."""
     sach = lambda x: re.sub(r'\s*\(để\s+b/c\)(?=\s*\(để)|(?<=\))\s*\(để\s+b/c\)', '', _gon(x).strip(' .;,-')); U = [x for x in dict.fromkeys(sach(x) for x in nhan) if x]; C = [sach(x) for x in cu]; C = [x for x in C if x]
     cp = bool(re.match(r'(?:Văn\s+phòng\s+Chính\s+phủ|Thủ\s+tướng|Chính\s+phủ)', co_quan)); vp = lambda x: bool(re.match(r'(?:VPCP|Văn\s+phòng\s+Chính\s+phủ)\s*(?::|$)', x) or cp and re.match(r'(?:các\s+)?(?:Vụ|Cục)(?:\s*:|\s+)\s*[A-ZĐ]{2,}|BTCN|(?:các\s+)?PCN|Trợ\s+lý|TGĐ\s+Cổng|Cổng\s+TTĐT', x, re.I)); luu = lambda x: x.startswith('Lưu'); tt = lambda x: bool(re.match(r'(?:Các\s+|các\s+)?(?:Phó\s+)?(?:Thủ\s+tướng|TTg|PTTg)', x)); nhu = lambda x: bool(re.match(r'Như\s+(?:trên|kính\s+gửi)', x))
     import chuan_yeu_cau as CY; TAT = {k.replace('&', ''): v for k, v in CY.BO.items()}; C = [m[1] + ', '.join(TAT.get(y.strip().replace('&', ''), y.strip()) for y in m[2].split(',')) if (m := re.fullmatch(r'((?:Các\s+)?Bộ:?\s+)([A-ZĐ&]{2,7}(?:,\s*[A-ZĐ&]{2,7})*)', x)) else x for x in C]
     ra = [] if loai == 'Thông báo' else [next((x for x in U if nhu(x)), 'Như trên')]
-    T = [x for x in U if tt(x)] or ([x for x in C if tt(x)] if cp else []); bc = lambda x: re.sub(r'\s*\(để\s+(?:báo\s+cáo|b/c)\)', '', x); du = lambda x: re.sub(r'(?<![\wÀ-ỹ])TTg(?:\s?CP)?(?![\wÀ-ỹ])', 'Thủ tướng Chính phủ', re.sub(r'(?<![\wÀ-ỹ])PTTg(?:\s?CP)?(?![\wÀ-ỹ])', 'Phó Thủ tướng Chính phủ', x)); T = [re.sub(r'^((?:Các\s+)?(?:Phó\s+)?Thủ\s+tướng)(?:\s+CP)?(?!\s+(?:Chính|CP))', r'\1 Chính phủ', _hoa(du(y))) for x in T for y in re.split(r',\s+(?=(?:các\s+)?(?:Phó|PTTg))', bc(x))]
+    T = [x for x in U if tt(x)] or (['Thủ tướng Chính phủ', 'Các Phó Thủ tướng Chính phủ'] if cp else []); bc = lambda x: re.sub(r'\s*\(để\s+(?:báo\s+cáo|b/c)\)', '', x); du = lambda x: re.sub(r'(?<![\wÀ-ỹ])TTg(?:\s?CP)?(?![\wÀ-ỹ])', 'Thủ tướng Chính phủ', re.sub(r'(?<![\wÀ-ỹ])PTTg(?:\s?CP)?(?![\wÀ-ỹ])', 'Phó Thủ tướng Chính phủ', x)); T = [re.sub(r'^((?:Các\s+)?(?:Phó\s+)?Thủ\s+tướng)(?:\s+CP)?(?!\s+(?:Chính|CP))', r'\1 Chính phủ', _hoa(du(y))) for x in T for y in re.split(r',\s+(?=(?:các\s+)?(?:Phó|PTTg))', bc(x))]
     T = sorted(dict.fromkeys(re.sub(r'\s+', ' ', x) for x in T), key=lambda x: bool(re.match(r'(?:Các\s+)?Phó', x))); ra += [x + ('' if re.match(r'Thủ\s+tướng', co_quan) else ' (để b/c)') for x in T]
-    giua = [x for x in (U if any(not (nhu(x) or tt(x) or vp(x) or luu(x)) for x in U) else C)if not (nhu(x) or tt(x) or vp(x) or luu(x))]; i = 0
+    giua = [x for x in (U if any(not (nhu(x) or tt(x) or vp(x) or luu(x)) for x in U) else (noi_tu_bai(bai) if cp and loai == 'Thông báo' and bai else C)) if not (nhu(x) or tt(x) or vp(x) or luu(x))]; i = 0
     G = {ten_gon(x) for x in tach_noi(gui)} if loai != 'Thông báo' else set(); giua = [x for x in giua if x not in G]      # đã ở "Kính gửi" thì "Như trên" là đủ
     while i < len(giua):                                                             # các dòng "Bộ A", "Bộ B" liền nhau gộp thành một dòng
         j = i; bo = lambda x: re.fullmatch(r'Bộ\s+[' + HOA + r'][^():]*', x) and not x.startswith('Bộ trưởng')
@@ -254,6 +266,18 @@ def khung(bai, loai, co_quan, so_ky_hieu, ngay, trich_yeu, p):
     else: D = d + '\n\n' + ('THÔNG BÁO' if loai == 'Thông báo' else 'CÔNG ĐIỆN') + '\n' + _xuong_dong(re.sub(r'^V/v\s+', 'Về việc ', _hoa(re.sub(r'^Thông\s+báo\s+(?=[^\W\d_A-ZĐ])', '', ty) if loai == 'Thông báo' else ty)), 90) + ('\n\n' + g if g else '')
     cu = [re.sub(r'\s*\n\s*', ' ', x) for x in re.findall(r'(?m)^[ \t]*-[ \t]+([^\n]+(?:\n(?![ \t]*-|\s*\n|[ \t]*(?:KT|TM|TL|TUQ|Q)\.|[ \t]*[' + HOA + r'\s,]{6,}$)[^\n]+)*)', duoi)]
     ky = chuc_ky(p.get('ky_chuc') or '', _gon(p.get('ky_ten') or '')); s = duoi.rfind('\n- '); s = duoi.find('\n', s + 1) if s >= 0 else -1; duoi_ky = duoi[s:].strip('\n') if s >= 0 else ''
-    if not ky: x = re.search(r'(?ms)^[ \t]*(?:(?:TM|KT|TL|TUQ|Q)\.|(?:PHÓ\s+|THỨ\s+)?(?:THỦ TƯỚNG|CHỦ TỊCH|CHỦ NHIỆM|BỘ TRƯỞNG|TRƯỞNG|GIÁM ĐỐC|CỤC TRƯỞNG|CHI CỤC TRƯỞNG|CHÁNH)).*$', duoi_ky); ky = x[0].strip() if x else 'KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM\n\n[Họ và tên]' if re.match(r'Văn\s+phòng\s+Chính\s+phủ', co_quan) else '[Chức vụ người ký]\n\n[Họ và tên]'
+    if not ky and re.match(r'Văn\s+phòng\s+Chính\s+phủ', co_quan) and not re.match(r'(?:KT\.\s+)?BỘ TRƯỞNG, CHỦ NHIỆM\n', duoi_ky): ky = 'KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM\n\n' + (_gon(p.get('ky_ten') or '') or '[Họ và tên]')
+    elif not ky: x = re.search(r'(?ms)^[ \t]*(?:(?:TM|KT|TL|TUQ|Q)\.|(?:PHÓ\s+|THỨ\s+)?(?:THỦ TƯỚNG|CHỦ TỊCH|CHỦ NHIỆM|BỘ TRƯỞNG|TRƯỞNG|GIÁM ĐỐC|CỤC TRƯỞNG|CHI CỤC TRƯỞNG|CHÁNH)).*$', duoi_ky); ky = x[0].strip() if x else 'KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM\n\n[Họ và tên]' if re.match(r'Văn\s+phòng\s+Chính\s+phủ', co_quan) else '[Chức vụ người ký]\n\n[Họ và tên]'
     elif (tm := re.search(r'(?m)^[ \t]*(TM\.\s[^\n]+)$', duoi_ky)) and not re.match(r'(?:TM|TL|TUQ)\.', ky): ky = tm[1].strip() + '\n' + ky
-    return D + '\n\n' + than_ + '\n\n' + noi_nhan(p.get('nhan') or [], loai, co_quan, so_ky_hieu, cu, p.get('gui') or '') + '\n\n' + ky + '\n', ['Phần đầu, nơi gửi, nơi nhận và khối ký dựng đúng theo ô bạn nhập và phiếu bạn đã duyệt']
+    return D + '\n\n' + than_ + '\n\n' + noi_nhan(p.get('nhan') or [], loai, co_quan, so_ky_hieu, cu, p.get('gui') or '', than_) + '\n\n' + ky + '\n', ['Phần đầu, nơi gửi, nơi nhận và khối ký dựng đúng theo ô bạn nhập và phiếu bạn đã duyệt'] + (['Phiếu chưa ghi nơi nhận: máy lấy các cơ quan có tên trong bài, xem lại mục "Nơi nhận" trước khi trình'] if loai == 'Thông báo' and not p.get('nhan') and re.match(r'(?:Văn\s+phòng\s+Chính\s+phủ|Thủ\s+tướng|Chính\s+phủ)', co_quan) else [])
+
+
+def nhap_khung(loai, co_quan, so_ky_hieu, ngay, trich_yeu, p, yc, dong):
+    """Bản nháp đủ khung dựng ngay từ phiếu, để khỏi gọi mô hình soạn một bản rồi bỏ đi. Trả '' khi còn thiếu điều phải nhờ mô hình (địa danh, cơ quan chủ quản không suy ra được từ tên cơ quan)."""
+    cq = _gon(co_quan)
+    if loai not in ('Công văn', 'Thông báo', 'Công điện') or re.match(r'(?:Tổng\s+cục|Chi\s+cục|Cục\s+(?![Tt]huế))', cq): return ''
+    d = dau_van_ban('', co_quan, so_ky_hieu, ngay); g = khoi_gui(p.get('gui') or '', loai, co_quan) if loai != 'Thông báo' else ''; th = than(yc.get('vai') or [], dong, loai, co_quan, trich_yeu, yc.get('mo_dau') or '')
+    if not d or not th or loai != 'Thông báo' and not g: return ''
+    ty = _gon(trich_yeu).strip(' .'); ky = chuc_ky(p.get('ky_chuc') or '', _gon(p.get('ky_ten') or '')) or ('KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM' if re.match(r'Văn\s+phòng\s+Chính\s+phủ', cq) else 'KT. THỦ TƯỚNG\nPHÓ THỦ TƯỚNG' if re.match(r'Thủ\s+tướng', cq) else '[Chức vụ người ký]') + '\n\n' + (_gon(p.get('ky_ten') or '') or '[Họ và tên]')
+    dau = d + ('\nV/v ' + re.sub(r'^(?:V/v|[Vv]ề\s+việc)\s*:?\s+', '', ty) + '\n\n' + g if loai == 'Công văn' else '\n\nTHÔNG BÁO\n' + ty if loai == 'Thông báo' else '\n\nCÔNG ĐIỆN\n' + ty + '\n\n' + g)
+    ket = yc.get('ket') or cau_ket(loai, co_quan, p.get('gui') or ''); return dau + '\n\n' + th + ('\n\n' + ket.rstrip(' ./;') + './.' if ket else '') + '\n\n' + noi_nhan(p.get('nhan') or [], loai, co_quan, so_ky_hieu, (), p.get('gui') or '', th) + '\n\n' + ky + '\n'

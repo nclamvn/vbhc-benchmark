@@ -66,9 +66,9 @@ def _lcs(a, b):
     return d[-1]
 
 
-_THEM_NANG = ((r'tử\s+vong|thiệt\s+mạng', r'chết|mất|qua\s+đời'), (r'bị\s+thương', r'thương\s+tích'), (r'(?:đảm|bảo)\s+(?:bảo|đảm)', r'đủ|chắc|lo|giữ|chắc\s+chắn|để\s+cho'), (r'nghiêm\s+minh', r'nghiêm'), (r'vi\s+phạm', r'sai|phạm|trái|không\s+đúng|lỗi'), (r'cho\s+rằng|nhận\s+định', r'nói|bảo|đánh\s+giá|coi|thấy|thẳng\s+thắn'),
+_THEM_NANG = ((r'tử\s+vong|thiệt\s+mạng', r'chết|mất|qua\s+đời'), (r'bị\s+thương', r'thương\s+tích'), (r'(?:đảm|bảo)\s+(?:bảo|đảm)', r'đủ|chắc|lo|giữ|chắc\s+chắn|để\s+cho|(?:cho|để)\s+đúng'), (r'nghiêm\s+minh', r'nghiêm'), (r'vi\s+phạm', r'sai|phạm|trái|không\s+đúng|lỗi'), (r'cho\s+rằng|nhận\s+định', r'nói|bảo|đánh\s+giá|coi|thấy|thẳng\s+thắn'),
     (r'(?:đi|đến|tới)\s+(?:thăm|viếng)', r'đi|đến|tới|ghé'), (r'tiếp\s+tục', r'tiếp|vẫn|còn|nữa|duy\s+trì|nốt|bám'), (r'(?<=chất lượng )cao|hiệu\s+quả\s+cao', r'cao'), (r'hết\s+sức|vô\s+cùng|sâu\s+sắc|to\s+lớn|đáng\s+kể', r'rất|lớn|sâu|quá|lắm|hết|nhiều|cực'),      # QĐ-102: thêm chuyến đi, thêm "tiếp tục", thêm mức độ
-    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'))
+    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'), (r'hoàn\s+(?:thành|tất)', r'xong|hoàn|hết|rồi|kịp|làm|đạt|chốt|dứt'), (r'(?:tại|ở)\s+(?:các\s+)?(?:cảng|bến|trụ\s+sở|kho|trường\s+học|bệnh\s+viện|công\s+trường)', r'cảng|bến|trụ\s+sở|kho|trường|bệnh\s+viện|công\s+trường|viện'))
 
 
 _GO_DUOC = {'đã', 'đang', 'sẽ', 'phải', 'cần', 'nên', 'liên quan', 'trọng điểm', 'trọng yếu', 'nghiêm trọng', 'then chốt', 'chủ chốt', 'bền vững', 'đặc biệt', 'thường xuyên', 'nghiêm minh'}
@@ -130,6 +130,7 @@ def doi_y(g, c, tren=''):
         if _dem_cum(N, C) and not _dem_cum(N, G) and not (N[0] == 'có thể' and re.search(r'[\wÀ-ỹ]\s+được(?=\s*[.,;]|\s+(?:thì|cho|ngay)|$)', G)) and not (N[0] == 'cần' and _dem_cum(('nhớ', 'đừng', 'lo'), G)): return f'thêm mức độ “{next(x for x in N if _dem_cum((x,), C))}”'
     for m in re.finditer(_CH + '(?:' + _AI + ')' + _HET, C, re.I):
         x = re.sub(r'\s+', ' ', m[0].lower()); goc = re.sub(r'^(?:các) ', '', x)
+        if (b_ := re.match(r'(?:cơ\s+quan|đơn\s+vị|lực\s+lượng)\s+(báo\s+chí|chức\s+năng|truyền\s+thông|công\s+an|quân\s+đội|chuyên\s+môn)', C[m.start():], re.I)) and _co(re.sub(r'\s+', r'\\s+', b_[1]), G): continue      # "báo chí" → "các cơ quan báo chí"
         if re.match(_CO_TQ, C[m.start():], re.I) and re.search(r'có\s+thẩm\s+quyền', G, re.I): continue
         if not _co(re.escape(goc).replace(r'\ ', r'\s+'), G + ' ' + T) and not _dem_cum(_TUONG_DUONG.get(goc, ()), G): return f'thêm “{x}”'
     for m in re.finditer(_CH + '(?:' + _PHAM_VI + ')' + _HET, C, re.I):
@@ -145,11 +146,13 @@ def doi_y(g, c, tren=''):
     if (o := next((x for x in re.findall(r'\[[^\]\[]{2,30}\]', g1) if x not in C), '')): return f'mất ô “{o}”'
     if len(re.findall(_CH + 'hơn' + _HET, g1, re.I)) > len(re.findall(_CH + '(?:hơn|nhất|trên|vượt|quá|tăng|thêm)' + _HET, C, re.I)): return 'mất chữ “hơn”'
     ngoac = lambda t: re.findall(r'\(([^()]*\s[^()]*\s[^()]*)\)', t)
-    if ngoac(g1) and '(' not in C: return 'bỏ ngoặc đơn'
+    if ngoac(g1) and '(' not in C and any(sum(w in set(_am(C)) for w in _am(x)) < .8 * len(_am(x)) for x in ngoac(g1)): return 'bỏ ngoặc đơn'
+    so = lambda t: {x.lstrip('0') or '0' for x in re.findall(r'\d+', t)}; chu_so = {'một': '1', 'hai': '2', 'ba': '3', 'bốn': '4', 'năm': '5', 'sáu': '6', 'bảy': '7', 'tám': '8', 'chín': '9', 'mười': '10', 'đôi': '2'}
+    if (la := so(C) - so(G) - {chu_so[w] for w in _am(g1) if w in chu_so}): return f'thêm số “{sorted(la)[0]}”'      # số có ở đề mục mà câu gốc không nói
     dau = _DAU_AI.match(C); g0 = re.sub(r'^(?:Giao|Yêu\s+cầu|Đề\s+nghị)\s+', '', g1)
     if dau and not re.match(re.escape(' '.join(C.split()[:2])).replace(r'\ ', r'\s+'), g0, re.I) and not re.match(r'(?:Các\s+)?(?:Bộ|Sở|Ủy|Thủ|Phó|Chủ|Văn|Ngân|Tập|Tổng|Chính|Quốc|Lãnh)\s', g0): return 'thêm chủ ngữ “' + ' '.join(C.split()[:5]) + '”'
     chu = lambda x: ' ' + ' '.join(_am(x)) + ' '
-    for x in _ten(re.sub(r'^(?:Cùng|Giao|Nhờ|Theo|Với|Tại|Do|Để|Khi)\s+(?=[A-ZĐ])', '', g1)):
+    for x in _ten(re.sub(r'^(?:Cùng|Giao|Nhờ|Theo|Với|Tại|Do|Để|Khi|Các)\s+(?=[A-ZĐ])', '', g1)):
         if chu(x) not in chu(C): return f'đổi tên “{x}”'
         if len(x.split()) >= 3 and not re.search(re.escape(x).replace(r'\ ', r'\s+'), C, re.I): return f'xé tên “{x}”'
     for x in _ten(C):
@@ -168,7 +171,7 @@ def doi_y(g, c, tren=''):
     if len(them) > max(3, .2 * n): return 'thêm nhiều chữ: ' + ' '.join(them[:8])
     if len(bot) > max(3, .2 * n): return 'bỏ nhiều chữ: ' + ' '.join(bot[:8])
     for a, b in re.findall(r'(?=(?<![\wÀ-ỹ])([\wÀ-ỹ]+)\s+([\wÀ-ỹ]+))', G.lower()):      # "thông tin công nghệ" → "thông tin, công nghệ"
-        if len(a) > 1 and len(b) > 1 and a not in _THUA and b not in _THUA and re.search(_CH + re.escape(a) + r',\s+' + re.escape(b) + _HET, C.lower()) and not re.search(_CH + re.escape(a) + r'\s+' + re.escape(b) + _HET, C.lower()): return f'tách “{a} {b}” bằng dấu phẩy'
+        if len(a) > 1 and len(b) > 1 and a not in ('mắt', 'nay', 'tới', 'này', 'đó', 'trên', 'sau') and a not in _THUA and b not in _THUA and re.search(_CH + re.escape(a) + r',\s+' + re.escape(b) + _HET, C.lower()) and not re.search(_CH + re.escape(a) + r'\s+' + re.escape(b) + _HET, C.lower()): return f'tách “{a} {b}” bằng dấu phẩy'
     chung = [w for w in g1a if w in cs and w not in _THUA and w not in _DEM]; ch2 = [w for w in ca if w in set(chung)]
     mot = [w for w in chung if chung.count(w) == 1 and ch2.count(w) == 1]; mo2 = [w for w in ch2 if w in set(mot)]
     if len(mot) >= 4 and _lcs(mot, mo2) < min(len(mot) - 1, .93 * len(mot)): return 'đảo thứ tự các vế'

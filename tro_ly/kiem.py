@@ -928,7 +928,24 @@ def qd102_():
     m = F.mo_dau({**p, 'hop': 'Họp ngày 05/3/2026, tại trụ sở Ủy ban, do Phó Chủ tịch Lê Văn Bình chủ trì'}, 'Thông báo', 'Kết luận của Phó Chủ tịch Lê Văn Bình tại cuộc họp về kho giống'); k('"do … chủ trì" thành câu đủ', 'Phó Chủ tịch Lê Văn Bình đã chủ trì cuộc họp về kho giống.' in m and 'do Phó' not in m, m[:160])
 
 
+
+def qd103_():
+    """Khung dựng thẳng từ phiếu, không gọi mô hình soạn bản nháp; các lỗi lọt khung của bản nháp cũ (chữ trong ví dụ là tự đặt)."""
+    import than_phieu as T, phieu as F, bam_goc as G, may_chu as MC
+    vp, tb = 'Văn phòng Chính phủ', 'Bộ Y tế chủ trì, phối hợp với Bộ Tài chính, Ngân hàng Nhà nước, UBND tỉnh Đồng Nai rà soát. Bộ Y tế báo cáo.'
+    k('Thông báo không ghi nơi nhận: lấy đúng cơ quan có tên trong bài', T.noi_tu_bai(tb) == ['Bộ Y tế', 'Bộ Tài chính', 'Ngân hàng Nhà nước Việt Nam', 'Ủy ban nhân dân tỉnh Đồng Nai'], T.noi_tu_bai(tb))
+    n = T.noi_nhan([], 'Thông báo', vp, '1/TB-VPCP', ['Bộ Quốc phòng', 'Lưu: VT'], '', tb); k('nơi nhận không lấy cơ quan mô hình tự thêm', 'Quốc phòng' not in n and '- Các Bộ: Y tế, Tài chính;' in n and '- Các Phó Thủ tướng Chính phủ (để b/c);' in n, n)
+    n = T.noi_nhan(['Bộ Tư pháp'], 'Thông báo', vp, '1/TB-VPCP', [], '', tb); k('người soạn đã ghi nơi nhận thì giữ đúng như ghi', '- Bộ Tư pháp;' in n and 'Y tế' not in n, n)
+    p = F.sach({'gui': 'Sở A', 'hop': '', 'du': '', 'cau_dan': '', 'ket': '', 'boi_canh': [], 'viec': [{'c': 0, 't': 'Rà soát kho giống trước ngày 15/4/2026.'}], 'nhan': [], 'ky_chuc': '', 'ky_ten': ''}); yc = {'vai': [('viec', 0)]}; dg = ['Rà soát kho giống trước ngày 15/4/2026.']
+    b = T.nhap_khung('Công văn', vp, '9/VPCP-NN', '2026-05-10', 'V/v kho giống', p, yc, dg); k('khung dựng từ phiếu: đủ phần đầu, thân, nơi nhận, khối ký đúng thẩm quyền', all(x in b for x in ('9/VPCP-NN', 'V/v kho giống', 'Kính gửi: Sở A', dg[0].rstrip('.'), 'Nơi nhận:', 'KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM')), b)
+    k('loại hoặc cơ quan chưa dựng được khung thì vẫn nhờ mô hình', T.nhap_khung('Quyết định', vp, '9/QĐ', '2026-05-10', 'V/v kho giống', p, yc, dg) == '' and T.nhap_khung('Công văn', 'Chi cục Thủy sản', '9/CCTS', '2026-05-10', 'V/v kho giống', p, yc, dg) == '' and T.nhap_khung('Công văn', vp, '9/VPCP-NN', '2026-05-10', 'V/v kho giống', {**p, 'gui': ''}, yc, dg) == '')
+    m = object.__new__(MC.MaySoan); m.khung_san = 'X'; k('bản dựng sẵn chỉ dùng một lần', m._lay_khung() == 'X' and m._lay_khung() == '')
+    d = G.doi_y
+    k('không nhận câu viết lại thêm số, thêm "hoàn thành", thêm nơi chốn', bool(d('Tuyển nhân viên kế toán.', 'Tuyển 03 nhân viên kế toán.')) and bool(d('Sở A sửa đường trước ngày 15/4.', 'Sở A hoàn thành sửa đường trước ngày 15/4.')) and bool(d('Sở A kiểm tra tàu neo đậu.', 'Sở A kiểm tra tàu neo đậu tại các cảng.')))
+    k('"báo chí" thành "cơ quan báo chí", số viết bằng chữ: vẫn nhận', not d('Sở A cung cấp thông tin cho báo chí.', 'Sở A cung cấp thông tin cho cơ quan báo chí.') and 'thêm số' not in (d('Sở A lập ba tổ kiểm tra.', 'Sở A lập 03 tổ kiểm tra.') or ''))
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

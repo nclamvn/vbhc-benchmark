@@ -1,5 +1,5 @@
 {
- "_": "QĐ-102, sau khi đạt mốc: chạy lại bộ I bằng phần mềm đã bật (8B), rồi bản 14B để thăm dò, không tính là lần xác nhận",
+ "_": "QĐ-103: chạy lại bộ I bằng phần mềm không gọi mô hình soạn bản nháp (8B), xem đúng và nhanh hơn không; không tính là lần xác nhận",
  "doc": {
   "de": "~/Documents/vbhc-ketqua/qd95/de_i.jsonl",
   "sha": "48739179783316a28b6e566cfd8fc2fc4c32d633ab1ad648e6bcf3ae23350c97",
@@ -11,11 +11,6 @@
   "ban_dau": {
    "model": "mlx-community/Qwen3-8B-4bit",
    "adapter": "~/Documents/vbhc-ketqua/qd62/tot_nhat_B1_8b_l13",
-   "bam": true
-  },
-  "ban_hai": {
-   "model": "mlx-community/Qwen3-14B-4bit",
-   "adapter": "~/Documents/vbhc-ketqua/m24_14b/tot_nhat",
    "bam": true
   }
  }

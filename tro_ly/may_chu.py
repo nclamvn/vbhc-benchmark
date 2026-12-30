@@ -36,6 +36,7 @@ class MaySoan(loi.May):
 
     def _sinh(self, loi_yeu_cau, max_tokens, tien_do=None, tien_to='', nhiet_do=0.0, hat=0, chong_chep=False):
         """Như loi.May._sinh, thêm bộ chặn lặp của trợ lý (QĐ-72): cắt ngay khi mô hình chép lại một dòng, một mục hay một cụm. Giao thức đo giữ bộ chặn cũ."""
+        if (san := self._lay_khung()): return san
         from mlx_lm import stream_generate
         kw = {'logits_processors': self.phat + ([phan_ket.ChongChep(self.tok.encode(tien_to, add_special_tokens=False))] if chong_chep else [])}
         if nhiet_do > 0:
@@ -52,6 +53,9 @@ class MaySoan(loi.May):
                 k = phan_ket.chay_lan(t, self._viec_giao) if '\n' in r.text else None
                 if k is not None and k >= len(tien_to): t = t[:k] + '\n'; break
         return t[len(tien_to):]
+    def _lay_khung(self):
+        """QĐ-103: bản nháp đã dựng xong từ phiếu thì dùng luôn một lần, không gọi mô hình soạn."""
+        san, self.khung_san = getattr(self, 'khung_san', ''), ''; return san
     cach = 'A'   # QĐ-81: 'A' dọn đuôi rồi viết câu kết; 'B' dọn đuôi, cho viết tiếp thân bài có cấm chép, rồi mới tới câu kết
     def viet_tiep_cuoi(self, cb, tho, cham_het=False, tien_do=None):
         """Bài chưa có "Nơi nhận" (thường do chặn lặp cắt): làm cho xong phần thân rồi mới viết Nơi nhận.
@@ -227,7 +231,7 @@ class MaySoan(loi.May):
             except Exception as e: self.viet = [{'goc': '', 'moi': '', 'giu': 'không viết lại được: ' + str(e)[:80]}]; k['y_chi_dao'] = self.yc['y']
             k['y_chi_dao'], self.hieu_la, _ = chu_tat.mo(k['y_chi_dao'], (self.yc.get('dan') or '') + ' ' + str(a[4] if len(a) > 4 else k.get('trich_yeu', '')), loai_tru=list(chuan_yeu_cau.HAI_NGHIA), ep=True); self.hieu_la = hl0 + self.hieu_la      # chữ viết tắt còn sót: viết đủ theo nghĩa hợp nhất, có báo
         elif self.yc and getattr(self, 'viet_san', None): k['y_chi_dao'], self.viet = viet_lai.ap(self.yc['y'], self.viet_san, bam=bool(ph) and self.bam_goc_bat), self.viet_san      # tính lại từ nhật ký, không cần mô hình
-        self.dong_phieu = k.get('y_chi_dao') if ph else ''; self.doc_gui = str((ph or {}).get('gui') or ''); self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
+        self.dong_phieu = k.get('y_chi_dao') if ph else ''; self.doc_gui = str((ph or {}).get('gui') or ''); T5_ = [str(a[i] if len(a) > i else k.get(n, '')) for i, n in enumerate(('loai', 'co_quan', 'so_ky_hieu', 'ngay', 'trich_yeu'))]; self.khung_san = than_phieu.nhap_khung(*T5_, phieu.sach(ph), self.yc, self.dong_phieu.split('\n')) if ph and self.bam_goc_bat else ''; self._xoa_ghi(); kq = super().soan_nhap(*a, **k); them_co = lambda ma, dt, chu: kq['co'].append({'nhom': 'chua_xong', 'ma': ma, 'doi_tuong': dt, 'giai_thich': chu})
         for a_, b_ in phan_ket.muc_giong_nhau(kq['ban_nhap'])[:3]: them_co('muc_giong_nhau', '', f'hai mục gần như giống nhau, xem gộp hoặc bỏ một: “{a_}…” và “{b_}…”')
         self.qua_ngan = self.qua_ngan or su_viec.ket_luan_rong(kq['ban_nhap'], a[0] if a else k.get('loai', ''), a[4] if len(a) > 4 else k.get('trich_yeu', ''))
         if self.qua_ngan: them_co('bai_chua_co_noi_dung', '', 'máy không viết được nội dung chính; ghi các ý cần nêu vào ô Yêu cầu thêm rồi soạn lại')
