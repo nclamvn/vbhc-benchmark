@@ -1,10 +1,10 @@
 {
- "_": "QĐ-105, việc 2: đọc 24 đề J thành phiếu bằng 8B rồi 30B",
+ "_": "QĐ-105, việc 3: soạn 12 đề nhóm B từ phiếu đã chốt, 8B rồi 30B",
  "soan": {
   "chay": {
-   "viec": "doc",
-   "de": "~/Documents/vbhc-ketqua/qd95/de_j.jsonl",
-   "sha": "afd38c3ea79c12a070ecdc04efbf3a3d048b58019398c1774a888d5d49e4944d"
+   "viec": "soan",
+   "de": "~/Documents/vbhc-ketqua/qd95/de_j_b_co_phieu.jsonl",
+   "sha": "8dfb22c5bf7588610d11f3ab8691ecdb821c759949f16b0dfe8a4fec23c53a16"
   }
  }
 }
