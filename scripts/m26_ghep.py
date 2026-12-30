@@ -33,6 +33,7 @@ def nhan_dong(g, c):
     if not c or len(c) < 12: return 'trống'
     if _LA_DAN.search(c) and not _LA_DAN.search(g) or re.search(r'(?<![\wÀ-ỹ])(?:' + _NHAC[3:-1] + r')(?![\wÀ-ỹ])', c, re.I) and not re.search(_NHAC, g, re.I): return 'lẫn lời dặn'
     if len(c) > 700: return 'dài'
+    if len(B_ := am(c)) >= 8 and sum(bool(re.search(r'[à-ỹđ]', w)) for w in B_) < .45 * len(B_): return 'thiếu dấu'
     A, B = am(g), am(c)
     if len(A) > 12 and len(set(A) & set(B)) > .96 * len(set(A)) and len(B) > .95 * len(A): return 'chép nguyên'
     if re.search(r'[\u3400-\u9fff]|\*\*|^\W*$', c) or '|' in c or ' > ' in c: return 'chữ lạ'
@@ -62,6 +63,7 @@ def ghep(r, tho, hat):
         if loai in ('hop', 'du'): continue
         dau = co_con[k] and len(g) < 130 and re.search(r':\s*$', g)
         ly = nhan_dong(g, c)
+        if not ly and not dau and kieu in ('tin', 'so', 'but', 'gach', 'o') and rd.random() < .75: c = tat(c, rd, .7)
         if ly or dau: hong['dòng ' + (ly or 'tiêu đề')] += bool(ly); c = ngay_ngan(tat(g, rd), rd).strip(' .;')
         if dau: c = c.rstrip(' :;.,') + ':'
         ND.append((loai, 'B' if loai == 'nen' else 'M' if dau else 'V', c.strip()))

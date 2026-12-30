@@ -23,7 +23,7 @@ def loi(r, p, q):
             elif nh in 'BV' and len(set(K.am(ph))) > 4:
                 b = set(K.am(ph)); o_ = lambda f: next((o for o in ('viec', 'boi_canh') if any(len(b & set(K.am(x['t']))) >= .7 * len(b) for x in f[o])), None); u, v = o_(p), o_(q)
                 if u and v and u != v: X.append(('nhầm phần', ph))
-        elif nh == 'D' and len(a) >= 3 and any(len(a & set(K.am(d))) >= .85 * len(a) for _, d in dong) and not any(len(a & set(K.am(x['t']))) >= .85 * len(a) for o in ('boi_canh', 'viec') for x in q[o]): X.append(('lọt lời dặn', t))
+        elif nh == 'D' and len(a := set(K.am(re.sub(r'["“][^"”]*["”]', ' ', t)))) >= 3 and any(len(a & set(K.am(d))) >= .85 * len(a) for _, d in dong) and not any(len(a & set(K.am(x['t']))) >= .85 * len(a) for o in ('boi_canh', 'viec') for x in q[o]): X.append(('lọt lời dặn', t))
     for t, nh, c, ph in r['mau']:                                                       # mẩu lẫn: phần dặn đi kèm có lọt vào phiếu không
         if c == 'LẪN' and ph in t: d = set(K.am(t.replace(ph, ' '))) - set(K.am(ph)); X += [('lọt lời dặn', t)] if len(d) >= 3 and lan(dong + [('hop', p['hop'])], d, ph) and not lan([(o, x['t']) for o in ('boi_canh', 'viec') for x in q[o]] + [('hop', q['hop'])], d, ph) else []
     ch = lambda v: sorted(set(K.am(' '.join(v) if isinstance(v, list) else str(v or ''))))

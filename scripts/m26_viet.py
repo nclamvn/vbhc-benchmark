@@ -5,8 +5,8 @@ import json, os, random, re, sys, time
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(G, x) for x in ('scripts', 'tro_ly', 'ban_soan_thao')]
 import m26_loi_dan as L, chuan_yeu_cau as CY
 HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
-KIEU = {'tin': 'nhắn tin điện thoại: chữ thường, cụt, viết tắt như ko, đc, cv, bc, UBND, BYT', 'so': 'ghi sổ tay: bỏ bớt chữ nối, dùng dấu gạch, mũi tên, viết tắt tên cơ quan', 'thu': 'thư điện tử: đủ câu nhưng bằng lời thường ngày, không dùng câu chữ công văn', 'but': 'bút phê: rất ngắn, bỏ chủ ngữ',
-        'noi': 'lời nói được gõ lại: câu nói đời thường, giản dị, như đang kể lại việc cho người khác', 'gach': 'gạch đầu dòng: cụm ý ngắn, viết tắt tên cơ quan', 'o': 'điền phiếu: cụm từ ngắn, không thành câu', 'doan': 'viết liền: câu thường ngày, nối bằng dấu chấm phẩy'}
+KIEU = {'tin': 'nhắn tin điện thoại: chữ thường, câu cụt, chỉ viết tắt mấy chữ quen như ko, đc, cv, tb', 'so': 'ghi sổ tay: bỏ bớt chữ nối, dùng dấu gạch, mũi tên', 'thu': 'thư điện tử: đủ câu nhưng bằng lời thường ngày, không dùng câu chữ công văn', 'but': 'bút phê: rất ngắn, bỏ chủ ngữ',
+        'noi': 'lời nói được gõ lại: câu nói đời thường, giản dị, như đang kể lại việc cho người khác', 'gach': 'gạch đầu dòng: cụm ý ngắn', 'o': 'điền phiếu: cụm từ ngắn, không thành câu', 'doan': 'viết liền: câu thường ngày, nối bằng dấu chấm phẩy'}
 
 
 def loi_y(r, H, ng):
@@ -16,7 +16,7 @@ def loi_y(r, H, ng):
 
 Quy tắc:
 - Mỗi ý đúng một dòng, giữ đúng số thứ tự, không gộp, không bỏ ý nào.
-- Giữ đủ mọi con số, ngày tháng, số hiệu văn bản, tên người, tên nơi. Tên cơ quan được viết tắt theo cách cán bộ hay dùng.
+- Giữ đủ mọi con số, ngày tháng, số hiệu văn bản, tên người, tên nơi. Tên cơ quan giữ như trong ý, không tự chế chữ tắt. Viết đủ dấu tiếng Việt.
 - Ngắn hơn bản gốc, đổi cách nói, đừng chép lại nguyên câu. Lỗi chữ do máy quét thì viết lại cho đúng.
 - Chỉ nói lại nội dung của ý. Không thêm nhận xét, không thêm lời nhắc nhở kiểu "đừng để sai", "coi chừng", "làm cho kỹ", "cho xong", "nhé"; không thêm lời dặn cách viết; không chào hỏi.
 
@@ -40,20 +40,32 @@ def chuan_bi(r, hat):
     rd = random.Random(f'{hat}-{r["id"]}'); p = r['phieu']; ng = rd.choice(L.NGUOI)
     H = [('hop', p['hop'])] * bool(p['hop']) + [('du', p['du'])] * bool(p['du']) + [('nen', x) for x in p['boi_canh']] + [('viec' + str(v['c']), v['t']) for v in p['viec']]
     loai = r['loai'].lower(); k = lambda t: t.replace('{loai_tat}', {'công văn': 'cv', 'thông báo': 'tb', 'công điện': 'công điện'}[loai]).replace('{loai}', loai)
-    VI = [t for l, t in H if l.startswith('viec') and len(t.split()) > 8]; ca = ' '.join(t for _, t in H); CQ = list(dict.fromkeys(m[0] for m in re.finditer(r'(?:Bộ (?:' + '|'.join(sorted(set(CY.BO.values()), key=len, reverse=True)) + r')|Ủy ban nhân dân tỉnh(?: [' + HOA + r']\w+){1,3}|Sở [' + HOA + r']\w+(?: [a-zà-ỹ]+){0,3}|Ngân hàng Nhà nước)', ca))); SO = [m[0] for m in re.finditer(r'(?<![\d/.,-])\d[\d.,]*\s*(?:tỷ đồng|triệu đồng|tỷ|triệu|%|ha|km|hộ|người|dự án|tỉnh)', ca)]; TEN = [m[1] for m in re.finditer(r'(?:Thủ tướng|Chủ tịch|Bộ trưởng|Thứ trưởng|đồng chí)[^,.;]{0,18}?\s((?:[' + HOA + r'][a-zà-ỹđ]+\s?){3})(?=[,.; ])', ca)]
+    VI = [y for l, t in H if l != 'du' for m in re.finditer(r'(?:^|\s)(?:về(?:\s+việc)?|công\s+tác|dự\s+án|tình\s+hình|kế\s+hoạch|đề\s+án|quy\s+hoạch|thực\s+hiện|chính\s+sách|xử\s+lý)\s+([^,.;:()"“”/\d]{12,70})(?=[,.;])', t) for y in [m[1].strip()] if 3 <= len(y.split()) <= 9 and not re.search(r'\s(?:và|của|các|với|theo|tại|cho|về|trong|để|do|là)$', y)]; ca = ' '.join(t for _, t in H); CQ = list(dict.fromkeys(m[0] for m in re.finditer(r'(?:Bộ (?:' + '|'.join(sorted(set(CY.BO.values()), key=len, reverse=True)) + r')|Ủy ban nhân dân tỉnh(?: [' + HOA + r']\w+){1,3}|Sở [' + HOA + r']\w+(?: [a-zà-ỹ]+){0,3}|Ngân hàng Nhà nước)', ca))); SO = [m[0] for m in re.finditer(r'(?<![\d/.,-])\d[\d.,]*\s*(?:tỷ đồng|triệu đồng|tỷ|triệu|%|ha|km|hộ|người|dự án|tỉnh)', ca)]; TEN = [m[1] for m in re.finditer(r'(?:Thủ tướng|Chủ tịch|Bộ trưởng|Thứ trưởng|đồng chí)[^,.;]{0,18}?\s((?:[' + HOA + r'][a-zà-ỹđ]+\s?){3})(?=[,.; ])', ca)]
+    NGOAI = [x for x in ('Bộ ' + b for b in sorted(set(CY.BO.values()))) if x.lower() not in (ca + p['gui'] + ' '.join(p['nhan'])).lower()]
     def gan(x):
         ma, ta, du = x; v = {}
         if '{y}' in ta:
             if not VI: return None
-            z = rd.choice(VI); m = re.search(r'(?:^|\s)(?:về|việc|công tác|dự án|tình hình|kế hoạch|đề án|quy hoạch)\s+((?:[a-zà-ỹđ]+\s+){3,7})', z); v['y'] = (m[1] if m else ' '.join(re.sub(r'^\W*(?:Giao|Yêu cầu|Đề nghị)\s+', '', z).split()[:rd.choice((5, 6, 7))])).strip(' ,;:.(')
-        for a, X in (('cq', CQ), ('so', SO), ('ten', TEN)):
+            v['y'] = rd.choice(VI)
+        for a, X in (('cq', CQ), ('so', SO), ('ten', TEN), ('ngoai', NGOAI)):
             if '{' + a + '}' in ta:
                 if not X: return None
                 v[a] = rd.choice(X).strip()
-        f = lambda t: re.sub(r'\{(\w+)\}', lambda m: v[m[1]], t); return ma, f(ta), tuple(f(t) for t in du)
-    GAN = [y for y in (gan(x) for x in rd.sample(L.DAN_GAN, rd.choice((0, 1, 2, 3, 4)))) if y]
-    n = rd.choice((1, 2, 3, 4, 5, 6)); C = rd.sample(L.MO, rd.choice((1, 1, 2))) + rd.sample(L.DAN, n) + GAN + rd.sample(L.KET, rd.choice((0, 1, 1, 2))); ve = rd.sample(L.VE, rd.choice((0, 1, 1, 2, 3)))
-    return ng, H, [(('mo', 'dan', 'ket', 've')[0 if x in L.MO else 1 if x in L.DAN or x in GAN else 2 if x in L.KET else 3], x[0], k(x[1]), [k(y) for y in x[2]]) for x in C + ve]
+        f = lambda t: re.sub(r'\{(\w+)\}', lambda m: v.get(m[1], m[0]), t); return ma, f(ta), tuple(f(t) for t in du)
+    # số lời dặn tính theo số ý, để lời dặn chiếm chừng một phần tư đến một phần ba số mẩu như đề thật, không át nội dung
+    T = min(12, max(1, round(len(H) * rd.uniform(.05, .5)) + rd.choice((0, 1, 1, 2)))); da = set()
+    def lay(X, n):
+        ra = []
+        for x in rd.sample(X, len(X)):
+            if len(ra) >= n: break
+            nhom = next((g for g in L.CHOI if x[0] in g), None)
+            if nhom and nhom in da: continue
+            y = gan(x)
+            if y: ra.append(y); da.add(nhom) if nhom else None
+        return ra
+    nm = rd.choice((0, 1, 1, 1, 2)); nk = rd.choice((0, 0, 1, 1, 2)); ng_ = round((T - nm - nk) * rd.uniform(.1, .6)); MO, GAN, KET = lay(L.MO, nm), lay(L.DAN_GAN, max(0, ng_)), lay(L.KET, nk); DAN = lay(L.DAN, max(0, T - nm - nk - len(GAN)))
+    C = MO + DAN + GAN + KET; ve = rd.sample(L.VE, min(len(H), rd.choice((0, 1, 1, 2, 3))))
+    return ng, H, [(('mo', 'dan', 'ket', 've')[0 if x in MO else 1 if x in DAN or x in GAN else 2 if x in KET else 3], x[0], k(x[1]), [k(y) for y in x[2]]) for x in C + ve]
 
 
 def main(nguon, mh, ra, hat='m26a'):

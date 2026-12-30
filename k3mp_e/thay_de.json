@@ -1,10 +1,11 @@
 {
- "_": "QĐ-106: 30B gốc đọc 99 đề ghép, mốc (d)",
+ "_": "QĐ-106: viết ngược thử lần 3 rồi 30B gốc đọc",
  "soan": {
   "chay": {
-   "viec": "doc30",
-   "de": "~/Documents/vbhc-ketqua/qd95/m26_de2.jsonl",
-   "sha": "6e646105d9836655743e6b355081d3da28bfec871d7fee514289530082896c94"
+   "viec": "m26doc",
+   "hat": "m26c",
+   "de": "~/Documents/vbhc-ketqua/qd95/m26_thu3.jsonl",
+   "sha": "97697d725938f46fbfdc98fe965cd27c86374105498f01272eb699d4e5f49139"
   }
  }
 }

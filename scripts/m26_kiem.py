@@ -16,6 +16,7 @@ def main(f, in_=''):
             if nh in 'BVHM' and c != 'KHÔNG': dem['nội dung'] += 1; ok = co(ph, W); dem['nội dung có'] += ok; thieu += [] if ok else [(nh, ph)]
             if c == 'LẪN' and ph in t:
                 d = set(am(t.replace(ph, ' '))) - set(am(ph)); n = set(am(ph)); l = len(d) >= 3 and any(len(d & set(am(z))) >= .85 * len(d) and len(n & set(am(z))) > .5 * len(n) for z in dong + [p['hop'], p['cau_dan']]); dem['mẩu lẫn'] += 1; dem['mẩu lẫn lọt phần dặn'] += l; lot += [t] if l else []
+            t = re.sub(r'["“][^"”]*["”]', ' ', t)                             # chữ trích từ chính nội dung để trong ngoặc kép thì không tính
             if nh == 'D' and len(am(t)) >= 4: dem['lời dặn'] += 1; l = any(len(set(am(t)) & set(am(d))) >= .85 * len(set(am(t))) for d in dong); dem['lời dặn lọt'] += l; lot += [t] if l else []
         for o, v in (('GUI', p['gui']), ('KY', p['ky_ten'])):
             if r['o'].get(o): dem[o] += 1; dem[o + ' đúng'] += co(r['o'][o].split('; ')[0] if o == 'GUI' else ' '.join(r['o'][o].split()[-2:]), set(am(v)))

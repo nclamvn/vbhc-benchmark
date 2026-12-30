@@ -85,7 +85,7 @@ def tach(r):
     nhan, ky_chuc, ky_ten = [], '', ''; L = [gon(x) for x in cuoi.split('\n') if x.strip()]
     for x in L:
         m = re.match(r'[-–•]\s*(.+)', x)
-        if m and not re.search(r'[=<>|{}~]', x): y = re.split(r'\s+(?:KT|TM|TL|TUQ|Q)\.\s|\s{2,}|\s[' + HOA + r']{4,}\s', m[1])[0].strip(' ;.,'); nhan += [y] if 3 < len(y) < 90 and not re.match(r'(?:Như|Lưu|VPCP|Các\s+Vụ|Trợ\s+lý)', y) else []
+        if m and not re.search(r'[=<>|{}~]', x): y = re.split(r'\s+(?:KT|TM|TL|TUQ|Q)\.\s|\s{2,}|\s[' + HOA + r']{4,}\s', m[1])[0].strip(' ;.,'); nhan += [y] if 3 < len(y) < 90 and not re.search(r'(?:KT|TM|TL|TUQ)\.|[' + HOA + r']{3,}\s+[' + HOA + r']{3,}|\s[IVl|]$', y) and not re.match(r'(?:Như|Lưu|VPCP|Các\s+Vụ|Trợ\s+lý)', y) else []
     c = re.search(r'(?:KT|TM|TL|TUQ)\.\s*[' + HOA + r'][' + HOA + r'\s,]{5,60}', gon(cuoi)); p = re.search(r'PHÓ\s+(?:THỦ\s+TƯỚNG|CHỦ\s+NHIỆM|CHỦ\s+TỊCH|GIÁM\s+ĐỐC|TRƯỞNG\s+BAN)', cuoi); ky_chuc = gon(p[0]) if p else 'THỦ TƯỚNG' if re.search(r'(?m)^\W*THỦ\s+TƯỚNG\W*$', cuoi) else 'CHỦ TỊCH' if re.search(r'(?m)CHỦ\s+TỊCH', cuoi) else ''
     T = [x for x in L if re.fullmatch(r'(?:[' + HOA + r'][a-zà-ỹ]+\s?){2,5}', x) and not re.search(r'Bộ|Sở|Cổng|Văn|Phó|Ban|Tỉnh|Chính|Công|Thủ', x)]; ky_ten = T[-1] if T else ''
     XAU = re.compile(r'[=<>|{}~#^_\\]|[a-zà-ỹ][A-Z]{2,}[a-z]')
@@ -126,7 +126,8 @@ def da_dung():
 
 
 def main(nguon, ra, giu):
-    R = [json.loads(l) for l in open(nguon, encoding='utf-8')]; D = da_dung(); H = set(json.load(open(giu))) if os.path.exists(giu) else set(); dem = collections.Counter(); n = 0
+    R = [json.loads(l) for l in open(nguon, encoding='utf-8')]; D = da_dung(); chu = lambda t: [w for w in re.findall(r'(?<![\w/.-])[A-Za-zÀ-ỹĐđ]+(?![\w/-])', nf(t))]; TS = collections.Counter(w.lower() for r in R for w in set(chu(r['text']))); la = lambda t: (lambda W: sum(TS[w.lower()] < 12 for w in W) > .08 * len(W) + .5)(chu(t))      # chữ hiếm gặp trong cả kho: lỗi của máy quét
+    H = set(json.load(open(giu))) if os.path.exists(giu) else set(); dem = collections.Counter(); n = 0
     with open(ra, 'w', encoding='utf-8') as f:
         for r in R:
             if r['loai_van_ban'] not in ('Công văn', 'Thông báo', 'Công điện'): continue
@@ -138,6 +139,9 @@ def main(nguon, ra, giu):
             if tin < 88: dem['quét kém'] += 1; continue
             p = tach(r)
             if not p: dem['không tách được'] += 1; continue
+            p['boi_canh'] = [x for x in p['boi_canh'] if not la(x) and len(x.split()) >= 7]; p['viec'] = [x for x in p['viec'] if not la(x['t']) and (len(x['t'].split()) >= 5 or x['t'].rstrip().endswith(':'))]; p['hop'] = '' if la(p['hop']) else p['hop']; p['du'] = '' if la(p['du']) else p['du']
+            if p['viec'] and p['viec'][0]['c']: p['viec'][0]['c'] = 0
+            if not p['viec']: dem['hết ý sau khi lọc chữ rác'] += 1; continue
             cq = {'VPCP': 'Văn phòng Chính phủ', 'TTg': 'Thủ tướng Chính phủ'}.get(r['co_quan_ky_hieu']) or ('Thủ tướng Chính phủ' if 'TTg' in so else 'Văn phòng Chính phủ' if r['cap'] == 'Trung ương' else {'SYT': 'Sở Y tế', 'SKHĐT': 'Sở Kế hoạch và Đầu tư'}.get(r['co_quan_ky_hieu'], 'Ủy ban nhân dân') + ' tỉnh ' + ('Thái Bình' if 'THÁI BÌNH' in nf(r['text'])[:600].upper() else 'Thái Nguyên' if r['nguon'].startswith('thai') else 'Hưng Yên'))
             f.write(json.dumps({'id': f'm26-{r["docid"]}', 'docid': r['docid'], 'loai': r['loai_van_ban'], 'co_quan': cq, 'so_ky_hieu': r['so_ky_hieu'], 'ngay': r['ngay_ban_hanh'], 'trich_yeu': gon(nf(r['trich_yeu'])), 'phieu': p}, ensure_ascii=False) + '\n'); n += 1; dem['lấy ' + r['cap'] + ' ' + r['loai_van_ban']] += 1
     print(n, dict(dem))
