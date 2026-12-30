@@ -65,7 +65,13 @@ def bo_deu(t):
     return re.sub(r'(?<![\wÀ-ỹ])([Cc]ác\s+)?(Bộ\s+(?:' + CY._TB + r')(?:(?:,|\s+và)\s+' + m_ + r')+)', f, t)
 
 
-def than(vai, dong, loai, co_quan, trich_yeu='', mo_dau=''):
+def gui_cap_tren(gui, co_quan):
+    """Nơi gửi có cấp trên của cơ quan ban hành: báo cáo, đề nghị chứ không phải "có ý kiến như sau"."""
+    g = gui or ''; xa = re.search(r'(?:nhân dân|UBND)\s+(?:xã|phường|thị trấn|đặc khu|huyện|quận)', co_quan); so = co_quan.startswith('Sở')
+    return bool(re.search(r'Thủ tướng|Chính phủ|Quốc hội|(?<![\wÀ-ỹ])Bộ\s+[A-ZĐ]|Trung ương Đảng', g) and not re.match(r'Bộ\s', co_quan) or (xa or so) and re.search(r'(?:Ủy ban nhân dân|UBND|Chủ tịch)\s+(?:nhân dân\s+)?(?:tỉnh|thành phố)', g) or xa and re.search(r'(?<![\wÀ-ỹ])Sở\s+[A-ZĐ]', g))
+
+
+def than(vai, dong, loai, co_quan, trich_yeu='', mo_dau='', len_tren=False):
     D = [bo_deu(_BO_DAU.sub('', d).strip()) for d in dong]
     if len(vai) != len(D) or loai not in ('Công văn', 'Thông báo', 'Công điện'): return ''
     nen = [d for (v, _), d in zip(vai, D) if v == 'nen' and d]; dan = next((d for (v, _), d in zip(vai, D) if v == 'dan' and d), ''); viec = [(c, d) for (v, c), d in zip(vai, D) if v == 'viec' and d]
@@ -73,6 +79,7 @@ def than(vai, dong, loai, co_quan, trich_yeu='', mo_dau=''):
     if len(viec) > 1 and viec[1][0] == 0 and giong(viec[0][1]): viec = viec[1:]          # dòng đầu chỉ chép lại trích yếu
     if not viec: return ''
     vai_nen = [c for (v, c), d in zip(vai, D) if v == 'nen' and d and (not giong(d) or re.match(r'(?:Căn\s+cứ|Xét|Thực\s+hiện|Theo)\s', d))]; nen = [x for x in nen if not giong(x) or re.match(r'(?:Căn\s+cứ|Xét|Thực\s+hiện|Theo)\s', x)]
+    if loai == 'Công văn' and not dan and nen and not mo_dau and not len_tren and sum(c == 0 for c, _ in viec) >= 2 and re.match(r'(?:Ủy ban nhân dân|UBND|Sở|Văn phòng)\s', co_quan) and any(re.match(r'(?:(?:Giao|Đề nghị|Yêu cầu)\s+)?(?:Các\s+)?(?:Sở|Ủy ban|UBND|Công an|Phòng|Trưởng|Ban|Trạm|Bộ|Thủ trưởng|Tỉnh đoàn|Công ty|Đơn vị)', x, re.I) for c, x in viec if c == 0): dan = ten_co_quan(co_quan) + ' có ý kiến như sau'      # bối cảnh rồi vào thẳng mục 1 thì thiếu câu dẫn
     k_ = [i for i, x in enumerate(nen) if cau_cut(x)]
     if len(k_) == 1 and k_[0] < len(nen) - 1 and not any(vai_nen) and not any(x.endswith(':') for x in nen) and dan: i = k_[0]; nen = nen[:i] + nen[i + 1:] + [nen[i]]; vai_nen = [0] * len(nen)      # "Căn cứ văn bản số …" chưa thành câu: đưa xuống sát câu dẫn để nối
     P = []; cc = sum(bool(re.match(r'(?:Căn\s+cứ|Thực\s+hiện|Theo)\s', x)) for x in nen) >= 2      # nhiều căn cứ: mỗi căn cứ một dòng
@@ -124,7 +131,8 @@ def dat(bai, th, loai, trich_yeu, ket=''):
     if loai == 'Thông báo':
         t = re.search(r'(?m)^[ \t]*THÔNG[ \t]+BÁO[ \t]*\n', dau); m = re.search(r'\s+'.join(re.escape(w) for w in _gon(trich_yeu).split()[-4:]), dau[t.end():] if t else dau); a = dau.find('\n\n', (t.end() if t else 0) + (m.end() if m else 0)) if t else -1
     else:
-        k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi[^\n]*|[^\n]{0,60}\sđiện\s*:[^\n]*)(?:\n[ \t]*[-+•][^\n]*)*', dau); a = k.end() if k else -1
+        k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi[^\n]*|[^\n]{0,170}\sđiện\s*:[^\n]*)(?:\n[ \t]*[-+•][^\n]*)*', dau); a = k.end() if k else -1
+    if a < 0 and loai == 'Công điện' and (t_ := re.search(r'(?m)^[ \t]*CÔNG[ \t]+ĐIỆN[ \t]*\n', dau)): a = dau.find('\n\n', t_.end())      # dòng "… điện: …" đã rơi mất ở khâu trước: neo vào dưới tên công điện, khung sẽ dựng lại dòng ấy
     if a < 0: return bai, False
     ket = _gon(ket); het = lambda x: x.rstrip(' .;:/\n') + './.'; th = th.rstrip() if ket else het(th)
     return dau[:a].rstrip() + '\n\n' + th + ('\n\n' + het(ket) if ket else '') + '\n\n' + bai[v.start():], True
@@ -214,7 +222,7 @@ def noi_tu_bai(than_):
 def noi_nhan(nhan, loai, co_quan, so_ky_hieu, cu=(), gui='', bai=''):
     """nhan: các dòng người soạn đã duyệt. cu: các dòng đang có ở bản nháp, chỉ lấy lại phần khuôn mẫu (gửi Thủ tướng, dòng VPCP, dòng Lưu) khi người soạn không ghi."""
     sach = lambda x: re.sub(r'\s*\(để\s+b/c\)(?=\s*\(để)|(?<=\))\s*\(để\s+b/c\)', '', _gon(x).strip(' .;,-')); U = [x for x in dict.fromkeys(sach(x) for x in nhan) if x]; C = [sach(x) for x in cu]; C = [x for x in C if x]
-    cp = bool(re.match(r'(?:Văn\s+phòng\s+Chính\s+phủ|Thủ\s+tướng|Chính\s+phủ)', co_quan)); vp = lambda x: bool(re.match(r'(?:VPCP|Văn\s+phòng\s+Chính\s+phủ)\s*(?::|$)', x) or cp and re.match(r'(?:các\s+)?(?:Vụ|Cục)(?:\s*:|\s+)\s*[A-ZĐ]{2,}|BTCN|(?:các\s+)?PCN|Trợ\s+lý|TGĐ\s+Cổng|Cổng\s+TTĐT', x, re.I)); luu = lambda x: x.startswith('Lưu'); tt = lambda x: bool(re.match(r'(?:Các\s+|các\s+)?(?:Phó\s+)?(?:Thủ\s+tướng|TTg|PTTg)', x)); nhu = lambda x: bool(re.match(r'Như\s+(?:trên|kính\s+gửi)', x))
+    cp = bool(re.match(r'(?:Văn\s+phòng\s+Chính\s+phủ|Thủ\s+tướng|Chính\s+phủ)', co_quan)); vp = lambda x: cp and bool(re.match(r'(?:VPCP|Văn\s+phòng\s+Chính\s+phủ)\s*(?::|$)', x) or cp and re.match(r'(?:các\s+)?(?:Vụ|Cục)(?:\s*:|\s+)\s*[A-ZĐ]{2,}|BTCN|(?:các\s+)?PCN|Trợ\s+lý|TGĐ\s+Cổng|Cổng\s+TTĐT', x, re.I)); luu = lambda x: x.startswith('Lưu'); tt = lambda x: bool(re.match(r'(?:Các\s+|các\s+)?(?:Phó\s+)?(?:Thủ\s+tướng|TTg|PTTg)', x)); nhu = lambda x: bool(re.match(r'Như\s+(?:trên|kính\s+gửi)', x))
     import chuan_yeu_cau as CY; TAT = {k.replace('&', ''): v for k, v in CY.BO.items()}; C = [m[1] + ', '.join(TAT.get(y.strip().replace('&', ''), y.strip()) for y in m[2].split(',')) if (m := re.fullmatch(r'((?:Các\s+)?Bộ:?\s+)([A-ZĐ&]{2,7}(?:,\s*[A-ZĐ&]{2,7})*)', x)) else x for x in C]
     ra = [] if loai == 'Thông báo' else [next((x for x in U if nhu(x)), 'Như trên')]
     T = [x for x in U if tt(x)] or (['Thủ tướng Chính phủ', 'Các Phó Thủ tướng Chính phủ'] if cp else []); bc = lambda x: re.sub(r'\s*\(để\s+(?:báo\s+cáo|b/c)\)', '', x); du = lambda x: re.sub(r'(?<![\wÀ-ỹ])TTg(?:\s?CP)?(?![\wÀ-ỹ])', 'Thủ tướng Chính phủ', re.sub(r'(?<![\wÀ-ỹ])PTTg(?:\s?CP)?(?![\wÀ-ỹ])', 'Phó Thủ tướng Chính phủ', x)); T = [re.sub(r'^((?:Các\s+)?(?:Phó\s+)?Thủ\s+tướng)(?:\s+CP)?(?!\s+(?:Chính|CP))', r'\1 Chính phủ', _hoa(du(y))) for x in T for y in re.split(r',\s+(?=(?:các\s+)?(?:Phó|PTTg))', bc(x))]
@@ -273,7 +281,8 @@ def khung(bai, loai, co_quan, so_ky_hieu, ngay, trich_yeu, p):
     if not v or loai not in ('Công văn', 'Thông báo', 'Công điện'): return bai, []
     dau, duoi = bai[:v.start()], bai[v.start():]; ty = _gon(trich_yeu).strip(' .'); k = None
     if loai == 'Thông báo': t = re.search(r'(?m)^[ \t]*THÔNG[ \t]+BÁO[ \t]*\n', dau); a = dau.find('\n\n', t.end()) if t else -1
-    else: k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi[^\n]*|[^\n]{0,60}\sđiện\s*:[^\n]*)(?:\n[ \t]*[-+•][^\n]*)*(?:\nĐồng\s+kính\s+gửi[^\n]*)?', dau); a = k.end() if k else -1
+    else: k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi[^\n]*|[^\n]{0,170}\sđiện\s*:[^\n]*)(?:\n[ \t]*[-+•][^\n]*)*(?:\nĐồng\s+kính\s+gửi[^\n]*)?', dau); a = k.end() if k else -1
+    if a < 0 and loai == 'Công điện' and (t := re.search(r'(?m)^[ \t]*CÔNG[ \t]+ĐIỆN[ \t]*\n', dau)): a = dau.find('\n\n', t.end())
     d = dau_van_ban(bai, co_quan, so_ky_hieu, ngay); g = khoi_gui(p.get('gui') or '', loai, co_quan) if loai != 'Thông báo' else ''
     if a < 0 or not d or loai != 'Thông báo' and not (g or k): return bai, []
     than_ = dau[a:].strip('\n'); g = g or (k[0].strip() if k else '')
@@ -291,7 +300,7 @@ def nhap_khung(loai, co_quan, so_ky_hieu, ngay, trich_yeu, p, yc, dong):
     """Bản nháp đủ khung dựng ngay từ phiếu, để khỏi gọi mô hình soạn một bản rồi bỏ đi. Trả '' khi còn thiếu điều phải nhờ mô hình (địa danh, cơ quan chủ quản không suy ra được từ tên cơ quan)."""
     cq = _gon(co_quan)
     if loai not in ('Công văn', 'Thông báo', 'Công điện') or re.match(r'(?:Tổng\s+cục|Chi\s+cục|Cục\s+(?![Tt]huế))', cq): return ''
-    d = dau_van_ban('', co_quan, so_ky_hieu, ngay); g = khoi_gui(p.get('gui') or '', loai, co_quan) if loai != 'Thông báo' else ''; th = than(yc.get('vai') or [], dong, loai, co_quan, trich_yeu, yc.get('mo_dau') or '')
+    d = dau_van_ban('', co_quan, so_ky_hieu, ngay); g = khoi_gui(p.get('gui') or '', loai, co_quan) if loai != 'Thông báo' else ''; th = than(yc.get('vai') or [], dong, loai, co_quan, trich_yeu, yc.get('mo_dau') or '', gui_cap_tren(p.get('gui'), cq))
     if not d or not th or loai != 'Thông báo' and not g: return ''
     ty = _gon(trich_yeu).strip(' .'); ky = chuc_ky(p.get('ky_chuc') or '', _gon(p.get('ky_ten') or '')) or ('KT. BỘ TRƯỞNG, CHỦ NHIỆM\nPHÓ CHỦ NHIỆM' if re.match(r'Văn\s+phòng\s+Chính\s+phủ', cq) else 'KT. THỦ TƯỚNG\nPHÓ THỦ TƯỚNG' if re.match(r'Thủ\s+tướng', cq) else '[Chức vụ người ký]') + '\n\n' + (_gon(p.get('ky_ten') or '') or '[Họ và tên]')
     dau = d + ('\nV/v ' + re.sub(r'^(?:V/v|[Vv]ề\s+việc)\s*:?\s+', '', ty) + '\n\n' + g if loai == 'Công văn' else '\n\nTHÔNG BÁO\n' + ty if loai == 'Thông báo' else '\n\nCÔNG ĐIỆN\n' + ty + '\n\n' + g)

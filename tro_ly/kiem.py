@@ -957,7 +957,22 @@ def qd105_():
     k('không nhận tự thêm "dự kiến", "được dự báo"', bool(d('Phiên họp diễn ra từ ngày 12 đến ngày 14/10.', 'Phiên họp dự kiến diễn ra từ ngày 12 đến ngày 14/10.')) and bool(d('Sáng 08/11, bão vào Biển Đông, thành bão số 7.', 'Sáng 08/11, bão vào Biển Đông, được dự báo trở thành bão số 7.')))
 
 
+
+def qd105b_():
+    """Lỗi thấy khi đọc 12 đề J cấp tỉnh, sở, xã (chữ trong ví dụ là tự đặt)."""
+    import than_phieu as T, phieu as F, bam_goc as G, chuan_yeu_cau as C
+    cq = 'Ban Chỉ huy Phòng, chống thiên tai và Tìm kiếm cứu nạn tỉnh Hòa An'; b = 'BAN CHỈ HUY   CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nTỈNH HÒA AN     Độc lập - Tự do - Hạnh phúc\n\nSố: 7/CĐ-PCTT   Hòa An, ngày 09 tháng 8 năm 2022\n\nCÔNG ĐIỆN\nỨng phó bão\n\nBão vào.\n\nBan Chỉ huy yêu cầu:\n\n1. Trực.\n\nNơi nhận:\n- Lưu: VT.\n\n[Họ và tên]\n'
+    r, d = T.dat(b, 'Bão số 2 vào Biển Đông.\n\nBan Chỉ huy tỉnh yêu cầu:\n\n1. Trực ban.', 'Công điện', 'Ứng phó bão'); r2, _ = T.khung(r, 'Công điện', cq, '7/CĐ-PCTT', '2022-08-09', 'Ứng phó bão', F.sach({'gui': 'Ban Chỉ huy các huyện', 'viec': [{'c': 0, 't': 'Trực ban.'}]}))
+    k('công điện của cơ quan tên dài: có dòng "… điện:", không lặp câu dẫn', d and ' điện: Ban Chỉ huy các huyện.' in r2 and r2.count('yêu cầu:') == 1, r2)
+    k('nơi nhận của tỉnh có Văn phòng Chính phủ: ghi tên thường, không ghi "VPCP:"', '- Văn phòng Chính phủ;' in T.noi_nhan(['Văn phòng Chính phủ', 'Thường trực Tỉnh ủy'], 'Công văn', 'Ủy ban nhân dân tỉnh Hòa An', '1/UBND-NC'))
+    k('nhãn "Phần 1." gõ sẵn thì bỏ', [t for _, t in F._xep_cap([{'c': 0, 't': 'Phần 1. Hội nghị.'}, {'c': 0, 't': 'Phần 2. Văn bản.'}])] == ['Hội nghị.', 'Văn bản.'])
+    v = [('nen', 0), ('viec', 0), ('viec', 0)]; dg = ['Căn cứ Tờ trình số 12/TTr-CAT ngày 17/7/2023 của Công an tỉnh', 'Sở A tuyên truyền.', 'Công an tỉnh lập kế hoạch.']
+    k('có bối cảnh, có việc giao mà thiếu câu dẫn thì thêm; gửi cấp trên thì không', 'có ý kiến như sau:' in T.than(v, dg, 'Công văn', 'Ủy ban nhân dân tỉnh Hòa An') and 'có ý kiến' not in T.than(v, dg, 'Công văn', 'Ủy ban nhân dân xã B, tỉnh Hòa An', len_tren=T.gui_cap_tren('Ủy ban nhân dân tỉnh Hòa An', 'Ủy ban nhân dân xã B, tỉnh Hòa An')))
+    k('chữ tắt cấp tỉnh: "CT, các PCT", "BTC cuộc thi", "NK 2021-2026"', C.mo_viet_tat('CT, các PCT').startswith('Chủ tịch, các Phó Chủ tịch') and 'Ban Tổ chức cuộc thi' in C.mo_viet_tat('gửi BTC cuộc thi') and 'nhiệm kỳ 2021' in C.mo_viet_tat('khóa XVII, NK 2021-2026'))
+    d = G.doi_y; k('không nhận: "vận hành được ngay" thành "vận hành ngay", mất "ghi lại", "tổ tiêm" thành "tổ chức tiêm", tự thêm "đầu tư"', all((d('Trạm bơm phải vận hành được ngay để chống úng.', 'Trạm bơm phải vận hành ngay để chống úng.'), d('Hộ vắng thì ghi lại, tổ tiêm vào tận nhà.', 'Đối với hộ vắng, tổ tiêm vào tận nhà.'), d('Phòng Kinh tế lo vắc xin, tổ tiêm.', 'Phòng Kinh tế chuẩn bị vắc xin, tổ chức tiêm.'), d('Kênh Khe Đá: 780 triệu đồng.', 'Kênh Khe Đá đầu tư 780 triệu đồng.'))))
+
+
 if __name__ == '__main__':
-    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_(); qd105_()
+    cong_cu_(); chong_lap_(); cong_mang_(); de_trong_(); may_chu_(); qd89_(); qd90_(); qd93_(); qd94_(); qd94b_(); qd96_(); qd96b_(); qd96c_(); qd98_(); qd100_(); qd102_(); qd103_(); qd105_(); qd105b_()
     if '--smol' in sys.argv: i = sys.argv.index('--smol'); smol(sys.argv[i + 1], sys.argv[i + 2])
     print(f'{len(DAT)} đạt, {len(HONG)} hỏng', HONG or ''); os._exit(1 if HONG else 0)

@@ -68,7 +68,7 @@ def _lcs(a, b):
 
 _THEM_NANG = ((r'tử\s+vong|thiệt\s+mạng', r'chết|mất|qua\s+đời'), (r'bị\s+thương', r'thương\s+tích'), (r'(?:đảm|bảo)\s+(?:bảo|đảm)', r'đủ|chắc|lo|giữ|chắc\s+chắn|để\s+cho|(?:cho|để)\s+đúng'), (r'nghiêm\s+minh', r'nghiêm'), (r'vi\s+phạm', r'sai|phạm|trái|không\s+đúng|lỗi'), (r'cho\s+rằng|nhận\s+định', r'nói|bảo|đánh\s+giá|coi|thấy|thẳng\s+thắn'),
     (r'(?:đi|đến|tới)\s+(?:thăm|viếng)', r'đi|đến|tới|ghé'), (r'tiếp\s+tục', r'tiếp|vẫn|còn|nữa|duy\s+trì|nốt|bám'), (r'(?<=chất lượng )cao|hiệu\s+quả\s+cao', r'cao'), (r'hết\s+sức|vô\s+cùng|sâu\s+sắc|to\s+lớn|đáng\s+kể', r'rất|lớn|sâu|quá|lắm|hết|nhiều|cực'),      # QĐ-102: thêm chuyến đi, thêm "tiếp tục", thêm mức độ
-    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'), (r'(?:được\s+)?dự\s+(?:báo|đoán|kiến)', r'dự|sẽ|có\s+thể|khả\s+năng|ước|cảnh\s+báo|sắp|định|tính'), (r'hoàn\s+(?:thành|tất)', r'xong|hoàn|hết|rồi|kịp|làm|đạt|chốt|dứt'), (r'(?:tại|ở)\s+(?:các\s+)?(?:cảng|bến|trụ\s+sở|kho|trường\s+học|bệnh\s+viện|công\s+trường)', r'cảng|bến|trụ\s+sở|kho|trường|bệnh\s+viện|công\s+trường|viện'))
+    (r'rất', r'quá|lắm|thật|hết|cực|nhiều|mạnh|hết\s+sức|cao'), (r'toàn\s+diện', r'mọi\s+mặt|tổng\s+thể|hết|toàn\s+bộ'), (r'quyết\s+liệt|mạnh\s+mẽ', r'mạnh|dồn|quyết|gắt|hết\s+sức'), (r'tuyệt\s+đối|tối\s+đa', r'hết|không\s+được|nhất|cấm'), (r'thành\s+công|thắng\s+lợi', r'được|xong|tốt'), (r'cách\s+(?:vị\s+trí|đảo|bờ|đất\s+liền|trung\s+tâm|quần\s+đảo)', r'cách'), (r'đầu\s+tư', r'ĐT|xây|vốn|làm|đầu\s+tư'), (r'tiêm\s+chủng', r'chủng|trẻ|người|dân'), (r'(?:được\s+)?dự\s+(?:báo|đoán|kiến)', r'dự|sẽ|có\s+thể|khả\s+năng|ước|cảnh\s+báo|sắp|định|tính'), (r'hoàn\s+(?:thành|tất)', r'xong|hoàn|hết|rồi|kịp|làm|đạt|chốt|dứt'), (r'(?:tại|ở)\s+(?:các\s+)?(?:cảng|bến|trụ\s+sở|kho|trường\s+học|bệnh\s+viện|công\s+trường)', r'cảng|bến|trụ\s+sở|kho|trường|bệnh\s+viện|công\s+trường|viện'))
 
 
 _GO_DUOC = {'đã', 'đang', 'sẽ', 'phải', 'cần', 'nên', 'liên quan', 'trọng điểm', 'trọng yếu', 'nghiêm trọng', 'then chốt', 'chủ chốt', 'bền vững', 'đặc biệt', 'thường xuyên', 'nghiêm minh'}
@@ -152,7 +152,7 @@ def doi_y(g, c, tren=''):
         if not _co(re.escape(goc).replace(r'\ ', r'\s+'), G + ' ' + T) and not _dem_cum(_TUONG_DUONG.get(goc, ()), G): return f'thêm “{x}”'
     for m in re.finditer(_CH + '(?:' + _PHAM_VI + ')' + _HET, C, re.I):
         x = re.sub(r'\s+', ' ', m[0].lower())
-        if x == 'trên địa bàn' and (n_ := re.match(r'\s+([\wÀ-ỹ]+\s+[\wÀ-ỹ]+)', C[m.end():])) and _co(r'(?:ở|tại|trong|của)\s+(?:địa\s+bàn\s+)?' + re.sub(r'\s+', r'\\s+', n_[1]), G): continue      # "ở tỉnh X" → "trên địa bàn tỉnh X"
+        if x == 'trên địa bàn' and (n_ := re.match(r'\s+([\wÀ-ỹ]+\s+[\wÀ-ỹ]+)', C[m.end():])) and _co(r'(?:ở|tại|trong)\s+(?:địa\s+bàn\s+)?' + re.sub(r'\s+', r'\\s+', n_[1]), G): continue      # "ở tỉnh X" → "trên địa bàn tỉnh X"
         if not _co(re.escape(x).replace(r'\ ', r'\s+'), G) and not _dem_cum(_PV_DUONG.get(x, ()), G): return f'thêm phạm vi “{x}”'
     for m in re.finditer(_CH + '(?:' + _QUYEN + ')' + _HET, C, re.I):
         x = re.sub(r'\s+', ' ', m[0].lower())
@@ -160,6 +160,9 @@ def doi_y(g, c, tren=''):
     for x, goc in _THEM_NANG:                                                        # sự kiện, lời bảo đảm không có trong câu gốc
         m = re.search(_CH + '(?:' + x + ')' + _HET, C, re.I)
         if m and not re.search(_CH + '(?:' + x + '|' + goc + ')' + _HET, G, re.I): return f'thêm “{re.sub(chr(92) + "s+", " ", m[0].lower())}”'
+    if (d_ := re.search(_CH + r'([\wÀ-ỹ]+)\s+được\s+(ngay|luôn|liền)' + _HET, g1, re.I)) and not re.search(_CH + re.escape(d_[1]) + r'\s+được' + _HET + r'|có\s+thể|sẵn\s+sàng', C, re.I): return f'mất chữ “được” ở “{d_[1]} được {d_[2]}”'      # "phải vận hành được ngay" là sẵn sàng, không phải lệnh vận hành ngay
+    if _co(r'ghi\s+(?:lại|nhận|tên|danh\s+sách)|lập\s+danh\s+sách', g1) and not _co(r'ghi\s+(?:lại|nhận|tên|danh\s+sách|chép|sổ)|lập\s+danh\s+sách|thống\s+kê|tổng\s+hợp', C): return 'mất việc “ghi lại”'
+    if (t_ := re.search(_CH + r'tổ\s+(?!chức|quốc|dân|hợp|máy|trưởng|công\s+tác)([a-zà-ỹ]+)' + _HET, g1)) and not _co(r'tổ\s+' + t_[1], C) and _co(r'tổ\s+chức\s+' + t_[1], C): return f'“tổ {t_[1]}” thành “tổ chức {t_[1]}”'
     if (la_ := _lap_cum(g1, C)): return f'lặp “{la_}”'
     if (la_ := re.search(_GAY, C, re.I)): return f'câu gãy “{la_[0]}”'
     if g1.count('…') > C.count('…'): return 'lấp chỗ để trống'

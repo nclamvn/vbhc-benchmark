@@ -26,7 +26,7 @@ def _moc(t):
 def doan(bai):
     """Thân bài → [{'t': chữ, 'dau': đề mục đứng trên, 'viec': nằm sau câu dẫn}]."""
     v = list(phan_ket.NOI_NHAN.finditer(bai)); than = bai[:v[-1].start()] if v else bai; ra = []; dau = ''; viec = False
-    k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi|[^\n]{0,60}\sđiện\s*:)[^\n]*(?:\n[ \t]*-[^\n]*)*', than) or re.search(r'(?m)^[ \t]*THÔNG\s+BÁO[^\n]*\n[^\n]*\n', than); than = than[k.end():] if k else than
+    k = re.search(r'(?m)^[ \t]*(?:Kính\s+gửi|[^\n]{0,170}\sđiện\s*:)[^\n]*(?:\n[ \t]*-[^\n]*)*', than) or re.search(r'(?m)^[ \t]*THÔNG\s+BÁO[^\n]*\n[^\n]*\n', than); than = than[k.end():] if k else than
     for d in re.split(r'\n+', than):
         d = _gon(d)
         if not d or re.match(r'Văn\s+phòng\s+Chính\s+phủ\s+(?:xin\s+)?(?:thông\s+báo|trân)', d): continue

@@ -111,6 +111,8 @@ def _xep_cap(L):
     """Người soạn gõ sẵn "1.", "a)" vào đầu dòng: bỏ chữ ấy (máy tự đánh số) và xếp cấp theo nó. "1. …" cấp 0; "a) …" đứng sau một mục số là cấp 1, ý con của nó là cấp 2."""
     LM = ('i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'); lm = [re.match(r'\s*\(?([ivxIVX]{1,4})[.)]\s+(?=\S)', d['t']) for d in L]      # "i.", "ii." gõ sẵn ở đầu các dòng liền nhau: bỏ, máy tự đánh số
     if sum(bool(m) for m in lm) >= 2 and any(m and m[1].lower() == 'ii' for m in lm): L = [dict(d, t=d['t'][m.end():]) if m and m[1].lower() in LM else d for d, m in zip(L, lm)]
+    ph_ = [re.match(r'\s*Phần\s+(?:\d{1,2}|[IVX]{1,4}|thứ\s+\w+)\s*[.:)]\s*(?=\S)', d['t']) for d in L]      # "Phần 1. …", "Phần 2. …" gõ sẵn: bỏ nhãn, máy tự đánh số
+    if sum(bool(m) for m in ph_) >= 2: L = [dict(d, t=(x := d['t'][m.end():])[:1].upper() + x[1:]) if m else d for d, m in zip(L, ph_)]
     so = [re.match(r'\s*(\d{1,2})[.)]\s+(?=\S)', d['t']) for d in L]; chu = [re.match(r'\s*([a-zđ])[)]\s+(?=\S)', d['t']) for d in L]
     if not any(so[i] and not d['c'] for i, d in enumerate(L)): return [(d['c'], d['t']) for d in L]
     ra, trong = [], False                                                            # trong: đang ở dưới một mục chữ cái
