@@ -49,6 +49,7 @@ def mo(y, nen='', loai_tru=(), ep=False):
         if r != m[0]: da[m[0]] = r.lower()
         return r
     ra = NGAN.sub(ngan, y)
+    ra = re.sub(r'(?<![\wÀ-ỹ.])P\.\s?(?=(?:Kinh\s+tế|KT|VH|Văn\s+hóa|Nội\s+vụ|Tư\s+pháp|Tài\s+(?:chính|nguyên)|TN|TC|LĐ|Lao\s+động|Giáo\s+dục|GD|Y\s+tế|Hành\s+chính|HC|Tổ\s+chức|Kế\s+hoạch|KH|Quản\s+lý|QL|Nông\s+nghiệp|NN|Tổng\s+hợp|Thanh\s+tra|Dân\s+tộc)(?![a-zà-ỹđ]))', 'Phòng ', ra)      # QĐ-110: "P. Kinh tế" là phòng, không phải phường
     for a_, b_ in (('Q', 'quận'), ('P', 'phường'), ('H', 'huyện')): ra = re.sub(r'(?<![\wÀ-ỹ.])' + a_ + r'\.\s?(?=[A-ZĐÀ-Ỹ][a-zà-ỹđ]' + (r'|\d' if a_ == 'P' else '') + ')', b_ + ' ', ra)
     ra = re.sub(r'(?<![\w/.-])T(0?[1-9]|1[0-2])(?=(?:/20\d\d)?(?![\w/-]))', r'tháng \1', ra); ra = re.sub(r'(?<![\w/.-])(\d{1,2})T(?![\w/-])', r'\1 tháng', ra); ra = re.sub(r'(?<![\wÀ-ỹ.])Q\.?\s?(I{1,3}|IV)(?=(?:/20\d\d)?(?![\w]))', r'quý \1', ra)
     ra = re.sub(r'(?<![\wÀ-ỹ/&-])(' + '|'.join(sorted(map(re.escape, THUONG), key=len, reverse=True)) + r')(?![\wÀ-ỹ/&-])', lambda m: THUONG[m[1]] if not re.search(r'\d\s*$', ra[:m.start()]) else m[1], ra)

@@ -1055,6 +1055,17 @@ def ky_theo_cau(L):
     return ''
 
 
+def ten_rieng(t, y, trich_yeu='', cq=''):
+    """QĐ-110 · Chữ tắt chỉ hiểu được nhờ văn bản đang soạn: "tỉnh QB" khi trích yếu nói tỉnh Quảng Bình; "BCH" khi cơ quan ban hành là Ban Chỉ huy; "SCT" là sở, không phải bộ."""
+    from chu_tat import _dau
+    nen = (trich_yeu or '') + ' ' + (cq or '')
+    for z in _tinh_that():
+        w = ''.join(_dau(x.lower()) for x in z.split() if x[0].isalpha())
+        if len(w) >= 2 and z in nen and w not in ('CB', 'CT', 'TP', 'VP', 'LD', 'NB', 'KH', 'QN', 'DN', 'BT', 'CM') and re.search(r'(?<![\wÀ-ỹ])(?:tỉnh|TP|UBND(?:\s+tỉnh)?)\s+' + w + r'(?![\wÀ-ỹ])', y): t = re.sub(r'(?<![\wÀ-ỹ/&-])' + w + r'(?![\wÀ-ỹ/&]|-[A-ZĐ])', z, t)
+    if re.search(r'Ban\s+[Cc]hỉ\s+huy', nen): t = re.sub(r'(?<![\wÀ-ỹ/&-])BCH(?!\s+(?:Đảng|Trung\s+ương|TW|Công\s+đoàn|Đoàn|Hội))(?![\wÀ-ỹ/&]|-[A-ZĐ])', 'Ban Chỉ huy', t)
+    return t
+
+
 k_dau = lambda p: p['dong'] < 2 and re.search(r'(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])', p['t'])
 def _sua(nhan_sua, P):
     """'[["V", "chữ"], …]' đúng số mẩu, chữ phải nằm trong mẩu gốc → (mẩu, nhãn)"""
@@ -1067,6 +1078,8 @@ def _sua(nhan_sua, P):
 def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
     """sinh(tin nhắn, số mã tối đa) → chữ. → (bản ghi theo khuôn, thông tin) hoặc None nếu không dùng được."""
     if loai not in ('Công văn', 'Thông báo', 'Công điện') or not (y or '').strip(): return None
+    hoi_, THO = sinh, []
+    def sinh(tin, n): x = hoi_(tin, n); THO.append(x); return x                       # QĐ-110: giữ câu trả lời nguyên văn cho bước điền nốt các ô
     P = cat(y)
     if not P or len(P) > 90: return None
     sua = _sua(nhan_sua, P)                                                          # người soạn đã xem và sửa cách hiểu: theo đúng người soạn, không hỏi lại
@@ -1088,4 +1101,4 @@ def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
             elif x: F['GUI'] += [z for z in _noi(x[1]) if _mo(z) not in {_mo(q) for q in F['GUI']}]
     if loai != 'Thông báo': F['GUI'] = ro_noi(sinh, F['GUI'], y, F['NHAN'])
     F['KY'] = ky_theo_cau([_gon(p.get('goc') or p['t']) for p, n in zip(P, S) if n in 'DGH' or p.get('goc') or k_dau(p)]) or (F['KY'] if F['KY'] and any(re.search(r'(?<![\wÀ-ỹ])(?:ký|trình)(?![\wÀ-ỹ])', x, re.I) and _chu(F['KY']) in _chu(x) for x in L) else '')
-    s, tt = lap(P, S, F, y, loai, cq, danh_ba, trich_yeu); return s, tt
+    s, tt = lap(P, S, F, y, loai, cq, danh_ba, trich_yeu); f = lambda t: ten_rieng(t, y, trich_yeu, cq); return f(s), {**tt, 'hieu': [(a, f(b)) for a, b in tt['hieu']], 'tho': THO}

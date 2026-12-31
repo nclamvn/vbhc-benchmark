@@ -3,7 +3,7 @@
   python3 scripts/qd99_phieu.py nhan <gói.jsonl> <phiếu đã sửa.jsonl …> -- <bộ đề có phiếu.jsonl>"""
 import json, os, re, sys
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(GOC, x) for x in ('tro_ly', 'ban_soan_thao')]
-import chuan_yeu_cau as C, doc_de as D, phieu as F
+import bo_o, chuan_yeu_cau as C, doc_de as D, phieu as F
 doc = lambda f: [json.loads(l) for l in open(f, encoding='utf-8')]
 
 
@@ -23,7 +23,7 @@ def goi(de, nk, ra):
     with open(ra, 'w', encoding='utf-8') as f:
         for v in doc(de):
             y, lo = v['y_chi_dao'], v['loai']; k = D.doc(phat_lai(H[v['id']]), y, lo, v['trich_yeu'], v['co_quan']) if v['id'] in H else None; n += k is not None
-            yc = C.chuan(k[0] if k else y, lo); d = k[1] if k else {'hieu': [], 'ghi': []}; p = F.tu(yc, lo, d['hieu'], d['ghi']); s = F.soat(y, p, lo, v['trich_yeu'])
+            yc = C.chuan(k[0] if k else y, lo); d = k[1] if k else {'hieu': [], 'ghi': []}; p = F.tu(yc, lo, d['hieu'], d['ghi']); p = p if os.environ.get('BO_O') == '0' else bo_o.bo(p, y, lo, v['co_quan'], v['trich_yeu'], d.get('tho') or []); s = F.soat(y, p, lo, v['trich_yeu'])
             f.write(json.dumps({'id': v['id'], 'loai': lo, 'co_quan': v['co_quan'], 'trich_yeu': v['trich_yeu'], 'de': y, 'phieu': {'ty': v['trich_yeu'], **{x: z for x, z in p.items() if x != 'bao'}}, 'may_da_dien': p['bao'], 'canh_bao': {'dan': [c for o in ('boi_canh', 'viec') for L in s[o] for c, t in L if t == 'dan'], 'lan': [c for o in ('boi_canh', 'viec') for L in s[o] for c, t in L if t == 'lan'], 'chua_thay': s['chua_thay'], 'trong': s['trong']}, '_goc': {**v, 'yc': yc}}, ensure_ascii=False) + '\n')
     print('mô hình đọc được', n)
 

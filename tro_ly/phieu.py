@@ -283,6 +283,8 @@ def soat(y, p, loai, trich_yeu=''):
     if loai in ('Công văn', 'Công điện') and not p['gui']: ra['trong'].append('Chưa thấy đề nói gửi ai.')
     if loai == 'Thông báo' and not re.search(r'\d{1,2}/\d{1,2}|ngày\s+\d', p['hop']) and re.search(r'họp|kết\s+luận|làm\s+việc', trich_yeu + ' ' + p['hop'], re.I): ra['trong'].append('Chưa thấy ngày họp.')
     if not p['ky_chuc'] and not p['ky_ten']: ra['trong'].append('Chưa thấy đề nói ai ký.')
+    if p['ky_ten'].startswith('…'): ra['trong'].append(f"Đề chỉ ghi tên gọi “{p['ky_ten'].lstrip('… ')}” của người ký, cần điền đủ họ tên.")
+    if '…' in p['cau_dan']: ra['trong'].append('Câu dẫn mới có tên gọi của người cho ý kiến, cần điền đủ họ tên.')
     if not p['viec']: ra['trong'].append('Chưa thấy việc nào được giao.')
     if any(re.search(r'(?:trước|chậm\s+nhất|muộn\s+nhất|ngày)\s+(?:ngày\s+)?(?:…|\.{2,})', d['t']) for k in O_DONG for d in p[k]): ra['trong'].append('Có hạn hoặc ngày còn để trống.')
     return ra

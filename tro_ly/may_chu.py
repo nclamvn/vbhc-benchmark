@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, than_phieu, viet_lai, tu_van, vu_viec
+import bo_o, chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, than_phieu, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -214,7 +214,10 @@ class MaySoan(loi.May):
     def doc_truoc(self, loai, co_quan, trich_yeu, y):
         "QĐ-98: chỉ đọc đề, chưa soạn → (bản ghi, phiếu cho người soạn xem)."
         yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}
-        return yc, phieu.tu(yc, loai, d.get('hieu') or [], d.get('ghi') or [])
+        p = phieu.tu(yc, loai, d.get('hieu') or [], d.get('ghi') or [])
+        try: p = bo_o.bo(p, y, loai, co_quan, trich_yeu, d.get('tho') or [])          # QĐ-110: điền nốt các ô bị sót; hỏng thì dùng phiếu như cũ
+        except Exception as e: print('bo_o:', repr(e)[:200], flush=True)
+        return yc, p
     def soan_nhap(self, *a, **k):
         if (ty_ := str((k.get('phieu') or {}).get('ty') or '').strip()):              # QĐ-102: trích yếu người soạn đã sửa trên phiếu
             if len(a) > 4: a = (*a[:4], ty_, *a[5:])
