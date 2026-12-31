@@ -2408,3 +2408,18 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - Người viết và người chấm đều là AI, mô phỏng, không phải người thật.
 - **Cách đếm của QĐ-109, ghi trước khi có đề:** người chấm ghi lỗi theo năm loại (1 sai hoặc bịa, 2 thiếu nội dung kể cả bị xếp nhầm vào lời dặn, 3 lời dặn lọt vào, 4 sai ô, 5 xếp chỗ). Tổng ở điều (a) là loại 1 đến 4; loại 5 chỉ ghi lại. "Nặng" ở điều (b) là loại 1 và 2. Người chấm không thấy cảnh báo của phần mềm. Đếm bằng `scripts/qd109_mu.py`.
 - **Bộ L đã khóa (01/01/2027, 00:13, trước khi chạy):** 24 đề, 12 công văn, 8 thông báo, 4 công điện, dài 624 đến 4.114 chữ cái, SHA-256 `c233ee29693883d18af0e9ffac972aed614a79f423caccd6434ac642b98c8247`. Mới kiểm bằng máy, chưa đọc. Sửa tên tỉnh ở trường cơ quan của L-04 và L-10 (người viết đề báo văn bản là của Thái Bình, tôi ghi nhầm Hưng Yên). Không mẩu nào trong 570 mẩu của 24 đề giống lời dặn đã học từ 0,6 trở lên (ở đề ghép là hơn một nửa), nên lần này không còn chuyện thuộc khuôn câu.
+- **Đọc xong 24 đề (00:12 đến 00:26):** cả hai mô hình đọc được đủ 24 đề. Phiếu đã trộn ngẫu nhiên X, Y, mỗi người chấm một cách trộn; khóa để ngoài thư mục của người chấm.
+- **Kết quả mốc 4 (01/01/2027, 00:33): KHÔNG ĐẠT, B11 không đưa vào trợ lý.** 24 đề mới, hai AI chấm mù, làm riêng, cùng một kết luận (`ket_qua/qd109/kq_moc4.json`):
+
+| | Người chấm 1: gốc → B11 | Người chấm 2: gốc → B11 | Mốc |
+|---|---|---|---|
+| Tổng lỗi (loại 1–4) | 148 → 128 (bớt 14%) | 163 → 139 (bớt 15%) | bớt ít nhất 33% |
+| Lỗi nặng (sai, thiếu) | 36 → 71 | 32 → 66 | không nhiều hơn |
+| Lời dặn lọt vào | 75 → 21 | 94 → 35 | |
+| Thiếu nội dung | 19 → 55 | 21 → 54 | |
+| Phiếu nào cần sửa ít hơn (gốc / B11 / ngang) | 12 / 11 / 1 | 14 / 10 / 0 | |
+
+  - **Vì sao:** B11 học được cách bỏ lời dặn nhưng bỏ quá tay. Trong 570 mẩu có 93 mẩu bản gốc giữ mà B11 bỏ; chừng 55 mẩu là lời dặn thật, chừng 35 mẩu là nội dung (số liệu, mốc thời gian, việc phải làm viết bằng giọng thân mật). Tỉ lệ mẩu bị coi là lời dặn: gốc 16%, B11 32%. Trong bài học, nội dung luôn viết ngược từ văn bản nên nghiêm, lời dặn thì thân mật; B11 học luôn đường tắt "giọng thân mật là lời dặn". Đề ghép có cùng đường tắt nên mốc 1 không phát hiện được. Đúng điều QĐ-107 đã lường: hụt mốc 4 mà đạt mốc 1 là thuộc khuôn.
+  - **Phỏng đoán của tôi (55%) sai.** Điểm 0,15 trên đề ghép không nói gì về đề thật; từ nay không báo điểm đề ghép như dấu hiệu tiến bộ khi chưa kèm điểm trên đề do người viết khác.
+  - **Phát hiện quan trọng hơn: cả hai bản còn khoảng 6 lỗi mỗi phiếu trên loại đề này**, và chừng 37 lỗi ô (người ký, câu dẫn, cuộc họp, nơi nhận) giống nhau ở cả hai, cộng loạt lỗi bung chữ tắt do phần mềm chứ không do mô hình: CT (Chủ tịch) thành "Bộ Công Thương", SCT thành "Sự cần thiết", BCH thành "Ban Chấp hành", P. (Phòng) thành "phường", QB thành "quỹ bảo". Sửa được bằng phần mềm, không cần huấn luyện.
+  - Hai người chấm là AI, mô phỏng, không phải người thật. Bộ L nay đã mở, từ đây chỉ dùng để sửa lỗi, không dùng để xác nhận.
