@@ -131,7 +131,7 @@ def _dong_du(p):
 
 def hop(p, y, trich_yeu, R):
     """Ô cuộc họp thiếu ngày hoặc thiếu người chủ trì mà đề có nói."""
-    h = re.sub(r'(?:ngày\s+)?(?<!\d)(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', lambda m: f'ngày {int(m[1]):02d}/{int(m[2]):02d}/{m[3]}', p['hop']); h = re.sub(r'tại\s+(?=trực\s+tuyến)', 'theo hình thức ', h); ai = _du_ten(nguoi_ket_luan(trich_yeu), y, R); co_ngay = re.search(r'\d{1,2}/\d{1,2}|ngày\s+\d', h)
+    h = re.sub(r'(?:ngày\s+)?(?<!\d)(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', lambda m: f'ngày {int(m[1]):02d}/{int(m[2]):02d}/{m[3]}', p['hop']) if 'hai ngày' not in p['hop'] else p['hop']; h = re.sub(r'tại\s+(?=trực\s+tuyến)', 'theo hình thức ', h); ai = _du_ten(nguoi_ket_luan(trich_yeu), y, R); co_ngay = re.search(r'\d{1,2}/\d{1,2}|ngày\s+\d', h)
     if not co_ngay:
         L = [x for x in re.split(r'\s*;\s*', R.get('NGAY', '')) if x]; d, g = '', None
         cand = [(a, b) for x in L for a, b in [_ngay(x, y)] if a]
@@ -158,9 +158,9 @@ def hop(p, y, trich_yeu, R):
 
 def _bot_trung(s):
     """"MTTQ xã; …; MTTQ": nơi đã nằm trọn trong một nơi khác thì bỏ."""
-    L = [_gon(re.sub(r'^thêm\s+', '', x)) for x in re.split(r'\s*;\s*', s) if x.strip()]; bo = lambda x: [w for w in _am(re.sub(r'(?<![\wÀ-ỹ])VP(?![\wÀ-ỹ])', 'văn phòng', x)) if w not in ('các', 'của', 'và', 'lãnh', 'đạo', 'đại', 'diện')]; ra = []
+    L = [_gon(re.sub(r'^thêm\s+|^[^:]{0,40}(?:ghi|thứ\s+tự)[^:]{0,30}:\s*', '', x)) for x in re.split(r'\s*;\s*', s) if x.strip()]; bo = lambda x: [w for w in _am(re.sub(r'(?<![\wÀ-ỹ])VP(?![\wÀ-ỹ])', 'văn phòng', x)) if w not in ('các', 'của', 'và', 'lãnh', 'đạo', 'đại', 'diện')]; ra = []
     for i, x in enumerate(L):
-        a = set(bo(x)); K = [(j, set(bo(v))) for j, z in enumerate(L) if j != i for v in ([z] if len(bo(z)) <= 10 else re.split(r'\s*,\s*', z))]      # so với từng phần của mục dài, kẻo tên người ghép từ tiếng nằm rải rác
+        a = set(bo(x)); K = [(j, set(bo(v))) for j, z in enumerate(L) if j != i for v in ([z] if len(bo(z)) <= 10 or set(bo(z)) == a else re.split(r'\s*,\s*', z))]      # so với từng phần của mục dài, kẻo tên người ghép từ tiếng nằm rải rác
         if a and any(a < k or a == k and j < i for j, k in K): continue
         ra.append(x)
     return '; '.join(ra)
