@@ -1,25 +1,10 @@
 {
- "_": "QĐ-107: cả đêm",
+ "_": "QĐ-109: 30B gốc và B11 đọc 24 đề L",
  "soan": {
   "chay": {
-   "viec": "m26dem",
-   "hat": "m26c",
-   "de": "~/Documents/vbhc-ketqua/qd95/m26_du.jsonl",
-   "sha": "ac939fdb27cb08ac23901dad449af9a353cdcbc7498ba6102fef6532afe9ecb4",
-   "bo": "~/Documents/vbhc-ketqua/qd89/60_soan_e_m26.jsonl",
-   "toi_da": 600,
-   "it_nhat": 400,
-   "gio_viet": 3,
-   "lan3": {
-    "de": "~/Documents/vbhc-ketqua/qd95/m26_thu3.jsonl",
-    "sha": "97697d725938f46fbfdc98fe965cd27c86374105498f01272eb699d4e5f49139",
-    "tho": "~/Documents/vbhc-ketqua/qd89/59_soan_e_m26.jsonl"
-   },
-   "kiem": {
-    "de": "~/Documents/vbhc-ketqua/qd95/m26_kiem_nguon.jsonl",
-    "sha": "b7cfcdaf8f7d4fbec812f6b232bd50b59ca9298f059ab3d3083e153157c4c61b",
-    "hat": "m26k"
-   }
+   "viec": "docb11",
+   "de": "~/Documents/vbhc-ketqua/qd95/de_l.jsonl",
+   "sha": "c233ee29693883d18af0e9ffac972aed614a79f423caccd6434ac642b98c8247"
   }
  }
 }
