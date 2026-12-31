@@ -45,6 +45,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 .co{font-size:14px;padding:10px 14px;border-radius:12px;background:var(--cam-nhat);color:var(--cam-dam);margin:0 0 14px;font-family:var(--ui)}.co.nang{background:var(--sai-nen,#fdecea);color:var(--sai-chu,#8a1c12)}.co ul,.trong-ho ul{margin:4px 0 0;padding-left:18px}.hieu ol{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}.hieu li{display:grid;grid-template-columns:minmax(150px,190px) 1fr;gap:10px;align-items:start;line-height:1.45}.hieu select{font:inherit;font-size:13px;padding:5px 6px;border:1px solid #C5D2DF;border-radius:8px;background:#fff;color:inherit;width:100%}.hieu li span{color:var(--chu,#1c2733)}.hieu .h-D span{opacity:.6}.hieu button[disabled]{opacity:.45;cursor:default}@media(max-width:560px){.hieu li{grid-template-columns:1fr;gap:4px}}
 .trong-ho{font-size:14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--vien);color:var(--muc);margin:0 0 14px;font-family:var(--ui)}.trong-ho summary{cursor:pointer}.trong-ho p{margin:6px 0 0;color:var(--phu)}
 .ph-than .trang{margin:0 auto;font-family:var(--vb);width:100%;max-width:210mm;min-height:0;font-size:14pt;line-height:1.35;padding:14mm 12mm 16mm 20mm}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.25;margin:0 3px}.ps>span{padding:0 3px}.ps>span+span{border-top:1px solid currentColor}.may .ct{padding:2px 0 2px 20px;overflow-x:auto}.may sup,.may sub{line-height:0;font-size:.75em}
 .cuon-bang{overflow-x:auto}.may table{border-collapse:collapse;font-size:15px;min-width:100%}.may th,.may td{border-bottom:1px solid var(--vien);padding:8px 12px 8px 0;text-align:left;vertical-align:top;font-weight:400}.may tr:first-child th{color:var(--phu);font-size:14px}.may table{overflow-wrap:normal}.may td,.may tr:not(:first-child) th{white-space:nowrap}.may td{font-variant-numeric:tabular-nums}.may tr:first-child th{min-width:92px}
 .dong{display:none}
 .phieu{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px;font-size:15px}.phieu .nhan{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--phu)}.phieu .doi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -95,14 +96,24 @@ let kieu = 'chung', thoai = [], dang = null, TT = {};
 const moi = k => { const t = {id: Math.random().toString(36).slice(2), kieu: k, tin: [], ten: ''}; return t; };
 let T = moi('chung');
 async function goi(p, d) { const r = await fetch(p, d ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)} : {}); const j = await r.json(); if (!r.ok) throw new Error(j.tu_choi || j.loi || 'Máy chủ không trả lời.'); return j; }
-function chuHoa(s) {   // chỉ nhận đậm, tiêu đề, gạch đầu dòng, khối mã; mọi chữ đều thoát ký tự trước
-  const nho = x => E(x).replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:600">$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+// QĐ-108: mô hình hay viết công thức kiểu LaTeX; đổi thành chữ và phân số đọc được, không cần thư viện ngoài. Chữ vào đã thoát ký tự.
+const KY_HIEU = {times: '×', div: '÷', cdot: '·', pm: '±', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', equiv: '≡', Rightarrow: '⇒', rightarrow: '→', to: '→', Leftrightarrow: '⇔', implies: '⇒', infty: '∞', pi: 'π', alpha: 'α', beta: 'β', Delta: 'Δ', circ: '°', angle: '∠', in: '∈', sum: '∑', ldots: '…', dots: '…', cdots: '…', mod: ' mod ', bmod: ' mod ', quad: ' ', qquad: ' ', left: '', right: '', displaystyle: ''};
+function toan(x) {
+  x = x.replace(/\\begin\{(?:cases|aligned|align\*?|array|matrix)\}(?:\{[^}]*\})?|\\end\{(?:cases|aligned|align\*?|array|matrix)\}/g, '').replace(/&amp;/g, ' ').replace(/\\\\/g, '<br>');
+  for (let i = 0, cu = ''; i < 12 && cu !== x; i++) { cu = x;
+    x = x.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname|boxed)\{([^{}]*)\}/g, '$1').replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '<span class="ps"><span>$1</span><span>$2</span></span>').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)').replace(/\\pmod\{([^{}]*)\}/g, ' (mod $1)').replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>'); }
+  return x.replace(/\^(\w)/g, '<sup>$1</sup>').replace(/_(\w)/g, '<sub>$1</sub>').replace(/\\([%$#&{}])/g, '$1').replace(/\\[,;:! ]/g, ' ').replace(/\\([A-Za-z]+)/g, (_, t) => t in KY_HIEU ? KY_HIEU[t] : t).replace(/[{}]/g, '').trim();
+}
+function chuHoa(s) {   // chỉ nhận đậm, tiêu đề, gạch đầu dòng, đánh số, bảng, khối mã, công thức; mọi chữ đều thoát ký tự trước
+  s = s.replace(/^[ \t]*(?:\\\[|\$\$)\s*([\s\S]*?)\s*(?:\\\]|\$\$)[ \t]*$/gm, (_, x) => '\u0001' + x.replace(/\s*\n\s*/g, ' '));
+  const nho = x => E(x).replace(/\\\((.+?)\\\)|\\\[(.+?)\\\]/g, (_, a, b) => toan(a || b)).replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:600">$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
   return s.split(/(```[\s\S]*?(?:```|$))/).map(k => { if (k.startsWith('```')) return '<pre>' + E(k.replace(/^```\w*\n?|```$/g, '')) + '</pre>';
-    let ra = '', ds = '', bang = []; const dong = () => { if (ds) ra += '<ul>' + ds + '</ul>'; ds = ''; };
+    let ra = '', ds = '', the = 'ul', bang = []; const dong = () => { if (ds) ra += `<${the}>` + ds + `</${the}>`; ds = ''; };
     const keBang = () => { if (bang.length) ra += '<div class="cuon-bang"><table><tr>' + bang[0].map(x => '<th>' + nho(x) + '</th>').join('') + '</tr>' + bang.slice(1).map(d => '<tr>' + d.map((x, i) => (i ? '<td>' : '<th>') + nho(x) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table></div>'; bang = []; };
-    for (const l of k.split('\n')) { const g = l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/), h = l.match(/^\s*(?:#{1,4}\s+(.*)|\*\*([^*]+)\*\*:?)\s*$/);
+    for (const l of k.split('\n')) { if (l[0] === '\u0001') { dong(); keBang(); ra += '<p class="ct">' + toan(E(l.slice(1))) + '</p>'; continue; } if (/^\s*(?:-{3,}|\*{3,})\s*$/.test(l)) { dong(); keBang(); continue; }
+      const g = l.match(/^\s*(?:[-•*]|(\d+)[.)])\s+(.*)/), h = l.match(/^\s*(?:#{1,4}\s+(.*)|\*\*([^*]+)\*\*:?)\s*$/);
       if (/^\s*\|.*\|\s*$/.test(l)) { if (ds) dong(); if (!/^[\s|:-]+$/.test(l)) bang.push(l.trim().slice(1, -1).split('|').map(x => x.trim())); continue; } keBang();
-      if (h) { dong(); ra += '<h3>' + E((h[1] || h[2]).replace(/\*\*/g, '')) + '</h3>'; } else if (g) ds += '<li>' + nho(g[1]) + '</li>'; else if (l.trim()) { dong(); ra += '<p>' + nho(l) + '</p>'; } }
+      if (h) { dong(); ra += '<h3>' + nho((h[1] || h[2]).replace(/\*\*/g, '')) + '</h3>'; } else if (g) { const t = g[1] ? 'ol' : 'ul'; if (ds && t !== the) dong(); the = t; ds += (g[1] ? `<li value="${+g[1]}">` : '<li>') + nho(g[2]) + '</li>'; } else if (l.trim()) { dong(); ra += '<p>' + nho(l) + '</p>'; } }
     dong(); keBang(); return ra; }).join('');
 }
 function veTin(m) {
