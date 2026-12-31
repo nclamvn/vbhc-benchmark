@@ -124,14 +124,14 @@ def _dong_du(p):
         for x in p[o]:
             g = re.match(r'\W*(?:Dự(?:\s+họp)?|Thành\s+phần(?:\s+dự(?:\s+họp)?)?|Cùng\s+dự)\s*:\s*(\S.*)$', x['t'], re.S)
             if g and not p['du']: p['du'] = g[1].rstrip(' .'); continue
-            if re.match(r'\W*Chủ\s+trì\s*:', x['t']) and len(x['t'].split()) <= 30 and re.search(r'chủ\s+trì', p['hop']): continue
+            if re.match(r'\W*Chủ\s+trì\s*:', x['t']) and len(x['t'].split()) <= 13 and re.search(r'chủ\s+trì', p['hop']): continue
             ra.append(x)
         p[o] = ra
 
 
 def hop(p, y, trich_yeu, R):
     """Ô cuộc họp thiếu ngày hoặc thiếu người chủ trì mà đề có nói."""
-    h = p['hop']; ai = _du_ten(nguoi_ket_luan(trich_yeu), y, R); co_ngay = re.search(r'\d{1,2}/\d{1,2}|ngày\s+\d', h)
+    h = re.sub(r'(?:ngày\s+)?(?<!\d)(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})', lambda m: f'ngày {int(m[1]):02d}/{int(m[2]):02d}/{m[3]}', p['hop']); h = re.sub(r'tại\s+(?=trực\s+tuyến)', 'theo hình thức ', h); ai = _du_ten(nguoi_ket_luan(trich_yeu), y, R); co_ngay = re.search(r'\d{1,2}/\d{1,2}|ngày\s+\d', h)
     if not co_ngay:
         L = [x for x in re.split(r'\s*;\s*', R.get('NGAY', '')) if x]; d, g = '', None
         cand = [(a, b) for x in L for a, b in [_ngay(x, y)] if a]
@@ -160,7 +160,7 @@ def _bot_trung(s):
     """"MTTQ xã; …; MTTQ": nơi đã nằm trọn trong một nơi khác thì bỏ."""
     L = [_gon(re.sub(r'^thêm\s+', '', x)) for x in re.split(r'\s*;\s*', s) if x.strip()]; bo = lambda x: [w for w in _am(re.sub(r'(?<![\wÀ-ỹ])VP(?![\wÀ-ỹ])', 'văn phòng', x)) if w not in ('các', 'của', 'và', 'lãnh', 'đạo', 'đại', 'diện')]; ra = []
     for i, x in enumerate(L):
-        a = set(bo(x)); K = [(j, set(bo(z))) for j, z in enumerate(L) if j != i]
+        a = set(bo(x)); K = [(j, set(bo(v))) for j, z in enumerate(L) if j != i for v in ([z] if len(bo(z)) <= 10 else re.split(r'\s*,\s*', z))]      # so với từng phần của mục dài, kẻo tên người ghép từ tiếng nằm rải rác
         if a and any(a < k or a == k and j < i for j, k in K): continue
         ra.append(x)
     return '; '.join(ra)
@@ -179,10 +179,10 @@ def _vet_nhan(p, y, loai, R):
     else:
         ra = [x for x in cu if not any(kh(z).startswith(kh(x) + ' ') for z in L)]; ra += [x for x in L if not tron(x, ra)]
         if ct and 'Chủ tịch' not in ra and any(x == 'CT' for x in L): k = next((i for i, x in enumerate(ra) if re.match(r'Các\s+(?:Phó\s+Chủ\s+tịch|PCT)', x)), len(ra)); ra.insert(k, 'CT')
-    gui = {kh(x) for x in re.split(r'\s*[;,]\s*', p['gui'])}; ra = [m(x) for x in ra]; K, da = [], set()
+    gui = {kh(x) for x in re.split(r'\s*[;,]\s*', p['gui'])}; san = {m(x) for x in cu}; ra = [m(x) for x in ra]; K, da = [], set()
     for x in ra:
         k = kh(x)
-        if k and k not in da and not (k in gui and not du): da.add(k); K.append(x)
+        if k and k not in da and not (k in gui and x not in san): da.add(k); K.append(x)      # nơi đã có ở Kính gửi thì không thêm; mục máy đọc ra từ trước thì giữ
     p['nhan'] = K
 
 
