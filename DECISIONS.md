@@ -2406,3 +2406,4 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Mốc 4 đạt khi đủ cả hai, tính riêng từng người chấm:** (a) tổng số lỗi của B11 không quá hai phần ba của bản gốc; (b) số lỗi nặng (sai hoặc bịa, thiếu nội dung) của B11 không nhiều hơn bản gốc. Hai người chấm kết luận trái nhau thì tính là không đạt.
 - **Phỏng đoán ghi trước:** (a) 65%, (b) 65%, cả hai 55%. Nâng nhẹ so với 50% ở QĐ-107 vì mốc 1 vượt xa, nhưng đề ghép và bài học cùng khuôn lời dặn.
 - Người viết và người chấm đều là AI, mô phỏng, không phải người thật.
+- **Cách đếm của QĐ-109, ghi trước khi có đề:** người chấm ghi lỗi theo năm loại (1 sai hoặc bịa, 2 thiếu nội dung kể cả bị xếp nhầm vào lời dặn, 3 lời dặn lọt vào, 4 sai ô, 5 xếp chỗ). Tổng ở điều (a) là loại 1 đến 4; loại 5 chỉ ghi lại. "Nặng" ở điều (b) là loại 1 và 2. Người chấm không thấy cảnh báo của phần mềm. Đếm bằng `scripts/qd109_mu.py`.
