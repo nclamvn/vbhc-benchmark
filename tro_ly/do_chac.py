@@ -36,6 +36,10 @@ class Cham:
     """Đọc xác suất từ mô hình MLX đang có trong bộ nhớ (đã tắt phần huấn luyện)."""
     def __init__(self, model, tok):
         self.model, self.tok, self.T = model, tok, getattr(tok, '_tokenizer', tok)
+    def _cuoi(self, t, kho):
+        "QĐ-114: nạp cả khối nhưng chỉ tính logits của vị trí cuối. Tính cả khối tốn thêm tới 594 MiB mà không ai dùng."
+        import mlx.core as mx
+        M = self.model; h = M.model(mx.array([t]), cache=kho)[:, -1:]; return (M.lm_head(h) if hasattr(M, 'lm_head') else M.model.embed_tokens.as_linear(h))[0, -1]
     def ma(self, s): return self.T.encode(s, add_special_tokens=False)
     def mau(self, tin): return self.tok.apply_chat_template(tin, add_generation_prompt=True, tokenize=False, enable_thinking=False)
     @staticmethod
@@ -49,7 +53,7 @@ class Cham:
             t = self.ma(self.mau([{'role': 'system', 'content': HE_CAU}, {'role': 'user', 'content': de_chung(v) + hoi(c)}])); n = 0
             while n < min(len(t) - 1, len(da)) and t[n] == da[n]: n += 1
             if len(da) > n: trim_prompt_cache(kho, len(da) - n)
-            for i in range(n, len(t), 2048): lg = self.model(mx.array([t[i:i + 2048]]), cache=kho)[0, -1]; mx.eval(lg)
+            for i in range(n, len(t), 2048): lg = self._cuoi(t[i:i + 2048], kho); mx.eval(lg)
             da = t; kq.append(self.chia(lg, cd))
         mx.clear_cache(); return kq
     def chon(self, v, Q):
@@ -63,7 +67,7 @@ class Cham:
                 t = self.ma(self.mau([{'role': 'system', 'content': 'Bạn là chuyên viên văn thư, quen mọi chữ viết tắt trong cơ quan nhà nước Việt Nam. Bạn trả lời đúng một chữ cái, không giải thích.'}, {'role': 'user', 'content': dau + T.hoi_chon(w, cau, X)}])); n = 0
                 while n < min(len(t) - 1, len(da)) and t[n] == da[n]: n += 1
                 if len(da) > n: trim_prompt_cache(kho, len(da) - n)
-                for i in range(n, len(t), 2048): lg = self.model(mx.array([t[i:i + 2048]]), cache=kho)[0, -1]; mx.eval(lg)
+                for i in range(n, len(t), 2048): lg = self._cuoi(t[i:i + 2048], kho); mx.eval(lg)
                 da = t
                 for x, l in zip(X, self.chia(lg, [self.ma(c)[0] for c in 'ABCDEF'[:len(X) + 1]])): p[x] += math.exp(l) / 2
             kq.append([round(p[x], 4) for x in L])

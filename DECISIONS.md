@@ -2549,3 +2549,20 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
   - **Phỏng đoán ghi trước đúng cả bốn.**
 - **Thêm sau khi đo, không tính vào kết quả trên:** phiếu có dòng "Chữ tắt" cho người soạn thấy máy đã hiểu từng chữ thành gì và chữ nào còn để nguyên; "ttg", "pttg" viết thường vào bảng cố định.
 - **Việc để lại:** thêm cụm bốn tiếng trở lên vào danh sách chọn. Cần đo lại trên đề mới khác nếu làm.
+
+## QĐ-114 (02/01/2027, 00:10): trợ lý 30B bớt 3 GiB bộ nhớ, không đổi câu trả lời
+- **Thấy gì:** đo trợ lý làm việc thật trên máy 32 GiB (đọc một đề dài, soạn cả bài, đọc thêm một đề; có cả hai phần học thêm). Tiến trình lên tới 21,0 GiB dù trọng số chỉ 16 GiB. Hai chỗ thừa: MLX giữ lại vùng nhớ đã dùng xong, và bước đo mức chắc chắn tính logits cho cả khối 2.048 vị trí trong khi chỉ dùng vị trí cuối (tới 594 MiB).
+- **Sửa:** (a) đặt giới hạn mềm cho MLX bằng trọng số + phần học thêm + KV của 8.192 token + 128 MiB; (b) chỉ tính logits của vị trí cuối.
+- **Mốc ghi trước khi đo:** cùng mọi câu trả lời của mô hình, cùng phiếu, cùng nghĩa chữ tắt, cùng chỗ tô, cùng bài soạn. **Đạt.**
+
+| | Trước | Sau |
+|---|---|---|
+| Tiến trình, đọc đề dài | 21,0 GiB | **17,8 GiB** |
+| Tiến trình, soạn bài | 18,4 GiB | **17,7 GiB** |
+| Tiến trình, đọc đề vừa | 19,7 GiB | **17,9 GiB** |
+| Đỉnh MLX cao nhất | 17,5 GiB | **17,2 GiB** |
+| Tổng thời gian ba việc | 208 giây | 206 giây |
+
+- **Điểm có lệch rất nhỏ** ở việc (b): 16 trong 603 số điểm đổi, nhiều nhất 0,25 (đơn vị log). Không chỗ tô nào đổi ở hai đề đã đo. Thử nhiễu cỡ ấy 200 lần trên 537 câu của bộ P: 103 lần không câu nào đổi, nhiều nhất 3 câu. Việc (a) không đổi phép tính nào.
+- **Giới hạn:** mỗi bản đo một lượt, hai đề. Chưa tách riêng (a) và (b) bớt được bao nhiêu. Chưa chạy trên máy 24 GB.
+- **Ý nghĩa:** đỉnh MLX 17,2 GiB nằm dưới mức khoảng 17,8 GiB mà macOS dành cho GPU trên máy 24 GB. Có cơ sở để thử thật trên máy ấy.

@@ -37,7 +37,16 @@ class MoHinh:
             from mlx_lm.tuner.utils import load_adapters
             load_adapters(self.model, doc); self.model.eval(); self._go('doc')
         self.dat('luat'); import mlx.core as mx; so_o = self.model(mx.array([[0]])).shape[-1]
-        self.chan_chu, self.so_chan = cam_chu_la(self.tok, so_o)
+        self.chan_chu, self.so_chan = cam_chu_la(self.tok, so_o); self.tran = self._tran_bo_nho()
+    def _tran_bo_nho(self, cua_so=8192):
+        """QĐ-114: giới hạn mềm cho MLX = trọng số + hai phần học thêm + KV của cửa sổ 8.192 token + 128 MiB. Vượt mức này thì MLX đợi lệnh đang chạy xong rồi mới cấp thêm,
+        nên không giữ vùng nhớ thừa. Không đổi phép tính nào; lời nhắc dài hơn cửa sổ vẫn chạy."""
+        import mlx.core as mx
+        from mlx.utils import tree_flatten
+        if not mx.metal.is_available(): return None
+        cu = self.dang; self.dat(None); P = [v for _, v in tree_flatten(self.model.parameters())] + [v for b in self.bo.values() for m in b.values() for v in (m.lora_a, m.lora_b)]; self.dat(cu); mx.eval(P)
+        a = self.model.args; kv = 2 * a.num_hidden_layers * a.num_key_value_heads * (getattr(a, 'head_dim', None) or a.hidden_size // a.num_attention_heads) * 2
+        t = sum(v.nbytes for v in P) + cua_so * kv + (128 << 20); mx.set_memory_limit(t); return t
     def _gan(self, duong, m):
         *cha, ten = duong.split('.'); o = self.model
         for x in cha: o = o[int(x)] if x.isdigit() else getattr(o, x)
