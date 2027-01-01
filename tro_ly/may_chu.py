@@ -229,7 +229,7 @@ class MaySoan(loi.May):
             except Exception as e: print('do_chac:', repr(e)[:200], flush=True)
         return yc, p
     do_chac_bat = True       # QĐ-112 đạt ba mốc trên bộ P ngày 01/01/2027 (89%, 51%, nhầm 0,92 câu mỗi phiếu) nên bật
-    hoi_tat_bat = False      # QĐ-112 không đạt mốc (viết đủ sai nghĩa 8 chữ, cách cũ 4) nên vẫn tắt
+    hoi_tat_bat = True       # QĐ-113 đạt bốn mốc trên bộ Q ngày 01/01/2027 (viết đủ 273 chữ, sai 5 và 6 theo hai người chấm; cách cũ 67 chữ, sai 12) nên bật
     chon_tat_bat = True        # QĐ-113: chỉ có tác dụng khi hoi_tat_bat bật
     def _chon_tat(self, y, loai, co_quan, trich_yeu, nghia, tat):
         "→ (các câu hỏi chọn nghĩa, xác suất từng nghĩa)"
@@ -352,7 +352,7 @@ class Ban:
         if hasattr(self.soan, 'doc_truoc'): yc, p = self.soan.doc_truoc(lo, d.get('co_quan', ''), ty, y)
         else: yc = chuan_yeu_cau.chuan(y, lo); p = phieu.tu(yc, lo)
         if v.get('huy'): raise InterruptedError
-        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty, (getattr(self.soan, 'doc', None) or {}).get('mau') or (), getattr(self.soan, 'chac', None) or {}), tam='')
+        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty, (getattr(self.soan, 'doc', None) or {}).get('mau') or (), getattr(self.soan, 'chac', None) or {}), tam=''); v['soat'].update(chu_tat.da_hieu(p))
     def soan_theo(self, i, p):
         """Người soạn bấm Soạn trên phiếu. Việc đang chờ thì làm tiếp; việc đã xong thì mở việc mới với cùng bản ghi."""
         v = self.viec.get(i)

@@ -2531,3 +2531,21 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
   - **Ghi cho đủ:** lần đếm đầu của tôi tính cả chữ mô hình đã chọn nghĩa nhưng phần mềm không viết ra (tên đơn vị kiểu "Vụ CN", ký hiệu). Đếm như thế thì không ngưỡng nào đạt 2% (từ 7,0% xuống 3,4%). Mốc nói về chữ viết đủ, nên tôi đếm lại đúng chữ viết đủ, cùng cách với QĐ-112.
   - Theo luật là lấy mức thấp nhất đạt, nên lấy 0,6 dù 0,8 có vẻ an toàn hơn một chữ.
   - **Điểm yếu thấy được, chưa sửa để không đổi cách đo giữa chừng:** chữ tắt bốn tiếng trở lên ("ĐTXD", "KTKT") thường thiếu nghĩa đúng trong danh sách chọn, vì bảng cụm hay gặp chỉ có cụm hai, ba tiếng.
+- **Kết quả bộ Q (01/01/2027, 22:37; 48 đề mới; hai AI chấm mù, mỗi người một thư mục riêng; `ket_qua/qd113/kq.json`).** AI kiểm (mô phỏng, không phải người). Hai người chấm giống nhau 285/286 dòng.
+
+| | Cách đang dùng | Cách mới | Mốc |
+|---|---|---|---|
+| Chữ tắt viết đủ | 67 | **273** | |
+| 1. Viết đủ sai nghĩa (người 1, người 2) | 12, 12 | **5, 6** | không quá 6: **đạt, người 2 vừa chạm mốc** |
+| 2. Sai mỗi đề | 0,25 | **0,10 và 0,13** | 0,5: **đạt** |
+| 3. Tỉ lệ sai | 17,9% | **1,8% và 2,2%** | 5%: **đạt** |
+| 4. Viết đủ đúng | 55 | **268, 267** | ít nhất 83: **đạt** |
+
+  - **Bật** (`hoi_tat_bat = True`).
+  - **Mốc 1 sát.** Có một chữ cả hai người phân vân mà vẫn cho đúng ("tình hình khẩn cấp", người viết đề định nói "tình huống khẩn cấp"). Nếu chấm chặt theo đáp án của người viết thì là 7 chữ sai so với 12, hụt mốc 1 một chữ; ba mốc kia không đổi.
+  - **Sai ở đâu:** "lđ" thành "lao động", "tt" thành "thường trực" (thị trấn), "ttg" thành "thanh tra giao", "BND" thành "báo nhân dân" (ban nhân dân ấp), "KT" thành "ký tên" ở câu nhắc về chữ "KT", "bchqs" thành "ban chỉ huy" (bộ chỉ huy). Một nửa là chữ viết thường.
+  - **Chữ để lại cho người soạn chọn:** 11 chữ, chỉ 4 chữ có nghĩa đúng trong danh sách. Danh sách chọn còn yếu, chưa giúp được nhiều.
+  - **Thời gian:** thêm trung bình 5,7 giây mỗi đề.
+  - **Phỏng đoán ghi trước đúng cả bốn.**
+- **Thêm sau khi đo, không tính vào kết quả trên:** phiếu có dòng "Chữ tắt" cho người soạn thấy máy đã hiểu từng chữ thành gì và chữ nào còn để nguyên; "ttg", "pttg" viết thường vào bảng cố định.
+- **Việc để lại:** thêm cụm bốn tiếng trở lên vào danh sách chọn. Cần đo lại trên đề mới khác nếu làm.

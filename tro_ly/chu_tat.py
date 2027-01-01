@@ -10,7 +10,7 @@ def _D():
     return D['cum'], I, D['doi']
 _dau = lambda x: 'Đ' if x[0] == 'đ' else unicodedata.normalize('NFD', x[0])[0].upper()
 GIU = set('PGS THS EVN PVN PVC VNPT VNPAY HIV AIDS GDP CPI AI PPP VAT WHO COVAX STT MW GW KV FDI ODA WTO USD VND EUR OCOP ISO QCVN TCVN COVID ICAO IAEA UNESCO APEC TNHH BOT BTO BT VCCI TTXVN VTV VOV IUU ASEAN EU VNA PC QR SMS SIM LNG KWH ATM CEO ID IT PDF UAV ACV VEC PCI PAPI VNEID DTI OK SEA HDI IMF WB ADB JICA QH14 QH15 VARSI BOO HACCP SOS HCM KN CK NGO LED CCTV GPS GIS BIM IOC VNR SCIC SAWACO EVNHANOI BIDV MB'.split())
-THUONG = {'ko': 'không', 'k': 'không', 'kg': 'không', 'dc': 'được', 'đc': 'được', 'đx': 'đã', 'vs': 'với', 'ntn': 'như thế nào', 'cq': 'cơ quan', 'nv': 'nhiệm vụ', 'đv': 'đơn vị'}
+THUONG = {'ttg': 'Thủ tướng Chính phủ', 'pttg': 'Phó Thủ tướng Chính phủ', 'ko': 'không', 'k': 'không', 'kg': 'không', 'dc': 'được', 'đc': 'được', 'đx': 'đã', 'vs': 'với', 'ntn': 'như thế nào', 'cq': 'cơ quan', 'nv': 'nhiệm vụ', 'đv': 'đơn vị'}
 _GACH2 = {'b/c': 'báo cáo', 'tr/chứng': 'triệu chứng', 't/kỳ': 'thường kỳ', 't/thần': 'tinh thần', 'đ/c': 'đồng chí', 'đ/b': 'đặc biệt', 't/h': 'thực hiện', 'c/đ': 'chỉ đạo', 'đ/n': 'đề nghị', 'y/c': 'yêu cầu', 'p/h': 'phối hợp', 'k/t': 'kiểm tra', 'x/l': 'xử lý', 'g/q': 'giải quyết', 'q/l': 'quản lý', 'n/v': 'nhiệm vụ', 'n/vụ': 'nhiệm vụ', 'đ/phương': 'địa phương', 'đ/vị': 'đơn vị', 'ch/trình': 'chương trình', 'c/b': 'chuẩn bị', 'h/d': 'hướng dẫn', 'k/n': 'kiến nghị', 'c/s': 'chính sách', 'đ/v': 'đối với', 'v/v': 'về việc', 'đ/k': 'điều kiện'}
 _tieng = lambda t: re.findall(r'[\wÀ-ỹ]+|[^\s\w]', t)
 def _diem(g, c, tr, sa, nen):
@@ -134,6 +134,11 @@ def chot(Q, diem, nguong):
         if p[j] >= nguong: N[w] = L[j]
         else: N[w] = ''; O[w] = [L[j] for j in sorted(range(len(L)), key=lambda j: -p[j])]
     return N, O
+def da_hieu(p):
+    """Cho người soạn thấy trên phiếu: máy đã viết đủ chữ tắt nào thành gì, chữ nào còn để nguyên vì chưa chắc. → {'tat': [[chữ, nghĩa]], 'tat_chua': [[chữ, [nghĩa]]]}"""
+    if not CHAT[0]: return {}
+    t = json.dumps(p, ensure_ascii=False); co = lambda w: re.search(r'(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])', t)
+    return {'tat': [[w, g] for w, g in NGHIA.items() if g and g.lower() in t.lower()], 'tat_chua': [[w, L] for w, L in CHON.items() if co(w)]}
 def doc_nghia(ra, tat):
     """Câu trả lời của mô hình → {chữ tắt: nghĩa}. Viết thường chữ đầu, trừ tên riêng (từ tiếng thứ hai vẫn viết hoa)."""
     K = {}

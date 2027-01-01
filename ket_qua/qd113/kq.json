@@ -1,0 +1,302 @@
+{
+"so_de": 48,
+"cu": {
+"viet_du": 67,
+"sai": [
+12,
+12
+],
+"dung": [
+55,
+55
+],
+"sai_moi_de": [
+0.25,
+0.25
+],
+"sai_phan_tram": [
+17.9,
+17.9
+]
+},
+"moi": {
+"viet_du": 273,
+"sai": [
+5,
+6
+],
+"dung": [
+268,
+267
+],
+"sai_moi_de": [
+0.104,
+0.125
+],
+"sai_phan_tram": [
+1.8,
+2.2
+]
+},
+"moc": {
+"1_sai_khong_qua_nua": true,
+"2_khong_qua_0.5_moi_de": true,
+"3_khong_qua_5_phan_tram": true,
+"4_dung_gap_1.5": true
+},
+"dat": true,
+"hai_nguoi_giong": [
+285,
+286
+],
+"de_lai": {
+"so_chu": 11,
+"dap_an_co_trong_danh_sach": 4
+},
+"khop_dap_an_nguoi_viet": {
+"cu": [
+54,
+67
+],
+"moi": [
+263,
+273
+]
+},
+"cho_sai": [
+[
+"Q-01",
+"lđ",
+"lao động",
+[
+"moi"
+],
+[
+"sai",
+"sai"
+],
+"lãnh đạo"
+],
+[
+"Q-01",
+"bchqs",
+"ban chỉ huy quân sự",
+[
+"moi"
+],
+[
+"dung",
+"sai"
+],
+"Bộ Chỉ huy Quân sự"
+],
+[
+"Q-01",
+"tt",
+"thường trực",
+[
+"moi"
+],
+[
+"sai",
+"sai"
+],
+"thị trấn"
+],
+[
+"Q-04",
+"HN",
+"hơn nữa",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"Hà Nội"
+],
+[
+"Q-04",
+"CĐ",
+"chủ động",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"công điện"
+],
+[
+"Q-04",
+"QH",
+"quốc hội",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"quy hoạch"
+],
+[
+"Q-11",
+"GN",
+"giải ngân",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"giảm nghèo"
+],
+[
+"Q-12",
+"ttg",
+"thanh tra giao",
+[
+"moi"
+],
+[
+"sai",
+"sai"
+],
+"Thủ tướng Chính phủ"
+],
+[
+"Q-15",
+"CTHĐ",
+"chủ tịch hội đồng",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"Chương trình hành động"
+],
+[
+"Q-15",
+"ĐH",
+"điều hành",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"đại học"
+],
+[
+"Q-17",
+"TH",
+"thực hiện",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"Tổng hợp (Vụ)"
+],
+[
+"Q-23",
+"BCT",
+"bộ công thương",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"Bộ Chính trị"
+],
+[
+"Q-26",
+"HQ",
+"hiệu quả",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"hải quan"
+],
+[
+"Q-27",
+"CĐ",
+"chủ động",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"Công điện"
+],
+[
+"Q-31",
+"KT",
+"ký tên",
+[
+"moi"
+],
+[
+"sai",
+"sai"
+],
+"ký thay"
+],
+[
+"Q-37",
+"TQ",
+"thẩm quyền",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"Trung Quốc"
+],
+[
+"Q-40",
+"HQ",
+"hiệu quả",
+[
+"cu"
+],
+[
+"sai",
+"sai"
+],
+"hải quan"
+],
+[
+"Q-48",
+"BND",
+"báo nhân dân",
+[
+"moi"
+],
+[
+"sai",
+"sai"
+],
+"Ban nhân dân (ấp)"
+]
+]
+}
