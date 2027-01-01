@@ -2445,7 +2445,7 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Phỏng đoán ghi trước:** mốc 1 60%, mốc 2 50%, mốc 3 80%, B11 được nhận 25%, mốc 5 75%.
 - Người viết đề và người chấm đều là AI, mô phỏng, không phải người thật.
 - **Bộ N đã khóa (01/01/2027, 07:50, trước khi chạy):** 24 đề, 12 công văn, 8 thông báo, 4 công điện, dài 471 đến 3.778 chữ cái, 655 mẩu, SHA-256 `f859f28b2ddaf51f14fbc14e4e3565f3e59303e76e78a3d92c50c009bd588e3d`. Mới kiểm bằng máy, tôi chưa đọc. Loại hai thông báo mời quan tâm (chữ quét hỏng, bộ L đã có loại này) và một công văn về ý kiến một đại biểu Quốc hội khỏi danh sách chọn, thay bằng văn bản kế tiếp. Không câu nào trùng bộ L.
-- **Kết quả (01/01/2027, 08:10), 24 đề mới, 574 câu, hai AI đọc mù (`ket_qua/qd111/kq_to.json`, `kq_cap.json`). Hai người xếp giống nhau 561/574 câu, trong đó 72 câu lời dặn, 40 câu lẫn, 449 câu nội dung:**
+- **Kết quả (01/01/2027, 08:05), 24 đề mới, 574 câu, hai AI đọc mù (`ket_qua/qd111/kq_to.json`, `kq_cap.json`). Hai người xếp giống hệt nhau 560/574 câu. Theo cách gộp đã ghi trước: 72 câu lời dặn, 40 câu lẫn, 449 câu nội dung, 13 câu hai người trái ý không tính:**
 
 | | Cách tô cũ | Cách tô mới | Mới + B11 | Mốc |
 |---|---|---|---|---|
