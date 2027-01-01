@@ -44,7 +44,7 @@ TAT = re.compile(r'(?<![\wÀ-ỹ/&.-])([A-ZĐ]{2,6})(?![\wÀ-ỹ/&]|-[A-ZĐ])')
 NGHIA = {}      # {chữ tắt: nghĩa đã kiểm, '' nếu mô hình nói không khớp} của đề đang đọc; máy chủ đặt lại ở mỗi đề
 CHAT = [False]  # QĐ-113: đang dùng cách hỏi hai lần: chữ nào chưa chắc thì để nguyên, không đoán theo bảng
 CHON = {}       # QĐ-113: {chữ tắt chưa chắc: [các nghĩa có thật để người soạn chọn]}
-NGUONG_CHON = .9      # QĐ-113: tạm, khóa sau khi xem bộ L, N, P và trước khi mở bộ Q
+NGUONG_CHON = .6      # QĐ-113: khóa 01/01/2027 trên bộ L, N, P, trước khi mở bộ Q
 _NHO = re.compile(r'(?<![\wÀ-ỹ/&.\[-])([bcdđghklmnpqrstvx]{2,5})(?![\wÀ-ỹ/&\]])')
 _KHONG_HOI = set('ha km kg mm cm tr tp ng nh kh ph th ch gh vs vv TNHH'.split())
 def con_tat(y):

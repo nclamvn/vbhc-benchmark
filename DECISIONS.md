@@ -2517,3 +2517,17 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Phỏng đoán ghi trước:** mốc 1 đạt 60%, mốc 2 90%, mốc 3 75%, mốc 4 90%.
 - **Trên ba bộ đã mở, trước bước hỏi lại (nhãn do một AI đọc, 365 chữ tắt):** sau bộ lọc, nghĩa của mô hình đúng 307, sai 13 (4,1%); 16 chữ bỏ trống mà nghĩa đúng vẫn có trong danh sách chọn. Còn lại là chữ không có nghĩa đúng nào trong danh sách (ký hiệu đơn vị, tên riêng). Bước hỏi lại phải bắt được phần lớn 13 chữ sai này.
 - **Sửa trước khi đo (nhờ người gán nhãn chỉ ra):** "KT" nằm trong "KTTV" từng bị hỏi như một chữ riêng; "khoẻ" và "khỏe" từng bị coi là hai nghĩa.
+- **Đo xong 22:31 (9 phút, 120 đề, không lỗi). Ngưỡng khóa ở 0,6, trước khi mở tệp của bộ Q** (tệp ấy còn nằm trên máy Mac, SHA-256 đầu `c8f64ae5b3bc`). Trên 72 đề đã mở, chữ thật sự được viết đủ:
+
+| Ngưỡng | Viết đủ | Sai | Tỉ lệ sai |
+|---|---|---|---|
+| 0,5 | 301 | 9 | 3,0% |
+| **0,6** | 294 | 5 | **1,7%** |
+| 0,7 | 294 | 5 | 1,7% |
+| 0,8 | 293 | 4 | 1,4% |
+| 0,9 | 292 | 4 | 1,4% |
+| 0,95 | 291 | 4 | 1,4% |
+
+  - **Ghi cho đủ:** lần đếm đầu của tôi tính cả chữ mô hình đã chọn nghĩa nhưng phần mềm không viết ra (tên đơn vị kiểu "Vụ CN", ký hiệu). Đếm như thế thì không ngưỡng nào đạt 2% (từ 7,0% xuống 3,4%). Mốc nói về chữ viết đủ, nên tôi đếm lại đúng chữ viết đủ, cùng cách với QĐ-112.
+  - Theo luật là lấy mức thấp nhất đạt, nên lấy 0,6 dù 0,8 có vẻ an toàn hơn một chữ.
+  - **Điểm yếu thấy được, chưa sửa để không đổi cách đo giữa chừng:** chữ tắt bốn tiếng trở lên ("ĐTXD", "KTKT") thường thiếu nghĩa đúng trong danh sách chọn, vì bảng cụm hay gặp chỉ có cụm hai, ba tiếng.
