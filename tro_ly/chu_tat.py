@@ -40,6 +40,44 @@ def _ngan(m, t):
     return r[0].upper() + r[1:] if a[0].isupper() else r
 NGAN = re.compile(r'(?<![\wÀ-ỹ/])([A-Za-zĐđ]{1,2})/([a-zà-ỹđ]{1,6})(?![\wÀ-ỹ/])')
 TAT = re.compile(r'(?<![\wÀ-ỹ/&.-])([A-ZĐ]{2,6})(?![\wÀ-ỹ/&]|-[A-ZĐ])')
+# ---------- QĐ-112: hỏi mô hình nghĩa chữ tắt trong chính đề đang đọc; phần mềm chỉ nhận khi chữ cái đầu của các tiếng khớp
+NGHIA = {}      # {chữ tắt: nghĩa đã kiểm, '' nếu mô hình nói không khớp} của đề đang đọc; máy chủ đặt lại ở mỗi đề
+_NHO = re.compile(r'(?<![\wÀ-ỹ/&.\[-])([bcdđghklmnpqrstvx]{2,5})(?![\wÀ-ỹ/&\]])')
+_KHONG_HOI = set('ha km kg mm cm tr tp ng nh kh ph th ch gh vs vv TNHH'.split())
+def con_tat(y):
+    """Chữ tắt còn lại sau khi đã tra bảng: chỉ hỏi những chữ này."""
+    import chuan_yeu_cau as C
+    t = C.mo_viet_tat(y); L = []
+    for w in [m[1] for m in TAT.finditer(t)] + [m[1] for m in _NHO.finditer(t)]:
+        if w not in L and w not in GIU and w not in THUONG and w not in _KHONG_HOI and not re.fullmatch('[IVXLC]+', w): L.append(w)
+    return L[:30]
+def hoi(y, loai, co_quan, trich_yeu, tat):
+    return [{'role': 'system', 'content': 'Bạn là chuyên viên văn thư, quen mọi chữ viết tắt trong cơ quan nhà nước Việt Nam.'}, {'role': 'user', 'content': f'''Lời giao việc soạn một {loai.lower()} của {co_quan} ({(trich_yeu or '').strip()}):
+
+{y.strip()}
+
+Viết đầy đủ từng chữ viết tắt sau, theo đúng nghĩa của nó trong lời giao việc này: {', '.join(tat)}
+
+Mỗi dòng một chữ, dạng "CHỮ TẮT = viết đầy đủ". Chữ cái của chữ tắt phải khớp chữ đầu của các tiếng. Tên riêng, ký hiệu, tiếng nước ngoài thì viết "CHỮ TẮT = giữ nguyên". Không chắc thì viết "CHỮ TẮT = ?".'''}]
+_NOI = {'và', 'của', 'các', 'cho', 'về', 'với', 'trong', 'là'}
+def khop(w, v):
+    """"TNMT", "Bộ Tài nguyên và Môi trường" → "Tài nguyên và Môi trường"; chữ cái đầu không khớp thì ''."""
+    W = ''.join('Đ' if c in 'đĐ' else c.upper() for c in re.sub(r'[&-]', '', w)); t = re.findall(r'[\wÀ-ỹ]+', v)
+    for bo in (False, True):
+        I = [k for k, x in enumerate(t) if not (bo and x.lower() in _NOI)]; i = ''.join(_dau(t[k]) for k in I).find(W)
+        if i >= 0: return ' '.join(t[I[i]:I[i + len(W) - 1] + 1])
+    return ''
+def doc_nghia(ra, tat):
+    """Câu trả lời của mô hình → {chữ tắt: nghĩa}. Viết thường chữ đầu, trừ tên riêng (từ tiếng thứ hai vẫn viết hoa)."""
+    K = {}
+    for m in re.finditer(r'(?m)^\W*([\wĐđ&]+)\s*=\s*(.+?)\s*$', ra or ''):
+        if m[1] not in tat or m[1] in K: continue
+        g = khop(m[1], m[2]) if not re.match(r'\W*(?:giữ\s+nguyên|\?|không)', m[2], re.I) else ''; t = g.split()
+        if g and len(t) > 1 and not any(x[0].isupper() for x in t[1:]): g = g[0].lower() + g[1:]
+        K[m[1]] = g if len(t) > 1 else ''
+    return K
+
+
 def mo(y, nen='', loai_tru=(), ep=False):
     """nen: trích yếu, câu dặn… để biết cụm nào đã được viết đủ. ep: chỗ chưa chắc cũng viết đủ theo nghĩa hợp nhất.
     → (yêu cầu, [(chữ tắt, hiểu là)], {chữ tắt chưa chắc: [các nghĩa có thể]})"""
@@ -60,11 +98,15 @@ def mo(y, nen='', loai_tru=(), ep=False):
         d = ra[:m.start()].split('\n')[-1]; s = ra[m.end():].split('\n')[0]
         if re.search(r'[' + HOA + r']{2,}\s+$', d) or re.match(r'\s+[' + HOA + r']{3,}', s) or re.search(r'[(“"]\s*$', d) and re.match(r'\s*[)”"]', s): return w      # dòng chữ hoa, hoặc tên tắt tự đặt trong ngoặc
         if re.search(r'(?:Vụ|Phòng|Cục|Ban|Ông|Bà|ông|bà|đồng chí|công ty|Công ty|Tập đoàn|Trường|Dự án|dự án|Tổ|mã|số|mẫu|loại)\s+(?:[A-ZĐ]{2,6},\s*)*$', d): return w                 # tên đơn vị, tên riêng, mã
+        if NGHIA.get(w): g = NGHIA[w]; da[w] = g; return g[0].upper() + g[1:] if not d.strip(' -–+•*') or re.search(r'[.!?:]\s*$', d) else g      # QĐ-112
         T, S = _tieng(d), _tieng(s); so = lambda x: '1' if x.isdigit() else x.lower(); L = doan(w, so(T[-1]) if T else '^', so(S[0]) if S else '$', nho)
         if not L: return w
         g, p = L[0]; cum = _D()[0]; tr, sa = (so(T[-1]) if T else '^'), (so(S[0]) if S else '$'); chung = lambda x, B: x[:1].isalpha() and B.get(x, 0) >= max(2, 0.015 * sum(B.values())); thay = chung(tr, cum[g][1]) or chung(sa, cum[g][2]) or len(re.findall(r'(?<![\wÀ-ỹ])' + g + r'(?!\s+[' + HOA + r'])', y + ' ' + nen))      # có bằng chứng: chữ đứng cạnh vẫn hay đi với cụm ấy, hoặc cụm ấy đã viết đủ ở chỗ khác
         chac = p >= 0.85 and (thay or len(w) >= 3 or len(L) == 1 or p >= 0.9 and tr[:1].isalpha() and cum[g][1].get(tr, 0) >= 3)
+        if w in NGHIA and not chac: ngo.setdefault(w, [x for x, _ in L[:5]]); return w      # mô hình cũng không giải được: để nguyên, không đoán
         if not chac and not ep: ngo.setdefault(w, []); ngo[w] += [x for x, q in L[:5] if x not in ngo[w] and q > 0.004]; return w
         if not chac and not (p >= 0.7 and thay): ngo.setdefault(w, [x for x, _ in L[:5]]); return w      # ép mà không có bằng chứng thì để nguyên và báo, viết sai nghĩa còn hại hơn
         da[w] = g; dau_cau = not d.strip(' -–+•*') or re.search(r'[.!?:]\s*$', d); return g[0].upper() + g[1:] if dau_cau else g
+    for w, g in NGHIA.items():
+        if g and w.islower() and w not in loai_tru: ra, n = re.subn(r'(?<![\wÀ-ỹ/&.-])' + re.escape(w) + r'(?![\wÀ-ỹ/&])', g, ra); da.update({w: g} if n else {})
     return TAT.sub(tat, ra), list(da.items()), {k: v[:5] for k, v in ngo.items()}

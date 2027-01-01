@@ -307,10 +307,11 @@ def _trich_thieu(x, p):
     return not re.search(r'đừng|không\s+(?:ghi|viết|dùng|để)|bỏ', x, re.I) and any(q.strip(' .…').lower() not in nd for q in re.findall(r'["“]([^"”]{4,80})["”]', x) if q.strip(' .…'))
 
 
-def soat(y, p, loai, trich_yeu='', mau=()):
+def soat(y, p, loai, trich_yeu='', mau=(), chac=None):
     import sap_de as S
-    M = [(set(S.tieng(x[0])), x[1], x[2], tuple(x[3]) if len(x) > 3 and x[3] else ()) for x in mau or ()]; p = sach(p); nghi = lambda L: [[g for c in _cau(d['t']) for g in [do_nghi(c, M)] if g] for d in L]
-    ra = {'boi_canh': nghi(p['boi_canh']), 'viec': nghi(p['viec']), 'dan': [giong_noi_dung(x) or _trich_thieu(x, p) for x in p['dan']], 'chua_thay': chua_thay(y, p, trich_yeu), 'trong': []}
+    M = [(set(S.tieng(x[0])), x[1], x[2], tuple(x[3]) if len(x) > 3 and x[3] else ()) for x in mau or ()]; p = sach(p); nghi = lambda L: [[g for c in _cau(d['t']) for g in [do_nghi(c, M)] if g] for d in L]; ng = __import__('do_chac').trong_so()['goc']['nguong'] if chac else 0
+    if chac: nghi_ = lambda o: [[[c, kieu_nghi(c, True), ''] for c in _cau(d['t']) if chac.get((o, c), 0) > ng] for d in p[o]]      # QĐ-112: mô hình tự nói mức chắc chắn
+    ra = {'boi_canh': nghi_('boi_canh') if chac else nghi(p['boi_canh']), 'viec': nghi_('viec') if chac else nghi(p['viec']), 'dan': [giong_noi_dung(x) or _trich_thieu(x, p) for x in p['dan']], 'chua_thay': chua_thay(y, p, trich_yeu), 'trong': []}
     try: ra['chua_thay'] += [c for c in cum_roi(y, p, trich_yeu) if not any(c in z or z in c for z in ra['chua_thay'])]
     except Exception: pass                                                          # phép dò thêm, hỏng thì thôi, không chặn phiếu
     if loai in ('Công văn', 'Công điện') and not p['gui']: ra['trong'].append('Chưa thấy đề nói gửi ai.')

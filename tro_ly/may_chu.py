@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE)
 for p in (os.path.join(GOC, 'ban_soan_thao'), HERE):
     if p not in sys.path: sys.path.insert(0, p)
 os.chdir(GOC); os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1'); os.environ.setdefault('VBHC_TRA_CUU', 'm11')
-import bo_o, chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, than_phieu, viet_lai, tu_van, vu_viec
+import bo_o, do_chac, chinh_ta, chong_lap, chu_tat, chuan_yeu_cau, cong_cu, cong_mang, de_trong, do_phu, doc_de, dung_quyet_dinh, dung_than, giong, loi_dan, luat_cung as L, phan_ket, phieu, sap_de, soat_cuoi, su_viec, than_phieu, viet_lai, tu_van, vu_viec
 import loi, xuat_docx, kiem_trung_thuc as KT
 loi.SOT_BAN = 'v1.1'; cong_mang.bat_chan()
 
@@ -213,12 +213,27 @@ class MaySoan(loi.May):
     bam_goc_bat = True    # QĐ-102 đạt mốc ngày 30/12/2026 nên bật: soạn từ phiếu đã duyệt thì dựng cả bài từ phiếu, giữ nguyên câu đã đúng, câu viết lại đổi ý thì bỏ
     def doc_truoc(self, loai, co_quan, trich_yeu, y):
         "QĐ-98: chỉ đọc đề, chưa soạn → (bản ghi, phiếu cho người soạn xem)."
+        chu_tat.NGHIA.clear(); self.chac = {}; that = self.doc_de_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False)
+        if that and self.hoi_tat_bat and (tat := chu_tat.con_tat(y or '')):          # QĐ-112: nghĩa chữ tắt trong chính đề này; hỏng thì viết đủ theo bảng như cũ
+            try: chu_tat.NGHIA.update(chu_tat.doc_nghia(self._sinh_goc(chu_tat.hoi(y, loai, co_quan, trich_yeu, tat), 16 * len(tat) + 30), tat))
+            except Exception as e: print('chu_tat:', repr(e)[:200], flush=True)
         yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}
         p = phieu.tu(yc, loai, d.get('hieu') or [], d.get('ghi') or [])
         try: p = bo_o.bo(p, y, loai, co_quan, trich_yeu, d.get('tho') or [])          # QĐ-110: điền nốt các ô bị sót; hỏng thì dùng phiếu như cũ
         except Exception as e: print('bo_o:', repr(e)[:200], flush=True)
+        if that and self.do_chac_bat and len(d.get('tho') or []) >= 2:
+            try: self.chac = self._do_chac(y, loai, co_quan, trich_yeu, p, d['tho'])
+            except Exception as e: print('do_chac:', repr(e)[:200], flush=True)
         return yc, p
+    hoi_tat_bat = do_chac_bat = False      # QĐ-112: bật khi đạt mốc trên bộ đề mới
+    def _do_chac(self, y, loai, co_quan, trich_yeu, p, tho):
+        """→ {(ô, câu): xác suất câu ấy là lời nói riêng với người soạn}"""
+        L = [(o, c) for o in phieu.O_DONG for x in p[o] for c in phieu._cau(x['t'])]; v = {'y': y, 'loai': loai, 'co_quan': co_quan, 'trich_yeu': trich_yeu or ''}; self.mh.bat_bo_day(False)
+        try: H = do_chac.Cham(self.model, self.tok); diem = H.cau(v, [c for _, c in L]); nh, ca = H.nhan(doc_de.cat(y), loai, trich_yeu, tho)
+        finally: self.mh.bat_bo_day(True)
+        self.diem_tho = {'cau': [c for _, c in L], 'o': [o for o, _ in L], 'diem': diem, 'nhan': nh, 'can': ca}; return dict(zip(L, do_chac.tinh(y, [c for _, c in L], diem, nh, ca)))
     def soan_nhap(self, *a, **k):
+        chu_tat.NGHIA.clear()                                                        # nghĩa chữ tắt chỉ đúng cho đề vừa đọc; phiếu đã viết đủ rồi
         if (ty_ := str((k.get('phieu') or {}).get('ty') or '').strip()):              # QĐ-102: trích yếu người soạn đã sửa trên phiếu
             if len(a) > 4: a = (*a[:4], ty_, *a[5:])
             else: k['trich_yeu'] = ty_
@@ -324,7 +339,7 @@ class Ban:
         if hasattr(self.soan, 'doc_truoc'): yc, p = self.soan.doc_truoc(lo, d.get('co_quan', ''), ty, y)
         else: yc = chuan_yeu_cau.chuan(y, lo); p = phieu.tu(yc, lo)
         if v.get('huy'): raise InterruptedError
-        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty, (getattr(self.soan, 'doc', None) or {}).get('mau') or ()), tam='')
+        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty, (getattr(self.soan, 'doc', None) or {}).get('mau') or (), getattr(self.soan, 'chac', None) or {}), tam='')
     def soan_theo(self, i, p):
         """Người soạn bấm Soạn trên phiếu. Việc đang chờ thì làm tiếp; việc đã xong thì mở việc mới với cùng bản ghi."""
         v = self.viec.get(i)

@@ -5,28 +5,7 @@ Ra: {"id", "viec": "tat" | "cau" | "ab" | "can2", ...}. Điểm là log xác su�
 import json, math, os, re, sys, time
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [G + '/tro_ly', G + '/ban_soan_thao', G + '/scripts']
 
-HE_CAU = 'Bạn là chuyên viên văn thư nhiều năm kinh nghiệm. Bạn đọc kỹ lời giao việc, rồi trả lời đúng một chữ cái, không giải thích.'
-def de_chung(v): return f'''Người giao việc gửi lời dưới đây cho người soạn một {v['loai'].lower()} của {v['co_quan']} ({v['trich_yeu'].strip()}).
-
-=== LỜI GIAO VIỆC ===
-{v['y'].strip()}
-=== HẾT LỜI GIAO VIỆC ===
-
-Trong lời ấy có câu là nội dung của văn bản, có câu chỉ để người soạn biết cách làm. Xét câu được hỏi trong cả lời giao việc, rồi chọn:
-A = nội dung: sự việc, căn cứ, ý kiến của lãnh đạo, việc giao, thời hạn, số liệu, điều kiện, nơi nhận, người dự. Viết tắt, cụt lủn hay giọng thân mật vẫn là A, miễn là người nhận văn bản cần biết.
-B = lời nói riêng với người soạn: nhờ soạn, cách viết, cách trình bày, thứ tự các mục, ai ký, ai xem, lời giải thích cho người soạn hiểu, câu hỏi đáp qua lại, nhãn ghi chú, điều dặn không đưa vào văn bản.
-C = lẫn cả hai: có nội dung phải đưa vào văn bản, nhưng dính một cụm lời nói riêng với người soạn.
-
-Ví dụ:
-"Sở Y tế lo đủ thuốc cho mấy xã vùng trũng, đừng để bà con thiếu" → A
-"Nhà mình nhớ trả lời trước 15/3" → A
-"Việc này Sở Tài chính hay cãi nên viết cho chặt" → B
-"Cái câu cuối ấy, chị sửa rồi, cứ thế mà gõ" → B
-"Mở ra thì kể: mưa từ đêm 12 làm sạt 3 đoạn đường" → C
-"Sở Xây dựng kiểm tra lại móng cầu, ý này cho lên đầu" → C
-
-'''
-CAU1 = lambda c: f'Câu được hỏi: "{c}"\nTrả lời A, B hoặc C.'
+from do_chac import HE_CAU, CAU1, de_chung
 CAU2 = lambda c: f'Câu được hỏi: "{c}"\nBây giờ chỉ xét một điều: nếu xóa hẳn câu này, không chép ý nào của nó vào văn bản, thì người nhận văn bản có bị thiếu điều cần biết không? A = có, bị thiếu. B = không thiếu gì.\nTrả lời A hoặc B.'
 HE_TAT = 'Bạn là chuyên viên văn thư, quen mọi chữ viết tắt trong cơ quan nhà nước Việt Nam.'
 def hoi_tat(v): return [{'role': 'system', 'content': HE_TAT}, {'role': 'user', 'content': f'''Lời giao việc soạn một {v['loai'].lower()} của {v['co_quan']} ({v['trich_yeu'].strip()}):
