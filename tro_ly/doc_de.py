@@ -1082,12 +1082,12 @@ def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
     def sinh(tin, n): x = hoi_(tin, n); THO.append(x); return x                       # QĐ-110: giữ câu trả lời nguyên văn cho bước điền nốt các ô
     P = cat(y)
     if not P or len(P) > 90: return None
-    sua = _sua(nhan_sua, P)                                                          # người soạn đã xem và sửa cách hiểu: theo đúng người soạn, không hỏi lại
+    MAU = []; sua = _sua(nhan_sua, P)                                                          # người soạn đã xem và sửa cách hiểu: theo đúng người soạn, không hỏi lại
     if sua: P, S = sua
     else:
         N = doc_nhan(sinh(hoi_nhan(P, loai, trich_yeu), 6 * len(P) + 30), len(P))
         if sum(n is None for n in N) > max(1, len(P) // 5): return None
-        C = doc_can(sinh(hoi_can(P, loai, trich_yeu), 7 * len(P) + 30), len(P)); K = can_hoi(P, N, C); P, S = soat(P, N, C, doc_phan(sinh(hoi_phan(P, K), 60 + sum(3 * len(P[k]['t'].split()) + 8 for k in K)), P, K) if K else {}, loai, cq)
+        C = doc_can(sinh(hoi_can(P, loai, trich_yeu), 7 * len(P) + 30), len(P)); MAU = [(_gon(p['t']), n or '', c or '') for p, n, c in zip(P, N, C)]; K = can_hoi(P, N, C); P, S = soat(P, N, C, doc_phan(sinh(hoi_phan(P, K), 60 + sum(3 * len(P[k]['t'].split()) + 8 for k in K)), P, K) if K else {}, loai, cq)
     L = [_gon(p.get('goc') or p['t']) for k, (p, n) in enumerate(zip(P, S)) if n in 'DG' or p.get('goc') or _GIAO_SOAN.search(p['t']) or re.search(r'(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])', p['t'])]
     F = doc_o(sinh(hoi_o(y, loai, trich_yeu), 420), y, loai)
     def gui(L): return {a: b for a, b in doc_o(sinh(hoi_gui(L, loai, trich_yeu), 300), '\n'.join(L), loai).items() if a in ('GUI', 'NHAN', 'KY')}
@@ -1101,4 +1101,4 @@ def doc(sinh, y, loai, trich_yeu, cq='', danh_ba=None, nhan_sua=''):
             elif x: F['GUI'] += [z for z in _noi(x[1]) if _mo(z) not in {_mo(q) for q in F['GUI']}]
     if loai != 'Thông báo': F['GUI'] = ro_noi(sinh, F['GUI'], y, F['NHAN'])
     F['KY'] = ky_theo_cau([_gon(p.get('goc') or p['t']) for p, n in zip(P, S) if n in 'DGH' or p.get('goc') or k_dau(p)]) or (F['KY'] if F['KY'] and any(re.search(r'(?<![\wÀ-ỹ])(?:ký|trình)(?![\wÀ-ỹ])', x, re.I) and _chu(F['KY']) in _chu(x) for x in L) else '')
-    s, tt = lap(P, S, F, y, loai, cq, danh_ba, trich_yeu); f = lambda t: ten_rieng(t, y, trich_yeu, cq); return f(s), {**tt, 'hieu': [(a, f(b)) for a, b in tt['hieu']], 'tho': THO}
+    s, tt = lap(P, S, F, y, loai, cq, danh_ba, trich_yeu); f = lambda t: ten_rieng(t, y, trich_yeu, cq); return f(s), {**tt, 'hieu': [(a, f(b)) for a, b in tt['hieu']], 'tho': THO, 'mau': MAU}

@@ -213,16 +213,45 @@ _NOI_VE_BAI = re.compile(r"""(?<![\wÀ-ỹ])(?:mỗi\s+\S+\s+một\s+(?:mục|đ
 def giong_dan(c):
     """Câu này giống lời nói riêng với người soạn?"""
     import sap_de as S
+    c = re.sub(r'(?<![\wÀ-ỹ])(ngành|dự\s+án|xã|huyện|đơn\s+vị|địa\s+phương|ấp|thôn|phường)\s+mình(?![\wÀ-ỹ])', r'\1', re.sub(r'\[[A-ZĐÀ-Ỹ ]{4,}\]|đoạn\s+(?:đầu|cuối)\s+(?=[A-ZĐ])', ' ', _gon(c)))      # QĐ-111: "dự án mình quản", "đoạn đầu Nguyễn Xiển" là nội dung
     c = _gon(c); q = re.sub(r'"[^"]*"|“[^”]*”', ' ', S._KHONG_DAN.sub(' ', c))
     return S.la_dan(c) or bool(_NOI_VE_BAI.search(q)) or bool(_HOI_CHUYEN.search(q)) or bool(re.search(r'(?<![\wÀ-ỹ])(?:em|anh|chị|tôi|mình|(?<!\()(?:e|a|c)(?!\)))(?![\wÀ-ỹ.])', q)) and not re.search(r'(?<![\wÀ-ỹ])(?:trẻ|các|những|đàn|người)\s+(?:em|anh|chị)', c)
 
 
-def kieu_nghi(c):
+_DAN_DAU = re.compile(r"""^\W*(?:(?:(?:phần|đoạn|câu|ý|dòng|chỗ)\s+(?:mở(?:\s+(?:đầu|bài))?|đầu|kết(?:\s+luận)?|cuối|thân|giữa|tiếp|sau)|mở\s+(?:đầu|bài|đoạn)|kết\s+(?:bài|đoạn|lại|thì)|thân\s+(?:bài|tb|cv|cđ))(?:\s+(?:thì|là|nên|phải|cần|kể|nêu|nhắc|nói|ghi|viết|ngắn|gọn|ngắn\s+gọn|bảo|cho)){0,3}\s*(?::|,|(?<=kể|êu|ắc|ói|hi|ết|hì|là|ảo)(?=\s))
+  |(?:tiếp\s+(?:đó|theo|đến|là)|sau\s+đó|xong|rồi|cuối(?:\s+cùng)?|đầu\s+tiên|trước\s+(?:hết|tiên)|kể\s+xong)\s+(?:thì\s+|là\s+)?(?:nhắc|nêu|kể|ghi|nói|viết|đến|tới|chốt|thêm|đưa)(?:\s+(?:đến|tới|lại|rõ|qua|sơ))?(?:\s+(?:lời|ý|việc|câu|mạnh\s+tay\s+vào|các|những))?
+  |(?:kể|nêu|nhắc|tóm|liệt\s+kê|ghi|chốt|thêm)\s+(?:tên|qua|sơ|lại|ra|gọn|một\s+câu|mấy)(?:\s+[^\s:]+){0,8}\s*:|(?:nêu|kể|nói)\s+[^:]{3,30}\s+trước\s*:|(?:giao\s+việc|nói|ghi|để)\s+luôn\s+(?:trong|ở|vào)\s+[^:]{3,20}:
+  |(?:phải|nên|cần|nhớ)\s+(?:có|giữ(?:\s+được)?|thêm|đưa)\s+(?:ý|câu|đoạn|chữ)(?![\wÀ-ỹ])\s*:?|(?:cũng\s+)?trong\s+(?:điểm|mục|ý|phần|đoạn)\s+này\s+(?:có|thêm|nêu)(?:\s+ý)?|vẫn\s+mục\s+\S+,|(?:một|hai|vài)\s+câu\s+(?:thôi|là|về)(?:,\s+là)?|vì\s+sao\s+(?:ra|phải\s+ra|có)\s+(?:văn\s+bản|công\s+văn|công\s+điện|thông\s+báo)\s*[:?]
+  |(?:tên\s+việc|cách\s+viết|cách\s+trình\s+bày|yêu\s+cầu\s+(?:soạn|viết|trình\s+bày)|loại(?:\s+(?:vb|văn\s+bản))?|ghi\s+chú(?:\s+(?:riêng|cho\s+người\s+soạn))?|lưu\s+ý\s+(?:khi\s+(?:soạn|viết)|cho\s+người\s+soạn)|mẩu\s+\w+(?:\s*[-–]\s*[^:]{2,40})?|văn\s+bản\s+nêu\s+tên)\s*:|mẩu\s+\w+\s|(?:cho|giao)\s+ai,\s+[^:]{2,20}:|(?:ai|cái\s+gì|vì\s+sao|bao\s+giờ|làm\s+gì|hạn|ở\s+đâu)(?:\s+[^\s?:.]+){0,5}\s*\?
+  |(?:phòng|vụ|tổ|ban|bộ\s+phận|văn\s+thư)\s+(?:[^\s,.:;]+\s+){1,4}?(?:xử\s+lý|soạn|dự\s+thảo|tham\s+mưu)\s+(?:giúp\s+)?(?:văn\s+bản|công\s+văn|tờ\s+trình|cv|tb|cđ|thông\s+báo|công\s+điện)(?![\wÀ-ỹ]))""", re.I | re.X)
+_DAN_GIUA = re.compile(r"""\((?:[^()]{0,30}\s)?(?:dài\s+nhất|ngắn\s+thôi|dùng\s+(?:chữ\s+)?["“'][^()]{2,30}|chỉ\s+(?:ghi|nêu|cần)[^()]{0,30}|(?:vẫn\s+)?(?:để|giữ)\s+(?:nguyên|mục|ý|chữ|câu)[^()]{0,30}|không\s+(?:ghi|nêu|cần)[^()]{0,30}|\d\s+(?:gạch|dòng|câu|ý))\)
+  |,?\s*(?<![\wÀ-ỹ])(?:để\s+(?:ở\s+)?(?:mục|ý|đoạn)\s+(?:một|hai|ba|bốn|đầu|cuối|\d)|(?:cái|câu|ý|chỗ|số|đoạn)\s+này\s+(?:ghi|viết|để|thêm|bỏ|phải|cần|nhớ|đừng)(?:\s+(?:vô|vào|ra|lại))?|bản\s+(?:cũ|trước|nháp)\s+(?:không|chưa|thiếu|có|bị|em|ghi|viết)|(?:phải|cần|nhớ)\s+(?:giữ|dùng)\s+(?:được\s+|đúng\s+|nguyên\s+)?(?:ý|chữ|câu|từ)|\d\s+gạch(?![\wÀ-ỹ])|câu\s+chữ|(?:bảng|phụ\s+lục)[^.;]{0,30}(?:chỉ\s+cần|khỏi)\s+(?:chú|ghi|kèm|nêu))(?![\wÀ-ỹ])""", re.I | re.X)
+def cum_dan(c):
+    """QĐ-111: cụm chữ trong câu là lời nói về cách dựng bài ("Mở bài kể:", "(dài nhất)", "để mục một"). '' nếu không thấy."""
+    c = _gon(c); m = _DAN_DAU.match(c) or _DAN_GIUA.search(re.sub(r'(?<!dùng )(?<!dùng chữ )(?:"[^"]*"|“[^”]*”)', lambda x: ' ' * len(x[0]), c)); return m[0].strip(' ,') if m else ''
+
+
+def kieu_nghi(c, chac=False):
     """'' không nghi · 'dan' cả câu là lời dặn, chuyển đi được · 'lan' lời dặn lẫn trong câu có nội dung: chỉ báo, không cho chuyển cả câu kẻo mất nội dung."""
     import doc_de as D, sap_de as S
-    if not giong_dan(c): return ''
+    if not chac and not giong_dan(c): return ''
     q = re.sub(r'\([^)]*\)', ' ', c); nd = bool(S._SH.search(q)) + bool(S.cac_bo(q)) + bool(re.search(r'\d{1,2}/\d{1,2}|\d+\s*(?:%|tỷ|triệu|người|hộ|xã)', q)) + (len(q.split()) >= 16) + bool(D._CO_VIEC.search(q))
     return 'lan' if nd >= 2 else 'dan'
+
+
+def _so_lieu(c): return bool(re.search(r'(?<![\d/])\d[\d.,]*\s*(?:%|tỷ|triệu|nghìn|ca|hs|hồ\s+sơ|người|hộ|xã|trường|m2|ha|km|con|công|huyện)(?![\wÀ-ỹ])', c)) or giong_noi_dung(c)
+def do_nghi(c, mau=()):
+    """QĐ-111: một câu trên phiếu → [] hoặc [câu, kiểu, cụm]. Ba nguồn: giọng nói riêng (mẫu câu), cụm chữ dựng bài, và chỗ mô hình từng xếp mẩu này vào lời dặn mà phần mềm vẫn giữ lại.
+    mau: [(chữ của mẩu, loại mô hình xếp, có cần đọc không, (bản học thêm: loại, cần))]. Chỉ tô để người soạn xem, không tự bỏ câu nào."""
+    import sap_de as S
+    k = kieu_nghi(c); g = cum_dan(c)
+    if g: con = len(S.tieng(_gon(c).replace(g, ' '))); return [c, 'lan' if k == 'lan' or con >= 4 else 'dan', g if con >= 4 else '']
+    if k: return [c, k, '']
+    w = set(S.tieng(c)); L = [(len(w & x[0]) / len(w), -len(x[0]), x) for x in mau] if w else []
+    if L and (m := max(L, key=lambda x: x[:2]))[0] >= .5:
+        _, n, q, them = m[2]; nghi = n == 'D' and (q in ('K', 'L') or not _so_lieu(c)) or them == ('D', 'K') and not _so_lieu(c)
+        if nghi: return [c, kieu_nghi(c, True), '']
+    return []
 
 
 def giong_noi_dung(c):
@@ -275,8 +304,9 @@ def _trich_thieu(x, p):
     return not re.search(r'đừng|không\s+(?:ghi|viết|dùng|để)|bỏ', x, re.I) and any(q.strip(' .…').lower() not in nd for q in re.findall(r'["“]([^"”]{4,80})["”]', x) if q.strip(' .…'))
 
 
-def soat(y, p, loai, trich_yeu=''):
-    p = sach(p); nghi = lambda L: [[[c, k] for c in _cau(d['t']) for k in [kieu_nghi(c)] if k] for d in L]
+def soat(y, p, loai, trich_yeu='', mau=()):
+    import sap_de as S
+    M = [(set(S.tieng(x[0])), x[1], x[2], tuple(x[3]) if len(x) > 3 and x[3] else ()) for x in mau or ()]; p = sach(p); nghi = lambda L: [[g for c in _cau(d['t']) for g in [do_nghi(c, M)] if g] for d in L]
     ra = {'boi_canh': nghi(p['boi_canh']), 'viec': nghi(p['viec']), 'dan': [giong_noi_dung(x) or _trich_thieu(x, p) for x in p['dan']], 'chua_thay': chua_thay(y, p, trich_yeu), 'trong': []}
     try: ra['chua_thay'] += [c for c in cum_roi(y, p, trich_yeu) if not any(c in z or z in c for z in ra['chua_thay'])]
     except Exception: pass                                                          # phép dò thêm, hỏng thì thôi, không chặn phiếu

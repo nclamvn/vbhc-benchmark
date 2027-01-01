@@ -324,7 +324,7 @@ class Ban:
         if hasattr(self.soan, 'doc_truoc'): yc, p = self.soan.doc_truoc(lo, d.get('co_quan', ''), ty, y)
         else: yc = chuan_yeu_cau.chuan(y, lo); p = phieu.tu(yc, lo)
         if v.get('huy'): raise InterruptedError
-        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty), tam='')
+        v.update(tt='xem_hieu', yc=yc, phieu={**p, 'ty': ty}, soat=phieu.soat(y, p, lo, ty, (getattr(self.soan, 'doc', None) or {}).get('mau') or ()), tam='')
     def soan_theo(self, i, p):
         """Người soạn bấm Soạn trên phiếu. Việc đang chờ thì làm tiếp; việc đã xong thì mở việc mới với cùng bản ghi."""
         v = self.viec.get(i)
