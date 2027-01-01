@@ -1,11 +1,10 @@
 {
- "_": "QĐ-112: đo mức chắc chắn và hỏi chữ tắt trên 48 đề L, N",
+ "_": "QĐ-112: đo xác nhận bằng đúng trợ lý trên 24 đề P",
  "soan": {
   "chay": {
-   "viec": "qd112",
-   "phut": 18,
-   "de": "~/Documents/vbhc-ketqua/qd95/viec112.jsonl",
-   "sha": "cc04b64d1ca3b7272858442a57d95afd3cf2bd4faefcca960280c5d847424e68"
+   "viec": "qd112do",
+   "de": "~/Documents/vbhc-ketqua/qd95/de_p.jsonl",
+   "sha": "5fd9cc106e849c06caf06f39d73c9d38755fc74f338df4b42017c52a201b2dc5"
   }
  }
 }

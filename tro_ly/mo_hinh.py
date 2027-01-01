@@ -26,17 +26,34 @@ def cam_chu_la(tok, so_o):
 
 class MoHinh:
     gia = False
-    def __init__(self, model, adapter):
+    def __init__(self, model, adapter, doc=''):
+        """adapter: phần huấn luyện luật. doc: phần học đọc đề (B11), nếu có; mỗi lúc chỉ một phần được gắn vào mô hình gốc, không tốn thêm bộ nhớ cho mô hình."""
         import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts')); import lora_moe; lora_moe.bat()
         from mlx_lm import load
         self.duong_dan = str(model); self.model, self.tok = load(model, adapter_path=adapter)
-        self.lop = [(m, m.scale) for _, m in self.model.named_modules() if hasattr(m, 'lora_a') and hasattr(m, 'scale')]
-        if not self.lop: raise RuntimeError('Không thấy phần huấn luyện trong mô hình đã nạp.')
-        self.dang_bat = True; import mlx.core as mx; so_o = self.model(mx.array([[0]])).shape[-1]
+        self.bo, self.goc, self.dang = {}, {}, None; self._go('luat')
+        if not self.bo['luat']: raise RuntimeError('Không thấy phần huấn luyện trong mô hình đã nạp.')
+        if doc:
+            from mlx_lm.tuner.utils import load_adapters
+            load_adapters(self.model, doc); self.model.eval(); self._go('doc')
+        self.dat('luat'); import mlx.core as mx; so_o = self.model(mx.array([[0]])).shape[-1]
         self.chan_chu, self.so_chan = cam_chu_la(self.tok, so_o)
-    def bat_bo_day(self, bat):
-        for m, s in self.lop: m.scale = s if bat else 0.0
-        self.dang_bat = bool(bat)
+    def _gan(self, duong, m):
+        *cha, ten = duong.split('.'); o = self.model
+        for x in cha: o = o[int(x)] if x.isdigit() else getattr(o, x)
+        setattr(o, ten, m)
+    def _go(self, ten):
+        """Tháo các lớp vừa huấn luyện ra khỏi mô hình, cất lại dưới tên này; mô hình trở về đúng bản gốc."""
+        self.bo[ten] = {p: m for p, m in self.model.named_modules() if hasattr(m, 'lora_a') and hasattr(m, 'linear')}
+        for p, m in self.bo[ten].items(): self.goc[p] = m.linear; self._gan(p, m.linear)
+    def dat(self, ten):
+        """ten: 'luat', 'doc', hoặc None là mô hình gốc."""
+        if ten != self.dang:
+            for p in self.bo.get(self.dang) or (): self._gan(p, self.goc[p])
+            for p, m in (self.bo[ten] if ten else {}).items(): self._gan(p, m)
+            self.dang = ten
+        self.dang_bat = ten == 'luat'
+    def bat_bo_day(self, bat): self.dat('luat' if bat else None)
     def sinh(self, tin, bat, cong_cu=None, toi_da=1400, nhiet_do=0.0, tien_do=None):
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler, make_logits_processors

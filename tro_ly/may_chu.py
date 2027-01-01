@@ -79,10 +79,10 @@ class MaySoan(loi.May):
         if not r: return y
         s, self.doc = r; return s
     viet_lai_bat = True   # QĐ-87: viết bút phê thành câu đủ trước khi soạn
-    def _sinh_goc(self, tin, toi_da):
+    def _sinh_goc(self, tin, toi_da, bo=None):
         "Mô hình gốc, tắt phần huấn luyện, không suy nghĩ thành lời: chỉ để viết lại câu chữ của yêu cầu."
         from mlx_lm import stream_generate
-        self.mh.bat_bo_day(False)
+        self.mh.dat(bo) if bo else self.mh.bat_bo_day(False)
         try: return re.sub(r'<think>.*?</think>\s*', '', ''.join(r.text for r in stream_generate(self.model, self.tok, self.tok.apply_chat_template(tin, add_generation_prompt=True, tokenize=False, enable_thinking=False), max_tokens=toi_da, logits_processors=[self.mh.chan_chu])), flags=re.S)
         finally: self.mh.bat_bo_day(True)
     def _viec_giao(self, muc):
@@ -227,11 +227,14 @@ class MaySoan(loi.May):
         return yc, p
     hoi_tat_bat = do_chac_bat = False      # QĐ-112: bật khi đạt mốc trên bộ đề mới
     def _do_chac(self, y, loai, co_quan, trich_yeu, p, tho):
-        """→ {(ô, câu): xác suất câu ấy là lời nói riêng với người soạn}"""
+        """→ {(ô, câu): mức nghi câu ấy là lời nói riêng với người soạn, trừ ngưỡng}"""
         L = [(o, c) for o in phieu.O_DONG for x in p[o] for c in phieu._cau(x['t'])]; v = {'y': y, 'loai': loai, 'co_quan': co_quan, 'trich_yeu': trich_yeu or ''}; self.mh.bat_bo_day(False)
-        try: H = do_chac.Cham(self.model, self.tok); diem = H.cau(v, [c for _, c in L]); nh, ca = H.nhan(doc_de.cat(y), loai, trich_yeu, tho)
+        try:
+            H = do_chac.Cham(self.model, self.tok); P = doc_de.cat(y); diem = H.cau(v, [c for _, c in L]); nh, ca = H.nhan(P, loai, trich_yeu, tho); b11 = None
+            if 'doc' in getattr(self.mh, 'bo', {}): a = self._sinh_goc(doc_de.hoi_nhan(P, loai, trich_yeu), 6 * len(P) + 30, 'doc'); b = self._sinh_goc(doc_de.hoi_can(P, loai, trich_yeu), 7 * len(P) + 30, 'doc'); b11 = (doc_de.doc_nhan(a, len(P)), doc_de.doc_can(b, len(P)))      # phần học đọc đề: chỉ cho thêm ý kiến để tô, không quyết giữ hay bỏ
         finally: self.mh.bat_bo_day(True)
-        self.diem_tho = {'cau': [c for _, c in L], 'o': [o for o, _ in L], 'diem': diem, 'nhan': nh, 'can': ca}; return dict(zip(L, do_chac.tinh(y, [c for _, c in L], diem, nh, ca)))
+        self.b11 = b11
+        self.diem_tho = {'cau': [c for _, c in L], 'o': [o for o, _ in L], 'diem': diem, 'nhan': nh, 'can': ca}; ng = do_chac.trong_so()['b11' if b11 else 'goc']['nguong']; return {k: round(x - ng, 4) for k, x in zip(L, do_chac.tinh(y, [c for _, c in L], diem, nh, ca, b11))}      # lớn hơn 0 là nghi
     def soan_nhap(self, *a, **k):
         chu_tat.NGHIA.clear()                                                        # nghĩa chữ tắt chỉ đúng cho đề vừa đọc; phiếu đã viết đủ rồi
         if (ty_ := str((k.get('phieu') or {}).get('ty') or '').strip()):              # QĐ-102: trích yếu người soạn đã sửa trên phiếu
@@ -419,12 +422,12 @@ def xu_ly(ban, cong, may_khac):
 def dung(a):
     if a.gia: import gia; mh = gia.MoHinhGia(); from may_chu_soan_gia import MayGia; soan = MayGia(); cd = 'thu'
     else:
-        import mo_hinh; print('đang nạp mô hình…', flush=True); mh = mo_hinh.MoHinh(os.path.expanduser(a.model), os.path.expanduser(a.adapter)); soan = MaySoan(mh); cd = 'that'
+        import mo_hinh; print('đang nạp mô hình…', flush=True); mh = mo_hinh.MoHinh(os.path.expanduser(a.model), os.path.expanduser(a.adapter), os.path.expanduser(a.doc) if MaySoan.do_chac_bat and a.doc and os.path.isdir(os.path.expanduser(a.doc)) else ''); soan = MaySoan(mh); cd = 'that'
     return Ban(mh, soan, cong_cu.KhoLuat(), cd)
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--model', default=''); ap.add_argument('--adapter', default=''); ap.add_argument('--gia', action='store_true'); ap.add_argument('--cong', type=int, default=8770); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--model', default=''); ap.add_argument('--adapter', default=''); ap.add_argument('--doc', default=''); ap.add_argument('--gia', action='store_true'); ap.add_argument('--cong', type=int, default=8770); a = ap.parse_args()
     if not a.gia and not (os.path.isdir(os.path.expanduser(a.model)) and os.path.isdir(os.path.expanduser(a.adapter))): sys.exit('Cần --model và --adapter là hai thư mục trong máy, hoặc --gia để thử giao diện.')
     ban = dung(a); sv = ThreadingHTTPServer(('127.0.0.1', a.cong), xu_ly(ban, a.cong, ())); threading.Thread(target=sv.serve_forever, daemon=True).start()
     print(f'SẴN SÀNG http://127.0.0.1:{a.cong}  (Ctrl+C để dừng)', flush=True)
