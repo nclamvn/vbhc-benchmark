@@ -1,10 +1,11 @@
 {
- "_": "QĐ-111: 30B gốc và B11 đọc 24 đề N",
+ "_": "QĐ-112: đo mức chắc chắn và hỏi chữ tắt trên 48 đề L, N",
  "soan": {
   "chay": {
-   "viec": "docb11",
-   "de": "~/Documents/vbhc-ketqua/qd95/de_n.jsonl",
-   "sha": "f859f28b2ddaf51f14fbc14e4e3565f3e59303e76e78a3d92c50c009bd588e3d"
+   "viec": "qd112",
+   "phut": 18,
+   "de": "~/Documents/vbhc-ketqua/qd95/viec112.jsonl",
+   "sha": "cc04b64d1ca3b7272858442a57d95afd3cf2bd4faefcca960280c5d847424e68"
   }
  }
 }
