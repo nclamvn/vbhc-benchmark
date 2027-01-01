@@ -2445,3 +2445,19 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Phỏng đoán ghi trước:** mốc 1 60%, mốc 2 50%, mốc 3 80%, B11 được nhận 25%, mốc 5 75%.
 - Người viết đề và người chấm đều là AI, mô phỏng, không phải người thật.
 - **Bộ N đã khóa (01/01/2027, 07:50, trước khi chạy):** 24 đề, 12 công văn, 8 thông báo, 4 công điện, dài 471 đến 3.778 chữ cái, 655 mẩu, SHA-256 `f859f28b2ddaf51f14fbc14e4e3565f3e59303e76e78a3d92c50c009bd588e3d`. Mới kiểm bằng máy, tôi chưa đọc. Loại hai thông báo mời quan tâm (chữ quét hỏng, bộ L đã có loại này) và một công văn về ý kiến một đại biểu Quốc hội khỏi danh sách chọn, thay bằng văn bản kế tiếp. Không câu nào trùng bộ L.
+- **Kết quả (01/01/2027, 08:10), 24 đề mới, 574 câu, hai AI đọc mù (`ket_qua/qd111/kq_to.json`, `kq_cap.json`). Hai người xếp giống nhau 561/574 câu, trong đó 72 câu lời dặn, 40 câu lẫn, 449 câu nội dung:**
+
+| | Cách tô cũ | Cách tô mới | Mới + B11 | Mốc |
+|---|---|---|---|---|
+| 1. Câu lời dặn được tô | 22/72 (31%) | 38/72 (**53%**) | 47/72 (65%) | 80%: **không đạt** |
+| 2. Câu lẫn được tô | 19/40 | 21/40 (**53%**) | 22/40 | 50%: đạt |
+| 3. Tô nhầm mỗi phiếu | 0,38 | **1,21** (30% số câu tô) | 1,21 | 1,0 và 25%: **không đạt** |
+| 4. B11 thêm được | | | +12,5 điểm, không thêm câu nhầm | +10 điểm: đạt |
+
+  - **Theo đúng luật đã ghi, cách tô mới bị tắt** (`phieu.TO_THEM = False`), trợ lý giữ cách tô cũ. B11 đạt phần của nó nhưng chưa có chỗ để gắn vào, nên vẫn để ngoài.
+  - **Vì sao:** mẫu câu viết theo bộ L chỉ bắt được 4 câu trên bộ N (trên bộ L là 35/35): thuộc đề, không phải hiểu đề. 19 trong 29 câu tô nhầm là do lấy thẳng nhãn "lời dặn" của mô hình gốc, dồn vào hai phiếu mà nó hiểu sai cả khối.
+- **Mốc 5 (đo lại QĐ-110): không đạt.** Tổng lỗi 205 → 188 và 199 → 183 (bớt **8%**, cần 20%); lỗi nặng 44 → 42, 40 → 38; lỗi ô 62 → 47, 59 → 45. Phiếu nào cần sửa ít hơn: bản mới 11, bản cũ 1, ngang 12. Bản QĐ-110 vẫn giữ vì hơn 11 thua 1, nhưng con số "148 còn 102" (bớt 31%) là ảo, số thật là 8%.
+- **Phỏng đoán của tôi sai 3 trên 5** (mốc 1, 3, 5).
+- **Sự cố khi chấm mù:** hai người chấm cùng đặt kịch bản hiện đề ở một chỗ tạm nên người 2 có lúc nhìn thấy thứ tự X, Y của người 1 ở N-04 đến N-09; không ai thấy khóa hay lời chấm của nhau, người 2 đã đọc lại từ đúng tệp. Lần sau mỗi người một thư mục tạm riêng.
+- **Sửa thêm sau khi mở bộ N (chưa đo trên đề mới):** ở 8 trong 24 đề, mô hình chép đúng người ký hoặc đề đã rõ ai cho ý kiến nhưng phần mềm bỏ mất hay hiểu lầm. `bo_o.tin_tho` nhận thẳng câu chép của mô hình khi chữ ấy có thật trong đề, bỏ câu dẫn "người ký thay có ý kiến như sau", bỏ dòng rác ở nơi nhận. Kiểm tự động 609 đạt, 0 hỏng.
+- **Bài học:** hai lần liền (QĐ-110, QĐ-111) mẫu câu viết tay đạt rất cao trên bộ đã xem và tụt trên bộ mới. Từ nay không thêm mẫu câu để bắt lời dặn. Hướng tiếp: lấy **mức chắc chắn** của chính mô hình ở từng câu (không chỉ câu trả lời cuối), và hỏi mô hình nghĩa của chữ tắt theo ngữ cảnh rồi phần mềm kiểm chữ cái đầu. Hai bộ L, N (48 đề, hơn 1.200 câu đã có nhãn) dùng để dựng, bộ mới để xác nhận.

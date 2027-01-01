@@ -219,6 +219,30 @@ def _vet_gui(p, y, loai):
     p['gui'] = g
 
 
+_CHUC_TAT = [(r'(?:TL|[Tt]hừa\s+lệnh)\.?\s*(?:của\s+)?(?:CT|Chủ\s+tịch)', 'TL. Chủ tịch, Chánh Văn phòng'), (r'PCN|Phó\s+Chủ\s+nhiệm', 'Phó Chủ nhiệm'), (r'PCVP|Phó\s+Chánh\s+(?:VP|Văn\s+phòng)', 'Phó Chánh Văn phòng'), (r'PCT|Phó\s+Chủ\s+tịch', 'Phó Chủ tịch'), (r'PGĐ|Phó\s+Giám\s+đốc', 'Phó Giám đốc'), (r'Phó\s+Trưởng\s+ban', 'Phó Trưởng ban')]
+def tin_tho(p, y, loai, co_quan, R):
+    """QĐ-111: mô hình đã chép đúng người ký, người cho ý kiến mà câu trong đề không khớp mẫu nào thì vẫn nhận, miễn chữ ấy có thật trong đề."""
+    v, Y = R.get('KY', ''), _gon(y); co = lambda x: re.search(r'(?<![\wÀ-ỹ])' + re.escape(x) + r'(?![\wÀ-ỹ])', Y)
+    if re.search(r'Thủ\s+tướng|(?<![\wÀ-ỹ])P?TTg?(?![\wÀ-ỹ])', v) and 'Thủ tướng' not in co_quan: v = ''      # lấy nhầm người cho ý kiến làm người ký
+    t = re.search(r'(?<![\wÀ-ỹ])(' + _HO + r'(?:\s+' + _T + r'){1,3})(?![\wÀ-ỹ])', v); t = t[1] if t and co(t[1]) else ''
+    if t and t in R.get('YKIEN', '') and not re.search(re.escape(t) + r'[^.;\n]{0,40}(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])|(?<![\wÀ-ỹ])ký(?![\wÀ-ỹ])[^.;\n]{0,40}' + re.escape(t), Y): t = v = ''
+    if t and (not p['ky_ten'] or p['ky_ten'] != t and p['ky_ten'].endswith(' ' + t) or p['ky_ten'].startswith('…')): p['ky_ten'] = t
+    elif not t and not p['ky_ten'] and (g := re.search(_XH + r'(' + _T + r')(?![\wÀ-ỹ])', v)) and co(g[1]) and not re.search(r'(?<![\wÀ-ỹ])' + re.escape(g[1]) + r'\s+' + _T, v): p['ky_ten'] = '… ' + g[1]
+    if v and not p['ky_chuc']:
+        c = next((b for a, b in _CHUC_TAT if re.search(r'(?<![\wÀ-ỹ])(?:' + a + r')(?![\wÀ-ỹ])', v) and re.search(r'(?<![\wÀ-ỹ])(?:' + a + r')(?![\wÀ-ỹ])', Y, re.I)), '')
+        if c.startswith('TL') and not re.search(r'(?:Chánh\s+(?:VP|Văn\s+phòng)|CVP)', v): c = ''
+        if not c and re.search(r'(?<!Phó )Chánh\s+(?:VP|Văn\s+phòng)|(?<!P)CVP', v) and re.search(r'(?:TL\.?|thừa\s+lệnh)\s*(?:CT|Chủ\s+tịch)', Y, re.I): c = 'TL. Chủ tịch, Chánh Văn phòng'
+        p['ky_chuc'] = c
+    dan = p['cau_dan']; cp = 'Văn phòng Chính phủ' in co_quan
+    if loai == 'Công văn' and dan and not cp:                                         # người ký không phải là người "có ý kiến như sau"
+        ten = p['ky_ten'].lstrip('… '); chuc = p['ky_chuc']
+        goi = '|'.join(re.escape(x) for x in (ten.split()[-1] if ten else '', re.sub(r'^.*,\s*', '', chuc)) if x); noi = goi and re.search(r'(?:' + goi + r')(?![\wÀ-ỹ])[^.;\n]{0,40}(?<![\wÀ-ỹ])(?:yêu\s+cầu|chỉ\s+đạo|(?:có|cho)\s+ý\s+kiến|kết\s+luận)|ý\s+kiến\s+(?:của\s+)?[^.;\n]{0,20}(?:' + goi + r')(?![\wÀ-ỹ])', y, re.I)
+        if noi and not re.search(r'ký\s+(?:thay|thừa)', dan): pass
+        elif re.search(r'ký\s+(?:thay|thừa)', dan) or ten and re.search(r'(?<![\wÀ-ỹ])' + re.escape(ten.split()[-1]) + r'(?![\wÀ-ỹ])', dan) or chuc and re.fullmatch(re.escape(chuc) + r'\s+có\s+ý\s+kiến(?:\s+như\s+sau)?\W*', dan): p['cau_dan'] = ''
+    if loai == 'Công văn' and cp and not dan and (m := re.match(r'((?:Phó\s+)?Thủ\s+tướng)(?:\s+(?:CP|Chính\s+phủ))?\s+(' + _HO + r'(?:\s+' + _T + r'){1,3})(?![\wÀ-ỹ])', R.get('YKIEN', ''))) and co(m[2]): p['cau_dan'] = f'{_gon(m[1])} Chính phủ {m[2]} có ý kiến như sau'
+    p['nhan'] = [x for x in p['nhan'] if not re.fullmatch(r'\W*(?:(?:để\s+)?(?:b/c|báo\s+cáo|biết)|có|không|và|thêm|ạ)?\W*', x, re.I)]
+
+
 def bo(p, y, loai, co_quan='', trich_yeu='', tho=()):
     p = {**p, 'nhan': list(p['nhan']), 'dan': list(p['dan']), 'viec': list(p['viec']), 'boi_canh': list(p['boi_canh'])}; R = _tho(tho); y = y or ''
     c, t = ky(y)
@@ -226,4 +250,4 @@ def bo(p, y, loai, co_quan='', trich_yeu='', tho=()):
     if t and not p['ky_ten']: p['ky_ten'] = t
     if loai == 'Thông báo' and not re.search(r'kết\s+quả\s+(?:chỉ\s+đạo|điều\s+hành|công\s+tác|thực\s+hiện)', trich_yeu, re.I) and re.search(r'kết\s+luận|cuộc\s+họp|buổi\s+làm\s+việc|hội\s+nghị', trich_yeu, re.I): hop(p, y, trich_yeu, R); _dong_du(p)
     if p['du']: p['du'] = _bot_trung(p['du'])
-    _vet_dan(p, y, loai, co_quan, trich_yeu, R); _vet_gui(p, y, loai); _vet_nhan(p, y, loai, R); return p
+    _vet_dan(p, y, loai, co_quan, trich_yeu, R); _vet_gui(p, y, loai); _vet_nhan(p, y, loai, R); tin_tho(p, y, loai, co_quan, R); return p

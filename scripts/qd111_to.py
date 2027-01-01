@@ -12,6 +12,7 @@ doc = lambda f: [json.loads(l) for l in open(f, encoding='utf-8') if l.strip()];
 def doc_phieu(v, h, b11=None):
     """Phát lại đúng đường đi của trợ lý → (phiếu, chỗ tô)."""
     import bo_o, chuan_yeu_cau as C, doc_de as D, phieu as F, qd99_phieu as Q
+    F.TO_THEM = True                                                                  # đo đúng cách tô của QĐ-111, trong trợ lý thì đang tắt
     y, lo = v['y_chi_dao'], v['loai']; k = D.doc(Q.phat_lai(h['hoi']), y, lo, v['trich_yeu'], v['co_quan']); yc = C.chuan(k[0] if k else y, lo); d = k[1] if k else {'hieu': [], 'ghi': []}; p = bo_o.bo(F.tu(yc, lo, d['hieu'], d['ghi']), y, lo, v['co_quan'], v['trich_yeu'], d.get('tho') or []); mau = d.get('mau') or []
     if b11: P = D.cat(y); T = [x['ra'] for x in b11['hoi']]; mau = [(*m, (n, c)) for m, n, c in zip(mau, D.doc_nhan(T[0], len(P)), D.doc_can(T[1], len(P)))] if len(T) > 1 else mau
     return p, F.soat(y, p, lo, v['trich_yeu'], mau)

@@ -240,11 +240,14 @@ def kieu_nghi(c, chac=False):
 
 
 def _so_lieu(c): return bool(re.search(r'(?<![\d/])\d[\d.,]*\s*(?:%|tỷ|triệu|nghìn|ca|hs|hồ\s+sơ|người|hộ|xã|trường|m2|ha|km|con|công|huyện)(?![\wÀ-ỹ])', c)) or giong_noi_dung(c)
+TO_THEM = False      # QĐ-111: hai nguồn tô thêm KHÔNG đạt mốc trên 24 đề mới (bắt 53%, cần 80%; nhầm 1,2 câu mỗi phiếu), nên tắt; bật lại khi có cách làm đạt mốc
 def do_nghi(c, mau=()):
     """QĐ-111: một câu trên phiếu → [] hoặc [câu, kiểu, cụm]. Ba nguồn: giọng nói riêng (mẫu câu), cụm chữ dựng bài, và chỗ mô hình từng xếp mẩu này vào lời dặn mà phần mềm vẫn giữ lại.
     mau: [(chữ của mẩu, loại mô hình xếp, có cần đọc không, (bản học thêm: loại, cần))]. Chỉ tô để người soạn xem, không tự bỏ câu nào."""
     import sap_de as S
-    k = kieu_nghi(c); g = cum_dan(c)
+    k = kieu_nghi(c)
+    if not TO_THEM: return [c, k, ''] if k else []
+    g = cum_dan(c)
     if g: con = len(S.tieng(_gon(c).replace(g, ' '))); return [c, 'lan' if k == 'lan' or con >= 4 else 'dan', g if con >= 4 else '']
     if k: return [c, k, '']
     w = set(S.tieng(c)); L = [(len(w & x[0]) / len(w), -len(x[0]), x) for x in mau] if w else []
