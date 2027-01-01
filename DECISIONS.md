@@ -2515,3 +2515,5 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
   4. Thêm: số chữ viết đủ đúng ít nhất gấp **1,5 lần** cách đang dùng, để không đạt bằng cách né.
 - Báo kèm, không tính mốc: trong các chữ để lại cho người soạn chọn, bao nhiêu chữ có nghĩa đúng nằm trong danh sách; so với đáp án của người viết đề.
 - **Phỏng đoán ghi trước:** mốc 1 đạt 60%, mốc 2 90%, mốc 3 75%, mốc 4 90%.
+- **Trên ba bộ đã mở, trước bước hỏi lại (nhãn do một AI đọc, 365 chữ tắt):** sau bộ lọc, nghĩa của mô hình đúng 307, sai 13 (4,1%); 16 chữ bỏ trống mà nghĩa đúng vẫn có trong danh sách chọn. Còn lại là chữ không có nghĩa đúng nào trong danh sách (ký hiệu đơn vị, tên riêng). Bước hỏi lại phải bắt được phần lớn 13 chữ sai này.
+- **Sửa trước khi đo (nhờ người gán nhãn chỉ ra):** "KT" nằm trong "KTTV" từng bị hỏi như một chữ riêng; "khoẻ" và "khỏe" từng bị coi là hai nghĩa.

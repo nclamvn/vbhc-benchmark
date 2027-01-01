@@ -94,7 +94,7 @@ def that(g):
 KY_THAY = re.compile(r"(?:KT|TL|TM|TUQ)(?:\.\s*|\s+)(?=(?:PHÓ |Phó )?(?:BỘ TRƯỞNG|Bộ trưởng|BT(?!\w)|BTCN|CHỦ TỊCH|Chủ tịch|CT(?!\w)|CHÁNH|Chánh|CVP|TRƯỞNG|Trưởng|GIÁM ĐỐC|Giám đốc|GĐ|THỦ T|Thủ t|TTg|TỔNG|Tổng|CỤC|Cục trưởng|VỤ|Vụ trưởng|UBND|ỦY BAN|Ủy ban|CHÍNH PHỦ|Chính phủ|BAN |Ban ))")
 def cho_dau(w, y):
     """Câu có chữ tắt w lần đầu, cắt gọn quanh chữ ấy; kèm chữ đứng trước, đứng sau."""
-    m = next((m for p in (r'(?<![\wÀ-ỹ/&.\[-])' + re.escape(w) + r'(?![\wÀ-ỹ/&\]])', re.escape(w)) for m in re.finditer(p, y) if not KY_THAY.match(y[m.start():m.start() + 40])), None)
+    m = next((m for p in (r'(?<![\wÀ-ỹ/&.\[-])' + re.escape(w) + r'(?![\wÀ-ỹ/&\]])', r'(?<![\wÀ-ỹ])' + re.escape(w) + r'(?![\wÀ-ỹ])') for m in re.finditer(p, y) if not KY_THAY.match(y[m.start():m.start() + 40])), None)
     if not m: return '', '^', '$'
     a = max(y.rfind('\n', 0, m.start()) + 1, m.start() - 110); b = y.find('\n', m.end()); b = min(len(y) if b < 0 else b, m.end() + 90)
     while a > 0 and y[a - 1] not in ' \n': a += 1
@@ -103,6 +103,10 @@ def cho_dau(w, y):
 @functools.lru_cache(1)
 def _hay():
     with lzma.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cum_hay.json.xz'), 'rt', encoding='utf-8') as f: return json.load(f)
+def _khoa(g):
+    "bỏ khác biệt chỗ đặt dấu thanh: \"khoẻ\" và \"khỏe\" là một"
+    return ' '.join(''.join(c for c in d if c not in THANH) + ''.join(c for c in d if c in THANH) for d in (unicodedata.normalize('NFD', x) for x in g.lower().split()))
+THANH = '\u0300\u0301\u0303\u0309\u0323'
 def lua_chon(y, nen, nghia, tat, toi_da=5):
     """→ [(chữ tắt, câu, [các nghĩa có thật có thể hiểu])]: nghĩa mô hình vừa viết, rồi các cụm hay gặp có cùng chữ cái đầu, cụm nào đi được với chữ đứng cạnh thì xếp trước. Chữ không có nghĩa nào có thật thì bỏ."""
     nho = (y + ' ' + nen).lower(); Q = []
@@ -114,7 +118,7 @@ def lua_chon(y, nen, nghia, tat, toi_da=5):
             if x not in U and that(x): U.append(x)
         canh = lambda x: (len(x.split()) == 2) * ((tr.isalpha() and _ba(tr, x)) + (sa.isalpha() and _ba(x, sa))) + 2 * (x in nho)
         for x in sorted(U, key=lambda x: -canh(x)):
-            if len(L) < toi_da and x not in [z.lower() for z in L]: L.append(x)
+            if len(L) < toi_da and _khoa(x) not in [_khoa(z) for z in L]: L.append(x)
         if L: Q.append((w, cau, L))
     return Q
 def _ba(a, b):
