@@ -1,10 +1,10 @@
 {
- "_": "QĐ-112: đo xác nhận bằng đúng trợ lý trên 24 đề P",
+ "_": "QĐ-113: hỏi nghĩa chữ tắt rồi hỏi lại dạng chọn, 72 đề đã mở và 48 đề mới",
  "soan": {
   "chay": {
-   "viec": "qd112do",
-   "de": "~/Documents/vbhc-ketqua/qd95/de_p.jsonl",
-   "sha": "5fd9cc106e849c06caf06f39d73c9d38755fc74f338df4b42017c52a201b2dc5"
+   "viec": "qd113",
+   "de": "~/Documents/vbhc-ketqua/qd95/viec113.jsonl",
+   "sha": "8307a2aa772ea66518fcad747bf0cd9681167367cec4a8e9ae9dfc2ac49a7702"
   }
  }
 }

@@ -1,6 +1,6 @@
 """QĐ-89 · Đoán chữ viết tắt CHƯA có trong bảng bằng từ viễn cụm từ rút từ văn bản thật (cum_tu.json.xz): chữ cái đầu khớp, rồi chọn theo chữ đứng trước, đứng sau và chữ đã viết đủ ở chỗ khác trong yêu cầu.
 mo(yêu cầu, nền) → (yêu cầu đã viết đủ, [(chữ tắt, hiểu là, chắc hay không)]). Tất định, không gọi mạng; chỗ không chắc thì báo người soạn."""
-import functools, json, lzma, math, os, re, unicodedata
+import array, functools, json, lzma, math, os, re, unicodedata, zlib
 HOA = 'A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ'
 @functools.lru_cache(1)
 def _D():
@@ -42,6 +42,9 @@ NGAN = re.compile(r'(?<![\wÀ-ỹ/])([A-Za-zĐđ]{1,2})/([a-zà-ỹđ]{1,6})(?![
 TAT = re.compile(r'(?<![\wÀ-ỹ/&.-])([A-ZĐ]{2,6})(?![\wÀ-ỹ/&]|-[A-ZĐ])')
 # ---------- QĐ-112: hỏi mô hình nghĩa chữ tắt trong chính đề đang đọc; phần mềm chỉ nhận khi chữ cái đầu của các tiếng khớp
 NGHIA = {}      # {chữ tắt: nghĩa đã kiểm, '' nếu mô hình nói không khớp} của đề đang đọc; máy chủ đặt lại ở mỗi đề
+CHAT = [False]  # QĐ-113: đang dùng cách hỏi hai lần: chữ nào chưa chắc thì để nguyên, không đoán theo bảng
+CHON = {}       # QĐ-113: {chữ tắt chưa chắc: [các nghĩa có thật để người soạn chọn]}
+NGUONG_CHON = .9      # QĐ-113: tạm, khóa sau khi xem bộ L, N, P và trước khi mở bộ Q
 _NHO = re.compile(r'(?<![\wÀ-ỹ/&.\[-])([bcdđghklmnpqrstvx]{2,5})(?![\wÀ-ỹ/&\]])')
 _KHONG_HOI = set('ha km kg mm cm tr tp ng nh kh ph th ch gh vs vv TNHH'.split())
 def con_tat(y):
@@ -67,6 +70,66 @@ def khop(w, v):
         I = [k for k, x in enumerate(t) if not (bo and x.lower() in _NOI)]; i = ''.join(_dau(t[k]) for k in I).find(W)
         if i >= 0: return ' '.join(t[I[i]:I[i + len(W) - 1] + 1])
     return ''
+# ---------- QĐ-113: nghĩa phải là cụm tiếng Việt có thật trong kho văn bản pháp luật, và mô hình phải chọn lại đúng nghĩa ấy khi đặt cạnh các nghĩa khác
+K64 = (1 << 64) - 1; _BO = {'và', 'của', 'các', 'cho', 'về', 'với', 'trong', 'là'}
+def _tr(a): a ^= a >> 31; a = a * 0x9E3779B97F4A7C15 & K64; return a ^ (a >> 29)
+def _ma(x): return zlib.crc32(x.encode()) | zlib.adler32(x[::-1].encode()) << 32 or 2
+@functools.lru_cache(1)
+def _that():
+    d = os.path.dirname(os.path.abspath(__file__)); return open(d + '/cum_that.bin', 'rb').read(), frozenset(array.array('I', open(d + '/cum_dut.bin', 'rb').read()))
+def _co(h):
+    B = _that()[0]; m = len(B) * 8
+    for i in range(6):
+        b = (h >> 11) % m
+        if not B[b >> 3] >> (7 - (b & 7)) & 1: return False
+        h = ((h ^ (h >> 31)) * 0x9E3779B97F4A7C15 + i + 1) & K64
+    return True
+@functools.lru_cache(4096)
+def that(g):
+    """Cụm g có thật không: mọi bộ ba tiếng liền nhau (hay cả bộ hai) đều gặp trong ít nhất 5 văn bản, và hai tiếng cuối không phải khúc đầu của một cụm dài hơn."""
+    w = [_ma(x) for x in re.findall(r'[^\W\d_]+', unicodedata.normalize('NFC', g).lower()) if x not in _BO]
+    if len(w) < 2: return False
+    h2 = [_tr((_tr(a) + b * 3) & K64) for a, b in zip(w, w[1:])]; H = h2 if len(w) == 2 else [_tr((h + c * 7) & K64) for h, c in zip(h2, w[2:])]
+    return all(map(_co, H)) and h2[-1] & 0xFFFFFFFF not in _that()[1]
+KY_THAY = re.compile(r"(?:KT|TL|TM|TUQ)(?:\.\s*|\s+)(?=(?:PHÓ |Phó )?(?:BỘ TRƯỞNG|Bộ trưởng|BT(?!\w)|BTCN|CHỦ TỊCH|Chủ tịch|CT(?!\w)|CHÁNH|Chánh|CVP|TRƯỞNG|Trưởng|GIÁM ĐỐC|Giám đốc|GĐ|THỦ T|Thủ t|TTg|TỔNG|Tổng|CỤC|Cục trưởng|VỤ|Vụ trưởng|UBND|ỦY BAN|Ủy ban|CHÍNH PHỦ|Chính phủ|BAN |Ban ))")
+def cho_dau(w, y):
+    """Câu có chữ tắt w lần đầu, cắt gọn quanh chữ ấy; kèm chữ đứng trước, đứng sau."""
+    m = next((m for p in (r'(?<![\wÀ-ỹ/&.\[-])' + re.escape(w) + r'(?![\wÀ-ỹ/&\]])', re.escape(w)) for m in re.finditer(p, y) if not KY_THAY.match(y[m.start():m.start() + 40])), None)
+    if not m: return '', '^', '$'
+    a = max(y.rfind('\n', 0, m.start()) + 1, m.start() - 110); b = y.find('\n', m.end()); b = min(len(y) if b < 0 else b, m.end() + 90)
+    while a > 0 and y[a - 1] not in ' \n': a += 1
+    while b < len(y) and y[b] not in ' \n': b -= 1
+    T, S = _tieng(y[a:m.start()]), _tieng(y[m.end():b]); return re.sub(r'\s+', ' ', y[a:max(b, m.end())]).strip(), T[-1].lower() if T else '^', S[0].lower() if S else '$'
+@functools.lru_cache(1)
+def _hay():
+    with lzma.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cum_hay.json.xz'), 'rt', encoding='utf-8') as f: return json.load(f)
+def lua_chon(y, nen, nghia, tat, toi_da=5):
+    """→ [(chữ tắt, câu, [các nghĩa có thật có thể hiểu])]: nghĩa mô hình vừa viết, rồi các cụm hay gặp có cùng chữ cái đầu, cụm nào đi được với chữ đứng cạnh thì xếp trước. Chữ không có nghĩa nào có thật thì bỏ."""
+    nho = (y + ' ' + nen).lower(); Q = []
+    for w in tat:
+        cau, tr, sa = cho_dau(w, y); g = nghia.get(w) or ''
+        if not cau: continue
+        W = re.sub('[&-]', '', w).upper().replace('đ', 'Đ'); L = [g] if g and that(g) else []; U = []
+        for x in [x for x, _ in doan(W, tr, sa, nho)[:3]] + _hay().get(W, []):
+            if x not in U and that(x): U.append(x)
+        canh = lambda x: (len(x.split()) == 2) * ((tr.isalpha() and _ba(tr, x)) + (sa.isalpha() and _ba(x, sa))) + 2 * (x in nho)
+        for x in sorted(U, key=lambda x: -canh(x)):
+            if len(L) < toi_da and x not in [z.lower() for z in L]: L.append(x)
+        if L: Q.append((w, cau, L))
+    return Q
+def _ba(a, b):
+    "ba tiếng liền nhau a + b có trong kho văn bản không"
+    w = [_ma(x) for x in re.findall(r'[^\W\d_]+', unicodedata.normalize('NFC', a + ' ' + b).lower()) if x not in _BO]
+    return len(w) == 3 and _co(_tr((_tr((_tr(w[0]) + w[1] * 3) & K64) + w[2] * 7) & K64))
+def hoi_chon(w, cau, L): return f'Chữ viết tắt "{w}" trong câu "{cau}" nghĩa là gì?\n' + ''.join(f'{c} = {x}\n' for c, x in zip('ABCDEF', L + ['nghĩa khác, không có ở trên'])) + 'Trả lời đúng một chữ cái.'
+def chot(Q, diem, nguong):
+    """diem[i]: xác suất của từng nghĩa trong Q[i] (phần còn lại là "nghĩa khác") → ({chữ tắt: nghĩa chắc}, {chữ tắt: [các nghĩa để người soạn chọn]})"""
+    N, O = {}, {}
+    for (w, _, L), p in zip(Q, diem):
+        j = max(range(len(L)), key=lambda j: p[j])
+        if p[j] >= nguong: N[w] = L[j]
+        else: N[w] = ''; O[w] = [L[j] for j in sorted(range(len(L)), key=lambda j: -p[j])]
+    return N, O
 def doc_nghia(ra, tat):
     """Câu trả lời của mô hình → {chữ tắt: nghĩa}. Viết thường chữ đầu, trừ tên riêng (từ tiếng thứ hai vẫn viết hoa)."""
     K = {}
@@ -98,15 +161,19 @@ def mo(y, nen='', loai_tru=(), ep=False):
         d = ra[:m.start()].split('\n')[-1]; s = ra[m.end():].split('\n')[0]
         if re.search(r'[' + HOA + r']{2,}\s+$', d) or re.match(r'\s+[' + HOA + r']{3,}', s) or re.search(r'[(“"]\s*$', d) and re.match(r'\s*[)”"]', s): return w      # dòng chữ hoa, hoặc tên tắt tự đặt trong ngoặc
         if re.search(r'(?:Vụ|Phòng|Cục|Ban|Ông|Bà|ông|bà|đồng chí|công ty|Công ty|Tập đoàn|Trường|Dự án|dự án|Tổ|mã|số|mẫu|loại)\s+(?:[A-ZĐ]{2,6},\s*)*$', d): return w                 # tên đơn vị, tên riêng, mã
+        if CHAT[0] and KY_THAY.match(w + ra[m.end():m.end() + 30]): return w      # "KT. Bộ trưởng", "TL. Chủ tịch": thể thức ký, không phải chữ viết tắt cần mở
         if NGHIA.get(w): g = NGHIA[w]; da[w] = g; return g[0].upper() + g[1:] if not d.strip(' -–+•*') or re.search(r'[.!?:]\s*$', d) else g      # QĐ-112
         T, S = _tieng(d), _tieng(s); so = lambda x: '1' if x.isdigit() else x.lower(); L = doan(w, so(T[-1]) if T else '^', so(S[0]) if S else '$', nho)
-        if not L: return w
+        if not L:
+            if CHON.get(w): ngo.setdefault(w, CHON[w])
+            return w
         g, p = L[0]; cum = _D()[0]; tr, sa = (so(T[-1]) if T else '^'), (so(S[0]) if S else '$'); chung = lambda x, B: x[:1].isalpha() and B.get(x, 0) >= max(2, 0.015 * sum(B.values())); thay = chung(tr, cum[g][1]) or chung(sa, cum[g][2]) or len(re.findall(r'(?<![\wÀ-ỹ])' + g + r'(?!\s+[' + HOA + r'])', y + ' ' + nen))      # có bằng chứng: chữ đứng cạnh vẫn hay đi với cụm ấy, hoặc cụm ấy đã viết đủ ở chỗ khác
         chac = p >= 0.85 and (thay or len(w) >= 3 or len(L) == 1 or p >= 0.9 and tr[:1].isalpha() and cum[g][1].get(tr, 0) >= 3)
-        if w in NGHIA and not chac: ngo.setdefault(w, [x for x, _ in L[:5]]); return w      # mô hình cũng không giải được: để nguyên, không đoán
+        if w in NGHIA and (CHAT[0] or not chac): ngo.setdefault(w, CHON.get(w) or [x for x, _ in L[:5]]); return w      # mô hình cũng không giải được: để nguyên, không đoán
         if not chac and not ep: ngo.setdefault(w, []); ngo[w] += [x for x, q in L[:5] if x not in ngo[w] and q > 0.004]; return w
         if not chac and not (p >= 0.7 and thay): ngo.setdefault(w, [x for x, _ in L[:5]]); return w      # ép mà không có bằng chứng thì để nguyên và báo, viết sai nghĩa còn hại hơn
         da[w] = g; dau_cau = not d.strip(' -–+•*') or re.search(r'[.!?:]\s*$', d); return g[0].upper() + g[1:] if dau_cau else g
     for w, g in NGHIA.items():
+        if not g and w.islower() and CHON.get(w): ngo.setdefault(w, CHON[w])
         if g and w.islower() and w not in loai_tru: ra, n = re.subn(r'(?<![\wÀ-ỹ/&.-])' + re.escape(w) + r'(?![\wÀ-ỹ/&])', g, ra); da.update({w: g} if n else {})
     return TAT.sub(tat, ra), list(da.items()), {k: v[:5] for k, v in ngo.items()}

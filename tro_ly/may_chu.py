@@ -213,10 +213,13 @@ class MaySoan(loi.May):
     bam_goc_bat = True    # QĐ-102 đạt mốc ngày 30/12/2026 nên bật: soạn từ phiếu đã duyệt thì dựng cả bài từ phiếu, giữ nguyên câu đã đúng, câu viết lại đổi ý thì bỏ
     def doc_truoc(self, loai, co_quan, trich_yeu, y):
         "QĐ-98: chỉ đọc đề, chưa soạn → (bản ghi, phiếu cho người soạn xem)."
-        chu_tat.NGHIA.clear(); self.chac = {}; that = self.doc_de_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False)
+        chu_tat.NGHIA.clear(); chu_tat.CHON.clear(); chu_tat.CHAT[0] = False; self.chac = {}; that = self.doc_de_bat and getattr(self, 'mh', None) is not None and not getattr(self.mh, 'gia', False)
         if that and self.hoi_tat_bat and (tat := chu_tat.con_tat(y or '')):          # QĐ-112: nghĩa chữ tắt trong chính đề này; hỏng thì viết đủ theo bảng như cũ
             try: chu_tat.NGHIA.update(chu_tat.doc_nghia(self._sinh_goc(chu_tat.hoi(y, loai, co_quan, trich_yeu, tat), 16 * len(tat) + 30), tat))
             except Exception as e: print('chu_tat:', repr(e)[:200], flush=True)
+            if self.chon_tat_bat:
+                try: N, O = chu_tat.chot(*self._chon_tat(y, loai, co_quan, trich_yeu, dict(chu_tat.NGHIA), tat), chu_tat.NGUONG_CHON); chu_tat.NGHIA.update({**{w: '' for w in tat}, **N}); chu_tat.CHON.update(O); chu_tat.CHAT[0] = True
+                except Exception as e: chu_tat.NGHIA.clear(); print('chon_tat:', repr(e)[:200], flush=True)
         yc = chuan_yeu_cau.chuan(self._doc_de(y, loai, trich_yeu, co_quan), loai); d = self.doc or {}
         p = phieu.tu(yc, loai, d.get('hieu') or [], d.get('ghi') or [])
         try: p = bo_o.bo(p, y, loai, co_quan, trich_yeu, d.get('tho') or [])          # QĐ-110: điền nốt các ô bị sót; hỏng thì dùng phiếu như cũ
@@ -227,6 +230,12 @@ class MaySoan(loi.May):
         return yc, p
     do_chac_bat = True       # QĐ-112 đạt ba mốc trên bộ P ngày 01/01/2027 (89%, 51%, nhầm 0,92 câu mỗi phiếu) nên bật
     hoi_tat_bat = False      # QĐ-112 không đạt mốc (viết đủ sai nghĩa 8 chữ, cách cũ 4) nên vẫn tắt
+    chon_tat_bat = True        # QĐ-113: chỉ có tác dụng khi hoi_tat_bat bật
+    def _chon_tat(self, y, loai, co_quan, trich_yeu, nghia, tat):
+        "→ (các câu hỏi chọn nghĩa, xác suất từng nghĩa)"
+        Q = chu_tat.lua_chon(y, trich_yeu or '', nghia, tat); self.mh.bat_bo_day(False)
+        try: return Q, do_chac.Cham(self.model, self.tok).chon({'y': y, 'loai': loai, 'co_quan': co_quan, 'trich_yeu': trich_yeu or ''}, Q) if Q else []
+        finally: self.mh.bat_bo_day(True)
     def _do_chac(self, y, loai, co_quan, trich_yeu, p, tho):
         """→ {(ô, câu): mức nghi câu ấy là lời nói riêng với người soạn, trừ ngưỡng}"""
         L = [(o, c) for o in phieu.O_DONG for x in p[o] for c in phieu._cau(x['t'])]; v = {'y': y, 'loai': loai, 'co_quan': co_quan, 'trich_yeu': trich_yeu or ''}; self.mh.bat_bo_day(False)
@@ -237,7 +246,7 @@ class MaySoan(loi.May):
         self.b11 = b11
         self.diem_tho = {'cau': [c for _, c in L], 'o': [o for o, _ in L], 'diem': diem, 'nhan': nh, 'can': ca}; ng = do_chac.trong_so()['b11' if b11 else 'goc']['nguong']; return {k: round(x - ng, 4) for k, x in zip(L, do_chac.tinh(y, [c for _, c in L], diem, nh, ca, b11))}      # lớn hơn 0 là nghi
     def soan_nhap(self, *a, **k):
-        chu_tat.NGHIA.clear()                                                        # nghĩa chữ tắt chỉ đúng cho đề vừa đọc; phiếu đã viết đủ rồi
+        chu_tat.NGHIA.clear(); chu_tat.CHON.clear(); chu_tat.CHAT[0] = False         # nghĩa chữ tắt chỉ đúng cho đề vừa đọc; phiếu đã viết đủ rồi
         if (ty_ := str((k.get('phieu') or {}).get('ty') or '').strip()):              # QĐ-102: trích yếu người soạn đã sửa trên phiếu
             if len(a) > 4: a = (*a[:4], ty_, *a[5:])
             else: k['trich_yeu'] = ty_

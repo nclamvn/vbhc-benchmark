@@ -2497,3 +2497,21 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
   - **Giá phải trả là thời gian:** đọc một đề từ trung bình 15 giây (chỉ đọc đề) lên khoảng 35 giây, vì phần tô thêm khoảng 20 giây.
   - **Chữ tắt sai ở đâu:** một số nghĩa không thành tiếng Việt ("thay lãnh", "sở dụng ngân sách", "động nam bộ", "đông đô nam") mà phép kiểm chữ cái đầu không chặn được. Cách đoán cũ sai ít hơn vì để nguyên phần lớn chữ tắt. Hướng tiếp, chưa làm: chỉ nhận nghĩa có thật trong kho cụm từ, hoặc đưa nghĩa cho người soạn bấm nhận. Phải đo trên bộ đề mới khác.
   - **Phỏng đoán ghi trước đúng 2 trên 3:** cách chính đạt (đoán 65%), cách phụ không đạt (đoán đạt 40%), chữ tắt không đạt (đoán đạt 75%, sai).
+
+## QĐ-113 (01/01/2027, 22:05, viết trước khi đo; anh Lâm đồng ý lúc 21:43): chữ viết tắt, nghĩa phải có thật và mô hình phải chọn lại đúng
+- **Vì sao QĐ-112 trượt ở chữ tắt:** 8 chữ viết đủ sai nghĩa. Năm chữ thành cụm không có thật trong tiếng Việt ("thay lãnh" hai lần, "sở dụng ngân sách", "động nam bộ", "đông đô nam"), một chữ thành khúc bị cắt ("thứ trưởng bộ"), hai chữ thành cụm có thật nhưng chọn nhầm ("cv" thành "công việc", "LĐ" thành "lao động").
+- **Cách mới, ba bước:**
+  1. 30B gốc viết nghĩa từng chữ tắt như QĐ-112.
+  2. **Bộ lọc cụm có thật:** mọi ba tiếng liền nhau của nghĩa phải gặp trong ít nhất 5 văn bản của kho 170.824 văn bản pháp luật công khai, và hai tiếng cuối không phải khúc đầu của cụm dài hơn. Lưu dạng bảng băm (`tro_ly/cum_that.bin`, 4,3 MB), không lưu câu chữ của văn bản nào.
+  3. **Hỏi lại dạng chọn:** đưa nghĩa ấy cạnh các cụm hay gặp khác có cùng chữ cái đầu, thêm lựa chọn "nghĩa khác", hỏi hai lần với thứ tự xuôi và ngược, lấy xác suất trung bình. Đủ chắc thì viết đủ. Chưa chắc thì **để nguyên chữ tắt** và đưa các nghĩa cho người soạn chọn.
+- "KT. Bộ trưởng", "TL. Chủ tịch" là thể thức ký, không mở.
+- **Ngưỡng chọn bằng bộ đã mở (L, N, P), theo luật ghi trước:** trong các mức 0,5; 0,6; 0,7; 0,8; 0,9; 0,95, lấy mức thấp nhất mà số chữ viết đủ sai không quá 2% số chữ viết đủ. Không mức nào đạt thì dừng, không mở bộ mới. Nhãn của ba bộ này do một AI đọc và chọn, không thấy điểm của mô hình.
+- **Bộ xác nhận (Q), đã khóa 22:01:** 48 đề, gấp đôi bộ P vì mỗi bộ 24 đề chỉ có vài chữ sai, đếm chưa chắc. 40 đề từ văn bản thật giữ riêng chưa dùng (chọn máy, hạt 113; bỏ thông báo tuần, thông báo mời quan tâm và 5 văn bản về người cụ thể, bầu cử, ma túy), 8 đề cấp xã AI tự đặt. Bốn AI viết, kèm đáp án nghĩa từng chữ tắt. 32 công văn, 8 công điện, 8 thông báo, 342 chữ tắt máy phải hỏi. SHA-256 `478908eb99054e85ea917a258fa8f2a3067d806dad28ae35f38b9576709fc2ff`. Mới kiểm bằng máy, tôi chưa đọc.
+- **Đo một lượt trên Mac:** hỏi lại bộ L, N, P và hỏi mới bộ Q, ghi ra hai tệp riêng. Ngưỡng khóa và đẩy lên kho **trước khi** mở tệp của bộ Q.
+- **Mốc (đủ cả bốn mới bật), hai AI chấm mù như QĐ-112, mỗi người đều phải đạt:**
+  1. Số chữ viết đủ sai nghĩa không quá **một nửa** của cách đang dùng (giữ nguyên QĐ-112).
+  2. Không quá **0,5** chữ sai mỗi đề (giữ nguyên QĐ-112).
+  3. Thêm: số chữ sai không quá **5%** số chữ viết đủ.
+  4. Thêm: số chữ viết đủ đúng ít nhất gấp **1,5 lần** cách đang dùng, để không đạt bằng cách né.
+- Báo kèm, không tính mốc: trong các chữ để lại cho người soạn chọn, bao nhiêu chữ có nghĩa đúng nằm trong danh sách; so với đáp án của người viết đề.
+- **Phỏng đoán ghi trước:** mốc 1 đạt 60%, mốc 2 90%, mốc 3 75%, mốc 4 90%.

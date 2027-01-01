@@ -52,6 +52,22 @@ class Cham:
             for i in range(n, len(t), 2048): lg = self.model(mx.array([t[i:i + 2048]]), cache=kho)[0, -1]; mx.eval(lg)
             da = t; kq.append(self.chia(lg, cd))
         mx.clear_cache(); return kq
+    def chon(self, v, Q):
+        """QĐ-113: với từng (chữ tắt, câu, [nghĩa]) → xác suất từng nghĩa, hỏi hai lần với thứ tự xuôi và ngược rồi lấy trung bình."""
+        import mlx.core as mx, chu_tat as T
+        from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache
+        kho = make_prompt_cache(self.model); da = []; kq = []; dau = f"Lời giao việc soạn một {v['loai'].lower()} của {v['co_quan']} ({v['trich_yeu'].strip()}):\n\n{v['y'].strip()}\n\n=== HẾT LỜI GIAO VIỆC ===\n\n"
+        for w, cau, L in Q:
+            p = {x: 0. for x in L}
+            for X in (L, L[::-1]):
+                t = self.ma(self.mau([{'role': 'system', 'content': 'Bạn là chuyên viên văn thư, quen mọi chữ viết tắt trong cơ quan nhà nước Việt Nam. Bạn trả lời đúng một chữ cái, không giải thích.'}, {'role': 'user', 'content': dau + T.hoi_chon(w, cau, X)}])); n = 0
+                while n < min(len(t) - 1, len(da)) and t[n] == da[n]: n += 1
+                if len(da) > n: trim_prompt_cache(kho, len(da) - n)
+                for i in range(n, len(t), 2048): lg = self.model(mx.array([t[i:i + 2048]]), cache=kho)[0, -1]; mx.eval(lg)
+                da = t
+                for x, l in zip(X, self.chia(lg, [self.ma(c)[0] for c in 'ABCDEF'[:len(X) + 1]])): p[x] += math.exp(l) / 2
+            kq.append([round(p[x], 4) for x in L])
+        mx.clear_cache(); return kq
     def nhan(self, P, loai, trich_yeu, tl):
         """Ở mỗi chỗ điền nhãn trong hai câu trả lời đã có (tl), mô hình nghiêng về nhãn nào, bao nhiêu. → [[6 nhãn DGHBVM]], [[CÓ, KHÔNG, LẪN]] theo mẩu"""
         import mlx.core as mx, doc_de as D
