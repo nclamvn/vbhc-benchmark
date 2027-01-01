@@ -1,10 +1,10 @@
 {
- "_": "QĐ-109: 30B gốc và B11 đọc 24 đề L",
+ "_": "QĐ-111: 30B gốc và B11 đọc 24 đề N",
  "soan": {
   "chay": {
    "viec": "docb11",
-   "de": "~/Documents/vbhc-ketqua/qd95/de_l.jsonl",
-   "sha": "c233ee29693883d18af0e9ffac972aed614a79f423caccd6434ac642b98c8247"
+   "de": "~/Documents/vbhc-ketqua/qd95/de_n.jsonl",
+   "sha": "f859f28b2ddaf51f14fbc14e4e3565f3e59303e76e78a3d92c50c009bd588e3d"
   }
  }
 }
