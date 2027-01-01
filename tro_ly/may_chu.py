@@ -225,7 +225,8 @@ class MaySoan(loi.May):
             try: self.chac = self._do_chac(y, loai, co_quan, trich_yeu, p, d['tho'])
             except Exception as e: print('do_chac:', repr(e)[:200], flush=True)
         return yc, p
-    hoi_tat_bat = do_chac_bat = False      # QĐ-112: bật khi đạt mốc trên bộ đề mới
+    do_chac_bat = True       # QĐ-112 đạt ba mốc trên bộ P ngày 01/01/2027 (89%, 51%, nhầm 0,92 câu mỗi phiếu) nên bật
+    hoi_tat_bat = False      # QĐ-112 không đạt mốc (viết đủ sai nghĩa 8 chữ, cách cũ 4) nên vẫn tắt
     def _do_chac(self, y, loai, co_quan, trich_yeu, p, tho):
         """→ {(ô, câu): mức nghi câu ấy là lời nói riêng với người soạn, trừ ngưỡng}"""
         L = [(o, c) for o in phieu.O_DONG for x in p[o] for c in phieu._cau(x['t'])]; v = {'y': y, 'loai': loai, 'co_quan': co_quan, 'trich_yeu': trich_yeu or ''}; self.mh.bat_bo_day(False)

@@ -2476,3 +2476,24 @@ Lượt 42, phần mềm đóng băng `3c31784`, 30 đề, cả hai mô hình so
 - **Phỏng đoán ghi trước:** cách chính đủ ba mốc 65%, cách phụ 40%, chữ tắt 75%.
 - **Gắn phần học đọc đề vào trợ lý (đang tắt, chờ đo):** mô hình gốc nằm một bản trong bộ nhớ, phần luật (B7) và phần đọc đề (B11) thay nhau gắn vào khi cần. Thử trên mô hình nhỏ: gắn cái nào thì kết quả trùng khít từng số với mô hình nạp riêng cái ấy, tháo ra thì trùng khít bản gốc. B11 chỉ thêm ý kiến cho phần tô, không quyết giữ hay bỏ câu nào.
 - **Bộ P đã khóa (01/01/2027, 09:10, trước khi chạy):** 24 đề, 13 công văn, 7 thông báo, 4 công điện, dài 456 đến 3821 chữ cái, 645 mẩu, SHA-256 `5fd9cc106e849c06caf06f39d73c9d38755fc74f338df4b42017c52a201b2dc5`. 17 đề từ văn bản thật (trong phần giữ riêng chỉ còn một thông báo cấp tỉnh không phải thông báo tuần), 7 đề cấp xã AI tự đặt. Mới kiểm bằng máy, tôi chưa đọc.
+- **Kết quả (01/01/2027, đo 21:18 đến 21:34, anh Lâm duyệt lúc 21:03), 24 đề mới, 537 câu, hai AI đọc mù, mỗi người một thư mục tạm riêng (`ket_qua/qd112/kq.json`).** AI kiểm (mô phỏng, không phải người). Hai người xếp giống hệt nhau 534/537 câu và 98/98 chữ tắt. Theo cách gộp đã ghi trước: 82 câu lời dặn, 49 câu lẫn, 403 câu nội dung, 3 câu hai người trái ý không tính:
+
+| | Cách tô cũ | Cách phụ (không B11) | Cách chính (có B11) | Mốc |
+|---|---|---|---|---|
+| 1. Câu lời dặn được tô | 43/82 (52%) | 68/82 (83%) | 73/82 (**89%**) | 80%: **đạt** |
+| 2. Câu lẫn được tô | 16/49 (33%) | 22/49 (45%) | 25/49 (**51%**) | 50%: **đạt, sát mốc** |
+| 3. Tô nhầm mỗi phiếu | 0,33 (12%) | 1,00 (21%) | **0,92** (18% số câu tô) | 1,0 và 25%: **đạt** |
+
+| Chữ tắt | Cách đoán cũ | Hỏi mô hình | Mốc |
+|---|---|---|---|
+| Số chữ viết đủ | 26 | 94 | |
+| Viết đủ sai nghĩa | 4 | 8 | không quá 2 (một nửa): **không đạt** |
+| Sai mỗi đề | 0,17 | 0,33 | 0,5: đạt |
+
+  - **Phần tô: bật** (`do_chac_bat = True`), dùng cách chính có B11. **Phần hỏi nghĩa chữ tắt: vẫn tắt** (`hoi_tat_bat = False`). Hai phần có mốc riêng từ trước ("cách chính đủ ba mốc", "chữ tắt").
+  - **Mốc 2 chỉ hơn đúng một câu** (24/49 là trượt). Khoảng tin cậy 95% là 38% đến 64%, nên không được nói là đã bắt chắc một nửa số câu lẫn. Mốc 1 chắc hơn: 80% đến 94%.
+  - **Tô nhầm không rải đều:** 14 phiếu không nhầm câu nào, hai phiếu nhầm 4 câu (P-04, P-12).
+  - **Lượt đo bật cả hai phần, bản đem dùng chỉ bật phần tô.** Dựng lại phiếu của 24 đề từ câu trả lời đã ghi: bật cả hai thì khớp lượt đo 24/24; tắt phần chữ tắt thì vẫn đủ 537 câu, 55 câu đổi chữ, trong đó 1 câu lời dặn và 4 câu lẫn đang được tô, cả 5 vượt ngưỡng trên 0,3. Nhiều khả năng kết quả giữ nguyên, nhưng đây là suy từ nhật ký, chưa phải đo lại.
+  - **Giá phải trả là thời gian:** đọc một đề từ trung bình 15 giây (chỉ đọc đề) lên khoảng 35 giây, vì phần tô thêm khoảng 20 giây.
+  - **Chữ tắt sai ở đâu:** một số nghĩa không thành tiếng Việt ("thay lãnh", "sở dụng ngân sách", "động nam bộ", "đông đô nam") mà phép kiểm chữ cái đầu không chặn được. Cách đoán cũ sai ít hơn vì để nguyên phần lớn chữ tắt. Hướng tiếp, chưa làm: chỉ nhận nghĩa có thật trong kho cụm từ, hoặc đưa nghĩa cho người soạn bấm nhận. Phải đo trên bộ đề mới khác.
+  - **Phỏng đoán ghi trước đúng 2 trên 3:** cách chính đạt (đoán 65%), cách phụ không đạt (đoán đạt 40%), chữ tắt không đạt (đoán đạt 75%, sai).
